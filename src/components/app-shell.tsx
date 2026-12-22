@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { NAV, isActive, type NavItem } from "@/lib/nav";
+import { NAV, isActive, isFocusPage, type NavItem } from "@/lib/nav";
 import { Icon } from "./icon";
 import { OfflineBadge, UpdateBanner } from "./pwa-provider";
 
@@ -45,6 +45,14 @@ function SideLinks({ items, pathname }: { items: NavItem[]; pathname: string }) 
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname() ?? "/";
+  // Màn học: chỉ còn nội dung. Thông báo bản mới cũng ẩn vì cập nhật sẽ tải lại trang giữa lượt làm bài.
+  if (isFocusPage(pathname)) {
+    return (
+      <main id="noi-dung" className="mx-auto min-h-dvh w-full max-w-3xl px-4 pb-32 has-[.page-wide]:max-w-6xl md:px-8 md:pb-8">
+        {children}
+      </main>
+    );
+  }
   return (
     <div className="min-h-dvh md:flex">
       <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-3 focus:py-2">

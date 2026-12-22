@@ -12,7 +12,7 @@ import { formatClock, timeLimitMs } from "@/lib/reading/timing";
 import { ChoiceView } from "../choice-view";
 import { Clock, useRemaining } from "../reading/countdown";
 import { Passage } from "./passage";
-import { ProgressBar } from "../ui";
+import { FocusHeader, FocusLoading, SessionSummary } from "../focus";
 
 export type PracticeMode = "bai-tap" | "part5" | "part6" | "yeu";
 
@@ -86,16 +86,10 @@ export function PracticeRunner({ mode, topic, timed = false }: { mode: PracticeM
   const title = `${LABELS[mode]}${topicInfo ? `: ${topicInfo.title}` : ""}`;
   const back = topicInfo ? `/ngu-phap/bai/?id=${topicInfo.id}` : "/ngu-phap/";
   const header = (
-    <div className="mb-4 flex items-center justify-between gap-3">
-      <h1 className="text-lg font-bold">{title}</h1>
-      <div className="flex items-center gap-3">
-        {remaining !== null && <Clock remaining={remaining} />}
-        <Link href={back} className="text-sm text-muted underline">Thoát</Link>
-      </div>
-    </div>
+    <FocusHeader title={title} exit={back} value={queue ? step : undefined} max={queue?.length} progressLabel="Tiến độ lượt luyện" right={remaining !== null ? <Clock remaining={remaining} /> : undefined} />
   );
 
-  if (!queue) return <p role="status">Đang chuẩn bị bài luyện…</p>;
+  if (!queue) return <FocusLoading title={title} exit={back} />;
 
   if (queue.length === 0) {
     return (
@@ -111,17 +105,20 @@ export function PracticeRunner({ mode, topic, timed = false }: { mode: PracticeM
 
   if (!q) {
     const right = results.filter((r) => r.correct).length;
-    const pct = Math.round((right / results.length) * 100);
     const review = reviewSuggestions(results.map((r) => ({ topics: r.q.topics, correct: r.correct })));
     return (
       <section className="space-y-4">
         {header}
-        {passage && <Passage p={passage} filled={filled} />}
-        <div className="card space-y-3" role="status">
-          <h2 className="text-xl font-semibold">Xong lượt luyện</h2>
-          <p>
-            Đúng {right}/{results.length} câu ({pct}%).
-          </p>
+        <SessionSummary
+          right={right}
+          total={results.length}
+          actions={
+            <>
+              <Link href={back} className="btn-ghost min-h-12">{topicInfo ? "Về bài học" : "Xong"}</Link>
+              <button type="button" className="btn-primary min-h-12 flex-1" onClick={() => setRound((n) => n + 1)}>Lượt khác</button>
+            </>
+          }
+        >
           {clock?.end && (
             <p className="text-sm text-soft">
               Thời gian: {formatClock(clock.end - clock.start)} · chuẩn khoảng {formatClock(clock.limit)}
@@ -142,14 +139,9 @@ export function PracticeRunner({ mode, topic, timed = false }: { mode: PracticeM
             </div>
           ) : results.some((r) => !r.correct) ? (
             <p className="text-sm">Các câu sai là câu chọn từ theo nghĩa: ôn thêm ở trang Từ vựng.</p>
-          ) : (
-            <p className="text-sm">Không sai câu nào. Tuyệt!</p>
-          )}
-          <div className="flex flex-wrap gap-2">
-            <button type="button" className="btn-primary" onClick={() => setRound((n) => n + 1)}>Lượt khác</button>
-            <Link href={back} className="btn-ghost">{topicInfo ? "Về bài học" : "Về trang Ngữ pháp"}</Link>
-          </div>
-        </div>
+          ) : null}
+        </SessionSummary>
+        {passage && <Passage p={passage} filled={filled} />}
       </section>
     );
   }
@@ -158,7 +150,6 @@ export function PracticeRunner({ mode, topic, timed = false }: { mode: PracticeM
   return (
     <section className="space-y-4">
       {header}
-      <ProgressBar label="Tiến độ lượt luyện" value={step} max={queue.length} />
       {passage && <Passage p={passage} current={q.blank} filled={filled} />}
       <ChoiceView
         key={`${round}:${q.id}`}

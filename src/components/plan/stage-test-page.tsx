@@ -10,7 +10,7 @@ import { buildStageTest, gradeStageTest, PASS_RATE, STAGE_TEST_LENGTH, STAGE_TES
 import { stageInfo } from "@/lib/plan/stages";
 import { useSettings } from "../settings-provider";
 import { BankQuestion } from "./bank-question";
-import { ProgressBar } from "../ui";
+import { ActionBar, FocusHeader, useScrollTop } from "../focus";
 
 /** /tien-do/kiem-tra/?chang=N : bài kiểm tra cuối chặng, 30 câu, đạt 70% thì lên chặng sau. */
 export function StageTestPage() {
@@ -25,6 +25,8 @@ function StageTest({ stage }: { stage: number }) {
   const [items, setItems] = useState<BankItem[] | null>(null);
   const [answers, setAnswers] = useState<boolean[]>([]);
   const [result, setResult] = useState<{ r: StageTestResult; id: number } | null>(null);
+
+  useScrollTop(result);
 
   const done = async (correct: boolean) => {
     if (!items) return;
@@ -41,7 +43,7 @@ function StageTest({ stage }: { stage: number }) {
     const canAdvance = r.passed && settings.stage === stage && stage < 4;
     return (
       <section className="space-y-4">
-        <h1 className="text-2xl font-bold">Kết quả · {info?.name}</h1>
+        <FocusHeader title={`Kết quả · ${info?.name}`} exit="/tien-do/" />
         <div className={`card space-y-1 ${r.passed ? "border-emerald-400" : ""}`} role="status">
           <p className="text-3xl font-bold tabular-nums">
             {r.right}/{r.total}
@@ -75,26 +77,22 @@ function StageTest({ stage }: { stage: number }) {
     if (!it) return <p role="status">Đang chấm…</p>;
     return (
       <section className="space-y-4">
-        <div className="flex items-center justify-between gap-3">
-          <h1 className="text-lg font-bold">Kiểm tra chặng {stage}</h1>
-          <Link href="/tien-do/" className="text-sm text-muted underline">Thoát</Link>
-        </div>
-        <ProgressBar label="Tiến độ bài kiểm tra" value={i} max={items.length} />
-        <BankQuestion key={it.id} id={it.id} label={`${SKILL_NAMES[it.skill]} · câu ${i + 1}/${items.length}`} onDone={(c) => void done(c)} />
+        <FocusHeader title={`Kiểm tra chặng ${stage}`} exit="/tien-do/" value={i} max={items.length} progressLabel="Tiến độ bài kiểm tra" confirm={i > 0 ? "Bài này không lưu giữa chừng: thoát bây giờ sẽ mất các câu đã làm." : undefined} />
+        <BankQuestion key={it.id} id={it.id} label={`${SKILL_NAMES[it.skill]} · câu ${i + 1}/${items.length}`} onDone={done} />
       </section>
     );
   }
 
   return (
     <section className="space-y-4">
-      <h1 className="text-2xl font-bold">Kiểm tra cuối {info?.name}</h1>
-      <div className="card space-y-2 text-sm">
+      <FocusHeader title={`Kiểm tra cuối ${info?.name}`} exit="/tien-do/" />
+      <div className="card space-y-2">
         <p>
           {STAGE_TEST_LENGTH} câu: {SKILLS.map((k) => `${STAGE_TEST_MIX[k]} ${SKILL_NAMES[k].toLowerCase()}`).join(", ")}, nội dung đến mức của chặng {stage}. Đúng từ {Math.round(PASS_RATE * 100)}% là đạt và nhận giấy chứng nhận.
         </p>
         <p className="text-muted">Khoảng 20 phút. Thoát giữa chừng thì bài không được lưu.</p>
       </div>
-      <button type="button" className="btn-primary" onClick={() => setItems(buildStageTest(stage, Math.floor(Math.random() * 2 ** 31)))}>Bắt đầu</button>
+      <ActionBar><button type="button" className="btn-primary min-h-12 w-full" onClick={() => setItems(buildStageTest(stage, Math.floor(Math.random() * 2 ** 31)))}>Bắt đầu</button></ActionBar>
     </section>
   );
 }

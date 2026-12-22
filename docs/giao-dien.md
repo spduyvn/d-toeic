@@ -41,3 +41,15 @@ Hôm nay, Từ vựng, Ngữ pháp, Nghe, Đọc dùng `components/page-layout.t
 - `LinkCard`, `SectionTitle`: thẻ dẫn và tiêu đề phần. Danh sách dài (chủ đề, bài học) là hàng trong một khung, thu gọn bằng `<details>` với `summary.plain`.
 
 Việc nổi bật do hàm thuần chọn: `todayFocus` (`lib/plan/progress.ts`), `nextTopic`, `nextListening`, `nextReading` (`lib/reading/stats.ts`).
+
+## Màn học và làm bài
+
+Các đường dẫn trong `FOCUS_PATHS` (`src/lib/nav.ts`) là màn học: `AppShell` ẩn mọi điều hướng, kể cả thông báo bản mới (cập nhật sẽ tải lại trang giữa lượt). Trang học mới phải thêm vào danh sách này. Thành phần dùng chung ở `src/components/focus.tsx`:
+
+- `FocusHeader`: nút thoát, tên lượt (thẻ `h1` duy nhất), thanh tiến độ, số câu hoặc đồng hồ. Truyền `confirm` khi thoát làm mất bài hoặc đồng hồ vẫn chạy (xếp lớp, kiểm tra chặng, thi thử).
+- `ActionBar`: nút đi tiếp, dính đáy màn hình. Mỗi lúc chỉ có một thanh. `<main>` đã chừa chỗ bên dưới ở điện thoại.
+- `SessionSummary`: màn cuối lượt; phần riêng của từng màn đặt trong `children`. Tiêu điểm vào tiêu đề chứ không vào nút, để bấm Enter liên tục không mở nhầm lượt mới.
+- `useScrollTop`: câu mới luôn bắt đầu từ đầu trang.
+- `FocusLoading`: khung chờ vẫn có nút thoát.
+
+Trả lời xong thì lời giải tự cuộn vào tầm nhìn và chữ "Đúng" hoặc "Sai" hiện cạnh nút Tiếp. Thẻ từ trong phiên học dùng `brief`: họ từ, đồng nghĩa và cụm đi kèm thu gọn.

@@ -16,12 +16,14 @@ import { useSettings } from "../settings-provider";
 import { QuestionView } from "./question-view";
 import { useWordPool } from "./use-word-pool";
 import { WordCard } from "./word-card";
-import { Icon } from "../icon";
-import { ProgressBar } from "../ui";
+import { ActionBar, FocusHeader, FocusLoading, KeyHint, SessionSummary, useScrollTop } from "../focus";
+import { SpeakButton } from "./speak-button";
 
 export type SessionMode = "on" | "moi" | "kho" | "chu-de";
 
 const TITLES: Record<SessionMode, string> = { on: "Ôn tập hôm nay", moi: "Học từ mới", kho: "Luyện từ khó", "chu-de": "Học theo chủ đề" };
+
+const NO_STATS = { right: 0, wrong: 0, words: new Set<string>(), missed: new Set<string>() };
 
 /** Lập hàng đợi một lần khi mở phiên (từ dữ liệu lúc đó), rồi chạy từng bước. */
 export function SessionRunner({ mode, topic }: { mode: SessionMode; topic?: string }) {
@@ -31,7 +33,7 @@ export function SessionRunner({ mode, topic }: { mode: SessionMode; topic?: stri
   const WORDS = pool.words;
   const [queue, setQueue] = useState<SessionStep[] | null>(null);
   const [cards, setCards] = useState<Map<string, StoredCard>>(new Map());
-  const [stats, setStats] = useState({ right: 0, wrong: 0, words: new Set<string>() });
+  const [stats, setStats] = useState(NO_STATS);
   const total = useRef(0);
 
   useEffect(() => {
@@ -62,6 +64,8 @@ export function SessionRunner({ mode, topic }: { mode: SessionMode; topic?: stri
   const step = queue?.[0];
   const word: Word | undefined = step ? pool.getWord(step.wordId) : undefined;
 
+  useScrollTop(queue);
+
   // Sinh câu hỏi một lần cho mỗi bước (không sinh lại khi giao diện vẽ lại)
   const question: VocabQuestion | null = useMemo(() => {
     if (!step || step.type !== "ask" || !word) return null;
@@ -82,19 +86,15 @@ export function SessionRunner({ mode, topic }: { mode: SessionMode; topic?: stri
     if (!word || !question) return;
     const next = await recordVocabAnswer(getDb(), WORDS, { wordId: word.id, kind: question.kind, correct, ms, retention: settings.retention });
     setCards((m) => new Map(m).set(word.id, next));
-    setStats((s) => ({ right: s.right + (correct ? 1 : 0), wrong: s.wrong + (correct ? 0 : 1), words: new Set(s.words).add(word.id) }));
+    setStats((s) => ({ right: s.right + (correct ? 1 : 0), wrong: s.wrong + (correct ? 0 : 1), words: new Set(s.words).add(word.id), missed: correct ? s.missed : new Set(s.missed).add(word.id) }));
     setQueue((q) => (q ? advance(q, correct) : q));
   }
 
-  if (!queue) return <p role="status">Đang chuẩn bị phiên học…</p>;
+  if (!queue) return <FocusLoading title={TITLES[mode]} exit="/tu-vung/" />;
 
   const done = stats.right + stats.wrong;
-  const header = (
-    <div className="mb-4 flex items-center justify-between gap-3">
-      <h1 className="text-lg font-bold">{TITLES[mode]}</h1>
-      <Link href="/tu-vung/" className="text-sm text-muted underline">Thoát</Link>
-    </div>
-  );
+  const remaining = queue.filter((s) => s.type === "ask").length;
+  const header = <FocusHeader title={TITLES[mode]} exit="/tu-vung/" value={done} max={done + remaining} progressLabel="Tiến độ phiên" />;
 
   if (!step) {
     if (total.current === 0) {
@@ -108,38 +108,51 @@ export function SessionRunner({ mode, topic }: { mode: SessionMode; topic?: stri
         </section>
       );
     }
-    const pct = done ? Math.round((stats.right / done) * 100) : 0;
+    const missed = [...stats.missed].map((id) => pool.getWord(id)).filter((w): w is Word => !!w);
     return (
       <section>
         {header}
-        <div className="card space-y-3" role="status">
-          <h2 className="flex items-center gap-2 text-xl font-semibold"><Icon name="trophy" className="size-6 text-amber-600 dark:text-amber-300" /> Xong phiên học</h2>
-          <p>
-            {stats.words.size} từ · {done} câu · đúng {stats.right} ({pct}%)
-          </p>
-          <div className="flex flex-wrap gap-2">
-            <Link href="/tu-vung/" className="btn-primary">Về trang Từ vựng</Link>
-            <button type="button" className="btn-ghost" onClick={() => { setQueue(null); setStats({ right: 0, wrong: 0, words: new Set() }); }}>
-              Phiên khác
-            </button>
-          </div>
-        </div>
+        <SessionSummary
+          right={stats.right}
+          total={done}
+          extra={`${stats.words.size} từ đã gặp`}
+          actions={
+            <>
+              <button type="button" className="btn-ghost min-h-12" onClick={() => { setQueue(null); setStats(NO_STATS); }}>Phiên khác</button>
+              <Link href="/tu-vung/" className="btn-primary min-h-12 flex-1">Xong</Link>
+            </>
+          }
+        >
+          {missed.length > 0 && (
+            <div>
+              <h3 className="font-semibold">Từ cần để ý</h3>
+              <ul className="mt-2 divide-y divide-line">
+                {missed.map((w) => (
+                  <li key={w.id} className="flex items-center gap-3 py-2">
+                    <span className="min-w-0 flex-1"><span className="font-semibold" lang="en">{w.word}</span> <span className="text-soft">{w.vi}</span></span>
+                    <SpeakButton text={w.word} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </SessionSummary>
       </section>
     );
   }
 
-  const remaining = queue.filter((s) => s.type === "ask").length;
   return (
     <section>
       {header}
-      <ProgressBar className="mb-4" label="Tiến độ phiên" value={done} max={done + remaining} />
       {step.type === "intro" && word ? (
         <div className="space-y-3">
-          <p className="text-sm text-muted">Từ mới: đọc kỹ thẻ, nghe phát âm rồi bấm Tiếp để làm câu hỏi.</p>
-          <WordCard word={word} card={cards.get(word.id)} />
-          <button type="button" className="btn-primary w-full" autoFocus onClick={() => setQueue((q) => (q ? advance(q) : q))}>
-            Tiếp <kbd className="text-xs opacity-70">Enter</kbd>
-          </button>
+          <p className="text-sm text-muted">Từ mới: đọc kỹ thẻ, nghe phát âm rồi làm câu hỏi.</p>
+          <WordCard word={word} card={cards.get(word.id)} brief />
+          <ActionBar>
+            <button key={word.id} type="button" className="btn-primary min-h-12 w-full" autoFocus onClick={() => setQueue((q) => (q ? advance(q) : q))}>
+              Tiếp <KeyHint>Enter</KeyHint>
+            </button>
+          </ActionBar>
         </div>
       ) : question ? (
         <QuestionView key={`${question.id}:${done}`} q={question} onDone={answered} />

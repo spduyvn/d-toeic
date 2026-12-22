@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { DictationItem } from "@/lib/listening/data";
 import { gradeDictation, type DictationResult } from "@/lib/listening/dictation";
+import { ActionBar, KeyHint, useScrollTop } from "../focus";
 import { useAutoPlay } from "./questions";
 import { ClipLine, PlayerBar } from "./player-ui";
 import type { Player } from "./use-player";
@@ -18,18 +19,23 @@ export function DictationView({ item, label, player, onDone }: { item: Dictation
   const elapsed = useRef(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
   const play = useMemo(() => () => void player.play([item.clip]), [player, item.clip]);
 
   useEffect(() => {
-    inputRef.current?.focus();
+    inputRef.current?.focus({ preventScroll: true });
   }, []);
+  useScrollTop();
   useAutoPlay(play);
 
   const check = () => {
     if (result) return;
     elapsed.current = Date.now() - started.current;
     setResult(gradeDictation(item.clip.text, typed));
-    setTimeout(() => nextRef.current?.focus(), 0);
+    setTimeout(() => {
+      nextRef.current?.focus({ preventScroll: true });
+      resultRef.current?.scrollIntoView({ block: "nearest" });
+    }, 0);
   };
 
   return (
@@ -66,16 +72,16 @@ export function DictationView({ item, label, player, onDone }: { item: Dictation
           }}
         />
         {!result && (
-          <button type="submit" className="btn-primary w-full">
+          <button type="submit" className="btn-primary min-h-12 w-full">
             Chấm
           </button>
         )}
       </form>
 
       {result && (
-        <div role="status" className={`space-y-2 rounded-xl px-4 py-3 text-sm ${result.correct ? "bg-emerald-50 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100" : "bg-amber-50 text-amber-900 dark:bg-amber-950 dark:text-amber-100"}`}>
+        <div ref={resultRef} role="status" className={`scroll-mb-28 scroll-mt-20 space-y-2 rounded-xl px-4 py-3 ${result.correct ? "bg-emerald-50 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100" : "bg-amber-50 text-amber-900 dark:bg-amber-950 dark:text-amber-100"}`}>
           <p className="font-semibold">{result.correct ? "Chính xác!" : `Đúng ${Math.round(result.score * 100)}% số từ.`}</p>
-          <p className="flex flex-wrap gap-x-1.5 gap-y-1 text-base" lang="en">
+          <p className="flex flex-wrap gap-x-1.5 gap-y-1 text-lg" lang="en">
             {result.marks.map((m, i) => (
               <span
                 key={i}
@@ -102,9 +108,11 @@ export function DictationView({ item, label, player, onDone }: { item: Dictation
         </div>
       )}
       {result && (
-        <button ref={nextRef} type="button" className="btn-primary w-full" onClick={() => onDone(result, elapsed.current)}>
-          Tiếp <kbd className="text-xs opacity-70">Enter</kbd>
-        </button>
+        <ActionBar>
+          <button ref={nextRef} type="button" className="btn-primary min-h-12 w-full" onClick={() => onDone(result, elapsed.current)}>
+            Tiếp <KeyHint>Enter</KeyHint>
+          </button>
+        </ActionBar>
       )}
     </div>
   );

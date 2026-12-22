@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ActionBar, KeyHint, useScrollTop } from "./focus";
 import { choiceClass, gradedState } from "./ui";
 import { Icon } from "./icon";
 
@@ -18,7 +19,8 @@ export interface ChoiceViewProps {
   children?: ReactNode;
   /** Nội dung hiện sau lời giải (vd liên kết bài học). Nhận kết quả đúng/sai. */
   after?: (correct: boolean) => ReactNode;
-  onDone: (correct: boolean, ms: number) => void;
+  /** Trả về Promise nếu còn phải ghi dữ liệu; trong lúc chờ, nút Tiếp không nhận thêm lần bấm nào. */
+  onDone: (correct: boolean, ms: number) => void | Promise<void>;
 }
 
 /** Một câu trắc nghiệm: chọn bằng chuột hoặc phím 1-4; trả lời xong hiện lời giải và nút Tiếp (Enter). Đổi `key` để sang câu mới. */
@@ -26,13 +28,20 @@ export function ChoiceView({ label, prompt, promptLang, optionsLang, options, co
   const [picked, setPicked] = useState<number | null>(null);
   const started = useRef(Date.now());
   const elapsed = useRef(0);
+  const sent = useRef(false);
   const nextRef = useRef<HTMLButtonElement>(null);
+  const feedbackRef = useRef<HTMLDivElement>(null);
+
+  useScrollTop();
 
   const choose = (i: number) => {
     if (picked !== null) return;
     elapsed.current = Date.now() - started.current;
     setPicked(i);
-    setTimeout(() => nextRef.current?.focus(), 0);
+    setTimeout(() => {
+      nextRef.current?.focus({ preventScroll: true });
+      feedbackRef.current?.scrollIntoView({ block: "nearest" });
+    }, 0);
   };
 
   useEffect(() => {
@@ -50,6 +59,18 @@ export function ChoiceView({ label, prompt, promptLang, optionsLang, options, co
 
   const answered = picked !== null;
   const correct = picked === correctIndex;
+
+  // Bấm Tiếp hai lần liền nhau chỉ tính một: nếu không, câu này bị ghi hai lần và câu sau bị nhảy qua.
+  const next = async () => {
+    if (sent.current) return;
+    sent.current = true;
+    try {
+      await onDone(correct, elapsed.current);
+    } catch (e) {
+      sent.current = false; // ghi hỏng thì cho bấm lại
+      throw e;
+    }
+  };
 
   return (
     <div className="space-y-4">
@@ -78,17 +99,29 @@ export function ChoiceView({ label, prompt, promptLang, optionsLang, options, co
         })}
       </ul>
       {answered && (
-        <div role="status" className={`rounded-xl px-4 py-3 text-sm ${correct ? "bg-emerald-50 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100" : "bg-red-50 text-red-900 dark:bg-red-950 dark:text-red-100"}`}>
+        <div ref={feedbackRef} role="status" className={`scroll-mb-28 scroll-mt-20 rounded-xl px-4 py-3 ${correct ? "bg-emerald-50 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100" : "bg-red-50 text-red-900 dark:bg-red-950 dark:text-red-100"}`}>
           <p className="font-semibold">{correct ? "Đúng rồi!" : `Chưa đúng. Đáp án: ${options[correctIndex]}`}</p>
           <div className="mt-1">{explanation}</div>
           {after?.(correct)}
         </div>
       )}
       {answered && (
-        <button ref={nextRef} type="button" className="btn-primary w-full" onClick={() => onDone(correct, elapsed.current)}>
-          Tiếp <kbd className="text-xs opacity-70">Enter</kbd>
-        </button>
+        <ActionBar>
+          <Verdict ok={correct} />
+          <button ref={nextRef} type="button" className="btn-primary min-h-12 flex-1" onClick={next}>
+            Tiếp <KeyHint>Enter</KeyHint>
+          </button>
+        </ActionBar>
       )}
     </div>
+  );
+}
+
+/** Kết quả ngắn cạnh nút Tiếp, để thấy ngay cả khi lời giải còn nằm dưới. Ẩn với trình đọc màn hình vì khung lời giải đã đọc. */
+export function Verdict({ ok }: { ok: boolean }) {
+  return (
+    <span aria-hidden className={`inline-flex shrink-0 items-center gap-1.5 font-semibold ${ok ? "text-emerald-700 dark:text-emerald-300" : "text-red-700 dark:text-red-300"}`}>
+      <Icon name={ok ? "check" : "x"} /> {ok ? "Đúng" : "Sai"}
+    </span>
   );
 }

@@ -14,14 +14,14 @@ import { usePlayer } from "../listening/use-player";
 import { Passages } from "../reading/passages";
 
 /** Một câu trong ngân hàng xếp lớp/kiểm tra (mã dạng `w:`, `p5:`, `p1:`, `p2:`, `t:`, `p7:`), dùng lại giao diện luyện tập. */
-export function BankQuestion({ id, label, onDone }: { id: string; label: string; onDone: (correct: boolean) => void }) {
+export function BankQuestion({ id, label, onDone }: { id: string; label: string; onDone: (correct: boolean) => void | Promise<void> }) {
   const [kind, ref, n] = id.split(":");
   const done = (correct: boolean) => onDone(correct);
   if (kind === "p1" || kind === "p2" || kind === "t") return <ListenQuestion kind={kind} refId={ref} n={Number(n)} label={label} onDone={done} />;
   return <TextQuestion kind={kind} refId={ref} n={Number(n)} label={label} onDone={done} />;
 }
 
-function TextQuestion({ kind, refId, n, label, onDone }: { kind: string; refId: string; n: number; label: string; onDone: (c: boolean) => void }) {
+function TextQuestion({ kind, refId, n, label, onDone }: { kind: string; refId: string; n: number; label: string; onDone: (c: boolean) => void | Promise<void> }) {
   const q = useMemo(() => {
     if (kind === "w") {
       const w = getWord(refId);
@@ -48,7 +48,7 @@ function TextQuestion({ kind, refId, n, label, onDone }: { kind: string; refId: 
   );
 }
 
-function ListenQuestion({ kind, refId, n, label, onDone }: { kind: string; refId: string; n: number; label: string; onDone: (c: boolean) => void }) {
+function ListenQuestion({ kind, refId, n, label, onDone }: { kind: string; refId: string; n: number; label: string; onDone: (c: boolean) => void | Promise<void> }) {
   const player = usePlayer();
   const [rng] = useState(() => Math.random);
   if (kind === "p1") {
@@ -64,7 +64,7 @@ function ListenQuestion({ kind, refId, n, label, onDone }: { kind: string; refId
 }
 
 /** Một câu của bài Part 3/4: nghe cả bài, trả lời câu được chọn. */
-function TalkQuestionView({ talkId, n, label, player, onDone }: { talkId: string; n: number; label: string; player: ReturnType<typeof usePlayer>; onDone: (c: boolean) => void }) {
+function TalkQuestionView({ talkId, n, label, player, onDone }: { talkId: string; n: number; label: string; player: ReturnType<typeof usePlayer>; onDone: (c: boolean) => void | Promise<void> }) {
   const talk = TALKS.find((t) => t.id === talkId)!;
   const q = talk.questions[n - 1];
   const [order] = useState(() => shuffleOptions(q.options, q.answer, Math.random));

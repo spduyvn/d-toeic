@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import type { Clip } from "@/lib/listening/clip";
 import type { Turn } from "@/lib/listening/data";
 import type { Player } from "./use-player";
+import { KeyHint } from "../focus";
 import { Icon } from "../icon";
 
 const isTyping = (t: EventTarget | null) => t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || t instanceof HTMLSelectElement;
@@ -29,7 +30,7 @@ export function PlayerBar({ player, onPlay, label = "Nghe", keyboard = true }: {
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" className="btn-primary" onClick={() => (player.playing ? player.stop() : onPlay())} aria-keyshortcuts={keyboard ? "r" : undefined}>
           <Icon name={player.playing ? "stop" : "play"} /> {player.playing ? "Dừng" : label}
-          {keyboard && <kbd className="ml-1 text-xs opacity-70">R</kbd>}
+          {keyboard && <KeyHint>R</KeyHint>}
         </button>
         <button type="button" className="btn-ghost" aria-pressed={player.slow} onClick={player.toggleSlow}>
           <Icon name="slow" /> {player.slow ? "Đang nghe chậm" : "Nghe chậm"}
@@ -70,7 +71,7 @@ export function ClipLine({ clip, player, prefix, correct = false }: { clip: Clip
 /** Lời thoại Part 3/4: mỗi lượt một dòng, mỗi câu nghe lại được. */
 export function Transcript({ turns, player }: { turns: Turn[]; player: Player }) {
   return (
-    <ol className="space-y-2 text-sm">
+    <ol className="space-y-2">
       {turns.map((t, i) => (
         <li key={i} className="leading-relaxed">
           {t.speaker && <span className="mr-1 font-semibold">{t.speaker}:</span>}

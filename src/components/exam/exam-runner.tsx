@@ -11,6 +11,7 @@ import { clip, type Clip } from "@/lib/listening/clip";
 import { formatClock } from "@/lib/reading/timing";
 import { Passage } from "../grammar/passage";
 import { Scene } from "../listening/scenes";
+import { ActionBar, FocusHeader, FocusLoading, useScrollTop } from "../focus";
 import { usePlayer } from "../listening/use-player";
 import { Clock, useRemaining } from "../reading/countdown";
 import { Passages } from "../reading/passages";
@@ -43,10 +44,10 @@ export function ExamRunner() {
     void currentExam(getDb()).then((r) => setRow(r ?? null));
   }, []);
 
-  if (row === undefined) return <p role="status">Đang mở đề…</p>;
+  if (row === undefined) return <FocusLoading title="Thi thử" exit="/thi-thu/" />;
   if (row === null) {
     return (
-      <section className="card space-y-3">
+      <section className="card mt-6 space-y-3">
         <h1 className="text-lg font-bold">Không có lượt thi nào đang làm</h1>
         <Link href="/thi-thu/" className="btn-primary">Về trang Thi thử</Link>
       </section>
@@ -93,7 +94,7 @@ function ExamSession({ row }: { row: ExamRow }) {
 
   if (!built.paper) {
     return (
-      <section className="card space-y-3">
+      <section className="card mt-6 space-y-3">
         <h1 className="text-lg font-bold">Không dựng lại được đề này</h1>
         <p className="text-sm">Nội dung app đã thay đổi so với lúc tạo đề ({built.error}). Hãy bỏ lượt này và tạo đề mới.</p>
         <button type="button" className="btn-primary" onClick={() => void deleteExam(getDb(), id).then(() => router.push("/thi-thu/"))}>
@@ -151,12 +152,15 @@ function ExamBody({ paper, listenUnits, readUnits, played, answers, remaining, o
   };
 
   const header = (
-    <div className="sticky top-0 z-10 -mx-4 flex flex-wrap items-center justify-between gap-2 border-b border-line bg-canvas/95 px-4 py-2 backdrop-blur">
-      <p className="text-sm font-semibold">
-        Thi thử · {inListening ? "Nghe" : "Đọc"} · đã làm {answered}/200
-      </p>
-      <Clock remaining={remaining} />
-    </div>
+    <FocusHeader
+      title={`${inListening ? "Nghe" : "Đọc"} · đã làm ${answered}/200`}
+      exit="/thi-thu/"
+      value={answered}
+      max={200}
+      progressLabel="Số câu đã làm"
+      right={<Clock remaining={remaining} />}
+      confirm="Bài được lưu nhưng đồng hồ vẫn chạy khi bạn rời đi. Vào lại Thi thử để làm tiếp."
+    />
   );
 
   if (inListening) {
@@ -197,34 +201,29 @@ function ExamBody({ paper, listenUnits, readUnits, played, answers, remaining, o
   const qs = questionsOf(paper, u);
   const readQs = paper.questions.filter((q) => !isListening(q.part));
   const blank = readQs.filter((q) => answers[q.n] === undefined).length;
+  // Sang bài khác thì về đầu trang và bỏ câu hỏi nộp bài đang mở.
+  const go = (i: number) => {
+    setRi(i);
+    setConfirmSubmit(false);
+    window.scrollTo(0, 0);
+  };
   const unitOfQ = (n: number) => readUnits.findIndex((x) => paper.questions[n - 1].unitId === x.id);
 
   return (
-    <section className="space-y-4">
+    <section className="page-wide space-y-4">
       {header}
       <ReadUnit key={u.id} unit={u} qs={qs} answers={answers} onPick={onPick} />
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <button type="button" className="btn-ghost" disabled={ri === 0} onClick={() => setRi(ri - 1)}><Icon name="arrowLeft" /> Trước</button>
-        <span className="text-sm text-muted">
-          Câu {qs[0].n}{qs.length > 1 ? `-${qs[qs.length - 1].n}` : ""} · Part {u.part}
-        </span>
-        {ri < readUnits.length - 1 ? (
-          <button type="button" className="btn-primary" onClick={() => setRi(ri + 1)}>Tiếp <Icon name="arrowRight" /></button>
-        ) : (
-          <button type="button" className="btn-primary" onClick={() => setConfirmSubmit(true)}>Nộp bài</button>
-        )}
-      </div>
 
       <details className="card">
         <summary className="cursor-pointer font-semibold">Bảng câu 101-200 (còn {blank} câu trống)</summary>
-        <ol className="mt-3 grid grid-cols-8 gap-1 sm:grid-cols-10" aria-label="Chuyển đến câu">
+        <ol className="mt-3 grid grid-cols-6 gap-1.5 sm:grid-cols-10" aria-label="Chuyển đến câu">
           {readQs.map((q) => (
             <li key={q.n}>
               <button
                 type="button"
-                onClick={() => setRi(unitOfQ(q.n))}
+                onClick={() => go(unitOfQ(q.n))}
                 aria-label={`Câu ${q.n}${answers[q.n] === undefined ? ", chưa làm" : ", đã làm"}`}
-                className={`h-9 w-full rounded-md border text-xs tabular-nums ${q.unitId === u.id ? "border-brand-600 ring-2 ring-brand-500" : "border-slate-300 dark:border-slate-600"} ${answers[q.n] === undefined ? "" : "bg-brand-600 text-white"}`}
+                className={`h-11 w-full rounded-lg border text-sm tabular-nums ${q.unitId === u.id ? "border-brand-600 ring-2 ring-brand-500" : "border-slate-300 dark:border-slate-600"} ${answers[q.n] === undefined ? "" : "bg-brand-600 text-white"}`}
               >
                 {q.n}
               </button>
@@ -233,19 +232,30 @@ function ExamBody({ paper, listenUnits, readUnits, played, answers, remaining, o
         </ol>
       </details>
 
-      <div className="border-t border-line pt-3">
+      {!confirmSubmit && ri < readUnits.length - 1 && <button type="button" className="text-sm text-muted underline" onClick={() => setConfirmSubmit(true)}>Nộp bài sớm</button>}
+      <ActionBar>
         {confirmSubmit ? (
-          <div className="space-y-2" role="alertdialog" aria-label="Xác nhận nộp bài">
+          <div className="flex-1 space-y-3" role="alertdialog" aria-label="Xác nhận nộp bài">
             <p>{blank ? `Còn ${blank} câu Đọc chưa làm (tính là sai). ` : ""}Nộp bài và xem điểm? Còn {formatClock(Math.max(0, remaining))}.</p>
             <div className="flex gap-2">
-              <button type="button" className="btn-primary" onClick={onSubmit}>Nộp bài</button>
-              <button type="button" className="btn-ghost" onClick={() => setConfirmSubmit(false)}>Làm tiếp</button>
+              <button type="button" className="btn-ghost min-h-12" autoFocus onClick={() => setConfirmSubmit(false)}>Làm tiếp</button>
+              <button type="button" className="btn-primary min-h-12 flex-1" onClick={onSubmit}>Nộp bài</button>
             </div>
           </div>
         ) : (
-          <button type="button" className="btn-ghost" onClick={() => setConfirmSubmit(true)}>Nộp bài sớm</button>
+          <>
+            <button type="button" className="btn-ghost min-h-12" disabled={ri === 0} onClick={() => go(ri - 1)}><Icon name="arrowLeft" /> Trước</button>
+            <span className="flex-1 text-center text-sm text-muted">
+              Câu {qs[0].n}{qs.length > 1 ? `-${qs[qs.length - 1].n}` : ""} · Part {u.part}
+            </span>
+            {ri < readUnits.length - 1 ? (
+              <button type="button" className="btn-primary min-h-12" onClick={() => go(ri + 1)}>Tiếp <Icon name="arrowRight" /></button>
+            ) : (
+              <button type="button" className="btn-primary min-h-12" onClick={() => setConfirmSubmit(true)}>Nộp bài</button>
+            )}
+          </>
         )}
-      </div>
+      </ActionBar>
     </section>
   );
 }
@@ -258,6 +268,7 @@ function ListenUnit({ unit, qs, answers, onPick, onPlayed, autoStart, onNext }: 
   const [phase, setPhase] = useState<ListenPhase>("ready");
   const [windowEnd, setWindowEnd] = useState<number | null>(null);
   const left = useRemaining(windowEnd);
+  useScrollTop();
   const { clips, gap } = useMemo(() => unitClips(unit, qs), [unit, qs]);
   const started = useRef(false);
 
@@ -310,15 +321,6 @@ function ListenUnit({ unit, qs, answers, onPick, onPlayed, autoStart, onNext }: 
       </p>
       {unit.kind === "p1" && <Scene id={unit.item.scene} label="Ảnh của câu Part 1. Nghe bốn câu mô tả rồi chọn câu đúng." />}
       {unit.kind === "p2" && <p className="font-medium">Nghe câu hỏi và ba lời đáp, chọn lời đáp phù hợp nhất.</p>}
-      <div className="flex flex-wrap items-center gap-3">
-        {(phase === "ready" || phase === "blocked") && (
-          <button type="button" className="btn-primary" onClick={() => void start()}><Icon name="play" /> Nghe</button>
-        )}
-        {phase === "answering" && (
-          <button type="button" className="btn-primary" onClick={onNext}>Bài tiếp <Icon name="arrowRight" /></button>
-        )}
-        <p className="text-sm text-soft" aria-live="polite">{status}</p>
-      </div>
       {player.fallback && <p className="text-xs text-amber-700 dark:text-amber-300">Chưa có tệp âm thanh (chưa tải gói nghe), đang đọc bằng giọng của thiết bị.</p>}
       {single ? (
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="list">
@@ -338,6 +340,15 @@ function ListenUnit({ unit, qs, answers, onPick, onPlayed, autoStart, onNext }: 
       ) : (
         <SetQuestions questions={qs.map((q) => ({ q: q.prompt ?? "", options: q.options, correctIndex: q.correctIndex }))} picked={qs.map((q) => answers[q.n])} onPick={(qi, oi) => onPick(qs[qi].n, oi)} reveal={false} numberFrom={qs[0].n} />
       )}
+      <ActionBar>
+        <p className="min-w-0 flex-1 text-sm text-soft" aria-live="polite">{status}</p>
+        {(phase === "ready" || phase === "blocked") && (
+          <button type="button" className="btn-primary min-h-12" onClick={() => void start()}><Icon name="play" /> Nghe</button>
+        )}
+        {phase === "answering" && (
+          <button type="button" className="btn-primary min-h-12" onClick={onNext}>Bài tiếp <Icon name="arrowRight" /></button>
+        )}
+      </ActionBar>
     </div>
   );
 }
@@ -358,7 +369,7 @@ function ReadUnit({ unit, qs, answers, onPick }: { unit: ExamUnit; qs: ExamQuest
   if (unit.kind === "p7") {
     return (
       <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
-        <div className="lg:sticky lg:top-14 lg:max-h-[calc(100vh-5rem)] lg:overflow-y-auto">
+        <div className="lg:sticky lg:top-18 lg:max-h-[calc(100dvh-10rem)] lg:overflow-y-auto">
           <Passages item={unit.item} />
         </div>
         <SetQuestions questions={questions} picked={picked} onPick={pick} reveal={false} numberFrom={qs[0].n} />

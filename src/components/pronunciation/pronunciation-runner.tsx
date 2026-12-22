@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { recordPracticeAnswer } from "@/db/practice-repo";
 import { getDb } from "@/db/schema";
 import { useRecognizer } from "@/hooks/use-recognizer";
@@ -12,6 +12,7 @@ import { PAIR_GROUPS, PAIR_VOICES, pairClip } from "@/lib/pronunciation/pairs";
 import { shuffle } from "@/lib/random";
 import { WORDS } from "@/lib/vocab/data";
 import { ChoiceView } from "../choice-view";
+import { ActionBar, FocusHeader, SessionSummary } from "../focus";
 import { usePlayer } from "../listening/use-player";
 import { PlayerBar } from "../listening/player-ui";
 import { useSettings } from "../settings-provider";
@@ -33,32 +34,39 @@ export function PronunciationRunner() {
   const [score, setScore] = useState<{ right: number; total: number } | null>(null);
   const groupName = PAIR_GROUPS.find((g) => g.id === group)?.contrast;
 
+  const [pos, setPos] = useState({ i: 0, n: LENGTH[mode] });
+  const onPos = useCallback((i: number, n: number) => setPos({ i, n }), []);
+
   const done = (right: number, total: number) => setScore({ right, total });
   const again = () => {
     setScore(null);
+    setPos((p) => ({ ...p, i: 0 }));
     setRound((r) => r + 1);
   };
 
   return (
-    <section aria-labelledby="tieu-de" className="mx-auto max-w-xl space-y-4">
-      <nav className="text-sm text-muted"><Link href="/phat-am/" className="underline">Phát âm</Link> › {TITLES[mode]}</nav>
-      <h1 id="tieu-de" className="text-2xl font-bold">{TITLES[mode]}{groupName && (mode === "nghe" || mode === "doc") ? `: ${groupName}` : ""}</h1>
+    <section>
+      <FocusHeader title={`${TITLES[mode]}${groupName && (mode === "nghe" || mode === "doc") ? `: ${groupName}` : ""}`} exit="/phat-am/" value={score ? pos.n : pos.i} max={pos.n} progressLabel="Tiến độ lượt luyện" />
       {score ? (
-        <div className="card space-y-3" role="status">
-          <p className="text-lg font-semibold">Xong lượt: {score.right}/{score.total} {mode === "cau" ? "câu đọc tốt" : "câu đúng"}</p>
-          <div className="flex flex-wrap gap-2">
-            <button type="button" className="btn-primary" onClick={again}>Làm lượt nữa</button>
-            <Link href="/phat-am/" className="btn-ghost">Về trang Phát âm</Link>
-          </div>
-        </div>
+        <SessionSummary
+          right={score.right}
+          total={score.total}
+          unit={mode === "cau" ? "câu đọc tốt" : "câu"}
+          actions={
+            <>
+              <Link href="/phat-am/" className="btn-ghost min-h-12">Xong</Link>
+              <button type="button" className="btn-primary min-h-12 flex-1" onClick={again}>Lượt khác</button>
+            </>
+          }
+        />
       ) : mode === "nghe" ? (
-        <PairListen key={round} group={group} onDone={done} />
+        <PairListen key={round} group={group} onPos={onPos} onDone={done} />
       ) : mode === "doc" ? (
-        <PairSpeak key={round} group={group} onDone={done} />
+        <PairSpeak key={round} group={group} onPos={onPos} onDone={done} />
       ) : mode === "trong-am" ? (
-        <StressQuiz key={round} onDone={done} />
+        <StressQuiz key={round} onPos={onPos} onDone={done} />
       ) : (
-        <ReadAloud key={round} onDone={done} />
+        <ReadAloud key={round} onPos={onPos} onDone={done} />
       )}
     </section>
   );
@@ -77,15 +85,21 @@ function useClientValue<T>(make: () => T): T | null {
   return value;
 }
 
-function Progress({ i, n, right }: { i: number; n: number; right: number }) {
-  return <p className="text-sm text-muted">Câu {i + 1}/{n} · đúng {right}</p>;
+type OnPos = (i: number, n: number) => void;
+
+/** Báo vị trí hiện tại lên thanh trên. */
+function usePos(onPos: OnPos, i: number, n: number | undefined) {
+  useEffect(() => {
+    if (n) onPos(i, n);
+  }, [onPos, i, n]);
 }
 
-function PairListen({ group, onDone }: { group: string; onDone: Done }) {
+function PairListen({ group, onPos, onDone }: { group: string; onPos: OnPos; onDone: Done }) {
   const qs = useClientValue<PairQuestion[]>(() => buildPairQuiz(group, LENGTH.nghe));
   const [i, setI] = useState(0);
   const [right, setRight] = useState(0);
   const player = usePlayer();
+  usePos(onPos, i, qs?.length);
   const q = qs?.[i];
   const g = PAIR_GROUPS.find((x) => x.id === q?.groupId);
   const play = () => q && void player.play([pairClip(q.heard, q.voice)]);
@@ -99,8 +113,7 @@ function PairListen({ group, onDone }: { group: string; onDone: Done }) {
 
   if (!qs || !q) return null;
   return (
-    <div className="card space-y-3">
-      <Progress i={i} n={qs.length} right={right} />
+    <div>
       <ChoiceView
         key={q.id + i}
         label={g?.contrast ?? "Cặp âm"}
@@ -152,7 +165,7 @@ function MicMissing() {
   );
 }
 
-function PairSpeak({ group, onDone }: { group: string; onDone: Done }) {
+function PairSpeak({ group, onPos, onDone }: { group: string; onPos: OnPos; onDone: Done }) {
   const rec = useRecognizer();
   const player = usePlayer();
   const items = useClientValue(() =>
@@ -166,6 +179,7 @@ function PairSpeak({ group, onDone }: { group: string; onDone: Done }) {
   const [i, setI] = useState(0);
   const [right, setRight] = useState(0);
   const [result, setResult] = useState<{ verdict: PairJudgement; heard: string } | null>(null);
+  usePos(onPos, i, items?.length);
   const it = items?.[i];
   if (rec.supported === false) return <MicMissing />;
   if (!rec.supported || !items || !it) return null;
@@ -189,7 +203,6 @@ function PairSpeak({ group, onDone }: { group: string; onDone: Done }) {
 
   return (
     <div className="card space-y-4">
-      <Progress i={i} n={items.length} right={right} />
       <p className="text-xs font-medium uppercase tracking-wide text-muted">{it.group.contrast}</p>
       <div>
         <p className="text-3xl font-bold" lang="en">{it.target.word}</p>
@@ -210,23 +223,25 @@ function PairSpeak({ group, onDone }: { group: string; onDone: Done }) {
           <p className="mt-1">Máy nghe được: <span lang="en">&quot;{result.heard || "…"}&quot;</span></p>
         </div>
       )}
-      <button type="button" className="btn-ghost w-full" onClick={next}>{result ? "Tiếp" : "Bỏ qua"}</button>
+      <ActionBar>
+        <button type="button" className={`${result ? "btn-primary" : "btn-ghost"} min-h-12 w-full`} onClick={next}>{result ? "Tiếp" : "Bỏ qua"}</button>
+      </ActionBar>
     </div>
   );
 }
 
-function StressQuiz({ onDone }: { onDone: Done }) {
+function StressQuiz({ onPos, onDone }: { onPos: OnPos; onDone: Done }) {
   const { settings } = useSettings();
   const { say, available } = useSpeech();
   const qs = useClientValue<StressQuestion[]>(() => buildStressQuiz(WORDS, LENGTH["trong-am"], { stage: Math.max(2, settings.stage) }));
   const [i, setI] = useState(0);
   const [right, setRight] = useState(0);
+  usePos(onPos, i, qs?.length);
   const q = qs?.[i];
   if (!qs || !q) return null;
   const options = Array.from({ length: q.syllables }, (_, k) => (k === 0 ? "Âm tiết 1 (đầu)" : k === q.syllables - 1 ? `Âm tiết ${k + 1} (cuối)` : `Âm tiết ${k + 1}`));
   return (
-    <div className="card space-y-3">
-      <Progress i={i} n={qs.length} right={right} />
+    <div>
       <ChoiceView
         key={q.id}
         label={`${q.syllables} âm tiết · ${q.vi}`}
@@ -255,7 +270,7 @@ function StressQuiz({ onDone }: { onDone: Done }) {
 
 const TOKEN_CLS = { good: "text-emerald-700 dark:text-emerald-300", close: "text-amber-700 underline decoration-wavy dark:text-amber-300", retry: "text-red-700 line-through dark:text-red-300" };
 
-function ReadAloud({ onDone }: { onDone: Done }) {
+function ReadAloud({ onPos, onDone }: { onPos: OnPos; onDone: Done }) {
   const { settings } = useSettings();
   const { say, available } = useSpeech();
   const rec = useRecognizer();
@@ -263,6 +278,7 @@ function ReadAloud({ onDone }: { onDone: Done }) {
   const [i, setI] = useState(0);
   const [right, setRight] = useState(0);
   const [result, setResult] = useState<SentenceScore | null>(null);
+  usePos(onPos, i, list?.length);
   const s = list?.[i];
   if (rec.supported === false) return <MicMissing />;
   if (!rec.supported || !list || !s) return null;
@@ -283,7 +299,6 @@ function ReadAloud({ onDone }: { onDone: Done }) {
 
   return (
     <div className="card space-y-4">
-      <p className="text-sm text-muted">Câu {i + 1}/{list.length} · đọc tốt {right}</p>
       <p className="text-xl font-semibold" lang="en">{s.text}</p>
       <div className="flex flex-wrap gap-2">
         {available && <button type="button" className="btn-ghost" onClick={() => say(s.text)}><Icon name="volume" /> Nghe mẫu</button>}
@@ -303,7 +318,9 @@ function ReadAloud({ onDone }: { onDone: Done }) {
           <p className="text-xs text-muted">Xanh: đúng · vàng gạch sóng: gần đúng · đỏ gạch ngang: thiếu hoặc sai. Máy nghe được: <span lang="en">&quot;{result.heard}&quot;</span></p>
         </div>
       )}
-      <button type="button" className="btn-ghost w-full" onClick={next}>{result ? "Tiếp" : "Bỏ qua"}</button>
+      <ActionBar>
+        <button type="button" className={`${result ? "btn-primary" : "btn-ghost"} min-h-12 w-full`} onClick={next}>{result ? "Tiếp" : "Bỏ qua"}</button>
+      </ActionBar>
     </div>
   );
 }

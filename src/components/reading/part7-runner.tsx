@@ -8,6 +8,7 @@ import { getDb } from "@/db/schema";
 import type { Part7Item } from "@/lib/content/schema";
 import { isMulti, p7QuestionId, P7_SKILL_LABELS, pickPart7, readingOptions } from "@/lib/reading/data";
 import { formatClock, timeLimitMs } from "@/lib/reading/timing";
+import { ActionBar, FocusHeader, FocusLoading } from "../focus";
 import { useSettings } from "../settings-provider";
 import { Clock, useRemaining } from "./countdown";
 import { Passages } from "./passages";
@@ -44,7 +45,7 @@ function Part7Runner({ kind, timed }: { kind: Kind; timed: boolean }) {
   }, [kind, round, loaded, settings.stage]);
 
   const title = kind === "ghep" ? "Part 7 · Bài ghép" : "Part 7 · Bài đơn";
-  if (!item) return <p role="status">Đang chuẩn bị bài đọc…</p>;
+  if (!item) return <FocusLoading title={title} exit="/doc/" />;
   return <SetRun key={`${round}:${item.id}`} item={item} title={title} timed={timed} onNext={() => setRound((n) => n + 1)} />;
 }
 
@@ -71,39 +72,35 @@ function SetRun({ item, title, timed, onNext }: { item: Part7Item; title: string
   const wrongSkills = [...new Set(qs.filter((q, i) => picked[i] !== undefined && picked[i] !== q.correctIndex).map((q) => q.skill))];
 
   return (
-    <section className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-lg font-bold">{title}</h1>
-        <div className="flex items-center gap-3">
-          {remaining !== null && <Clock remaining={remaining} />}
-          <Link href="/doc/" className="text-sm text-muted underline">Thoát</Link>
-        </div>
-      </div>
+    <section className="page-wide space-y-4">
+      <FocusHeader title={title} exit="/doc/" value={picked.filter((p) => p !== undefined).length} max={qs.length} progressLabel="Số câu đã trả lời" right={remaining !== null ? <Clock remaining={remaining} /> : undefined} />
       {remaining !== null && remaining < 0 && !done && (
         <p role="alert" className="rounded-xl bg-amber-50 px-4 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-100">
           Đã quá thời gian gợi ý ({formatClock(limit)}). Trong đề thật, nên chọn nhanh một đáp án rồi sang bài khác.
         </p>
       )}
       <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
-        <div className="lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto">
+        <div className="lg:sticky lg:top-18 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto">
           <Passages item={item} />
         </div>
         <div className="space-y-4">
           <SetQuestions questions={qs} picked={picked} onPick={pick} reveal />
           {done && (
-            <div className="card space-y-3" role="status">
-              <h2 className="font-semibold">
+            <div className="card space-y-2" role="status">
+              <h2 className="text-lg font-semibold">
                 Đúng {right}/{qs.length} câu
               </h2>
-              <p className="text-sm text-soft">
+              <p className="text-soft">
                 Thời gian: {formatClock(used)} · chuẩn khoảng {formatClock(limit)} ({isMulti(item) ? "70" : "60"} giây mỗi câu).
               </p>
-              {wrongSkills.length > 0 && <p className="text-sm">Dạng câu sai: {wrongSkills.map((s) => P7_SKILL_LABELS[s] ?? s).join(", ")}.</p>}
-              <div className="flex flex-wrap gap-2">
-                <button type="button" className="btn-primary" onClick={onNext}>Bộ khác</button>
-                <Link href="/doc/" className="btn-ghost">Về trang Đọc</Link>
-              </div>
+              {wrongSkills.length > 0 && <p>Dạng câu sai: {wrongSkills.map((s) => P7_SKILL_LABELS[s] ?? s).join(", ")}.</p>}
             </div>
+          )}
+          {done && (
+            <ActionBar>
+              <Link href="/doc/" className="btn-ghost min-h-12">Xong</Link>
+              <button type="button" className="btn-primary min-h-12 flex-1" onClick={onNext}>Bộ khác</button>
+            </ActionBar>
           )}
         </div>
       </div>

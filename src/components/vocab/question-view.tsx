@@ -8,7 +8,7 @@ import { useSettings } from "../settings-provider";
 import { Icon } from "../icon";
 
 /** Câu hỏi từ vựng: trắc nghiệm chung cộng phát âm (câu nghe tự đọc khi hiện). */
-export function QuestionView({ q, onDone }: { q: VocabQuestion; onDone: (correct: boolean, ms: number) => void }) {
+export function QuestionView({ q, onDone }: { q: VocabQuestion; onDone: (correct: boolean, ms: number) => void | Promise<void> }) {
   const { available, say } = useSpeech();
   const { settings } = useSettings();
 

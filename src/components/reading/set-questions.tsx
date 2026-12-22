@@ -50,7 +50,7 @@ export function SetQuestions({ questions, picked, onPick, reveal, numberFrom = 1
               })}
             </ul>
             {locked && s.why && (
-              <p role="status" className={`rounded-lg px-3 py-2 text-sm ${a === s.correctIndex ? "bg-emerald-50 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100" : "bg-red-50 text-red-900 dark:bg-red-950 dark:text-red-100"}`}>
+              <p role="status" className={`rounded-lg px-3 py-2 ${a === s.correctIndex ? "bg-emerald-50 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100" : "bg-red-50 text-red-900 dark:bg-red-950 dark:text-red-100"}`}>
                 {a === s.correctIndex ? "Đúng. " : `Chưa đúng, đáp án (${LETTERS[s.correctIndex]}). `}
                 {s.why}
               </p>

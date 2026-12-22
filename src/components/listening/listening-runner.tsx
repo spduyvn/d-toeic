@@ -15,7 +15,7 @@ import { useSettings } from "../settings-provider";
 import { DictationView } from "./dictation-view";
 import { Part1Question, Part2Question, TalkView } from "./questions";
 import { usePlayer } from "./use-player";
-import { Loading, ProgressBar } from "../ui";
+import { ActionBar, FocusHeader, FocusLoading, SessionSummary } from "../focus";
 
 const MODES: Record<string, ListeningSource> = { part1: "part1", part2: "part2", part3: "part3", part4: "part4", "chinh-ta": "dictation" };
 const COUNT: Partial<Record<ListeningSource, number>> = { part1: 6, part2: 10, dictation: 10 };
@@ -26,7 +26,7 @@ export function ListeningPage() {
   const source = MODES[raw] ?? "part1";
   const answers = useLive(() => listeningAnswers(getDb()));
   const [round, setRound] = useState(0);
-  if (!answers) return <Loading />;
+  if (!answers) return <FocusLoading title={PART_LABELS[source]} exit="/nghe/" />;
   return <Round key={`${source}:${round}`} source={source} answers={answers} onAgain={() => setRound((n) => n + 1)} />;
 }
 
@@ -48,16 +48,21 @@ function Round({ source, answers, onAgain }: { source: ListeningSource; answers:
   const [results, setResults] = useState<Result[]>([]);
   const step = results.length;
 
-  const header = (
-    <div className="flex items-center justify-between gap-2">
-      <h1 className="text-2xl font-bold">{PART_LABELS[source]}</h1>
-      <Link href="/nghe/" className="text-sm underline">Về trang Nghe</Link>
-    </div>
+  // Part 3/4 là một bài ba câu; các phần khác mỗi câu một bước.
+  const isTalk = source === "part3" || source === "part4";
+  const [talkDone, setTalkDone] = useState(0);
+  const max = isTalk ? 3 : queue.length;
+  const header = <FocusHeader title={PART_LABELS[source]} exit="/nghe/" value={isTalk ? talkDone : step} max={max} progressLabel="Tiến độ lượt luyện" />;
+  const again = (
+    <>
+      <Link href="/nghe/" className="btn-ghost min-h-12">Xong</Link>
+      <button type="button" className="btn-primary min-h-12 flex-1" onClick={onAgain}>{isTalk ? "Bài khác" : "Lượt khác"}</button>
+    </>
   );
 
   const save = (itemId: string, correct: boolean, ms: number) => void recordPracticeAnswer(getDb(), { source, itemId, correct, ms });
 
-  if (source === "part3" || source === "part4") {
+  if (isTalk) {
     const talk = queue[0] as Talk;
     return (
       <section className="space-y-4">
@@ -69,23 +74,18 @@ function Round({ source, answers, onAgain }: { source: ListeningSource; answers:
           talk={talk}
           rng={rng}
           player={player}
-          onAnswer={(n, _q, correct, ms) => save(talkQuestionId(talk.id, n), correct, ms)}
-          footer={
-            <div className="flex flex-wrap gap-2">
-              <button type="button" className="btn-primary" onClick={onAgain}>Bài khác</button>
-              <Link href="/nghe/" className="btn-ghost">Về trang Nghe</Link>
-            </div>
-          }
+          onAnswer={(n, _q, correct, ms) => {
+            save(talkQuestionId(talk.id, n), correct, ms);
+            setTalkDone((d) => d + 1);
+          }}
         />
+        {talkDone >= 3 && <ActionBar>{again}</ActionBar>}
       </section>
     );
   }
 
-  if (step >= queue.length) return <Summary source={source} results={results} onAgain={onAgain} header={header} />;
+  if (step >= queue.length) return <Summary source={source} results={results} actions={again} header={header} />;
 
-  const progress = (
-    <ProgressBar label="Tiến độ lượt luyện" value={step} max={queue.length} />
-  );
   const label = `Câu ${step + 1}/${queue.length}`;
 
   if (source === "dictation") {
@@ -93,7 +93,6 @@ function Round({ source, answers, onAgain }: { source: ListeningSource; answers:
     return (
       <section className="space-y-4">
         {header}
-        {progress}
         <DictationView
           key={item.id}
           item={item}
@@ -117,7 +116,6 @@ function Round({ source, answers, onAgain }: { source: ListeningSource; answers:
   return (
     <section className="space-y-4">
       {header}
-      {progress}
       {source === "part1" ? (
         <Part1Question key={item.id} item={item as Part1Item} label={`Part 1 · ${label}`} rng={rng} player={player} onDone={done} />
       ) : (
@@ -127,18 +125,14 @@ function Round({ source, answers, onAgain }: { source: ListeningSource; answers:
   );
 }
 
-function Summary({ source, results, onAgain, header }: { source: ListeningSource; results: Result[]; onAgain: () => void; header: React.ReactNode }) {
+function Summary({ source, results, actions, header }: { source: ListeningSource; results: Result[]; actions: React.ReactNode; header: React.ReactNode }) {
   const right = results.filter((r) => r.correct).length;
   const weak = skillSummary(results).filter((s) => s.wrong > 0);
   const avg = source === "dictation" ? Math.round((results.reduce((s, r) => s + (r.score ?? 0), 0) / Math.max(1, results.length)) * 100) : null;
   return (
     <section className="space-y-4">
       {header}
-      <div className="card space-y-3" role="status">
-        <h2 className="text-xl font-semibold">Xong lượt luyện</h2>
-        <p>
-          Đúng {right}/{results.length} câu{avg !== null ? ` · trung bình ${avg}% số từ` : ""}.
-        </p>
+      <SessionSummary right={right} total={results.length} extra={avg !== null ? `Trung bình đúng ${avg}% số từ` : undefined} actions={actions}>
         {weak.length > 0 && (
           <div>
             <h3 className="font-semibold">Dạng câu còn sai</h3>
@@ -165,12 +159,7 @@ function Summary({ source, results, onAgain, header }: { source: ListeningSource
             <p className="mt-1 text-xs text-muted">Lượt sau sẽ ưu tiên những câu này.</p>
           </div>
         )}
-        {right === results.length && <p className="text-sm">Không sai câu nào. Tuyệt!</p>}
-        <div className="flex flex-wrap gap-2">
-          <button type="button" className="btn-primary" onClick={onAgain}>Lượt khác</button>
-          <Link href="/nghe/" className="btn-ghost">Về trang Nghe</Link>
-        </div>
-      </div>
+      </SessionSummary>
     </section>
   );
 }

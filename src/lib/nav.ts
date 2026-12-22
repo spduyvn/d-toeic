@@ -22,6 +22,13 @@ export const NAV: NavItem[] = [
   { href: "/cai-dat/", label: "Cài đặt", icon: "settings", mobile: false, milestone: 1, blurb: "Giao diện, thời gian học, sao lưu và dữ liệu offline." },
 ];
 
+/** Màn học và làm bài: ẩn điều hướng chính để tập trung, màn tự có thanh trên với nút thoát. */
+export const FOCUS_PATHS = ["/tu-vung/hoc/", "/ngu-phap/luyen/", "/nghe/luyen/", "/doc/luyen/", "/phat-am/luyen/", "/thi-thu/lam/", "/tien-do/xep-lop/", "/tien-do/kiem-tra/"];
+
+export function isFocusPage(pathname: string): boolean {
+  return FOCUS_PATHS.includes(pathname.endsWith("/") ? pathname : `${pathname}/`);
+}
+
 export function isActive(pathname: string, href: string): boolean {
   const p = pathname.endsWith("/") ? pathname : `${pathname}/`;
   return href === "/" ? p === "/" : p.startsWith(href);

@@ -40,7 +40,7 @@ interface QuestionProps<T> {
   label: string;
   rng: () => number;
   player: Player;
-  onDone: (correct: boolean, ms: number) => void;
+  onDone: (correct: boolean, ms: number) => void | Promise<void>;
 }
 
 /** Part 1: xem ảnh, nghe bốn câu (A)-(D), chọn câu mô tả đúng. Chữ của các câu chỉ hiện sau khi trả lời. */
@@ -130,7 +130,7 @@ interface TalkAnswer {
  * Part 3/4: đọc trước ba câu hỏi, nghe hội thoại hoặc bài nói rồi trả lời (bấm chọn là chốt).
  * Trả lời đủ ba câu thì hiện lời thoại, câu nào cũng nghe lại được.
  */
-export function TalkView({ talk, rng, player, onAnswer, footer }: { talk: Talk; rng: () => number; player: Player; onAnswer: (n: number, q: TalkQuestion, correct: boolean, ms: number) => void; footer: React.ReactNode }) {
+export function TalkView({ talk, rng, player, onAnswer }: { talk: Talk; rng: () => number; player: Player; onAnswer: (n: number, q: TalkQuestion, correct: boolean, ms: number) => void }) {
   const [shuffled] = useState(() => talk.questions.map((q) => ({ q, ...shuffleOptions(q.options, q.answer, rng) })));
   const [answers, setAnswers] = useState<(TalkAnswer | null)[]>(() => talk.questions.map(() => null));
   const started = useRef(Date.now());
@@ -151,7 +151,10 @@ export function TalkView({ talk, rng, player, onAnswer, footer }: { talk: Talk; 
 
   return (
     <div className="space-y-4">
-      <PlayerBar player={player} onPlay={playAll} label={talk.part === 3 ? "Nghe hội thoại" : "Nghe bài nói"} />
+      {/* Dính dưới thanh trên để nghe lại được khi đang ở câu 2, câu 3. */}
+      <div className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-10 -mx-4 bg-canvas/95 px-4 py-2 backdrop-blur md:-mx-8 md:px-8">
+        <PlayerBar player={player} onPlay={playAll} label={talk.part === 3 ? "Nghe hội thoại" : "Nghe bài nói"} />
+      </div>
       <ol className="space-y-4">
         {shuffled.map((s, qi) => {
           const a = answers[qi];
@@ -182,7 +185,7 @@ export function TalkView({ talk, rng, player, onAnswer, footer }: { talk: Talk; 
                 })}
               </ul>
               {a && (
-                <p role="status" className={`rounded-lg px-3 py-2 text-sm ${a.correct ? "bg-emerald-50 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100" : "bg-red-50 text-red-900 dark:bg-red-950 dark:text-red-100"}`}>
+                <p role="status" className={`rounded-lg px-3 py-2 ${a.correct ? "bg-emerald-50 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100" : "bg-red-50 text-red-900 dark:bg-red-950 dark:text-red-100"}`}>
                   {a.correct ? "Đúng. " : `Chưa đúng, đáp án (${LETTERS[s.correctIndex]}). `}
                   {s.q.why}
                 </p>
@@ -198,7 +201,6 @@ export function TalkView({ talk, rng, player, onAnswer, footer }: { talk: Talk; 
           </h3>
           <p className="text-sm text-muted">Lời thoại: bấm vào câu bất kỳ để nghe lại câu đó.</p>
           <Transcript turns={talk.turns} player={player} />
-          {footer}
         </div>
       )}
     </div>

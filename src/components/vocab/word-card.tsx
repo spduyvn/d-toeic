@@ -1,10 +1,11 @@
 "use client";
 
+import type { ReactNode } from "react";
 import type { Word } from "@/lib/content/schema";
 import { pronunciationTips, splitStress } from "@/lib/pronunciation/ipa";
 import { MASTERY_LABELS, masteryOf, type StoredCard } from "@/lib/srs/card";
 import { topicOf } from "@/lib/vocab/data";
-import { SpeakButton } from "./speak-button";
+import { SpeakButton, SpeakChip } from "./speak-button";
 import { Icon } from "../icon";
 import { Tag } from "../ui";
 
@@ -32,19 +33,28 @@ function Row({ label, items }: { label: string; items?: string[] }) {
     <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
       <span className="w-24 shrink-0 text-muted">{label}</span>
       {items.map((t) => (
-        <span key={t} className="inline-flex items-center gap-1">
-          {t}
-          <SpeakButton text={t.replace(/ \(.+\)$/, "")} className="h-7 min-w-7 text-xs" />
-        </span>
+        <SpeakChip key={t} text={t} say={t.replace(/ \(.+\)$/, "")} />
       ))}
     </div>
   );
 }
 
+/** Phần họ từ, đồng nghĩa...: hiện luôn, hoặc thu gọn khi thẻ nằm trong phiên học (`brief`). */
+function Extra({ brief, children }: { brief: boolean; children: ReactNode }) {
+  if (!brief) return <div className="space-y-2">{children}</div>;
+  return (
+    <details className="text-sm">
+      <summary className="cursor-pointer py-1.5 font-medium">Từ liên quan và cụm đi kèm</summary>
+      <div className="mt-2 space-y-2">{children}</div>
+    </details>
+  );
+}
+
 /** Thẻ từ đầy đủ: phát âm, nghĩa, ví dụ, họ từ, đồng/trái nghĩa, cụm đi kèm, cảnh báo dễ nhầm, mẹo phát âm. */
-export function WordCard({ word, card, compact = false }: { word: Word; card?: StoredCard; compact?: boolean }) {
+export function WordCard({ word, card, compact = false, brief = false }: { word: Word; card?: StoredCard; compact?: boolean; brief?: boolean }) {
   const t = topicOf(word.topic);
   const tips = pronunciationTips(word.word, word.ipa);
+  const hasMore = [word.family, word.syn, word.ant, word.coll].some((x) => x?.length);
   return (
     <article className="card space-y-3" aria-label={`Thẻ từ ${word.word}`}>
       <header className="flex flex-wrap items-start justify-between gap-2">
@@ -69,24 +79,24 @@ export function WordCard({ word, card, compact = false }: { word: Word; card?: S
       )}
       <div className="space-y-1.5">
         {[word.example, word.example2].filter((x): x is string => !!x).map((ex) => (
-          <p key={ex} className="flex items-start gap-2 text-sm" lang="en">
-            <span className="flex-1 italic">{ex}</span>
-            <SpeakButton text={ex} className="h-7 min-w-7 text-xs" />
+          <p key={ex} className="flex items-center gap-2" lang="en">
+            <span className="flex-1">{ex}</span>
+            <SpeakButton text={ex} />
           </p>
         ))}
       </div>
       {!compact && (
         <>
-          <div className="space-y-1">
+          {hasMore && <Extra brief={brief}>
             <Row label="Họ từ" items={word.family?.map((f) => `${f.form} (${f.pos})`)} />
             <Row label="Đồng nghĩa" items={word.syn} />
             <Row label="Trái nghĩa" items={word.ant} />
             <Row label="Cụm đi kèm" items={word.coll} />
-          </div>
+          </Extra>}
           {word.mnemonic && <p className="text-sm"><strong>Mẹo nhớ:</strong> {word.mnemonic}</p>}
           {tips.length > 0 && (
             <details className="text-sm">
-              <summary className="cursor-pointer font-medium">Mẹo phát âm</summary>
+              <summary className="cursor-pointer py-1.5 font-medium">Mẹo phát âm</summary>
               <ul className="mt-2 list-disc space-y-1 pl-5 text-soft">
                 {tips.map((tip) => <li key={tip}>{tip}</li>)}
               </ul>
