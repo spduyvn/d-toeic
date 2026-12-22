@@ -64,7 +64,7 @@ export function stageGoals(stage: number, o: { words: readonly Word[]; cards: re
   }).length;
   const vocabShare = words.length ? known / words.length : 1;
 
-  // Chặng chưa có chủ điểm riêng (chặng 4) thì xét các chủ điểm của chặng thấp hơn gần nhất.
+  // Chặng chưa có chủ điểm riêng thì xét các chủ điểm của chặng thấp hơn gần nhất.
   const topicStage = Math.max(0, ...o.topics.filter((t) => t.stage <= stage).map((t) => t.stage));
   const topics = o.topics.filter((t) => t.stage === topicStage);
   const stats = topicStats(o.answers);

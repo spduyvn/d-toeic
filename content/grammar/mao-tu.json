@@ -1,0 +1,191 @@
+{
+  "id": "mao-tu",
+  "order": 8,
+  "stage": 1,
+  "title": "Mạo từ: a, an, the hay không dùng",
+  "summary": "Chọn a, an, the hoặc bỏ trống theo việc danh từ đếm được hay không và đã xác định hay chưa.",
+  "explain": [
+    "**a/an** đi với danh từ đếm được số ít, nhắc lần đầu hoặc \"một cái bất kỳ\". Dùng **an** trước âm nguyên âm: an hour, an MBA, an invoice; dùng **a** trước âm phụ âm: a university, a one-day trip.",
+    "**the** dùng khi người nghe biết rõ cái nào: đã nhắc trước, là duy nhất (the CEO), có cụm bổ nghĩa phía sau (the report on sales), so sánh nhất và số thứ tự (the best, the first).",
+    "**Không dùng mạo từ** với danh từ số nhiều hoặc không đếm được khi nói chung (Customers like discounts), trước tên công ty, và trong nhiều cụm cố định: at work, by bus, on time."
+  ],
+  "patterns": [
+    {
+      "form": "a + âm phụ âm",
+      "use": "Danh từ số ít, bất kỳ",
+      "example": "a uniform"
+    },
+    {
+      "form": "an + âm nguyên âm",
+      "use": "Danh từ số ít, bất kỳ",
+      "example": "an hour"
+    },
+    {
+      "form": "the + danh từ",
+      "use": "Đã xác định, duy nhất",
+      "example": "the president"
+    },
+    {
+      "form": "không mạo từ + số nhiều/không đếm được",
+      "use": "Nói chung",
+      "example": "Visitors need badges."
+    }
+  ],
+  "examples": [
+    {
+      "en": "She is an engineer at a university.",
+      "vi": "Cô ấy là kỹ sư ở một trường đại học."
+    },
+    {
+      "en": "The manager of the store called you.",
+      "vi": "Quản lý của cửa hàng đã gọi cho bạn."
+    },
+    {
+      "en": "Information is available online.",
+      "vi": "Thông tin có sẵn trên mạng."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "I need an information.",
+      "right": "I need information.",
+      "why": "information không đếm được, không dùng an."
+    },
+    {
+      "wrong": "He works for a hour a day.",
+      "right": "He works for an hour a day.",
+      "why": "h câm trong hour, đọc bắt đầu bằng nguyên âm: an."
+    },
+    {
+      "wrong": "She is best candidate.",
+      "right": "She is the best candidate.",
+      "why": "So sánh nhất cần the."
+    }
+  ],
+  "tips": [
+    "Nhìn âm đầu của từ ngay sau chỗ trống, không nhìn chữ cái: an honest answer, a European client.",
+    "Danh từ đếm được số ít không bao giờ đứng trơ trọi: phải có a, the, my, each... đứng trước."
+  ],
+  "exercises": [
+    {
+      "id": "mao-tu-01",
+      "q": "Ms. Diaz has _____ appointment with a client at three o'clock.",
+      "options": [
+        "an",
+        "a",
+        "some",
+        "many"
+      ],
+      "answer": 0,
+      "why": "appointment bắt đầu bằng nguyên âm, số ít: an."
+    },
+    {
+      "id": "mao-tu-02",
+      "q": "Please sign _____ form that I left on your desk.",
+      "options": [
+        "the",
+        "an",
+        "these",
+        "many"
+      ],
+      "answer": 0,
+      "why": "Tờ đơn đã được xác định bởi mệnh đề that I left: the."
+    },
+    {
+      "id": "mao-tu-03",
+      "q": "The company is looking for _____ experienced accountant.",
+      "options": [
+        "an",
+        "a",
+        "every",
+        "few"
+      ],
+      "answer": 0,
+      "why": "experienced bắt đầu bằng nguyên âm: an."
+    },
+    {
+      "id": "mao-tu-04",
+      "q": "The seminar lasted for almost _____ hour.",
+      "options": [
+        "an",
+        "a",
+        "the",
+        "some"
+      ],
+      "answer": 0,
+      "why": "hour có h câm, đọc bắt đầu bằng nguyên âm: an."
+    },
+    {
+      "id": "mao-tu-05",
+      "q": "Mr. Reed is _____ most reliable of the three drivers.",
+      "options": [
+        "the",
+        "a",
+        "an",
+        "much"
+      ],
+      "answer": 0,
+      "why": "So sánh nhất (most reliable) cần the."
+    },
+    {
+      "id": "mao-tu-06",
+      "q": "We are opening _____ new branch in Da Nang next month.",
+      "options": [
+        "a",
+        "an",
+        "many",
+        "much"
+      ],
+      "answer": 0,
+      "why": "Nhắc lần đầu, số ít, new bắt đầu bằng phụ âm: a."
+    },
+    {
+      "id": "mao-tu-07",
+      "q": "_____ president of the company will speak at the ceremony.",
+      "options": [
+        "The",
+        "An",
+        "Any",
+        "Many"
+      ],
+      "answer": 0,
+      "why": "Chức vụ duy nhất, có of the company bổ nghĩa: The."
+    },
+    {
+      "id": "mao-tu-08",
+      "q": "Each guest will receive _____ one-day pass to the museum.",
+      "options": [
+        "a",
+        "an",
+        "many",
+        "any"
+      ],
+      "answer": 0,
+      "why": "one đọc bắt đầu bằng âm /w/ (phụ âm): a."
+    },
+    {
+      "id": "mao-tu-09",
+      "q": "This is _____ second time the printer has failed this week.",
+      "options": [
+        "the",
+        "a",
+        "an",
+        "much"
+      ],
+      "answer": 0,
+      "why": "Số thứ tự second cần the."
+    },
+    {
+      "id": "mao-tu-10",
+      "q": "Applicants must have _____ university degree.",
+      "options": [
+        "a",
+        "an",
+        "many",
+        "few"
+      ],
+      "answer": 0,
+      "why": "university đọc bắt đầu bằng âm /j/ (phụ âm): a."
+    }
+  ]
+}

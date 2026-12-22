@@ -1,0 +1,192 @@
+{
+  "id": "gioi-tu-cum",
+  "order": 38,
+  "stage": 4,
+  "title": "Cụm giới từ: in accordance with, on behalf of, regardless of",
+  "summary": "Nhận ra các cụm hai, ba từ đóng vai trò giới từ hay gặp ở Part 5, 6 và 7.",
+  "explain": [
+    "Các cụm này đi với **danh từ hoặc V-ing**, không đi với mệnh đề. Học cả cụm kèm nghĩa.",
+    "Nguyên nhân, kết quả: **due to, owing to, because of, as a result of, thanks to**. Nhượng bộ: **in spite of, regardless of**. Thêm, trừ: **in addition to, along with, apart from, except for, instead of**.",
+    "Văn bản, quy định: **in accordance with** (theo đúng), **on behalf of** (thay mặt), **in charge of** (phụ trách), **in response to** (đáp lại), **in terms of** (xét về), **with regard to** (về việc), **in case of** (trong trường hợp), **prior to** (trước), **in favor of** (ủng hộ).",
+    "Giới từ đơn trang trọng: **throughout** (suốt, khắp), **within** (trong vòng), **upon** (ngay khi), **despite**, **concerning, regarding** (về)."
+  ],
+  "patterns": [
+    {
+      "form": "cụm giới từ + danh từ/V-ing",
+      "use": "Không có mệnh đề phía sau",
+      "example": "due to bad weather"
+    },
+    {
+      "form": "in accordance with + quy định",
+      "use": "Theo đúng",
+      "example": "in accordance with the law"
+    },
+    {
+      "form": "on behalf of + người",
+      "use": "Thay mặt",
+      "example": "on behalf of the team"
+    },
+    {
+      "form": "within + khoảng thời gian",
+      "use": "Trong vòng",
+      "example": "within ten days"
+    }
+  ],
+  "examples": [
+    {
+      "en": "On behalf of the staff, I would like to welcome you.",
+      "vi": "Thay mặt nhân viên, tôi xin chào mừng quý vị."
+    },
+    {
+      "en": "The game will be played regardless of the weather.",
+      "vi": "Trận đấu sẽ diễn ra bất kể thời tiết."
+    },
+    {
+      "en": "You will receive a reply within two days.",
+      "vi": "Bạn sẽ nhận được trả lời trong vòng hai ngày."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Due to it rained, we stayed inside.",
+      "right": "Due to the rain, we stayed inside.",
+      "why": "due to + danh từ; có mệnh đề thì dùng because."
+    },
+    {
+      "wrong": "In case fire, use the stairs.",
+      "right": "In case of fire, use the stairs.",
+      "why": "in case of + danh từ."
+    },
+    {
+      "wrong": "Instead of go by car, take the train.",
+      "right": "Instead of going by car, take the train.",
+      "why": "Sau of dùng V-ing."
+    }
+  ],
+  "tips": [
+    "Có một nửa cụm trước hoặc sau chỗ trống (in ... with, on ... of): đọc cả cụm thành tiếng để nhớ ra từ thiếu.",
+    "Bốn phương án đều là giới từ có nghĩa: nhìn danh từ phía sau là quy định, người, nguyên nhân hay thời gian."
+  ],
+  "exercises": [
+    {
+      "id": "gioi-tu-cum-01",
+      "q": "The chemicals must be stored in _____ with safety rules.",
+      "options": [
+        "accordance",
+        "according",
+        "accord to",
+        "accordingly"
+      ],
+      "answer": 0,
+      "why": "Cụm cố định: in accordance with."
+    },
+    {
+      "id": "gioi-tu-cum-02",
+      "q": "Mr. Weber accepted the award on _____ of his team.",
+      "options": [
+        "behalf",
+        "half",
+        "behave",
+        "favor"
+      ],
+      "answer": 0,
+      "why": "Cụm cố định: on behalf of."
+    },
+    {
+      "id": "gioi-tu-cum-03",
+      "q": "All orders are shipped _____ two business days.",
+      "options": [
+        "within",
+        "until",
+        "since",
+        "among"
+      ],
+      "answer": 0,
+      "why": "Trong vòng một khoảng thời gian: within."
+    },
+    {
+      "id": "gioi-tu-cum-04",
+      "q": "_____ to heavy snow, the airport will be closed tonight.",
+      "options": [
+        "Due",
+        "Because",
+        "Since",
+        "Despite"
+      ],
+      "answer": 0,
+      "why": "Có to phía sau: Due to."
+    },
+    {
+      "id": "gioi-tu-cum-05",
+      "q": "Tickets cost the same _____ of the visitor's age.",
+      "options": [
+        "regardless",
+        "despite",
+        "although",
+        "however"
+      ],
+      "answer": 0,
+      "why": "Có of phía sau, nghĩa bất kể: regardless of."
+    },
+    {
+      "id": "gioi-tu-cum-06",
+      "q": "Ms. Farah is in _____ of the company's training program.",
+      "options": [
+        "charge",
+        "control to",
+        "lead",
+        "response"
+      ],
+      "answer": 0,
+      "why": "Cụm cố định: in charge of (phụ trách)."
+    },
+    {
+      "id": "gioi-tu-cum-07",
+      "q": "I am writing in _____ to your letter of May 3.",
+      "options": [
+        "response",
+        "respond",
+        "responding",
+        "responsive"
+      ],
+      "answer": 0,
+      "why": "Cụm cố định: in response to."
+    },
+    {
+      "id": "gioi-tu-cum-08",
+      "q": "Passengers must show their tickets _____ to boarding the ship.",
+      "options": [
+        "prior",
+        "before",
+        "ahead",
+        "early"
+      ],
+      "answer": 0,
+      "why": "Có to phía sau, nghĩa trước khi: prior to."
+    },
+    {
+      "id": "gioi-tu-cum-09",
+      "q": "Every room is comfortable _____ for the one next to the kitchen.",
+      "options": [
+        "except",
+        "besides",
+        "without",
+        "instead"
+      ],
+      "answer": 0,
+      "why": "Trừ ra một phòng: except for."
+    },
+    {
+      "id": "gioi-tu-cum-10",
+      "q": "_____ the summer months, the park stays open until ten.",
+      "options": [
+        "Throughout",
+        "Although",
+        "Within of",
+        "Among"
+      ],
+      "answer": 0,
+      "why": "Suốt mùa hè: Throughout."
+    }
+  ]
+}

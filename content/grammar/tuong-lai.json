@@ -1,0 +1,191 @@
+{
+  "id": "tuong-lai",
+  "order": 11,
+  "stage": 1,
+  "title": "Tương lai: will, be going to, hiện tại tiếp diễn và hiện tại đơn",
+  "summary": "Chọn cách nói về tương lai: quyết định, dự định, lịch đã sắp xếp hay lịch trình cố định.",
+  "explain": [
+    "**will + V**: quyết định ngay lúc nói, lời hứa, lời đề nghị, dự đoán (We will send you a new one). Sau **will** là động từ nguyên mẫu; phủ định **won't**.",
+    "**be going to + V**: dự định đã có từ trước, hoặc dự đoán dựa trên dấu hiệu đang thấy. **Hiện tại tiếp diễn**: lịch hẹn đã sắp xếp, thường có giờ hay ngày (We are meeting at two).",
+    "**Hiện tại đơn** cho lịch trình cố định của tàu, máy bay, cửa hàng: The train leaves at six. Trong mệnh đề thời gian (when, before, after, as soon as, until) dùng **hiện tại đơn**, không dùng will: when he arrives."
+  ],
+  "patterns": [
+    {
+      "form": "will + V nguyên mẫu",
+      "use": "Quyết định, lời hứa, dự đoán",
+      "example": "I will call you."
+    },
+    {
+      "form": "be going to + V",
+      "use": "Dự định có trước",
+      "example": "We are going to move."
+    },
+    {
+      "form": "when/before/after + hiện tại đơn",
+      "use": "Mệnh đề thời gian",
+      "example": "before you leave"
+    },
+    {
+      "form": "hiện tại đơn + giờ",
+      "use": "Lịch trình cố định",
+      "example": "The store opens at nine."
+    }
+  ],
+  "examples": [
+    {
+      "en": "I will send you the file this afternoon.",
+      "vi": "Tôi sẽ gửi tệp cho bạn chiều nay."
+    },
+    {
+      "en": "We are going to hire two more drivers.",
+      "vi": "Chúng tôi định tuyển thêm hai tài xế."
+    },
+    {
+      "en": "Please call me as soon as you arrive.",
+      "vi": "Hãy gọi tôi ngay khi bạn đến."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "I will to call you tomorrow.",
+      "right": "I will call you tomorrow.",
+      "why": "Sau will là động từ nguyên mẫu, không có to."
+    },
+    {
+      "wrong": "When he will arrive, we will start.",
+      "right": "When he arrives, we will start.",
+      "why": "Mệnh đề when dùng hiện tại đơn."
+    },
+    {
+      "wrong": "We going to visit the site.",
+      "right": "We are going to visit the site.",
+      "why": "be going to cần am/is/are."
+    }
+  ],
+  "tips": [
+    "Thấy when, before, after, as soon as, until mở đầu mệnh đề nói về tương lai: động từ trong đó chia hiện tại đơn.",
+    "Có next week, tomorrow, soon và chủ ngữ là người hứa hay dự đoán: will + V."
+  ],
+  "exercises": [
+    {
+      "id": "tuong-lai-01",
+      "q": "The new store will _____ on Saturday morning.",
+      "options": [
+        "open",
+        "opens",
+        "opening",
+        "opened"
+      ],
+      "answer": 0,
+      "why": "Sau will dùng động từ nguyên mẫu: open."
+    },
+    {
+      "id": "tuong-lai-02",
+      "q": "Please lock the door before you _____ the office.",
+      "options": [
+        "leave",
+        "will leave",
+        "left",
+        "leaving"
+      ],
+      "answer": 0,
+      "why": "Mệnh đề before nói về tương lai dùng hiện tại đơn: leave."
+    },
+    {
+      "id": "tuong-lai-03",
+      "q": "We are going to _____ a new supplier next year.",
+      "options": [
+        "choose",
+        "chose",
+        "choosing",
+        "chosen"
+      ],
+      "answer": 0,
+      "why": "be going to + động từ nguyên mẫu: choose."
+    },
+    {
+      "id": "tuong-lai-04",
+      "q": "The train _____ at 7:45 every morning.",
+      "options": [
+        "departs",
+        "will departing",
+        "depart",
+        "departing"
+      ],
+      "answer": 0,
+      "why": "Lịch trình cố định, chủ ngữ số ít: departs."
+    },
+    {
+      "id": "tuong-lai-05",
+      "q": "As soon as the package _____, we will call you.",
+      "options": [
+        "arrives",
+        "will arrive",
+        "arrived",
+        "arriving"
+      ],
+      "answer": 0,
+      "why": "Sau as soon as nói về tương lai: hiện tại đơn arrives."
+    },
+    {
+      "id": "tuong-lai-06",
+      "q": "Ms. Ferreira _____ our new office next Tuesday.",
+      "options": [
+        "will visit",
+        "visited",
+        "has visited",
+        "visits to"
+      ],
+      "answer": 0,
+      "why": "next Tuesday: tương lai will visit."
+    },
+    {
+      "id": "tuong-lai-07",
+      "q": "I promise the repairs _____ finished by Friday.",
+      "options": [
+        "will be",
+        "are being",
+        "was",
+        "been"
+      ],
+      "answer": 0,
+      "why": "Lời hứa về tương lai: will be."
+    },
+    {
+      "id": "tuong-lai-08",
+      "q": "The clinic _____ closed next Monday for the holiday.",
+      "options": [
+        "will be",
+        "was",
+        "has been",
+        "being"
+      ],
+      "answer": 0,
+      "why": "Có mốc tương lai next Monday: will be."
+    },
+    {
+      "id": "tuong-lai-09",
+      "q": "We cannot start the meeting until everyone _____ here.",
+      "options": [
+        "is",
+        "will be",
+        "was",
+        "be"
+      ],
+      "answer": 0,
+      "why": "Sau until dùng hiện tại đơn: is."
+    },
+    {
+      "id": "tuong-lai-10",
+      "q": "Mr. Sato is _____ to retire at the end of the year.",
+      "options": [
+        "going",
+        "go",
+        "gone",
+        "went"
+      ],
+      "answer": 0,
+      "why": "Dự định có trước: be going to + động từ nguyên mẫu, nên dùng going."
+    }
+  ]
+}

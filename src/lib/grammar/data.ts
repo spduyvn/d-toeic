@@ -1,25 +1,53 @@
 /** Ngữ pháp và Part 5/6 đóng gói cùng bản build (content/grammar, content/reading), cùng các hàm tra cứu. */
+import anotherOther from "@content/grammar/another-other.json";
 import biDong from "@content/grammar/bi-dong.json";
+import biDongNc from "@content/grammar/bi-dong-nc.json";
+import capLienTu from "@content/grammar/cap-lien-tu.json";
+import daiTu from "@content/grammar/dai-tu.json";
+import danhTuDem from "@content/grammar/danh-tu-dem.json";
+import danhTuGhep from "@content/grammar/danh-tu-ghep.json";
+import daoNgu from "@content/grammar/dao-ngu.json";
+import dieuKien1 from "@content/grammar/dieu-kien-1.json";
+import dieuKien2 from "@content/grammar/dieu-kien-2.json";
+import dieuKien3 from "@content/grammar/dieu-kien-3.json";
+import gayKhien from "@content/grammar/gay-khien.json";
+import giaDinh from "@content/grammar/gia-dinh.json";
 import gioiTu from "@content/grammar/gioi-tu.json";
+import gioiTuCum from "@content/grammar/gioi-tu-cum.json";
+import gioiTuKem from "@content/grammar/gioi-tu-kem.json";
+import hauTo from "@content/grammar/hau-to.json";
 import hoaHop from "@content/grammar/hoa-hop.json";
+import hoaHopNc from "@content/grammar/hoa-hop-nc.json";
 import htHoanThanh from "@content/grammar/ht-hoan-thanh.json";
+import khuyetThieu from "@content/grammar/khuyet-thieu.json";
 import lienGioi from "@content/grammar/lien-gioi.json";
 import lienTu from "@content/grammar/lien-tu.json";
 import luongTu from "@content/grammar/luong-tu.json";
+import maoTu from "@content/grammar/mao-tu.json";
+import mdDanhNgu from "@content/grammar/md-danh-ngu.json";
 import nguyenMau from "@content/grammar/nguyen-mau.json";
 import phanTu from "@content/grammar/phan-tu.json";
+import qkHoanThanh from "@content/grammar/qk-hoan-thanh.json";
 import quanHe from "@content/grammar/quan-he.json";
+import rutGon from "@content/grammar/rut-gon.json";
 import soSanh from "@content/grammar/so-sanh.json";
+import soSuchToo from "@content/grammar/so-such-too.json";
+import tanSuat from "@content/grammar/tan-suat.json";
+import thereIt from "@content/grammar/there-it.json";
 import thiDon from "@content/grammar/thi-don.json";
+import tiepDien from "@content/grammar/tiep-dien.json";
 import tinhTrang from "@content/grammar/tinh-trang.json";
+import tinhTuIngEd from "@content/grammar/tinh-tu-ing-ed.json";
+import trangTuNoi from "@content/grammar/trang-tu-noi.json";
 import tuLoai from "@content/grammar/tu-loai.json";
+import tuongLai from "@content/grammar/tuong-lai.json";
 import vingTo from "@content/grammar/ving-to.json";
 import part5Json from "@content/reading/part5.json";
 import part6Json from "@content/reading/part6.json";
 import type { GrammarTopic, Part5Item, Part6Item } from "@/lib/content/schema";
 
 /** Tệp chủ điểm; thêm chủ điểm mới thì thêm vào đây (validate-content tự đọc cả thư mục). */
-const TOPIC_FILES: unknown[] = [biDong, gioiTu, hoaHop, htHoanThanh, lienGioi, lienTu, luongTu, nguyenMau, phanTu, quanHe, soSanh, thiDon, tinhTrang, tuLoai, vingTo];
+const TOPIC_FILES: unknown[] = [anotherOther, biDong, biDongNc, capLienTu, daiTu, danhTuDem, danhTuGhep, daoNgu, dieuKien1, dieuKien2, dieuKien3, gayKhien, giaDinh, gioiTu, gioiTuCum, gioiTuKem, hauTo, hoaHop, hoaHopNc, htHoanThanh, khuyetThieu, lienGioi, lienTu, luongTu, maoTu, mdDanhNgu, nguyenMau, phanTu, qkHoanThanh, quanHe, rutGon, soSanh, soSuchToo, tanSuat, thereIt, thiDon, tiepDien, tinhTrang, tinhTuIngEd, trangTuNoi, tuLoai, tuongLai, vingTo];
 
 // Dữ liệu đã được validate-content kiểm tra trong CI, nên ở đây chỉ ép kiểu.
 export const TOPICS: GrammarTopic[] = (TOPIC_FILES as GrammarTopic[]).slice().sort((a, b) => a.order - b.order);

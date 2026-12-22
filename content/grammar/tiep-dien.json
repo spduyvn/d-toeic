@@ -1,0 +1,191 @@
+{
+  "id": "tiep-dien",
+  "order": 10,
+  "stage": 1,
+  "title": "Hiện tại tiếp diễn và quá khứ tiếp diễn",
+  "summary": "Dùng be + V-ing cho việc đang xảy ra lúc nói, việc tạm thời hoặc việc đang dở khi có việc khác chen vào.",
+  "explain": [
+    "**Hiện tại tiếp diễn**: am/is/are + V-ing, cho việc đang diễn ra (now, right now, currently, at the moment), việc tạm thời, và lịch đã sắp xếp (We are meeting them tomorrow).",
+    "**Quá khứ tiếp diễn**: was/were + V-ing, cho việc đang diễn ra tại một thời điểm quá khứ, hay bị việc khác xen vào: When I arrived, they **were having** lunch. While + quá khứ tiếp diễn, when + quá khứ đơn.",
+    "Động từ chỉ trạng thái thường không dùng tiếp diễn: **know, need, want, own, belong, seem, contain**. Viết The box contains, không viết The box is containing."
+  ],
+  "patterns": [
+    {
+      "form": "am/is/are + V-ing",
+      "use": "Đang diễn ra, tạm thời",
+      "example": "We are hiring now."
+    },
+    {
+      "form": "was/were + V-ing",
+      "use": "Đang dở trong quá khứ",
+      "example": "He was driving."
+    },
+    {
+      "form": "while + S + was/were V-ing",
+      "use": "Trong lúc đang làm",
+      "example": "while she was talking"
+    },
+    {
+      "form": "when + S + quá khứ đơn",
+      "use": "Việc chen vào",
+      "example": "when the phone rang"
+    }
+  ],
+  "examples": [
+    {
+      "en": "The team is working on a new design.",
+      "vi": "Nhóm đang làm một thiết kế mới."
+    },
+    {
+      "en": "The power went out while we were printing the report.",
+      "vi": "Mất điện khi chúng tôi đang in báo cáo."
+    },
+    {
+      "en": "She is staying at a hotel this week.",
+      "vi": "Tuần này cô ấy đang ở khách sạn."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "I am knowing the answer.",
+      "right": "I know the answer.",
+      "why": "know là động từ trạng thái, không dùng tiếp diễn."
+    },
+    {
+      "wrong": "They are repair the road now.",
+      "right": "They are repairing the road now.",
+      "why": "Sau are cần V-ing."
+    },
+    {
+      "wrong": "While I cooked, the phone was ringing.",
+      "right": "While I was cooking, the phone rang.",
+      "why": "Việc dài dùng tiếp diễn, việc chen vào dùng quá khứ đơn."
+    }
+  ],
+  "tips": [
+    "Thấy now, currently, at the moment, right now: nghĩ ngay đến am/is/are + V-ing.",
+    "Có be trước chỗ trống và chủ ngữ là người làm hành động: chọn V-ing; nếu chủ ngữ bị tác động thì chọn V3 (bị động)."
+  ],
+  "exercises": [
+    {
+      "id": "tiep-dien-01",
+      "q": "The technicians are currently _____ the elevator.",
+      "options": [
+        "repairing",
+        "repair",
+        "repaired",
+        "repairs"
+      ],
+      "answer": 0,
+      "why": "Có are và currently: be + V-ing."
+    },
+    {
+      "id": "tiep-dien-02",
+      "q": "Ms. Han _____ to a client right now, so please wait.",
+      "options": [
+        "is speaking",
+        "speaks",
+        "was speaking",
+        "has spoken"
+      ],
+      "answer": 0,
+      "why": "right now: hiện tại tiếp diễn."
+    },
+    {
+      "id": "tiep-dien-03",
+      "q": "The fire alarm rang while we _____ lunch.",
+      "options": [
+        "were having",
+        "are having",
+        "have",
+        "will have"
+      ],
+      "answer": 0,
+      "why": "Việc đang dở trong quá khứ: were having."
+    },
+    {
+      "id": "tiep-dien-04",
+      "q": "At the moment, the company _____ a new factory.",
+      "options": [
+        "is building",
+        "built",
+        "build",
+        "was building"
+      ],
+      "answer": 0,
+      "why": "At the moment: hiện tại tiếp diễn."
+    },
+    {
+      "id": "tiep-dien-05",
+      "q": "When the visitors arrived, the manager _____ a phone call.",
+      "options": [
+        "was taking",
+        "takes",
+        "is taking",
+        "will take"
+      ],
+      "answer": 0,
+      "why": "Việc đang diễn ra khi việc khác xảy ra (arrived): was taking."
+    },
+    {
+      "id": "tiep-dien-06",
+      "q": "This box _____ twelve bottles of olive oil.",
+      "options": [
+        "contains",
+        "is containing",
+        "containing",
+        "contain"
+      ],
+      "answer": 0,
+      "why": "contain là động từ trạng thái, chủ ngữ số ít: contains."
+    },
+    {
+      "id": "tiep-dien-07",
+      "q": "Sales are _____ faster than we expected.",
+      "options": [
+        "growing",
+        "grow",
+        "grown",
+        "growth"
+      ],
+      "answer": 0,
+      "why": "Sau are, chủ ngữ tự tăng: V-ing growing."
+    },
+    {
+      "id": "tiep-dien-08",
+      "q": "The designers _____ on the website all day yesterday.",
+      "options": [
+        "were working",
+        "are working",
+        "will be working",
+        "works"
+      ],
+      "answer": 0,
+      "why": "all day yesterday: quá khứ tiếp diễn."
+    },
+    {
+      "id": "tiep-dien-09",
+      "q": "Mr. Obi is _____ for a job in the marketing department.",
+      "options": [
+        "applying",
+        "apply",
+        "applied",
+        "applies"
+      ],
+      "answer": 0,
+      "why": "Việc đang diễn ra, có is phía trước: dùng V-ing applying."
+    },
+    {
+      "id": "tiep-dien-10",
+      "q": "We _____ more space, so we are looking for a larger office.",
+      "options": [
+        "need",
+        "are needing",
+        "needing",
+        "needs"
+      ],
+      "answer": 0,
+      "why": "need là động từ trạng thái, chủ ngữ we: need."
+    }
+  ]
+}

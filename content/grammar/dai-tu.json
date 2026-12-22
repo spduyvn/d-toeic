@@ -1,0 +1,196 @@
+{
+  "id": "dai-tu",
+  "order": 7,
+  "stage": 1,
+  "title": "Đại từ: they, their, them, theirs, themselves",
+  "summary": "Chọn đúng dạng đại từ theo vị trí: chủ ngữ, tân ngữ, sở hữu hay phản thân.",
+  "explain": [
+    "**Đại từ chủ ngữ** (I, you, he, she, it, we, they) đứng trước động từ. **Đại từ tân ngữ** (me, him, her, us, them) đứng sau động từ hoặc giới từ.",
+    "**Tính từ sở hữu** (my, your, his, her, its, our, their) luôn có danh từ theo sau. **Đại từ sở hữu** (mine, yours, his, hers, ours, theirs) thay cho cả cụm danh từ nên đứng một mình.",
+    "**Đại từ phản thân** (myself, himself, herself, itself, ourselves, themselves) dùng khi chủ ngữ và tân ngữ là một, hoặc để nhấn mạnh \"tự mình\". Cụm **by oneself** và **on one's own** đều có nghĩa là một mình, không ai giúp."
+  ],
+  "patterns": [
+    {
+      "form": "___ + động từ",
+      "use": "Đại từ chủ ngữ",
+      "example": "They work late."
+    },
+    {
+      "form": "động từ/giới từ + ___",
+      "use": "Đại từ tân ngữ",
+      "example": "Please call them."
+    },
+    {
+      "form": "___ + danh từ",
+      "use": "Tính từ sở hữu",
+      "example": "their office"
+    },
+    {
+      "form": "___ đứng một mình",
+      "use": "Đại từ sở hữu",
+      "example": "This desk is hers."
+    },
+    {
+      "form": "by + ___",
+      "use": "Đại từ phản thân, tự mình",
+      "example": "by himself"
+    }
+  ],
+  "examples": [
+    {
+      "en": "Ms. Kim finished the report by herself.",
+      "vi": "Cô Kim tự mình hoàn thành báo cáo."
+    },
+    {
+      "en": "Our prices are lower than theirs.",
+      "vi": "Giá của chúng tôi thấp hơn giá của họ."
+    },
+    {
+      "en": "Please send him the invoice.",
+      "vi": "Vui lòng gửi hóa đơn cho anh ấy."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Me and Tom will attend.",
+      "right": "Tom and I will attend.",
+      "why": "Trước động từ dùng đại từ chủ ngữ I."
+    },
+    {
+      "wrong": "The company changed it's logo.",
+      "right": "The company changed its logo.",
+      "why": "its là sở hữu; it's = it is."
+    },
+    {
+      "wrong": "He prepared the slides hisself.",
+      "right": "He prepared the slides himself.",
+      "why": "Dạng đúng là himself, không có hisself."
+    }
+  ],
+  "tips": [
+    "Có danh từ ngay sau chỗ trống: chọn tính từ sở hữu (their, its, his).",
+    "Câu đã đủ chủ ngữ, tân ngữ mà vẫn còn chỗ trống ở cuối: thường là đại từ phản thân."
+  ],
+  "exercises": [
+    {
+      "id": "dai-tu-01",
+      "q": "Mr. Lopez will present _____ sales results at the meeting.",
+      "options": [
+        "his",
+        "him",
+        "he",
+        "himself"
+      ],
+      "answer": 0,
+      "why": "Trước danh từ sales results cần tính từ sở hữu: his."
+    },
+    {
+      "id": "dai-tu-02",
+      "q": "If you have any questions, please contact _____ by e-mail.",
+      "options": [
+        "us",
+        "we",
+        "our",
+        "ours"
+      ],
+      "answer": 0,
+      "why": "Sau động từ contact cần đại từ tân ngữ: us."
+    },
+    {
+      "id": "dai-tu-03",
+      "q": "The interns organized the charity event by _____.",
+      "options": [
+        "themselves",
+        "them",
+        "their",
+        "theirs"
+      ],
+      "answer": 0,
+      "why": "by + đại từ phản thân = tự mình: themselves."
+    },
+    {
+      "id": "dai-tu-04",
+      "q": "_____ would like to thank all customers for their support.",
+      "options": [
+        "We",
+        "Us",
+        "Our",
+        "Ours"
+      ],
+      "answer": 0,
+      "why": "Trước động từ would like cần đại từ chủ ngữ: We."
+    },
+    {
+      "id": "dai-tu-05",
+      "q": "My laptop is broken, so Ms. Chen let me use _____.",
+      "options": [
+        "hers",
+        "her",
+        "she",
+        "herself"
+      ],
+      "answer": 0,
+      "why": "Thay cho her laptop, đứng một mình: đại từ sở hữu hers."
+    },
+    {
+      "id": "dai-tu-06",
+      "q": "The hotel offers free breakfast to all of _____ guests.",
+      "options": [
+        "its",
+        "it",
+        "itself",
+        "it's"
+      ],
+      "answer": 0,
+      "why": "Trước danh từ guests cần tính từ sở hữu its (it's = it is)."
+    },
+    {
+      "id": "dai-tu-07",
+      "q": "The manager interviewed the applicants _____, without any help.",
+      "options": [
+        "herself",
+        "her",
+        "she",
+        "hers"
+      ],
+      "answer": 0,
+      "why": "Câu đã đủ ý, thêm \"tự mình\" để nhấn mạnh: herself."
+    },
+    {
+      "id": "dai-tu-08",
+      "q": "Employees should keep _____ passwords private.",
+      "options": [
+        "their",
+        "them",
+        "they",
+        "theirs"
+      ],
+      "answer": 0,
+      "why": "Trước danh từ passwords cần tính từ sở hữu: their."
+    },
+    {
+      "id": "dai-tu-09",
+      "q": "Please give the package to Mr. Park or _____ assistant.",
+      "options": [
+        "his",
+        "he",
+        "him",
+        "himself"
+      ],
+      "answer": 0,
+      "why": "Trước danh từ assistant cần tính từ sở hữu: his."
+    },
+    {
+      "id": "dai-tu-10",
+      "q": "Our team finished early, but the other team has not completed _____ yet.",
+      "options": [
+        "theirs",
+        "their",
+        "them",
+        "they"
+      ],
+      "answer": 0,
+      "why": "Thay cho their work, không có danh từ theo sau: theirs."
+    }
+  ]
+}

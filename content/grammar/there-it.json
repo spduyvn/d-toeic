@@ -1,0 +1,191 @@
+{
+  "id": "there-it",
+  "order": 12,
+  "stage": 1,
+  "title": "There is, there are và it làm chủ ngữ giả",
+  "summary": "Dùng there cho \"có cái gì ở đâu\" và it cho thời tiết, giờ giấc, khoảng cách hay câu nhận xét.",
+  "explain": [
+    "**There is/are/was/were** nói cái gì tồn tại. Động từ hòa hợp với danh từ đứng sau: There **is** a problem; There **are** two problems. Có thể thêm will be, has been, seems to be: There **will be** a delay.",
+    "**It** làm chủ ngữ giả khi nói thời gian, thời tiết, khoảng cách: It is five o'clock; It is raining. Cũng dùng khi chủ ngữ thật là to V hoặc mệnh đề that ở cuối câu: **It is important to** wear a helmet; **It is clear that** sales will rise.",
+    "Đừng bỏ chủ ngữ như tiếng Việt: câu tiếng Anh cần **It is** cold today, không viết Is cold today."
+  ],
+  "patterns": [
+    {
+      "form": "There is + số ít/không đếm được",
+      "use": "Có một cái",
+      "example": "There is a parking lot."
+    },
+    {
+      "form": "There are + số nhiều",
+      "use": "Có nhiều cái",
+      "example": "There are three exits."
+    },
+    {
+      "form": "It is + tính từ + to V",
+      "use": "Nhận xét về việc làm gì",
+      "example": "It is easy to park here."
+    },
+    {
+      "form": "It takes + thời gian + to V",
+      "use": "Tốn bao lâu",
+      "example": "It takes an hour to get there."
+    }
+  ],
+  "examples": [
+    {
+      "en": "There are several restaurants near the hotel.",
+      "vi": "Có vài nhà hàng gần khách sạn."
+    },
+    {
+      "en": "It is necessary to book in advance.",
+      "vi": "Cần đặt chỗ trước."
+    },
+    {
+      "en": "It takes ten minutes to walk to the station.",
+      "vi": "Đi bộ đến ga mất mười phút."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "There is many visitors today.",
+      "right": "There are many visitors today.",
+      "why": "many visitors số nhiều: are."
+    },
+    {
+      "wrong": "Is difficult to find parking.",
+      "right": "It is difficult to find parking.",
+      "why": "Câu cần chủ ngữ giả It."
+    },
+    {
+      "wrong": "It has a bank on this street.",
+      "right": "There is a bank on this street.",
+      "why": "Nói \"có\" ở nơi nào dùng there is, không dùng it has."
+    }
+  ],
+  "tips": [
+    "Chỗ trống sau There: nhìn danh từ phía sau để chọn is hay are, was hay were.",
+    "Câu bắt đầu bằng chỗ trống + is/was + tính từ + to V: chọn It."
+  ],
+  "exercises": [
+    {
+      "id": "there-it-01",
+      "q": "There _____ three open positions in the sales department.",
+      "options": [
+        "are",
+        "is",
+        "has",
+        "be"
+      ],
+      "answer": 0,
+      "why": "three positions số nhiều: are."
+    },
+    {
+      "id": "there-it-02",
+      "q": "_____ is important to back up your files every day.",
+      "options": [
+        "It",
+        "There",
+        "That",
+        "He"
+      ],
+      "answer": 0,
+      "why": "It is + tính từ + to V: chủ ngữ giả It."
+    },
+    {
+      "id": "there-it-03",
+      "q": "_____ will be two short breaks during the workshop.",
+      "options": [
+        "There",
+        "It",
+        "This",
+        "That"
+      ],
+      "answer": 0,
+      "why": "Nói sẽ \"có\" giờ nghỉ: There will be."
+    },
+    {
+      "id": "there-it-04",
+      "q": "There _____ a delay because of the heavy rain yesterday.",
+      "options": [
+        "was",
+        "were",
+        "is",
+        "are"
+      ],
+      "answer": 0,
+      "why": "a delay số ít, có yesterday: was."
+    },
+    {
+      "id": "there-it-05",
+      "q": "It _____ about thirty minutes to reach the airport by taxi.",
+      "options": [
+        "takes",
+        "spends",
+        "costs",
+        "gets"
+      ],
+      "answer": 0,
+      "why": "It takes + thời gian + to V."
+    },
+    {
+      "id": "there-it-06",
+      "q": "There is _____ in the budget for new furniture.",
+      "options": [
+        "money",
+        "coins",
+        "dollars",
+        "bills"
+      ],
+      "answer": 0,
+      "why": "is số ít nên cần danh từ không đếm được: money."
+    },
+    {
+      "id": "there-it-07",
+      "q": "_____ are free parking spaces behind the building.",
+      "options": [
+        "There",
+        "It",
+        "Here is",
+        "This"
+      ],
+      "answer": 0,
+      "why": "Nói có chỗ đỗ xe, động từ are: There."
+    },
+    {
+      "id": "there-it-08",
+      "q": "It is _____ to reach the manager by phone in the morning.",
+      "options": [
+        "easy",
+        "easily",
+        "ease",
+        "easiness"
+      ],
+      "answer": 0,
+      "why": "It is + tính từ + to V: easy."
+    },
+    {
+      "id": "there-it-09",
+      "q": "There _____ been many changes to the schedule this week.",
+      "options": [
+        "have",
+        "has",
+        "is",
+        "are"
+      ],
+      "answer": 0,
+      "why": "been cần have/has, many changes số nhiều: have."
+    },
+    {
+      "id": "there-it-10",
+      "q": "_____ is ten kilometers from the hotel to the airport.",
+      "options": [
+        "It",
+        "There",
+        "They",
+        "That's"
+      ],
+      "answer": 0,
+      "why": "Nói khoảng cách dùng chủ ngữ giả It."
+    }
+  ]
+}

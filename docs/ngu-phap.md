@@ -1,10 +1,16 @@
-# Ngữ pháp và Part 5/6 (mốc 3)
+# Ngữ pháp và Part 5/6 (mốc 3, mở rộng ở mốc 7c)
 
 ## Nội dung
 
 - `content/grammar/<mã>.json`: mỗi tệp một chủ điểm. Trường: `id` (khóa lưu tiến độ và nhãn của câu đề, **không đổi**), `order`, `stage` (1-4), `title`, `summary`, `explain` (đoạn văn, cho phép `**in đậm**`), `patterns` (dạng, dùng, ví dụ), `examples` (en, vi), `mistakes` (câu sai, câu đúng, vì sao), `tips` (mẹo nhận dạng câu Part 5/6), `exercises` (8-15 câu, mã `<chủ điểm>-NN`).
-- 15 chủ điểm đầu, nội dung mới soạn: chặng 1 (từ loại, tính từ/trạng từ, động từ nguyên mẫu, ba thì đơn, hòa hợp chủ-vị, giới từ thời gian và nơi chốn), chặng 2 (bị động, hiện tại hoàn thành, V-ing/to V, so sánh, liên từ hay giới từ, lượng từ), chặng 3 (mệnh đề quan hệ, phân từ, liên từ). 153 bài tập. Brief cần khoảng 40-50 chủ điểm đến 650: phần còn lại thuộc mốc 7.
-- `content/reading/part5.json` (160 câu) và `part6.json` (30 đoạn, 120 chỗ trống) chuyển từ Quizzuy, mỗi câu/chỗ trống có `topics` là nhãn chủ điểm (gắn tay). `topics` rỗng = câu chọn từ theo nghĩa (từ vựng): 19 câu Part 5 và 8 chỗ trống Part 6. Đã sửa một đáp án sai của Quizzuy (so ... that bị ghi là too).
+- 43 chủ điểm, 433 bài tập: 15 chủ điểm đầu ở mốc 3, 28 chủ điểm thêm ở mốc 7c (mỗi chủ điểm mới 10 bài tập). `order` đánh liền theo chặng, chỉ để sắp xếp, đổi được.
+  - Chặng 1 (12): từ loại, tính từ/trạng từ, động từ nguyên mẫu, ba thì đơn, hòa hợp chủ-vị, giới từ thời gian và nơi chốn, đại từ, mạo từ, danh từ đếm được, tiếp diễn, tương lai, there/it.
+  - Chặng 2 (15): bị động, hiện tại hoàn thành, V-ing/to V, so sánh, liên từ hay giới từ, lượng từ, khuyết thiếu, điều kiện 1, giới từ đi kèm, tính từ -ing/-ed, quá khứ hoàn thành, tần suất, gây khiến, cặp liên từ, another/other.
+  - Chặng 3 (10): mệnh đề quan hệ, phân từ, liên từ, đuôi từ, danh từ ghép, so/such/too/enough, trạng từ nối, mệnh đề danh ngữ, điều kiện 2, bị động nâng cao.
+  - Chặng 4 (6): cụm giới từ, mệnh đề rút gọn, hòa hợp khó, điều kiện 3, giả định, đảo ngữ.
+- `content/reading/part5.json` (286 câu) và `part6.json` (40 đoạn, 160 chỗ trống): 160 câu và 30 đoạn đầu chuyển từ Quizzuy, 126 câu và 10 đoạn soạn mới ở mốc 7c. Mỗi câu/chỗ trống có `topics` là nhãn chủ điểm (gắn tay). `topics` rỗng = câu chọn từ theo nghĩa hoặc chèn câu: 29 câu Part 5 và 19 chỗ trống Part 6. Đã sửa một đáp án sai của Quizzuy (so ... that bị ghi là too).
+- Mỗi đoạn Part 6 mới có một chỗ trống **chèn cả câu** như đề thật (phương án là câu, không có dấu chấm cuối vì đoạn văn đã có). 30 đoạn cũ chưa có dạng này.
+- Câu dạng giả định theo chuẩn Mỹ của đề TOEIC (recommend that he submit): dạng chia thường (submits) là phương án sai.
 - Trong nội dung đáp án đúng có thể luôn đứng đầu; app luôn xáo phương án khi hiển thị.
 
 ## Kiểm tra (`src/lib/content/grammar-checks.ts`)
@@ -22,7 +28,3 @@ Mỗi câu đúng một chỗ trống `_____`, viết hoa, có dấu kết câu;
 - Trạng thái chủ điểm theo 10 câu gần nhất: Chưa học, Cần ôn (≥3 câu và đúng <60%), Vững (≥8 câu và đúng ≥85%), còn lại Đang luyện.
 - Part 5 (10 câu): ưu tiên câu sai lần gần nhất, rồi câu thuộc chủ điểm yếu, rồi câu chưa làm. Part 6: đoạn ít làm nhất. Ôn chủ điểm yếu: tối đa 3 chủ điểm, mỗi chủ điểm 2 bài tập + 3 câu Part 5.
 - Bài nên học tiếp (trang Ngữ pháp và trang Hôm nay): chủ điểm yếu nhất; nếu không có, chủ điểm chưa học đầu tiên của chặng hiện tại; nếu đã học hết, chủ điểm lâu chưa luyện.
-
-## Chưa làm ở mốc này
-
-Đếm giờ Part 5/6 và chế độ có/không giới hạn thời gian thuộc mốc 5 (Đọc). 25-35 chủ điểm còn lại và thêm câu Part 5/6 thuộc mốc 7.

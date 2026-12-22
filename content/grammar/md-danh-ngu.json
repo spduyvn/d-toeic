@@ -1,0 +1,192 @@
+{
+  "id": "md-danh-ngu",
+  "order": 35,
+  "stage": 3,
+  "title": "Mệnh đề danh ngữ: that, whether, what, how",
+  "summary": "Chọn từ mở đầu một mệnh đề đóng vai trò chủ ngữ hoặc tân ngữ.",
+  "explain": [
+    "Mệnh đề danh ngữ là cả một mệnh đề làm **tân ngữ** (I know **that he left**) hoặc **chủ ngữ** (**What she said** is true).",
+    "**that**: nối một sự việc trọn vẹn, sau that là câu đủ thành phần. **what**: nghĩa là \"điều mà\", câu phía sau **thiếu** chủ ngữ hoặc tân ngữ.",
+    "**whether / if**: \"liệu có ... hay không\", dùng sau ask, wonder, not sure, decide. Đứng đầu câu, sau giới từ, hoặc trước to V thì chỉ dùng **whether**.",
+    "**who, when, where, why, how, how much** + **trật tự câu kể**: Please tell me where the office **is**, không viết where is the office."
+  ],
+  "patterns": [
+    {
+      "form": "say/know/think + that + câu đủ",
+      "use": "Sự việc",
+      "example": "I think that it is ready."
+    },
+    {
+      "form": "what + câu thiếu",
+      "use": "Điều mà",
+      "example": "what we need"
+    },
+    {
+      "form": "ask/wonder + whether",
+      "use": "Liệu có hay không",
+      "example": "ask whether it is open"
+    },
+    {
+      "form": "từ hỏi + chủ ngữ + động từ",
+      "use": "Câu hỏi gián tiếp",
+      "example": "how much it costs"
+    }
+  ],
+  "examples": [
+    {
+      "en": "The report shows that sales are rising.",
+      "vi": "Báo cáo cho thấy doanh số đang tăng."
+    },
+    {
+      "en": "We have not decided whether to renew the lease.",
+      "vi": "Chúng tôi chưa quyết định có gia hạn hợp đồng thuê không."
+    },
+    {
+      "en": "Please tell me what you need.",
+      "vi": "Hãy cho tôi biết bạn cần gì."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Can you tell me where is the station?",
+      "right": "Can you tell me where the station is?",
+      "why": "Câu hỏi gián tiếp dùng trật tự câu kể."
+    },
+    {
+      "wrong": "I don't know that he wants.",
+      "right": "I don't know what he wants.",
+      "why": "wants thiếu tân ngữ: what."
+    },
+    {
+      "wrong": "It depends on if it rains.",
+      "right": "It depends on whether it rains.",
+      "why": "Sau giới từ dùng whether."
+    }
+  ],
+  "tips": [
+    "Sau chỗ trống là câu đủ thành phần: that hoặc whether. Câu thiếu chủ ngữ hay tân ngữ: what, who.",
+    "Có \"or not\" hoặc to V ngay sau: chọn whether."
+  ],
+  "exercises": [
+    {
+      "id": "md-danh-ngu-01",
+      "q": "The survey shows _____ most customers prefer online banking.",
+      "options": [
+        "that",
+        "what",
+        "which",
+        "whose"
+      ],
+      "answer": 0,
+      "why": "Sau chỗ trống là câu đủ thành phần: that."
+    },
+    {
+      "id": "md-danh-ngu-02",
+      "q": "We have not decided _____ to hire a new designer.",
+      "options": [
+        "whether",
+        "that",
+        "if",
+        "what if"
+      ],
+      "answer": 0,
+      "why": "Trước to V chỉ dùng whether."
+    },
+    {
+      "id": "md-danh-ngu-03",
+      "q": "Please tell me _____ you want me to bring to the meeting.",
+      "options": [
+        "what",
+        "that",
+        "whether",
+        "because"
+      ],
+      "answer": 0,
+      "why": "bring thiếu tân ngữ: what."
+    },
+    {
+      "id": "md-danh-ngu-04",
+      "q": "The customer asked how much the repair _____.",
+      "options": [
+        "would cost",
+        "did cost it",
+        "is it cost",
+        "does it cost"
+      ],
+      "answer": 0,
+      "why": "Câu hỏi gián tiếp theo trật tự câu kể: would cost."
+    },
+    {
+      "id": "md-danh-ngu-05",
+      "q": "Ms. Aydin is not sure _____ the package has arrived.",
+      "options": [
+        "whether",
+        "what",
+        "who",
+        "about"
+      ],
+      "answer": 0,
+      "why": "not sure + liệu có hay không: whether."
+    },
+    {
+      "id": "md-danh-ngu-06",
+      "q": "_____ surprised everyone was the low price.",
+      "options": [
+        "What",
+        "That",
+        "Whether",
+        "Who is"
+      ],
+      "answer": 0,
+      "why": "surprised thiếu chủ ngữ, nghĩa \"điều mà\": What."
+    },
+    {
+      "id": "md-danh-ngu-07",
+      "q": "Can you explain _____ the new software works?",
+      "options": [
+        "how",
+        "what",
+        "who",
+        "which"
+      ],
+      "answer": 0,
+      "why": "Giải thích cách phần mềm hoạt động: how."
+    },
+    {
+      "id": "md-danh-ngu-08",
+      "q": "The director announced _____ the merger had been approved.",
+      "options": [
+        "that",
+        "what",
+        "of",
+        "about"
+      ],
+      "answer": 0,
+      "why": "Thông báo một sự việc trọn vẹn: that."
+    },
+    {
+      "id": "md-danh-ngu-09",
+      "q": "I do not remember where _____ my keys.",
+      "options": [
+        "I left",
+        "did I leave",
+        "left I",
+        "I was left"
+      ],
+      "answer": 0,
+      "why": "Câu hỏi gián tiếp dùng trật tự câu kể: I left."
+    },
+    {
+      "id": "md-danh-ngu-10",
+      "q": "The decision depends on _____ the bank approves the loan.",
+      "options": [
+        "whether",
+        "if",
+        "that",
+        "what"
+      ],
+      "answer": 0,
+      "why": "Sau giới từ on, nghĩa liệu có hay không: whether."
+    }
+  ]
+}

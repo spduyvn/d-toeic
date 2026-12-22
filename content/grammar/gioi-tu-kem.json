@@ -1,0 +1,197 @@
+{
+  "id": "gioi-tu-kem",
+  "order": 21,
+  "stage": 2,
+  "title": "Giới từ đi kèm động từ và tính từ",
+  "summary": "Nhớ cặp cố định như responsible for, interested in, depend on, comply with.",
+  "explain": [
+    "Nhiều tính từ và động từ luôn đi với một giới từ nhất định. Nghĩa tiếng Việt không giúp đoán được, nên học **cả cụm** chứ không học từng từ.",
+    "Tính từ + giới từ: **responsible for, eligible for, famous for, interested in, capable of, aware of, familiar with, satisfied with, similar to, different from**.",
+    "Động từ + giới từ: **depend on, focus on, comply with, deal with, apply for, wait for, participate in, consist of, refer to, subscribe to**. Động từ + tân ngữ + giới từ: **provide** someone **with** something, **inform** someone **of** something, **prevent** someone **from** doing something.",
+    "Sau giới từ là danh từ hoặc **V-ing**: responsible for **checking** the orders."
+  ],
+  "patterns": [
+    {
+      "form": "be responsible/eligible + for",
+      "use": "Chịu trách nhiệm, đủ điều kiện",
+      "example": "responsible for safety"
+    },
+    {
+      "form": "be familiar/satisfied + with",
+      "use": "Quen, hài lòng với",
+      "example": "satisfied with the service"
+    },
+    {
+      "form": "depend/focus + on",
+      "use": "Phụ thuộc, tập trung vào",
+      "example": "depend on the weather"
+    },
+    {
+      "form": "provide + người + with + vật",
+      "use": "Cung cấp",
+      "example": "provide guests with towels"
+    },
+    {
+      "form": "giới từ + V-ing",
+      "use": "Động từ sau giới từ",
+      "example": "capable of lifting"
+    }
+  ],
+  "examples": [
+    {
+      "en": "Ms. Osei is responsible for training new staff.",
+      "vi": "Cô Osei chịu trách nhiệm đào tạo nhân viên mới."
+    },
+    {
+      "en": "The price depends on the size of the room.",
+      "vi": "Giá phụ thuộc vào kích thước căn phòng."
+    },
+    {
+      "en": "All products comply with safety standards.",
+      "vi": "Mọi sản phẩm đều tuân thủ tiêu chuẩn an toàn."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "She is interested on the job.",
+      "right": "She is interested in the job.",
+      "why": "Cụm cố định: interested in."
+    },
+    {
+      "wrong": "We provide customers free parking with.",
+      "right": "We provide customers with free parking.",
+      "why": "provide + người + with + vật."
+    },
+    {
+      "wrong": "He is responsible for order supplies.",
+      "right": "He is responsible for ordering supplies.",
+      "why": "Sau giới từ for dùng V-ing."
+    }
+  ],
+  "tips": [
+    "Bốn phương án đều là giới từ: nhìn ngay động từ hoặc tính từ đứng trước chỗ trống.",
+    "Chỗ trống đứng sau giới từ và trước tân ngữ: chọn V-ing."
+  ],
+  "exercises": [
+    {
+      "id": "gioi-tu-kem-01",
+      "q": "Mr. Adeyemi is responsible _____ the company's marketing budget.",
+      "options": [
+        "for",
+        "of",
+        "to",
+        "with"
+      ],
+      "answer": 0,
+      "why": "Cụm cố định: responsible for."
+    },
+    {
+      "id": "gioi-tu-kem-02",
+      "q": "Many customers are interested _____ our new line of shoes.",
+      "options": [
+        "in",
+        "on",
+        "for",
+        "at"
+      ],
+      "answer": 0,
+      "why": "Cụm cố định: interested in."
+    },
+    {
+      "id": "gioi-tu-kem-03",
+      "q": "All restaurants must comply _____ the city's health rules.",
+      "options": [
+        "with",
+        "to",
+        "by",
+        "for"
+      ],
+      "answer": 0,
+      "why": "Cụm cố định: comply with."
+    },
+    {
+      "id": "gioi-tu-kem-04",
+      "q": "The success of the event depends _____ good planning.",
+      "options": [
+        "on",
+        "of",
+        "in",
+        "with"
+      ],
+      "answer": 0,
+      "why": "Cụm cố định: depend on."
+    },
+    {
+      "id": "gioi-tu-kem-05",
+      "q": "Part-time employees are not eligible _____ paid leave.",
+      "options": [
+        "for",
+        "with",
+        "on",
+        "at"
+      ],
+      "answer": 0,
+      "why": "Cụm cố định: eligible for."
+    },
+    {
+      "id": "gioi-tu-kem-06",
+      "q": "The hotel provides guests _____ free access to the gym.",
+      "options": [
+        "with",
+        "to",
+        "of",
+        "on"
+      ],
+      "answer": 0,
+      "why": "provide + người + with + vật."
+    },
+    {
+      "id": "gioi-tu-kem-07",
+      "q": "Ms. Novak is capable of _____ several projects at once.",
+      "options": [
+        "managing",
+        "manage",
+        "manages",
+        "manager"
+      ],
+      "answer": 0,
+      "why": "Sau giới từ of dùng V-ing: managing."
+    },
+    {
+      "id": "gioi-tu-kem-08",
+      "q": "More than fifty staff members participated _____ the survey.",
+      "options": [
+        "in",
+        "to",
+        "on",
+        "at"
+      ],
+      "answer": 0,
+      "why": "Cụm cố định: participate in."
+    },
+    {
+      "id": "gioi-tu-kem-09",
+      "q": "Our new phone is similar _____ last year's model.",
+      "options": [
+        "to",
+        "with",
+        "as",
+        "than"
+      ],
+      "answer": 0,
+      "why": "Cụm cố định: similar to."
+    },
+    {
+      "id": "gioi-tu-kem-10",
+      "q": "Please make sure that all drivers are aware _____ the road closure.",
+      "options": [
+        "of",
+        "in",
+        "for",
+        "with"
+      ],
+      "answer": 0,
+      "why": "Cụm cố định: aware of."
+    }
+  ]
+}

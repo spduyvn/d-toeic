@@ -1,0 +1,192 @@
+{
+  "id": "hoa-hop-nc",
+  "order": 40,
+  "stage": 4,
+  "title": "Hòa hợp chủ ngữ và động từ: trường hợp khó",
+  "summary": "Tìm đúng chủ ngữ chính khi bị xen cụm dài, lượng từ hoặc cụm the number of.",
+  "explain": [
+    "Bỏ qua cụm xen giữa: **along with, together with, as well as, in addition to, including** không làm chủ ngữ thành số nhiều: The manager, **along with** two clerks, **is** here.",
+    "**The number of + số nhiều** + động từ **số ít** (con số); **A number of + số nhiều** + động từ **số nhiều** (nhiều).",
+    "**one of/each of/either of/neither of + số nhiều** + động từ **số ít**. **most of, some of, all of, half of** + danh từ: động từ theo **danh từ sau of**.",
+    "Chủ ngữ là **V-ing** hoặc mệnh đề: số ít (Hiring drivers **is** difficult). Số tiền, khoảng thời gian, khoảng cách coi là một khối: số ít (Ten dollars **is** enough). Mệnh đề quan hệ: động từ theo danh từ đứng trước who/which/that."
+  ],
+  "patterns": [
+    {
+      "form": "The number of + số nhiều + is",
+      "use": "Con số",
+      "example": "The number of guests is growing."
+    },
+    {
+      "form": "A number of + số nhiều + are",
+      "use": "Nhiều",
+      "example": "A number of guests are here."
+    },
+    {
+      "form": "one of + số nhiều + is",
+      "use": "Một trong số",
+      "example": "One of the rooms is free."
+    },
+    {
+      "form": "S, along with ..., + động từ theo S",
+      "use": "Bỏ cụm xen giữa",
+      "example": "The box, with the tools, is lost."
+    }
+  ],
+  "examples": [
+    {
+      "en": "The number of visitors has doubled.",
+      "vi": "Số lượng khách đã tăng gấp đôi."
+    },
+    {
+      "en": "A number of stores have closed.",
+      "vi": "Nhiều cửa hàng đã đóng cửa."
+    },
+    {
+      "en": "Most of the work is finished.",
+      "vi": "Phần lớn công việc đã xong."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "One of the printers are broken.",
+      "right": "One of the printers is broken.",
+      "why": "Chủ ngữ là one: is."
+    },
+    {
+      "wrong": "The number of complaints have fallen.",
+      "right": "The number of complaints has fallen.",
+      "why": "The number of: động từ số ít."
+    },
+    {
+      "wrong": "Reading long reports take time.",
+      "right": "Reading long reports takes time.",
+      "why": "Chủ ngữ V-ing: số ít."
+    }
+  ],
+  "tips": [
+    "Gạch bỏ mọi cụm bắt đầu bằng giới từ và cụm giữa hai dấu phẩy, phần còn lại là chủ ngữ chính.",
+    "Nhìn mạo từ của number: The number thì số ít, A number thì số nhiều."
+  ],
+  "exercises": [
+    {
+      "id": "hoa-hop-nc-01",
+      "q": "The number of online customers _____ increased this year.",
+      "options": [
+        "has",
+        "have",
+        "are",
+        "were"
+      ],
+      "answer": 0,
+      "why": "The number of: động từ số ít has."
+    },
+    {
+      "id": "hoa-hop-nc-02",
+      "q": "A number of employees _____ asked for flexible hours.",
+      "options": [
+        "have",
+        "has",
+        "is",
+        "was"
+      ],
+      "answer": 0,
+      "why": "A number of: động từ số nhiều have."
+    },
+    {
+      "id": "hoa-hop-nc-03",
+      "q": "One of the elevators _____ out of service today.",
+      "options": [
+        "is",
+        "are",
+        "were",
+        "have been"
+      ],
+      "answer": 0,
+      "why": "Chủ ngữ chính là One: is."
+    },
+    {
+      "id": "hoa-hop-nc-04",
+      "q": "The director, together with her assistants, _____ to Tokyo every month.",
+      "options": [
+        "travels",
+        "travel",
+        "traveling",
+        "are traveling"
+      ],
+      "answer": 0,
+      "why": "Bỏ cụm together with, chủ ngữ the director số ít: travels."
+    },
+    {
+      "id": "hoa-hop-nc-05",
+      "q": "Most of the furniture in these offices _____ new.",
+      "options": [
+        "is",
+        "are",
+        "were",
+        "have been"
+      ],
+      "answer": 0,
+      "why": "Động từ theo furniture, không đếm được: is."
+    },
+    {
+      "id": "hoa-hop-nc-06",
+      "q": "Most of the rooms on the top floor _____ a view of the sea.",
+      "options": [
+        "have",
+        "has",
+        "is having",
+        "having"
+      ],
+      "answer": 0,
+      "why": "Động từ theo rooms, số nhiều: have."
+    },
+    {
+      "id": "hoa-hop-nc-07",
+      "q": "Finding qualified drivers _____ become more difficult.",
+      "options": [
+        "has",
+        "have",
+        "are",
+        "were"
+      ],
+      "answer": 0,
+      "why": "Chủ ngữ V-ing là số ít: has."
+    },
+    {
+      "id": "hoa-hop-nc-08",
+      "q": "Fifty dollars _____ the maximum amount you can spend on a gift.",
+      "options": [
+        "is",
+        "are",
+        "were",
+        "have been"
+      ],
+      "answer": 0,
+      "why": "Số tiền coi là một khối: is."
+    },
+    {
+      "id": "hoa-hop-nc-09",
+      "q": "Customers who _____ more than $100 will receive a gift.",
+      "options": [
+        "spend",
+        "spends",
+        "spending",
+        "is spending"
+      ],
+      "answer": 0,
+      "why": "Động từ theo customers, số nhiều: spend."
+    },
+    {
+      "id": "hoa-hop-nc-10",
+      "q": "Neither of the two proposals _____ enough detail.",
+      "options": [
+        "contains",
+        "contain",
+        "containing",
+        "have contained"
+      ],
+      "answer": 0,
+      "why": "Neither of + số nhiều đi với động từ số ít: contains."
+    }
+  ]
+}

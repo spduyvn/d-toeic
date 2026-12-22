@@ -48,16 +48,17 @@ export function makeCloze(word: string, sentence: string): string | null {
 export function pickDistractors(target: Word, pool: Word[], count: number, rng: () => number, text: (w: Word) => string): Word[] {
   const seen = new Set([text(target).toLowerCase()]);
   const g = groupOf(target);
-  const tiers = [
-    pool.filter((w) => w.topic === target.topic && w.pos === target.pos),
-    pool.filter((w) => w.topic === target.topic),
-    pool.filter((w) => w.pos === target.pos && groupOf(w) === g),
-    pool.filter((w) => groupOf(w) === g),
-    pool,
+  // Lọc từng tầng khi cần: thường tầng đầu đã đủ, khỏi duyệt cả kho năm lần cho mỗi câu.
+  const tiers: ((w: Word) => boolean)[] = [
+    (w) => w.topic === target.topic && w.pos === target.pos,
+    (w) => w.topic === target.topic,
+    (w) => w.pos === target.pos && groupOf(w) === g,
+    (w) => groupOf(w) === g,
+    () => true,
   ];
   const out: Word[] = [];
   for (const tier of tiers) {
-    for (const w of shuffle(tier, rng)) {
+    for (const w of shuffle(pool.filter(tier), rng)) {
       const t = text(w).toLowerCase();
       if (seen.has(t)) continue;
       seen.add(t);
@@ -74,6 +75,14 @@ function assemble(base: Omit<VocabQuestion, "options" | "correctIndex">, correct
 }
 
 const normalizePhrase = (s: string) => s.toLowerCase().replace(/\b(a|an|the)\b/g, " ").replace(/\s+/g, " ").trim();
+
+/** Mọi cụm đi kèm có thật trong kho, tính một lần cho mỗi kho. */
+const phraseCache = new WeakMap<Word[], Set<string>>();
+function knownPhrases(pool: Word[]): Set<string> {
+  let set = phraseCache.get(pool);
+  if (!set) phraseCache.set(pool, (set = new Set(pool.flatMap((w) => w.coll ?? []).map(normalizePhrase))));
+  return set;
+}
 
 /** Nhiễu cho câu nâng cao: cùng loại từ nhưng khác chủ đề, ưu tiên khác nhóm (tránh gần nghĩa). */
 function farDistractors(target: Word, pool: Word[], count: number, rng: () => number, banned: Set<string>): string[] {
@@ -131,7 +140,7 @@ function buildCollocation(word: Word, pool: Word[], rng: () => number): VocabQue
   const correct = pickOne(word.coll, rng);
   const match = new RegExp(`\\b${escapeRe(word.word)}\\b`, "i");
   if (!match.test(correct)) return null;
-  const known = new Set(pool.flatMap((w) => w.coll ?? []).map(normalizePhrase));
+  const known = knownPhrases(pool);
   const wrong: string[] = [];
   for (const other of farDistractors(word, pool, 8, rng, new Set())) {
     const phrase = fixArticle(correct.replace(match, () => other), other);

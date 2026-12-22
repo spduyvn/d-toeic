@@ -1,0 +1,191 @@
+{
+  "id": "cap-lien-tu",
+  "order": 26,
+  "stage": 2,
+  "title": "Cặp liên từ: both ... and, either ... or, neither ... nor, not only ... but also",
+  "summary": "Thấy một nửa của cặp là chọn được nửa còn lại.",
+  "explain": [
+    "Các cặp cố định: **both A and B** (cả hai), **either A or B** (một trong hai), **neither A nor B** (không cái nào), **not only A but also B** (không những mà còn), **whether A or B** (dù là hay là).",
+    "A và B phải **cùng dạng**: cùng là danh từ, cùng là tính từ, cùng là động từ. Ví dụ: The hotel is both **clean** and **quiet**.",
+    "Hòa hợp động từ: **both A and B** luôn số nhiều. Với **either/neither/not only**, động từ theo chủ ngữ **gần nó nhất**: Neither the manager nor the **clerks were** there."
+  ],
+  "patterns": [
+    {
+      "form": "both A and B",
+      "use": "Cả hai, động từ số nhiều",
+      "example": "both price and quality"
+    },
+    {
+      "form": "either A or B",
+      "use": "Một trong hai",
+      "example": "either cash or card"
+    },
+    {
+      "form": "neither A nor B",
+      "use": "Không cái nào",
+      "example": "neither fast nor cheap"
+    },
+    {
+      "form": "not only A but also B",
+      "use": "Không những mà còn",
+      "example": "not only fast but also safe"
+    }
+  ],
+  "examples": [
+    {
+      "en": "You can pay either in cash or by card.",
+      "vi": "Bạn có thể trả tiền mặt hoặc bằng thẻ."
+    },
+    {
+      "en": "Both the food and the service were excellent.",
+      "vi": "Cả đồ ăn lẫn dịch vụ đều tuyệt vời."
+    },
+    {
+      "en": "The new bus is not only faster but also cheaper.",
+      "vi": "Xe buýt mới không những nhanh hơn mà còn rẻ hơn."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Neither the hotel or the airport has a shuttle.",
+      "right": "Neither the hotel nor the airport has a shuttle.",
+      "why": "neither đi với nor."
+    },
+    {
+      "wrong": "Both the manager and the clerk was absent.",
+      "right": "Both the manager and the clerk were absent.",
+      "why": "both A and B: động từ số nhiều."
+    },
+    {
+      "wrong": "She is not only smart but also works hard.",
+      "right": "She is not only smart but also hardworking.",
+      "why": "Hai vế phải cùng dạng tính từ."
+    }
+  ],
+  "tips": [
+    "Quét câu tìm and, or, nor, but also rồi chọn từ mở đầu cặp tương ứng.",
+    "Chỗ trống nằm ở vế B: chọn từ cùng dạng với vế A."
+  ],
+  "exercises": [
+    {
+      "id": "cap-lien-tu-01",
+      "q": "The workshop is open to _____ new and experienced employees.",
+      "options": [
+        "both",
+        "either",
+        "neither",
+        "whether"
+      ],
+      "answer": 0,
+      "why": "Có and phía sau: both ... and."
+    },
+    {
+      "id": "cap-lien-tu-02",
+      "q": "Guests can choose _____ the fish or the vegetarian dish.",
+      "options": [
+        "either",
+        "both",
+        "neither",
+        "not only"
+      ],
+      "answer": 0,
+      "why": "Có or phía sau: either ... or."
+    },
+    {
+      "id": "cap-lien-tu-03",
+      "q": "Neither the director _____ her assistant was available for comment.",
+      "options": [
+        "nor",
+        "or",
+        "and",
+        "but"
+      ],
+      "answer": 0,
+      "why": "neither đi với nor."
+    },
+    {
+      "id": "cap-lien-tu-04",
+      "q": "The new printer is not only faster _____ also quieter.",
+      "options": [
+        "but",
+        "and",
+        "or",
+        "so"
+      ],
+      "answer": 0,
+      "why": "Cặp cố định not only ... but also (không những mà còn): but."
+    },
+    {
+      "id": "cap-lien-tu-05",
+      "q": "Both the lobby and the parking lot _____ closed today.",
+      "options": [
+        "are",
+        "is",
+        "was",
+        "has been"
+      ],
+      "answer": 0,
+      "why": "both A and B: động từ số nhiều are."
+    },
+    {
+      "id": "cap-lien-tu-06",
+      "q": "The apartment is neither large _____ expensive.",
+      "options": [
+        "nor",
+        "and",
+        "but",
+        "also"
+      ],
+      "answer": 0,
+      "why": "neither đi với nor."
+    },
+    {
+      "id": "cap-lien-tu-07",
+      "q": "Neither the driver nor the passengers _____ injured in the accident.",
+      "options": [
+        "were",
+        "was",
+        "is",
+        "has been"
+      ],
+      "answer": 0,
+      "why": "Động từ theo chủ ngữ gần nhất passengers (số nhiều): were."
+    },
+    {
+      "id": "cap-lien-tu-08",
+      "q": "Ms. Tran is _____ only an excellent chef but also a good teacher.",
+      "options": [
+        "not",
+        "either",
+        "both",
+        "neither"
+      ],
+      "answer": 0,
+      "why": "Có only và but also trong câu, cặp cố định not only ... but also: not."
+    },
+    {
+      "id": "cap-lien-tu-09",
+      "q": "The room is both comfortable and _____.",
+      "options": [
+        "affordable",
+        "affordably",
+        "afford",
+        "affordability"
+      ],
+      "answer": 0,
+      "why": "Song song với tính từ comfortable: affordable."
+    },
+    {
+      "id": "cap-lien-tu-10",
+      "q": "Please submit the form either online _____ in person.",
+      "options": [
+        "or",
+        "and",
+        "nor",
+        "but"
+      ],
+      "answer": 0,
+      "why": "either đi với or."
+    }
+  ]
+}

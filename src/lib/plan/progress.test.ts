@@ -27,8 +27,15 @@ describe("mục tiêu chặng", () => {
     expect(g.find((x) => x.skill === "reading")?.value).toBe(0);
   });
 
-  it("chặng 4 chưa có chủ điểm riêng thì xét chủ điểm chặng thấp hơn", () => {
-    const g = stageGoals(4, { words: WORDS, cards: [], topics: TOPICS, answers: [] });
+  it("mỗi chặng xét chủ điểm của chính nó", () => {
+    for (const stage of [1, 2, 3, 4]) {
+      const g = stageGoals(stage, { words: WORDS, cards: [], topics: TOPICS, answers: [] });
+      expect(g[1].detail).toBe(`0/${TOPICS.filter((t) => t.stage === stage).length} chủ điểm đã vững`);
+    }
+  });
+
+  it("chặng chưa có chủ điểm riêng thì xét chủ điểm chặng thấp hơn", () => {
+    const g = stageGoals(4, { words: WORDS, cards: [], topics: TOPICS.filter((t) => t.stage < 4), answers: [] });
     expect(g[1].detail).toMatch(/chặng 3/);
   });
 });

@@ -1,0 +1,192 @@
+{
+  "id": "trang-tu-noi",
+  "order": 34,
+  "stage": 3,
+  "title": "Trạng từ nối: however, therefore, moreover, otherwise",
+  "summary": "Nối hai câu theo nghĩa: đối lập, kết quả, bổ sung; dạng rất hay gặp ở Part 6.",
+  "explain": [
+    "Trạng từ nối đứng đầu câu mới, sau dấu chấm hoặc dấu chấm phẩy, và có dấu phẩy theo sau: Sales fell. **However,** profits rose. Nó **không nối trực tiếp** hai mệnh đề như although hay because.",
+    "Đối lập: **however, nevertheless, nonetheless, on the other hand**. Kết quả: **therefore, as a result, consequently, thus**.",
+    "Bổ sung: **moreover, furthermore, in addition, also**. Nếu không thì: **otherwise**. Thay vào đó: **instead**. Ví dụ: **for example, for instance**. Trong lúc đó: **meanwhile**.",
+    "Ở Part 6, hãy đọc câu trước và câu sau, tóm mỗi câu bằng vài chữ rồi mới chọn quan hệ giữa chúng."
+  ],
+  "patterns": [
+    {
+      "form": "Câu 1. However, câu 2.",
+      "use": "Đối lập",
+      "example": "It is old. However, it works."
+    },
+    {
+      "form": "Câu 1. Therefore, câu 2.",
+      "use": "Kết quả",
+      "example": "It is full. Therefore, we moved."
+    },
+    {
+      "form": "Câu 1. In addition, câu 2.",
+      "use": "Bổ sung",
+      "example": "In addition, lunch is free."
+    },
+    {
+      "form": "Lời dặn. Otherwise, hậu quả.",
+      "use": "Nếu không thì",
+      "example": "Otherwise, you will pay a fee."
+    }
+  ],
+  "examples": [
+    {
+      "en": "The hotel is small. However, it is very comfortable.",
+      "vi": "Khách sạn nhỏ. Tuy vậy, nó rất thoải mái."
+    },
+    {
+      "en": "Please pay today. Otherwise, a late fee will be added.",
+      "vi": "Vui lòng trả hôm nay. Nếu không, phí trễ hạn sẽ được cộng thêm."
+    },
+    {
+      "en": "The road is closed; therefore, buses will use another route.",
+      "vi": "Đường bị chặn; vì vậy, xe buýt sẽ đi tuyến khác."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "However it was late, we continued.",
+      "right": "Although it was late, we continued.",
+      "why": "Nối hai mệnh đề trong một câu dùng although."
+    },
+    {
+      "wrong": "The hall was full, therefore we left.",
+      "right": "The hall was full; therefore, we left.",
+      "why": "Trước therefore cần dấu chấm phẩy hoặc dấu chấm."
+    },
+    {
+      "wrong": "He is qualified. Otherwise, he has experience.",
+      "right": "He is qualified. In addition, he has experience.",
+      "why": "Hai ý cùng chiều: in addition."
+    }
+  ],
+  "tips": [
+    "Có dấu chấm hoặc chấm phẩy phía trước và dấu phẩy ngay sau chỗ trống: chọn trạng từ nối, loại although, because, despite.",
+    "Câu trước là lời yêu cầu, câu sau là hậu quả xấu: otherwise."
+  ],
+  "exercises": [
+    {
+      "id": "trang-tu-noi-01",
+      "q": "The first test failed. _____, the engineers did not give up.",
+      "options": [
+        "However",
+        "Therefore",
+        "Because",
+        "Although"
+      ],
+      "answer": 0,
+      "why": "Hai câu đối lập, có dấu phẩy phía sau: However."
+    },
+    {
+      "id": "trang-tu-noi-02",
+      "q": "The elevator is being repaired. _____, please use the stairs today.",
+      "options": [
+        "Therefore",
+        "However",
+        "Although",
+        "Moreover"
+      ],
+      "answer": 0,
+      "why": "Câu sau là kết quả: Therefore."
+    },
+    {
+      "id": "trang-tu-noi-03",
+      "q": "The apartment has a large kitchen. _____, it is close to the subway.",
+      "options": [
+        "In addition",
+        "Otherwise",
+        "Because of",
+        "Instead of"
+      ],
+      "answer": 0,
+      "why": "Thêm một ưu điểm nữa: In addition."
+    },
+    {
+      "id": "trang-tu-noi-04",
+      "q": "Please save your work often; _____, you may lose important data.",
+      "options": [
+        "otherwise",
+        "therefore",
+        "moreover",
+        "despite"
+      ],
+      "answer": 0,
+      "why": "Nếu không lưu thì mất dữ liệu: otherwise."
+    },
+    {
+      "id": "trang-tu-noi-05",
+      "q": "We did not renew the contract. _____, we chose a new supplier.",
+      "options": [
+        "Instead",
+        "Otherwise",
+        "However much",
+        "Unless"
+      ],
+      "answer": 0,
+      "why": "Không gia hạn mà thay vào đó chọn bên khác: Instead."
+    },
+    {
+      "id": "trang-tu-noi-06",
+      "q": "Demand was higher than expected; _____, the store ran out of stock.",
+      "options": [
+        "as a result",
+        "on the other hand",
+        "for example",
+        "as long as"
+      ],
+      "answer": 0,
+      "why": "Hết hàng là kết quả: as a result."
+    },
+    {
+      "id": "trang-tu-noi-07",
+      "q": "The city offers many free activities. _____, visitors can tour the old library.",
+      "options": [
+        "For example",
+        "However",
+        "Otherwise",
+        "Even though"
+      ],
+      "answer": 0,
+      "why": "Câu sau là một ví dụ: For example."
+    },
+    {
+      "id": "trang-tu-noi-08",
+      "q": "The painters will work upstairs this week. _____, staff will use the meeting room.",
+      "options": [
+        "Meanwhile",
+        "Whereas",
+        "Otherwise",
+        "While"
+      ],
+      "answer": 0,
+      "why": "Hai việc cùng lúc, đứng đầu câu có dấu phẩy: Meanwhile."
+    },
+    {
+      "id": "trang-tu-noi-09",
+      "q": "The job is difficult. _____, many people apply for it every year.",
+      "options": [
+        "Nevertheless",
+        "Therefore",
+        "For instance",
+        "Despite"
+      ],
+      "answer": 0,
+      "why": "Khó mà vẫn nhiều người nộp đơn: Nevertheless."
+    },
+    {
+      "id": "trang-tu-noi-10",
+      "q": "_____ the restaurant was busy, we were seated quickly.",
+      "options": [
+        "Although",
+        "However",
+        "Nevertheless",
+        "Therefore"
+      ],
+      "answer": 0,
+      "why": "Nối hai mệnh đề trong cùng một câu: liên từ Although."
+    }
+  ]
+}

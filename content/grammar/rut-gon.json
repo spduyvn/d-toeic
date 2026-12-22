@@ -1,0 +1,192 @@
+{
+  "id": "rut-gon",
+  "order": 39,
+  "stage": 4,
+  "title": "Mệnh đề trạng ngữ rút gọn: When using, If damaged, Having finished",
+  "summary": "Bỏ chủ ngữ và be khi hai vế cùng chủ ngữ, giữ lại V-ing hoặc V3.",
+  "explain": [
+    "Khi hai vế **cùng chủ ngữ**, có thể bỏ chủ ngữ ở vế có when, while, before, after, if, unless, although. Chủ động dùng **V-ing**: **When using** the machine, wear gloves.",
+    "Bị động dùng **V3**: **If damaged**, the product can be returned (= If it is damaged). **As mentioned** in the e-mail; **unless otherwise stated**; **when completed**.",
+    "Bỏ cả liên từ: **V-ing ..., S + V** (chủ động) hoặc **V3 ..., S + V** (bị động): **Located** near the station, the hotel is popular.",
+    "Việc xảy ra **trước hẳn**: **Having + V3**: **Having finished** the report, she went home. Chủ ngữ ở vế chính phải là người hay vật làm hành động đó."
+  ],
+  "patterns": [
+    {
+      "form": "when/while + V-ing",
+      "use": "Chủ động, cùng chủ ngữ",
+      "example": "while waiting"
+    },
+    {
+      "form": "if/unless/as + V3",
+      "use": "Bị động",
+      "example": "if needed"
+    },
+    {
+      "form": "V3 ..., S + V",
+      "use": "Bị động, bỏ liên từ",
+      "example": "Built in 1900, the hall"
+    },
+    {
+      "form": "Having + V3, S + V",
+      "use": "Việc xảy ra trước",
+      "example": "Having paid, he left."
+    }
+  ],
+  "examples": [
+    {
+      "en": "Before leaving the office, please turn off the lights.",
+      "vi": "Trước khi rời văn phòng, vui lòng tắt đèn."
+    },
+    {
+      "en": "Located downtown, the store is easy to find.",
+      "vi": "Nằm ở trung tâm nên cửa hàng dễ tìm."
+    },
+    {
+      "en": "Having read the reviews, we chose another hotel.",
+      "vi": "Đọc các nhận xét xong, chúng tôi chọn khách sạn khác."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "When use this oven, be careful.",
+      "right": "When using this oven, be careful.",
+      "why": "Rút gọn chủ động: when + V-ing."
+    },
+    {
+      "wrong": "Unless otherwise noting, prices include tax.",
+      "right": "Unless otherwise noted, prices include tax.",
+      "why": "Được ghi chú: V3 noted."
+    },
+    {
+      "wrong": "Walking to work, the rain started.",
+      "right": "Walking to work, I got caught in the rain.",
+      "why": "Chủ ngữ vế chính phải là người đi bộ."
+    }
+  ],
+  "tips": [
+    "Sau when, while, if, unless mà không có chủ ngữ: chỉ còn chọn giữa V-ing (chủ động) và V3 (bị động).",
+    "Kiểm tra bằng chủ ngữ vế chính: nó tự làm (V-ing) hay bị tác động (V3)?"
+  ],
+  "exercises": [
+    {
+      "id": "rut-gon-01",
+      "q": "When _____ the machine, always wear safety gloves.",
+      "options": [
+        "operating",
+        "operated",
+        "operate",
+        "operates"
+      ],
+      "answer": 0,
+      "why": "Người dùng máy tự làm, rút gọn chủ động: when operating."
+    },
+    {
+      "id": "rut-gon-02",
+      "q": "If _____ in a cool place, the medicine will last for two years.",
+      "options": [
+        "stored",
+        "storing",
+        "store",
+        "stores"
+      ],
+      "answer": 0,
+      "why": "Thuốc được bảo quản: if + V3 stored."
+    },
+    {
+      "id": "rut-gon-03",
+      "q": "_____ in the city center, the hotel is popular with tourists.",
+      "options": [
+        "Located",
+        "Locating",
+        "Locate",
+        "Location"
+      ],
+      "answer": 0,
+      "why": "Khách sạn được đặt ở đó: V3 Located."
+    },
+    {
+      "id": "rut-gon-04",
+      "q": "After _____ the data, the team prepared a short report.",
+      "options": [
+        "reviewing",
+        "reviewed",
+        "review",
+        "reviewer"
+      ],
+      "answer": 0,
+      "why": "Nhóm tự làm, sau After không có chủ ngữ: reviewing."
+    },
+    {
+      "id": "rut-gon-05",
+      "q": "Unless otherwise _____, all meetings begin at ten o'clock.",
+      "options": [
+        "stated",
+        "stating",
+        "state",
+        "states"
+      ],
+      "answer": 0,
+      "why": "Cụm cố định unless otherwise stated (trừ khi có ghi khác)."
+    },
+    {
+      "id": "rut-gon-06",
+      "q": "Having _____ the project early, the builders received a bonus.",
+      "options": [
+        "completed",
+        "completing",
+        "complete",
+        "completes"
+      ],
+      "answer": 0,
+      "why": "Việc làm xong trước rồi mới được thưởng: Having + V3, nên dùng completed."
+    },
+    {
+      "id": "rut-gon-07",
+      "q": "While _____ for the bus, Mr. Tanaka answered his e-mail.",
+      "options": [
+        "waiting",
+        "waited",
+        "waits",
+        "wait"
+      ],
+      "answer": 0,
+      "why": "Ông ấy tự chờ, rút gọn chủ động: while waiting."
+    },
+    {
+      "id": "rut-gon-08",
+      "q": "As _____ in the brochure, breakfast is included in the price.",
+      "options": [
+        "described",
+        "describing",
+        "describe",
+        "describes"
+      ],
+      "answer": 0,
+      "why": "Được mô tả: as + V3 described."
+    },
+    {
+      "id": "rut-gon-09",
+      "q": "_____ in 1920, the theater still attracts large crowds.",
+      "options": [
+        "Built",
+        "Building",
+        "Builds",
+        "To build"
+      ],
+      "answer": 0,
+      "why": "Nhà hát được xây: V3 Built."
+    },
+    {
+      "id": "rut-gon-10",
+      "q": "Before _____ the contract, please read every page.",
+      "options": [
+        "signing",
+        "signed",
+        "sign",
+        "signature"
+      ],
+      "answer": 0,
+      "why": "Sau before không có chủ ngữ, chủ động: signing."
+    }
+  ]
+}

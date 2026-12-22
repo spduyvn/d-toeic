@@ -1,0 +1,192 @@
+{
+  "id": "bi-dong-nc",
+  "order": 37,
+  "stage": 3,
+  "title": "Bị động nâng cao: be expected to, be given, be used to",
+  "summary": "Gặp các mẫu be + V3 + to V và bị động của động từ hai tân ngữ.",
+  "explain": [
+    "**be + V3 + to V**: be **expected** to, be **required** to, be **allowed** to, be **scheduled** to, be **advised** to, be **asked** to. Ví dụ: Staff **are required to wear** a badge.",
+    "Động từ hai tân ngữ (give, offer, send, award) có thể đưa **người** lên làm chủ ngữ: She **was offered** a job. Sau V3 vẫn còn danh từ mà câu vẫn là bị động.",
+    "Bị động tiếp diễn: **is/are being + V3** (đang được làm): The road **is being repaired**. Bị động hoàn thành: **has/have been + V3** (đã được làm).",
+    "Phân biệt **be used to + V-ing** (đã quen với), **be used to + V** (được dùng để), **used to + V** (trước đây thường)."
+  ],
+  "patterns": [
+    {
+      "form": "be + V3 + to V",
+      "use": "Được yêu cầu, dự kiến",
+      "example": "is expected to rise"
+    },
+    {
+      "form": "người + be given/offered + vật",
+      "use": "Được cho, được mời",
+      "example": "was given a prize"
+    },
+    {
+      "form": "is/are being + V3",
+      "use": "Đang được làm",
+      "example": "is being cleaned"
+    },
+    {
+      "form": "be used to + V-ing",
+      "use": "Quen với việc",
+      "example": "is used to driving"
+    }
+  ],
+  "examples": [
+    {
+      "en": "Prices are expected to rise next year.",
+      "vi": "Giá dự kiến sẽ tăng vào năm sau."
+    },
+    {
+      "en": "All guests were given a free drink.",
+      "vi": "Mọi khách đều được mời một ly nước miễn phí."
+    },
+    {
+      "en": "The copier is being repaired now.",
+      "vi": "Máy photocopy đang được sửa."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Visitors are required show a ticket.",
+      "right": "Visitors are required to show a ticket.",
+      "why": "be required + to V."
+    },
+    {
+      "wrong": "She offered a job last week.",
+      "right": "She was offered a job last week.",
+      "why": "Cô ấy được mời làm việc: bị động."
+    },
+    {
+      "wrong": "I am used to work at night.",
+      "right": "I am used to working at night.",
+      "why": "Quen với: be used to + V-ing."
+    }
+  ],
+  "tips": [
+    "Có be trước và to V sau chỗ trống: chọn V3 (expected, required, scheduled).",
+    "Có danh từ sau chỗ trống không có nghĩa chắc chắn là chủ động: thử hỏi chủ ngữ là người cho hay người nhận."
+  ],
+  "exercises": [
+    {
+      "id": "bi-dong-nc-01",
+      "q": "The new terminal is _____ to open in September.",
+      "options": [
+        "expected",
+        "expecting",
+        "expect",
+        "expectation"
+      ],
+      "answer": 0,
+      "why": "Mẫu be + V3 + to V: nhà ga được dự kiến mở, nên dùng expected."
+    },
+    {
+      "id": "bi-dong-nc-02",
+      "q": "Ms. Pham was _____ a prize for her excellent work.",
+      "options": [
+        "given",
+        "giving",
+        "gave",
+        "give"
+      ],
+      "answer": 0,
+      "why": "Cô ấy được trao giải: was given."
+    },
+    {
+      "id": "bi-dong-nc-03",
+      "q": "The meeting room is being _____, so please use Room 204.",
+      "options": [
+        "cleaned",
+        "cleaning",
+        "clean",
+        "cleans"
+      ],
+      "answer": 0,
+      "why": "is being + V3: đang được dọn."
+    },
+    {
+      "id": "bi-dong-nc-04",
+      "q": "All drivers are required _____ a safety course every year.",
+      "options": [
+        "to take",
+        "taking",
+        "take",
+        "taken"
+      ],
+      "answer": 0,
+      "why": "Sau be required (bị yêu cầu) dùng to V: to take."
+    },
+    {
+      "id": "bi-dong-nc-05",
+      "q": "Mr. Vega is used to _____ with international clients.",
+      "options": [
+        "working",
+        "work",
+        "worked",
+        "works"
+      ],
+      "answer": 0,
+      "why": "be used to + V-ing (quen với): working."
+    },
+    {
+      "id": "bi-dong-nc-06",
+      "q": "This machine is used _____ large boxes.",
+      "options": [
+        "to seal",
+        "sealing",
+        "sealed",
+        "seal"
+      ],
+      "answer": 0,
+      "why": "be used to + V (được dùng để): to seal."
+    },
+    {
+      "id": "bi-dong-nc-07",
+      "q": "The invoices have _____ been sent to all customers.",
+      "options": [
+        "already",
+        "yet",
+        "ever",
+        "soon"
+      ],
+      "answer": 0,
+      "why": "Giữa have và been + V3, câu khẳng định: already."
+    },
+    {
+      "id": "bi-dong-nc-08",
+      "q": "The delivery is scheduled to _____ at noon tomorrow.",
+      "options": [
+        "arrive",
+        "arriving",
+        "arrived",
+        "arrival"
+      ],
+      "answer": 0,
+      "why": "be scheduled to + động từ nguyên mẫu: arrive."
+    },
+    {
+      "id": "bi-dong-nc-09",
+      "q": "Each participant will be _____ a certificate at the end of the course.",
+      "options": [
+        "sent",
+        "sending",
+        "send",
+        "sender"
+      ],
+      "answer": 0,
+      "why": "Người tham gia được gửi giấy chứng nhận: will be + V3."
+    },
+    {
+      "id": "bi-dong-nc-10",
+      "q": "New tables are being _____ in the outdoor dining area.",
+      "options": [
+        "installed",
+        "installing",
+        "install",
+        "installation"
+      ],
+      "answer": 0,
+      "why": "are being + V3: đang được lắp."
+    }
+  ]
+}

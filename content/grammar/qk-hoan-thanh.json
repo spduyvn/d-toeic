@@ -1,0 +1,192 @@
+{
+  "id": "qk-hoan-thanh",
+  "order": 23,
+  "stage": 2,
+  "title": "Quá khứ hoàn thành và hoàn thành tiếp diễn",
+  "summary": "Dùng had + V3 cho việc xảy ra trước một việc khác trong quá khứ, have been + V-ing cho việc kéo dài đến nay.",
+  "explain": [
+    "**Quá khứ hoàn thành**: had + V3. Khi có hai việc trong quá khứ, việc **xảy ra trước** dùng had + V3: The train **had left** when we arrived.",
+    "Dấu hiệu: **by the time + quá khứ đơn**, **before + quá khứ đơn**, **already**, **by + mốc quá khứ** (by last June).",
+    "**Hiện tại hoàn thành tiếp diễn**: have/has been + V-ing, nhấn mạnh việc bắt đầu trong quá khứ và vẫn đang tiếp tục: She **has been working** here since 2019.",
+    "Nếu câu chỉ có một việc với mốc quá khứ rõ (yesterday, in 2020) thì dùng quá khứ đơn, không cần had."
+  ],
+  "patterns": [
+    {
+      "form": "had + V3",
+      "use": "Xảy ra trước việc quá khứ khác",
+      "example": "had already left"
+    },
+    {
+      "form": "by the time + quá khứ đơn, had + V3",
+      "use": "Đến lúc... thì đã",
+      "example": "by the time he called"
+    },
+    {
+      "form": "have/has been + V-ing",
+      "use": "Kéo dài đến nay",
+      "example": "has been raining"
+    },
+    {
+      "form": "before + quá khứ đơn",
+      "use": "Mốc quá khứ",
+      "example": "before the store opened"
+    }
+  ],
+  "examples": [
+    {
+      "en": "By the time we arrived, the shop had closed.",
+      "vi": "Lúc chúng tôi đến thì cửa hàng đã đóng cửa."
+    },
+    {
+      "en": "He had checked the data before he sent the report.",
+      "vi": "Anh ấy đã kiểm tra số liệu trước khi gửi báo cáo."
+    },
+    {
+      "en": "They have been building the bridge for two years.",
+      "vi": "Họ xây cây cầu đã hai năm nay."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "When I got there, the meeting has started.",
+      "right": "When I got there, the meeting had started.",
+      "why": "Mốc quá khứ (got): dùng had, không dùng has."
+    },
+    {
+      "wrong": "She has been work here since May.",
+      "right": "She has been working here since May.",
+      "why": "have been + V-ing."
+    },
+    {
+      "wrong": "I had seen him yesterday.",
+      "right": "I saw him yesterday.",
+      "why": "Chỉ một việc có mốc yesterday: quá khứ đơn."
+    }
+  ],
+  "tips": [
+    "Thấy by the time + quá khứ đơn: vế còn lại chọn had + V3.",
+    "Có for hoặc since và phương án có been + V-ing: việc còn tiếp tục đến nay."
+  ],
+  "exercises": [
+    {
+      "id": "qk-hoan-thanh-01",
+      "q": "By the time the technician arrived, the staff _____ the problem.",
+      "options": [
+        "had solved",
+        "solve",
+        "has solved",
+        "will solve"
+      ],
+      "answer": 0,
+      "why": "By the time + quá khứ đơn: việc xảy ra trước dùng had solved."
+    },
+    {
+      "id": "qk-hoan-thanh-02",
+      "q": "Ms. Ahn has been _____ for this company since 2015.",
+      "options": [
+        "working",
+        "worked",
+        "work",
+        "works"
+      ],
+      "answer": 0,
+      "why": "Việc bắt đầu từ 2015 và vẫn tiếp tục: has been + V-ing, nên dùng working."
+    },
+    {
+      "id": "qk-hoan-thanh-03",
+      "q": "The guests had already _____ when the food was served.",
+      "options": [
+        "left",
+        "leave",
+        "leaving",
+        "leaves"
+      ],
+      "answer": 0,
+      "why": "Khách về trước khi món ăn được dọn ra: had + V3, nên dùng left."
+    },
+    {
+      "id": "qk-hoan-thanh-04",
+      "q": "Before he joined our firm, Mr. Silva _____ as a teacher for ten years.",
+      "options": [
+        "had worked",
+        "works",
+        "has worked",
+        "will work"
+      ],
+      "answer": 0,
+      "why": "Việc xảy ra trước mốc quá khứ joined: had worked."
+    },
+    {
+      "id": "qk-hoan-thanh-05",
+      "q": "Workers have been _____ the lobby for three weeks, and it is still closed.",
+      "options": [
+        "painting",
+        "painted",
+        "paint",
+        "paints"
+      ],
+      "answer": 0,
+      "why": "have been + V-ing, việc còn tiếp tục: painting."
+    },
+    {
+      "id": "qk-hoan-thanh-06",
+      "q": "The concert tickets had sold out before we _____ the website.",
+      "options": [
+        "opened",
+        "open",
+        "will open",
+        "have opened"
+      ],
+      "answer": 0,
+      "why": "Sau before trong bối cảnh quá khứ: quá khứ đơn opened."
+    },
+    {
+      "id": "qk-hoan-thanh-07",
+      "q": "When I checked my e-mail, the client _____ already replied.",
+      "options": [
+        "had",
+        "has",
+        "is",
+        "was"
+      ],
+      "answer": 0,
+      "why": "Trước mốc quá khứ checked: had replied."
+    },
+    {
+      "id": "qk-hoan-thanh-08",
+      "q": "It has _____ raining since early this morning.",
+      "options": [
+        "been",
+        "be",
+        "being",
+        "was"
+      ],
+      "answer": 0,
+      "why": "Mưa từ sáng đến giờ vẫn còn: has been + V-ing, nên dùng been."
+    },
+    {
+      "id": "qk-hoan-thanh-09",
+      "q": "Mr. Cho realized that he _____ his passport at home.",
+      "options": [
+        "had left",
+        "leaves",
+        "has left",
+        "will leave"
+      ],
+      "answer": 0,
+      "why": "Việc để quên xảy ra trước lúc nhận ra: had left."
+    },
+    {
+      "id": "qk-hoan-thanh-10",
+      "q": "By last December, the company _____ more than a million units.",
+      "options": [
+        "had sold",
+        "sells",
+        "has sold",
+        "selling"
+      ],
+      "answer": 0,
+      "why": "By + mốc quá khứ: had sold."
+    }
+  ]
+}

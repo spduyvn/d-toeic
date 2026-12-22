@@ -1,0 +1,192 @@
+{
+  "id": "tan-suat",
+  "order": 24,
+  "stage": 2,
+  "title": "Trạng từ tần suất và vị trí của trạng từ",
+  "summary": "Biết always, usually, often, rarely đứng ở đâu, và chọn trạng từ đúng thì như already, yet, still.",
+  "explain": [
+    "Trạng từ tần suất (**always, usually, often, sometimes, rarely, seldom, never**) đứng **trước động từ thường**, **sau be**, và **giữa trợ động từ và động từ chính**: We usually open at nine; He is often late; She has never missed a deadline.",
+    "**rarely, seldom, hardly, never** đã mang nghĩa phủ định nên không thêm not.",
+    "**already** (đã rồi) thường ở câu khẳng định; **yet** (chưa) ở cuối câu phủ định hay câu hỏi; **still** (vẫn còn) đứng trước động từ thường hoặc trước trợ động từ phủ định: The order **still has not** arrived.",
+    "Cụm tần suất như **once a week, every month, twice a year** thường ở cuối câu và đi với **hiện tại đơn**."
+  ],
+  "patterns": [
+    {
+      "form": "trạng từ + động từ thường",
+      "use": "Trước động từ",
+      "example": "We often travel."
+    },
+    {
+      "form": "be + trạng từ",
+      "use": "Sau be",
+      "example": "She is always busy."
+    },
+    {
+      "form": "have/will + trạng từ + động từ",
+      "use": "Ở giữa",
+      "example": "has recently opened"
+    },
+    {
+      "form": "not ... yet",
+      "use": "Chưa",
+      "example": "has not arrived yet"
+    }
+  ],
+  "examples": [
+    {
+      "en": "The staff meeting is usually held on Mondays.",
+      "vi": "Cuộc họp nhân viên thường tổ chức vào thứ Hai."
+    },
+    {
+      "en": "He rarely works on weekends.",
+      "vi": "Anh ấy hiếm khi làm cuối tuần."
+    },
+    {
+      "en": "The order still has not arrived.",
+      "vi": "Đơn hàng vẫn chưa đến."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "She always is on time.",
+      "right": "She is always on time.",
+      "why": "Trạng từ tần suất đứng sau be."
+    },
+    {
+      "wrong": "He doesn't rarely call.",
+      "right": "He rarely calls.",
+      "why": "rarely đã phủ định, không thêm not."
+    },
+    {
+      "wrong": "I have not finished already.",
+      "right": "I have not finished yet.",
+      "why": "Câu phủ định dùng yet."
+    }
+  ],
+  "tips": [
+    "Chỗ trống giữa chủ ngữ và động từ, hoặc giữa trợ động từ và động từ chính: gần như chắc chắn là trạng từ.",
+    "Có every day, once a week: động từ chia hiện tại đơn."
+  ],
+  "exercises": [
+    {
+      "id": "tan-suat-01",
+      "q": "The cafeteria _____ closes at three o'clock, but today it is open late.",
+      "options": [
+        "usually",
+        "usual",
+        "yet",
+        "lately"
+      ],
+      "answer": 0,
+      "why": "Thói quen, đứng trước động từ closes: usually."
+    },
+    {
+      "id": "tan-suat-02",
+      "q": "Mr. Ivanov has not signed the contract _____.",
+      "options": [
+        "yet",
+        "already",
+        "still",
+        "never"
+      ],
+      "answer": 0,
+      "why": "Câu phủ định, đứng cuối câu: yet."
+    },
+    {
+      "id": "tan-suat-03",
+      "q": "We _____ receive complaints because our quality is so high.",
+      "options": [
+        "rarely",
+        "often",
+        "yet",
+        "always"
+      ],
+      "answer": 0,
+      "why": "Chất lượng cao nên hiếm khi bị phàn nàn: rarely."
+    },
+    {
+      "id": "tan-suat-04",
+      "q": "The safety equipment is inspected _____ a month.",
+      "options": [
+        "twice",
+        "second",
+        "two",
+        "double"
+      ],
+      "answer": 0,
+      "why": "twice a month = hai lần một tháng."
+    },
+    {
+      "id": "tan-suat-05",
+      "q": "Ms. Lund _____ works in the Paris office, although she plans to move soon.",
+      "options": [
+        "still",
+        "yet",
+        "ever",
+        "once"
+      ],
+      "answer": 0,
+      "why": "Vẫn còn làm ở đó: still."
+    },
+    {
+      "id": "tan-suat-06",
+      "q": "The new manager _____ the branches every week.",
+      "options": [
+        "visits",
+        "visiting",
+        "visit",
+        "is visited"
+      ],
+      "answer": 0,
+      "why": "every week: hiện tại đơn, chủ ngữ số ít visits."
+    },
+    {
+      "id": "tan-suat-07",
+      "q": "The company has _____ opened an office in Singapore.",
+      "options": [
+        "recently",
+        "recent",
+        "yet",
+        "soon"
+      ],
+      "answer": 0,
+      "why": "Giữa has và V3 cần trạng từ: recently."
+    },
+    {
+      "id": "tan-suat-08",
+      "q": "I have _____ seen such a large crowd at this store.",
+      "options": [
+        "never",
+        "ever",
+        "yet",
+        "not ever been"
+      ],
+      "answer": 0,
+      "why": "have + never + V3: chưa bao giờ."
+    },
+    {
+      "id": "tan-suat-09",
+      "q": "The doors are _____ locked after 6 P.M. for security reasons.",
+      "options": [
+        "always",
+        "lately",
+        "yet",
+        "ever"
+      ],
+      "answer": 0,
+      "why": "Quy định cố định, đứng sau be: always."
+    },
+    {
+      "id": "tan-suat-10",
+      "q": "Although it was late, they had _____ finished half of the work.",
+      "options": [
+        "only",
+        "alone",
+        "lone",
+        "single"
+      ],
+      "answer": 0,
+      "why": "Trạng từ \"mới chỉ\", đứng giữa had và V3: only."
+    }
+  ]
+}

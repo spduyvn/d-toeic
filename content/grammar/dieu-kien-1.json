@@ -1,0 +1,192 @@
+{
+  "id": "dieu-kien-1",
+  "order": 20,
+  "stage": 2,
+  "title": "Câu điều kiện loại 1, unless và câu mệnh lệnh với if",
+  "summary": "Nói điều có thể xảy ra trong tương lai: if + hiện tại đơn, will + động từ.",
+  "explain": [
+    "**If + hiện tại đơn, S + will/can/may/should + V**. Trong mệnh đề if không dùng will: If it **rains**, we **will** move the event indoors.",
+    "Mệnh đề chính có thể là **câu mệnh lệnh**: If you have any questions, please **contact** us. Đây là mẫu rất hay gặp trong email và thông báo.",
+    "**unless = if not**: Unless you **pay** today, the order will be canceled. Vì unless đã mang nghĩa phủ định nên động từ sau nó ở dạng khẳng định.",
+    "Sự thật hoặc quy định luôn đúng (loại 0) dùng **hiện tại đơn ở cả hai vế**: If the light is red, the machine is off."
+  ],
+  "patterns": [
+    {
+      "form": "If + hiện tại đơn, S + will + V",
+      "use": "Có thể xảy ra",
+      "example": "If you order now, you will save 10%."
+    },
+    {
+      "form": "If + hiện tại đơn, + V nguyên mẫu",
+      "use": "Lời dặn",
+      "example": "If you need help, call me."
+    },
+    {
+      "form": "unless + khẳng định",
+      "use": "Trừ khi",
+      "example": "unless you have a receipt"
+    },
+    {
+      "form": "S + will + V + if + hiện tại đơn",
+      "use": "Đảo vế, không có dấu phẩy",
+      "example": "We will wait if you are late."
+    }
+  ],
+  "examples": [
+    {
+      "en": "If the weather is good, we will eat outside.",
+      "vi": "Nếu thời tiết đẹp, chúng ta sẽ ăn ngoài trời."
+    },
+    {
+      "en": "You cannot get a refund unless you have a receipt.",
+      "vi": "Bạn không được hoàn tiền trừ khi có hóa đơn."
+    },
+    {
+      "en": "If you see any damage, please take a photo.",
+      "vi": "Nếu thấy hư hỏng, vui lòng chụp ảnh."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "If it will rain, we will cancel.",
+      "right": "If it rains, we will cancel.",
+      "why": "Mệnh đề if dùng hiện tại đơn, không dùng will."
+    },
+    {
+      "wrong": "Unless you don't hurry, you will be late.",
+      "right": "Unless you hurry, you will be late.",
+      "why": "unless đã có nghĩa phủ định."
+    },
+    {
+      "wrong": "If you need help, you contacting me.",
+      "right": "If you need help, contact me.",
+      "why": "Vế chính là lời dặn: động từ nguyên mẫu."
+    }
+  ],
+  "tips": [
+    "Vế chính có will hoặc là câu mệnh lệnh: động từ trong vế if chia hiện tại đơn.",
+    "Chọn giữa if và unless: thử thay bằng \"trừ khi\"; hợp nghĩa thì chọn unless."
+  ],
+  "exercises": [
+    {
+      "id": "dieu-kien-1-01",
+      "q": "If the shipment _____ late, we will offer a discount.",
+      "options": [
+        "is",
+        "will be",
+        "being",
+        "been"
+      ],
+      "answer": 0,
+      "why": "Vế if dùng hiện tại đơn: is."
+    },
+    {
+      "id": "dieu-kien-1-02",
+      "q": "If you book before May 1, you _____ a free breakfast.",
+      "options": [
+        "will get",
+        "got",
+        "getting",
+        "had got"
+      ],
+      "answer": 0,
+      "why": "Điều kiện loại 1, vế chính: will get."
+    },
+    {
+      "id": "dieu-kien-1-03",
+      "q": "_____ you have a reservation, you may have to wait for a table.",
+      "options": [
+        "Unless",
+        "Without",
+        "Because of",
+        "Despite"
+      ],
+      "answer": 0,
+      "why": "Trừ khi có đặt chỗ thì mới không phải chờ, phía sau là mệnh đề: Unless."
+    },
+    {
+      "id": "dieu-kien-1-04",
+      "q": "If you have any questions, please _____ our help desk.",
+      "options": [
+        "contact",
+        "contacts",
+        "contacting",
+        "contacted"
+      ],
+      "answer": 0,
+      "why": "Lời dặn sau please: động từ nguyên mẫu contact."
+    },
+    {
+      "id": "dieu-kien-1-05",
+      "q": "The manager will be pleased if we _____ our sales target.",
+      "options": [
+        "reach",
+        "will reach",
+        "reaching",
+        "reaches"
+      ],
+      "answer": 0,
+      "why": "Vế if dùng hiện tại đơn, chủ ngữ we: reach."
+    },
+    {
+      "id": "dieu-kien-1-06",
+      "q": "The machine stops automatically if the door _____ open.",
+      "options": [
+        "is",
+        "were",
+        "be",
+        "being"
+      ],
+      "answer": 0,
+      "why": "Quy định luôn đúng, cả hai vế hiện tại đơn: is."
+    },
+    {
+      "id": "dieu-kien-1-07",
+      "q": "Your order will not be shipped _____ we receive your payment.",
+      "options": [
+        "unless",
+        "if",
+        "during",
+        "because"
+      ],
+      "answer": 0,
+      "why": "Không gửi hàng trừ khi nhận được tiền: unless."
+    },
+    {
+      "id": "dieu-kien-1-08",
+      "q": "If Ms. Rossi _____ the plan, work will begin on Monday.",
+      "options": [
+        "approves",
+        "approve",
+        "will approve",
+        "approving"
+      ],
+      "answer": 0,
+      "why": "Vế if dùng hiện tại đơn, chủ ngữ số ít: approves."
+    },
+    {
+      "id": "dieu-kien-1-09",
+      "q": "If the printer does not work, _____ it off and wait one minute.",
+      "options": [
+        "turn",
+        "turns",
+        "turning",
+        "turned"
+      ],
+      "answer": 0,
+      "why": "Vế chính là câu mệnh lệnh: động từ nguyên mẫu turn."
+    },
+    {
+      "id": "dieu-kien-1-10",
+      "q": "We _____ more staff if the number of orders increases.",
+      "options": [
+        "will hire",
+        "hired",
+        "hiring",
+        "had hired"
+      ],
+      "answer": 0,
+      "why": "Vế if hiện tại đơn increases nên vế chính là will hire."
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "id": "danh-tu-ghep",
+  "order": 32,
+  "stage": 3,
+  "title": "Danh từ ghép: safety regulations, sales figures",
+  "summary": "Danh từ đứng trước bổ nghĩa cho danh từ đứng sau; chọn đúng dạng của từng từ.",
+  "explain": [
+    "Tiếng Anh thường ghép **danh từ + danh từ**: từ đứng **sau** là từ chính, từ đứng trước cho biết loại: an **office building** là tòa nhà, **building materials** là vật liệu.",
+    "Từ đứng trước thường ở **số ít**: a ticket office, shoe stores, a five-**star** hotel. Một số từ luôn có -s: **sales** report, **savings** account, **customs** office, **human resources** department.",
+    "Cụm hay gặp trong TOEIC: **customer satisfaction, job openings, safety regulations, expiration date, application form, performance evaluation, office supplies, conference room, product development, shipping charges**.",
+    "Số nhiều đặt ở từ chính, từ cuối: application **forms**. Mạo từ và động từ cũng theo từ cuối: The application forms **are** ready."
+  ],
+  "patterns": [
+    {
+      "form": "danh từ (số ít) + danh từ chính",
+      "use": "Loại của vật",
+      "example": "job openings"
+    },
+    {
+      "form": "sales/savings/customs + danh từ",
+      "use": "Từ đầu luôn có -s",
+      "example": "sales figures"
+    },
+    {
+      "form": "số + danh từ số ít + danh từ",
+      "use": "Có gạch nối, không -s",
+      "example": "a three-day trip"
+    },
+    {
+      "form": "động từ theo danh từ cuối",
+      "use": "Hòa hợp",
+      "example": "The office supplies are here."
+    }
+  ],
+  "examples": [
+    {
+      "en": "Customer satisfaction is our first goal.",
+      "vi": "Sự hài lòng của khách hàng là mục tiêu số một của chúng tôi."
+    },
+    {
+      "en": "Please check the expiration date on the card.",
+      "vi": "Vui lòng kiểm tra ngày hết hạn trên thẻ."
+    },
+    {
+      "en": "They signed a two-year contract.",
+      "vi": "Họ ký một hợp đồng hai năm."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "We need more offices supplies.",
+      "right": "We need more office supplies.",
+      "why": "Từ đứng trước ở số ít: office supplies."
+    },
+    {
+      "wrong": "It is a ten-minutes walk.",
+      "right": "It is a ten-minute walk.",
+      "why": "Số + danh từ số ít khi bổ nghĩa."
+    },
+    {
+      "wrong": "The sale figures are ready.",
+      "right": "The sales figures are ready.",
+      "why": "Cụm cố định: sales figures."
+    }
+  ],
+  "tips": [
+    "Có danh từ ngay sau chỗ trống mà không tính từ nào hợp nghĩa: nghĩ đến danh từ ghép.",
+    "Có danh từ ngay trước chỗ trống và cụm chưa trọn nghĩa: chỗ trống là danh từ chính."
+  ],
+  "exercises": [
+    {
+      "id": "danh-tu-ghep-01",
+      "q": "All workers must follow the safety _____ posted near the entrance.",
+      "options": [
+        "regulations",
+        "regulate",
+        "regulated",
+        "regulatory"
+      ],
+      "answer": 0,
+      "why": "Danh từ ghép safety regulations."
+    },
+    {
+      "id": "danh-tu-ghep-02",
+      "q": "The _____ department is preparing the quarterly report.",
+      "options": [
+        "sales",
+        "sold",
+        "selling",
+        "sell"
+      ],
+      "answer": 0,
+      "why": "Cụm cố định: sales department."
+    },
+    {
+      "id": "danh-tu-ghep-03",
+      "q": "We offer a _____ tour of the islands every weekend.",
+      "options": [
+        "two-day",
+        "two-days",
+        "two days",
+        "second day"
+      ],
+      "answer": 0,
+      "why": "Số + danh từ số ít có gạch nối: two-day tour."
+    },
+    {
+      "id": "danh-tu-ghep-04",
+      "q": "Customer _____ has improved since we hired more staff.",
+      "options": [
+        "satisfaction",
+        "satisfied",
+        "satisfying",
+        "satisfy"
+      ],
+      "answer": 0,
+      "why": "Danh từ ghép customer satisfaction, làm chủ ngữ của has improved."
+    },
+    {
+      "id": "danh-tu-ghep-05",
+      "q": "Please complete the application _____ and return it by Friday.",
+      "options": [
+        "form",
+        "formal",
+        "formed",
+        "forming"
+      ],
+      "answer": 0,
+      "why": "Danh từ ghép application form."
+    },
+    {
+      "id": "danh-tu-ghep-06",
+      "q": "Check the expiration _____ before you use the coupon.",
+      "options": [
+        "date",
+        "dated",
+        "dating",
+        "dates back"
+      ],
+      "answer": 0,
+      "why": "Danh từ ghép expiration date."
+    },
+    {
+      "id": "danh-tu-ghep-07",
+      "q": "The company announced several job _____ on its website.",
+      "options": [
+        "openings",
+        "opened",
+        "open",
+        "openly"
+      ],
+      "answer": 0,
+      "why": "Danh từ ghép job openings."
+    },
+    {
+      "id": "danh-tu-ghep-08",
+      "q": "The conference rooms on this floor _____ equipped with projectors.",
+      "options": [
+        "are",
+        "is",
+        "was",
+        "has been"
+      ],
+      "answer": 0,
+      "why": "Động từ theo danh từ chính rooms, số nhiều: are."
+    },
+    {
+      "id": "danh-tu-ghep-09",
+      "q": "Mr. Haas opened a _____ account at the bank downtown.",
+      "options": [
+        "savings",
+        "saved",
+        "save",
+        "saver"
+      ],
+      "answer": 0,
+      "why": "Cụm cố định: savings account."
+    },
+    {
+      "id": "danh-tu-ghep-10",
+      "q": "The performance _____ will take place at the end of the year.",
+      "options": [
+        "evaluation",
+        "evaluate",
+        "evaluated",
+        "evaluative"
+      ],
+      "answer": 0,
+      "why": "Danh từ ghép performance evaluation."
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "id": "tinh-tu-ing-ed",
+  "order": 22,
+  "stage": 2,
+  "title": "Tính từ đuôi -ing và -ed: interesting hay interested",
+  "summary": "Dùng -ing cho thứ gây ra cảm xúc, -ed cho người cảm thấy.",
+  "explain": [
+    "Động từ chỉ cảm xúc tạo ra hai tính từ. **-ing** mô tả người hay vật **gây ra** cảm xúc: The seminar was **boring**. **-ed** mô tả người **có** cảm xúc đó: The audience was **bored**.",
+    "Các cặp hay gặp trong TOEIC: **exciting/excited, disappointing/disappointed, satisfying/satisfied, confusing/confused, surprising/surprised, impressive** (không dùng impressing)**/impressed, encouraging/encouraged, tiring/tired**.",
+    "Vị trí như tính từ thường: trước danh từ (a **disappointing** result) hoặc sau be, feel, seem (We are **pleased** to announce). Người thường đi với -ed, vật và sự việc thường đi với -ing."
+  ],
+  "patterns": [
+    {
+      "form": "người + be/feel + -ed",
+      "use": "Cảm thấy",
+      "example": "We were surprised."
+    },
+    {
+      "form": "vật, sự việc + be + -ing",
+      "use": "Gây ra cảm xúc",
+      "example": "The news was surprising."
+    },
+    {
+      "form": "-ing + danh từ chỉ vật",
+      "use": "Bổ nghĩa trước danh từ",
+      "example": "a confusing map"
+    },
+    {
+      "form": "be pleased/excited + to V",
+      "use": "Vui, hào hứng làm gì",
+      "example": "We are pleased to offer"
+    }
+  ],
+  "examples": [
+    {
+      "en": "The instructions were confusing.",
+      "vi": "Bản hướng dẫn gây khó hiểu."
+    },
+    {
+      "en": "Many passengers were confused by the signs.",
+      "vi": "Nhiều hành khách bị rối vì các biển báo."
+    },
+    {
+      "en": "We are excited to open our tenth store.",
+      "vi": "Chúng tôi háo hức khai trương cửa hàng thứ mười."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "I am interesting in this job.",
+      "right": "I am interested in this job.",
+      "why": "Người có cảm xúc: interested."
+    },
+    {
+      "wrong": "The movie was very bored.",
+      "right": "The movie was very boring.",
+      "why": "Bộ phim gây chán: boring."
+    },
+    {
+      "wrong": "We had a disappointed result.",
+      "right": "We had a disappointing result.",
+      "why": "Kết quả gây thất vọng: disappointing."
+    }
+  ],
+  "tips": [
+    "Hỏi \"từ này tả ai, cái gì?\": người cảm thấy thì -ed, thứ gây ra thì -ing.",
+    "Có by hoặc with ngay sau chỗ trống và chủ ngữ là người: thường là -ed (impressed by, satisfied with)."
+  ],
+  "exercises": [
+    {
+      "id": "tinh-tu-ing-ed-01",
+      "q": "The audience was _____ by the speaker's calm voice.",
+      "options": [
+        "impressed",
+        "impressive",
+        "impression",
+        "impressing"
+      ],
+      "answer": 0,
+      "why": "Khán giả có cảm xúc, có by phía sau: impressed."
+    },
+    {
+      "id": "tinh-tu-ing-ed-02",
+      "q": "The new tax form is so _____ that many people need help.",
+      "options": [
+        "confusing",
+        "confused",
+        "confuse",
+        "confusion"
+      ],
+      "answer": 0,
+      "why": "Mẫu đơn gây rối: confusing."
+    },
+    {
+      "id": "tinh-tu-ing-ed-03",
+      "q": "We are _____ to announce the opening of our Hue office.",
+      "options": [
+        "pleased",
+        "pleasing",
+        "pleasure",
+        "pleasant"
+      ],
+      "answer": 0,
+      "why": "Người cảm thấy vui: be pleased to."
+    },
+    {
+      "id": "tinh-tu-ing-ed-04",
+      "q": "Last quarter's sales results were _____, so we changed our strategy.",
+      "options": [
+        "disappointing",
+        "disappointed",
+        "disappoint",
+        "disappointedly"
+      ],
+      "answer": 0,
+      "why": "Kết quả gây thất vọng: disappointing."
+    },
+    {
+      "id": "tinh-tu-ing-ed-05",
+      "q": "If you are not _____ with your purchase, please return it.",
+      "options": [
+        "satisfied",
+        "satisfying",
+        "satisfaction",
+        "satisfactory"
+      ],
+      "answer": 0,
+      "why": "Người cảm thấy hài lòng: satisfied with."
+    },
+    {
+      "id": "tinh-tu-ing-ed-06",
+      "q": "Ms. Bauer gave an _____ talk about the history of the city.",
+      "options": [
+        "interesting",
+        "interested",
+        "interest",
+        "interestingly"
+      ],
+      "answer": 0,
+      "why": "Bài nói gây hứng thú: interesting."
+    },
+    {
+      "id": "tinh-tu-ing-ed-07",
+      "q": "The staff felt _____ after working twelve hours.",
+      "options": [
+        "tired",
+        "tiring",
+        "tire",
+        "tires"
+      ],
+      "answer": 0,
+      "why": "Người cảm thấy mệt: tired."
+    },
+    {
+      "id": "tinh-tu-ing-ed-08",
+      "q": "It was _____ that so few people came to the free concert.",
+      "options": [
+        "surprising",
+        "surprised",
+        "surprisingly",
+        "surprise at"
+      ],
+      "answer": 0,
+      "why": "Sự việc gây ngạc nhiên: surprising."
+    },
+    {
+      "id": "tinh-tu-ing-ed-09",
+      "q": "Tourists are often _____ by the size of the market.",
+      "options": [
+        "amazed",
+        "amazing",
+        "amazement",
+        "amazingly"
+      ],
+      "answer": 0,
+      "why": "Du khách cảm thấy ngạc nhiên, có by: amazed."
+    },
+    {
+      "id": "tinh-tu-ing-ed-10",
+      "q": "The increase in online orders is very _____.",
+      "options": [
+        "encouraging",
+        "encouraged",
+        "encouragement",
+        "encourages"
+      ],
+      "answer": 0,
+      "why": "Mức tăng làm ta phấn khởi: encouraging."
+    }
+  ]
+}

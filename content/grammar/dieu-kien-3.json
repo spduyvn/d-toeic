@@ -1,0 +1,192 @@
+{
+  "id": "dieu-kien-3",
+  "order": 41,
+  "stage": 4,
+  "title": "Câu điều kiện loại 3 và loại hỗn hợp",
+  "summary": "Nói điều trái với quá khứ: if + had + V3, would have + V3.",
+  "explain": [
+    "**If + had + V3, S + would/could/might have + V3**: If we **had left** earlier, we **would have caught** the train (thực tế đã lỡ tàu).",
+    "Loại **hỗn hợp**: nguyên nhân ở quá khứ, kết quả ở hiện tại: If he **had accepted** the job, he **would be** in London **now**.",
+    "**wish + had + V3**: tiếc điều đã xảy ra: I wish I **had saved** the file.",
+    "Văn trang trọng có thể bỏ if và đảo **Had** lên đầu: **Had we known**, we would have waited."
+  ],
+  "patterns": [
+    {
+      "form": "If + had + V3, S + would have + V3",
+      "use": "Trái với quá khứ",
+      "example": "If I had known, I would have come."
+    },
+    {
+      "form": "If + had + V3, S + would + V + now",
+      "use": "Hỗn hợp",
+      "example": "If we had bought it, we would own it now."
+    },
+    {
+      "form": "Had + S + V3, ...",
+      "use": "Đảo ngữ thay if",
+      "example": "Had she called, ..."
+    },
+    {
+      "form": "wish + had + V3",
+      "use": "Tiếc về quá khứ",
+      "example": "I wish I had asked."
+    }
+  ],
+  "examples": [
+    {
+      "en": "If the flight had been on time, we would have met them.",
+      "vi": "Nếu chuyến bay đúng giờ thì chúng tôi đã gặp được họ."
+    },
+    {
+      "en": "The team could have finished if they had had more time.",
+      "vi": "Nhóm đã có thể làm xong nếu có thêm thời gian."
+    },
+    {
+      "en": "Had I seen the notice, I would have parked elsewhere.",
+      "vi": "Nếu thấy thông báo thì tôi đã đỗ xe chỗ khác."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "If we would have known, we would have waited.",
+      "right": "If we had known, we would have waited.",
+      "why": "Vế if dùng had + V3, không dùng would have."
+    },
+    {
+      "wrong": "If she had applied, she would got the job.",
+      "right": "If she had applied, she would have gotten the job.",
+      "why": "Vế chính: would have + V3."
+    },
+    {
+      "wrong": "If had I known, I would have called.",
+      "right": "Had I known, I would have called.",
+      "why": "Đã đảo Had thì bỏ if."
+    }
+  ],
+  "tips": [
+    "Thấy would have + V3 ở vế chính: vế if chọn had + V3; và ngược lại.",
+    "Câu bắt đầu bằng chỗ trống + chủ ngữ + V3, vế sau có would have: chọn Had."
+  ],
+  "exercises": [
+    {
+      "id": "dieu-kien-3-01",
+      "q": "If we had ordered earlier, the parts _____ on time.",
+      "options": [
+        "would have arrived",
+        "will arrive",
+        "arrive",
+        "have arrived"
+      ],
+      "answer": 0,
+      "why": "Vế if had + V3: vế chính would have + V3."
+    },
+    {
+      "id": "dieu-kien-3-02",
+      "q": "If Mr. Baker _____ the contract carefully, he would have noticed the error.",
+      "options": [
+        "had read",
+        "reads",
+        "has read",
+        "would read"
+      ],
+      "answer": 0,
+      "why": "Vế chính would have noticed: vế if had + V3."
+    },
+    {
+      "id": "dieu-kien-3-03",
+      "q": "_____ we known about the strike, we would have taken a taxi.",
+      "options": [
+        "Had",
+        "If",
+        "Have",
+        "Did"
+      ],
+      "answer": 0,
+      "why": "Đảo ngữ thay if, có V3 known: Had we known."
+    },
+    {
+      "id": "dieu-kien-3-04",
+      "q": "The show would have been canceled if the singer _____ sick.",
+      "options": [
+        "had been",
+        "is",
+        "has been",
+        "will be"
+      ],
+      "answer": 0,
+      "why": "Vế chính would have been: vế if had been."
+    },
+    {
+      "id": "dieu-kien-3-05",
+      "q": "I wish I _____ a copy of the receipt last week.",
+      "options": [
+        "had kept",
+        "keep",
+        "have kept",
+        "would keep"
+      ],
+      "answer": 0,
+      "why": "Tiếc điều đã qua (last week): had kept."
+    },
+    {
+      "id": "dieu-kien-3-06",
+      "q": "If the company had not changed its plan, it _____ bankrupt now.",
+      "options": [
+        "would be",
+        "will be",
+        "is",
+        "has been"
+      ],
+      "answer": 0,
+      "why": "Loại hỗn hợp, có now: would be."
+    },
+    {
+      "id": "dieu-kien-3-07",
+      "q": "We could have _____ money if we had compared prices first.",
+      "options": [
+        "saved",
+        "save",
+        "saving",
+        "saves"
+      ],
+      "answer": 0,
+      "why": "Việc đã có thể làm trong quá khứ: could have + V3, nên dùng saved."
+    },
+    {
+      "id": "dieu-kien-3-08",
+      "q": "If Ms. Ortiz had received the e-mail, she _____ have replied at once.",
+      "options": [
+        "would",
+        "will",
+        "can",
+        "must"
+      ],
+      "answer": 0,
+      "why": "Điều kiện loại 3: would have + V3."
+    },
+    {
+      "id": "dieu-kien-3-09",
+      "q": "Had the driver _____ the map, he would not have gotten lost.",
+      "options": [
+        "checked",
+        "check",
+        "checking",
+        "checks"
+      ],
+      "answer": 0,
+      "why": "Had + chủ ngữ + V3: checked."
+    },
+    {
+      "id": "dieu-kien-3-10",
+      "q": "If the tests had failed, the launch would have been _____.",
+      "options": [
+        "delayed",
+        "delay",
+        "delaying",
+        "delays"
+      ],
+      "answer": 0,
+      "why": "would have been + V3 (bị động): delayed."
+    }
+  ]
+}

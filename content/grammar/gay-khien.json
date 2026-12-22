@@ -1,0 +1,192 @@
+{
+  "id": "gay-khien",
+  "order": 25,
+  "stage": 2,
+  "title": "Động từ gây khiến: have, get, make, let, help",
+  "summary": "Nhờ, bắt hay để ai làm gì: chọn đúng dạng động từ đứng sau tân ngữ.",
+  "explain": [
+    "**have / make / let + người + động từ nguyên mẫu (không to)**: I will have my assistant **call** you; The rain made us **cancel** the picnic; Please let me **know**.",
+    "**get + người + to V**: We got the supplier **to lower** the price. **help + người + V** hoặc **to V** đều đúng.",
+    "**have / get + vật + V3**: nhờ người khác làm cho: I had my car **repaired**; We need to get the report **translated**.",
+    "**allow, ask, encourage, require, remind + người + to V**: The pass allows you **to enter** all museums."
+  ],
+  "patterns": [
+    {
+      "form": "have/make/let + người + V",
+      "use": "Bảo, khiến, để ai làm",
+      "example": "let me know"
+    },
+    {
+      "form": "get + người + to V",
+      "use": "Thuyết phục ai làm",
+      "example": "get him to agree"
+    },
+    {
+      "form": "have/get + vật + V3",
+      "use": "Nhờ làm hộ",
+      "example": "have the file copied"
+    },
+    {
+      "form": "allow/ask/remind + người + to V",
+      "use": "Cho phép, yêu cầu, nhắc",
+      "example": "remind staff to log out"
+    }
+  ],
+  "examples": [
+    {
+      "en": "Please let me know if you need a ride.",
+      "vi": "Hãy cho tôi biết nếu bạn cần đi nhờ xe."
+    },
+    {
+      "en": "We had the carpets cleaned last week.",
+      "vi": "Tuần trước chúng tôi thuê người giặt thảm."
+    },
+    {
+      "en": "The guard asked us to show our badges.",
+      "vi": "Bảo vệ yêu cầu chúng tôi xuất trình thẻ."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Let me to check the schedule.",
+      "right": "Let me check the schedule.",
+      "why": "let + người + động từ nguyên mẫu, không có to."
+    },
+    {
+      "wrong": "I had my phone repair.",
+      "right": "I had my phone repaired.",
+      "why": "Điện thoại được sửa: have + vật + V3."
+    },
+    {
+      "wrong": "She got him sign the form.",
+      "right": "She got him to sign the form.",
+      "why": "get + người + to V."
+    }
+  ],
+  "tips": [
+    "Xem tân ngữ là người làm hành động hay vật bị tác động: vật thường đi với V3.",
+    "Thấy let hoặc make trước tân ngữ: loại ngay phương án có to."
+  ],
+  "exercises": [
+    {
+      "id": "gay-khien-01",
+      "q": "Please let us _____ if you cannot attend.",
+      "options": [
+        "know",
+        "to know",
+        "knowing",
+        "known"
+      ],
+      "answer": 0,
+      "why": "let + người + động từ nguyên mẫu: know."
+    },
+    {
+      "id": "gay-khien-02",
+      "q": "Mr. Costa had his office _____ last month.",
+      "options": [
+        "painted",
+        "paint",
+        "painting",
+        "to paint"
+      ],
+      "answer": 0,
+      "why": "Văn phòng được sơn: have + vật + V3."
+    },
+    {
+      "id": "gay-khien-03",
+      "q": "The membership card allows you _____ the pool for free.",
+      "options": [
+        "to use",
+        "use",
+        "using",
+        "used"
+      ],
+      "answer": 0,
+      "why": "allow + người + to V."
+    },
+    {
+      "id": "gay-khien-04",
+      "q": "The supervisor made everyone _____ the safety video again.",
+      "options": [
+        "watch",
+        "to watch",
+        "watching",
+        "watched"
+      ],
+      "answer": 0,
+      "why": "make + người + động từ nguyên mẫu: watch."
+    },
+    {
+      "id": "gay-khien-05",
+      "q": "We finally got the landlord _____ the heating system.",
+      "options": [
+        "to replace",
+        "replace",
+        "replaced",
+        "replacement"
+      ],
+      "answer": 0,
+      "why": "get + người + to V."
+    },
+    {
+      "id": "gay-khien-06",
+      "q": "I will have my assistant _____ you the forms this afternoon.",
+      "options": [
+        "send",
+        "to send",
+        "sent",
+        "sends"
+      ],
+      "answer": 0,
+      "why": "have + người + động từ nguyên mẫu: send."
+    },
+    {
+      "id": "gay-khien-07",
+      "q": "Please remind all drivers _____ their vehicles at night.",
+      "options": [
+        "to lock",
+        "lock",
+        "locking",
+        "locked"
+      ],
+      "answer": 0,
+      "why": "remind + người + to V."
+    },
+    {
+      "id": "gay-khien-08",
+      "q": "You should get your passport _____ before the trip.",
+      "options": [
+        "renewed",
+        "renew",
+        "renewing",
+        "to renew"
+      ],
+      "answer": 0,
+      "why": "Hộ chiếu được gia hạn: get + vật + V3."
+    },
+    {
+      "id": "gay-khien-09",
+      "q": "The new software helps employees _____ their time better.",
+      "options": [
+        "manage",
+        "managing",
+        "managed",
+        "manages"
+      ],
+      "answer": 0,
+      "why": "help + người + động từ nguyên mẫu: manage."
+    },
+    {
+      "id": "gay-khien-10",
+      "q": "The company encourages its staff _____ public transportation.",
+      "options": [
+        "to use",
+        "using",
+        "used",
+        "uses"
+      ],
+      "answer": 0,
+      "why": "encourage + người + to V."
+    }
+  ]
+}

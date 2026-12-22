@@ -1,0 +1,192 @@
+{
+  "id": "dieu-kien-2",
+  "order": 36,
+  "stage": 3,
+  "title": "Câu điều kiện loại 2 và wish",
+  "summary": "Nói điều không có thật ở hiện tại: if + quá khứ đơn, would + động từ.",
+  "explain": [
+    "**If + quá khứ đơn, S + would/could/might + V**. Hình thức là quá khứ nhưng nghĩa là **hiện tại hoặc tương lai khó xảy ra**: If we **had** more staff, we **would open** on Sundays (thực tế là không đủ người).",
+    "Với be, văn viết trang trọng dùng **were** cho mọi ngôi: If I **were** you, I would accept the offer.",
+    "**wish + quá khứ đơn**: ước điều trái với hiện tại: I wish we **had** a bigger office.",
+    "So với loại 1: loại 1 là việc có thể xảy ra thật (If it **rains**, we **will**...), loại 2 là giả định (If it **rained**, we **would**...). Nhìn động từ ở một vế để suy ra vế kia."
+  ],
+  "patterns": [
+    {
+      "form": "If + quá khứ đơn, S + would + V",
+      "use": "Trái với hiện tại",
+      "example": "If I knew, I would tell you."
+    },
+    {
+      "form": "If + S + were ...",
+      "use": "be cho mọi ngôi",
+      "example": "If he were here"
+    },
+    {
+      "form": "S + could/might + V + if + quá khứ đơn",
+      "use": "Có thể, có lẽ sẽ",
+      "example": "We could win if we tried."
+    },
+    {
+      "form": "wish + quá khứ đơn",
+      "use": "Ước trái với hiện tại",
+      "example": "I wish I had time."
+    }
+  ],
+  "examples": [
+    {
+      "en": "If the rent were lower, we would stay here.",
+      "vi": "Nếu tiền thuê thấp hơn, chúng tôi sẽ ở lại đây."
+    },
+    {
+      "en": "If I had a car, I could drive you to the airport.",
+      "vi": "Nếu tôi có xe, tôi có thể chở bạn ra sân bay."
+    },
+    {
+      "en": "She wishes she had more free time.",
+      "vi": "Cô ấy ước mình có nhiều thời gian rảnh hơn."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "If I would have time, I would help.",
+      "right": "If I had time, I would help.",
+      "why": "Vế if không dùng would."
+    },
+    {
+      "wrong": "If we had more money, we will expand.",
+      "right": "If we had more money, we would expand.",
+      "why": "Vế if quá khứ đơn thì vế chính là would."
+    },
+    {
+      "wrong": "I wish I have a bigger desk.",
+      "right": "I wish I had a bigger desk.",
+      "why": "Sau wish dùng quá khứ đơn cho điều trái hiện tại."
+    }
+  ],
+  "tips": [
+    "Thấy would/could + động từ ở vế chính: vế if dùng quá khứ đơn hoặc were.",
+    "Không có phương án nào chứa would trong vế if là đáp án đúng ở loại câu này."
+  ],
+  "exercises": [
+    {
+      "id": "dieu-kien-2-01",
+      "q": "If we had a larger warehouse, we _____ more products in stock.",
+      "options": [
+        "would keep",
+        "will keep",
+        "keep",
+        "kept"
+      ],
+      "answer": 0,
+      "why": "Vế if quá khứ đơn had: vế chính would + V."
+    },
+    {
+      "id": "dieu-kien-2-02",
+      "q": "If I _____ you, I would talk to the manager first.",
+      "options": [
+        "were",
+        "am",
+        "be",
+        "been"
+      ],
+      "answer": 0,
+      "why": "Giả định If I were you."
+    },
+    {
+      "id": "dieu-kien-2-03",
+      "q": "The store would attract more customers if it _____ longer hours.",
+      "options": [
+        "had",
+        "has",
+        "will have",
+        "having"
+      ],
+      "answer": 0,
+      "why": "Vế chính would attract: vế if quá khứ đơn had."
+    },
+    {
+      "id": "dieu-kien-2-04",
+      "q": "I wish our office _____ closer to the train station.",
+      "options": [
+        "were",
+        "is",
+        "will be",
+        "be"
+      ],
+      "answer": 0,
+      "why": "Sau wish dùng quá khứ đơn cho điều trái hiện tại: were."
+    },
+    {
+      "id": "dieu-kien-2-05",
+      "q": "If the tickets _____ cheaper, more people would come to the show.",
+      "options": [
+        "were",
+        "are",
+        "being",
+        "will be"
+      ],
+      "answer": 0,
+      "why": "Vế chính would come: vế if dùng were."
+    },
+    {
+      "id": "dieu-kien-2-06",
+      "q": "Mr. Mori could answer your question if he _____ here today.",
+      "options": [
+        "were",
+        "is",
+        "be",
+        "will be"
+      ],
+      "answer": 0,
+      "why": "Thực tế ông ấy không có ở đây: were."
+    },
+    {
+      "id": "dieu-kien-2-07",
+      "q": "If the company offered parking, more employees _____ to work.",
+      "options": [
+        "would drive",
+        "will drive",
+        "drives",
+        "driven"
+      ],
+      "answer": 0,
+      "why": "Vế if quá khứ đơn offered: would + V."
+    },
+    {
+      "id": "dieu-kien-2-08",
+      "q": "What would you do if you _____ your passport abroad?",
+      "options": [
+        "lost",
+        "lose",
+        "will lose",
+        "losing"
+      ],
+      "answer": 0,
+      "why": "Vế chính would do: vế if quá khứ đơn lost."
+    },
+    {
+      "id": "dieu-kien-2-09",
+      "q": "We _____ save a lot of time if the two systems worked together.",
+      "options": [
+        "could",
+        "can",
+        "will",
+        "must"
+      ],
+      "answer": 0,
+      "why": "Vế if quá khứ đơn worked: could + V."
+    },
+    {
+      "id": "dieu-kien-2-10",
+      "q": "Ms. Reyes wishes she _____ speak Japanese with her clients.",
+      "options": [
+        "could",
+        "can",
+        "may",
+        "will"
+      ],
+      "answer": 0,
+      "why": "Sau wish về khả năng hiện tại: could."
+    }
+  ]
+}

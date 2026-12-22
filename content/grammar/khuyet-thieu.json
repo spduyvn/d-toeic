@@ -1,0 +1,197 @@
+{
+  "id": "khuyet-thieu",
+  "order": 19,
+  "stage": 2,
+  "title": "Động từ khuyết thiếu: can, must, should, may, have to",
+  "summary": "Chọn động từ khuyết thiếu theo nghĩa (khả năng, bắt buộc, lời khuyên, cho phép) và dùng đúng dạng động từ theo sau.",
+  "explain": [
+    "Sau **can, could, may, might, must, should, will, would** luôn là **động từ nguyên mẫu không to**: must submit, should be sent. Bị động là **khuyết thiếu + be + V3**.",
+    "Nghĩa: **can/could** khả năng, lời nhờ; **may/might** có thể xảy ra hoặc xin phép; **should** lời khuyên; **must / have to** bắt buộc.",
+    "Phân biệt **must not** (cấm) và **do not have to** (không cần, làm cũng được). Nói về bắt buộc trong quá khứ dùng **had to**.",
+    "**should have + V3**: đáng lẽ nên làm mà đã không làm. **must have + V3**: chắc hẳn đã xảy ra."
+  ],
+  "patterns": [
+    {
+      "form": "khuyết thiếu + V",
+      "use": "Chủ động",
+      "example": "You must wear a badge."
+    },
+    {
+      "form": "khuyết thiếu + be + V3",
+      "use": "Bị động",
+      "example": "Forms must be signed."
+    },
+    {
+      "form": "must not + V",
+      "use": "Cấm",
+      "example": "You must not smoke here."
+    },
+    {
+      "form": "do not have to + V",
+      "use": "Không bắt buộc",
+      "example": "You do not have to pay today."
+    },
+    {
+      "form": "should have + V3",
+      "use": "Đáng lẽ nên",
+      "example": "We should have called first."
+    }
+  ],
+  "examples": [
+    {
+      "en": "Visitors must sign in at the front desk.",
+      "vi": "Khách phải ký tên tại quầy lễ tân."
+    },
+    {
+      "en": "You do not have to print the ticket.",
+      "vi": "Bạn không cần in vé."
+    },
+    {
+      "en": "The delivery may arrive a little late.",
+      "vi": "Hàng có thể đến hơi trễ."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "She can speaks Korean.",
+      "right": "She can speak Korean.",
+      "why": "Sau can là động từ nguyên mẫu, không thêm -s."
+    },
+    {
+      "wrong": "The form must signed today.",
+      "right": "The form must be signed today.",
+      "why": "Bị động sau khuyết thiếu cần be + V3."
+    },
+    {
+      "wrong": "We must to leave now.",
+      "right": "We must leave now.",
+      "why": "must không đi với to; have to mới có to."
+    }
+  ],
+  "tips": [
+    "Thấy khuyết thiếu ngay trước chỗ trống: chọn động từ nguyên mẫu, hoặc be + V3 nếu chủ ngữ bị tác động.",
+    "Khi cả bốn phương án đều là khuyết thiếu: dịch cả câu để biết là cấm, khuyên, bắt buộc hay có thể."
+  ],
+  "exercises": [
+    {
+      "id": "khuyet-thieu-01",
+      "q": "All visitors must _____ a badge inside the factory.",
+      "options": [
+        "wear",
+        "wears",
+        "wearing",
+        "to wear"
+      ],
+      "answer": 0,
+      "why": "Sau must là động từ nguyên mẫu: wear."
+    },
+    {
+      "id": "khuyet-thieu-02",
+      "q": "The invoice should be _____ before the end of the month.",
+      "options": [
+        "paid",
+        "pay",
+        "paying",
+        "payment"
+      ],
+      "answer": 0,
+      "why": "Bị động sau khuyết thiếu: should be + V3 paid."
+    },
+    {
+      "id": "khuyet-thieu-03",
+      "q": "Admission is free, so you _____ buy a ticket.",
+      "options": [
+        "don't have to",
+        "must not",
+        "had to",
+        "should have"
+      ],
+      "answer": 0,
+      "why": "Miễn phí nên không cần mua: don't have to."
+    },
+    {
+      "id": "khuyet-thieu-04",
+      "q": "Employees _____ to change their passwords every three months.",
+      "options": [
+        "have",
+        "must",
+        "should",
+        "can"
+      ],
+      "answer": 0,
+      "why": "Có to phía sau nên chỉ have dùng được: have to."
+    },
+    {
+      "id": "khuyet-thieu-05",
+      "q": "The flight was canceled, so we _____ take the train instead.",
+      "options": [
+        "had to",
+        "must",
+        "have to",
+        "has to"
+      ],
+      "answer": 0,
+      "why": "Bắt buộc trong quá khứ (was canceled): had to."
+    },
+    {
+      "id": "khuyet-thieu-06",
+      "q": "For safety reasons, passengers _____ open this door while the train is moving.",
+      "options": [
+        "must not",
+        "need",
+        "have to",
+        "would"
+      ],
+      "answer": 0,
+      "why": "Vì an toàn nên cấm: must not."
+    },
+    {
+      "id": "khuyet-thieu-07",
+      "q": "Mr. Klein is not answering his phone, so he _____ be in a meeting.",
+      "options": [
+        "might",
+        "shall",
+        "ought",
+        "has"
+      ],
+      "answer": 0,
+      "why": "Phỏng đoán có thể đang họp: might be."
+    },
+    {
+      "id": "khuyet-thieu-08",
+      "q": "_____ you please send me the updated price list?",
+      "options": [
+        "Could",
+        "Should",
+        "Must",
+        "May"
+      ],
+      "answer": 0,
+      "why": "Lời nhờ lịch sự với you: Could you please."
+    },
+    {
+      "id": "khuyet-thieu-09",
+      "q": "We missed the train; we should have _____ home earlier.",
+      "options": [
+        "left",
+        "leave",
+        "leaving",
+        "to leave"
+      ],
+      "answer": 0,
+      "why": "should have + V3 (đáng lẽ nên): left."
+    },
+    {
+      "id": "khuyet-thieu-10",
+      "q": "This medicine can _____ without a prescription.",
+      "options": [
+        "be bought",
+        "buy",
+        "bought",
+        "be buying"
+      ],
+      "answer": 0,
+      "why": "Thuốc được mua: can be + V3."
+    }
+  ]
+}

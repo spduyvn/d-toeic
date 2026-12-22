@@ -1,0 +1,192 @@
+{
+  "id": "another-other",
+  "order": 27,
+  "stage": 2,
+  "title": "Another, other, others, the other; one, some, any",
+  "summary": "Chọn đúng từ chỉ \"cái khác\" và đại từ bất định theo số lượng.",
+  "explain": [
+    "**another + danh từ số ít**: thêm một cái, một cái khác (another chair). **other + danh từ số nhiều hoặc không đếm được** (other options). **the other**: cái còn lại trong hai cái.",
+    "**others = other + danh từ số nhiều**, đứng một mình: Some people agreed; **others** did not. **the others**: tất cả những cái còn lại.",
+    "**each other / one another**: lẫn nhau, làm tân ngữ, không làm chủ ngữ.",
+    "**some** thường ở câu khẳng định và lời mời; **any** ở câu phủ định, câu hỏi, và câu khẳng định với nghĩa \"bất cứ\". Đại từ **someone, anything, nothing, everyone** đi với động từ số ít."
+  ],
+  "patterns": [
+    {
+      "form": "another + số ít",
+      "use": "Thêm một, một cái khác",
+      "example": "another day"
+    },
+    {
+      "form": "other + số nhiều",
+      "use": "Những cái khác",
+      "example": "other customers"
+    },
+    {
+      "form": "one ... the other",
+      "use": "Hai cái: cái này, cái kia",
+      "example": "one is red, the other is blue"
+    },
+    {
+      "form": "some ... others",
+      "use": "Số này, số khác",
+      "example": "Some walk; others drive."
+    }
+  ],
+  "examples": [
+    {
+      "en": "Could you bring us another chair?",
+      "vi": "Bạn mang thêm cho chúng tôi một cái ghế nhé?"
+    },
+    {
+      "en": "We have two offices; one is in Hue, and the other is in Vinh.",
+      "vi": "Chúng tôi có hai văn phòng; một ở Huế, cái kia ở Vinh."
+    },
+    {
+      "en": "Does anyone have any questions?",
+      "vi": "Có ai có câu hỏi nào không?"
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Please try other time.",
+      "right": "Please try another time.",
+      "why": "time số ít: another."
+    },
+    {
+      "wrong": "We talked to others customers.",
+      "right": "We talked to other customers.",
+      "why": "Trước danh từ dùng other, không có -s."
+    },
+    {
+      "wrong": "Everyone have a badge.",
+      "right": "Everyone has a badge.",
+      "why": "everyone đi với động từ số ít."
+    }
+  ],
+  "tips": [
+    "Có danh từ số ít sau chỗ trống: another. Có danh từ số nhiều: other. Không có danh từ: others hoặc the other.",
+    "Câu nói rõ chỉ có hai cái (two, both): cái còn lại là the other."
+  ],
+  "exercises": [
+    {
+      "id": "another-other-01",
+      "q": "If this size does not fit, please try _____ one.",
+      "options": [
+        "another",
+        "other",
+        "others",
+        "each other"
+      ],
+      "answer": 0,
+      "why": "Một cái khác, đi với one số ít: another."
+    },
+    {
+      "id": "another-other-02",
+      "q": "The museum is closed today, but _____ attractions are open.",
+      "options": [
+        "other",
+        "another",
+        "others",
+        "each"
+      ],
+      "answer": 0,
+      "why": "attractions số nhiều, có danh từ theo sau: other."
+    },
+    {
+      "id": "another-other-03",
+      "q": "Of the two candidates, one has a degree, and _____ has more experience.",
+      "options": [
+        "the other",
+        "another",
+        "others",
+        "other"
+      ],
+      "answer": 0,
+      "why": "Cái còn lại trong hai: the other."
+    },
+    {
+      "id": "another-other-04",
+      "q": "Some employees prefer to work at home, while _____ like the office.",
+      "options": [
+        "others",
+        "other",
+        "another",
+        "the other"
+      ],
+      "answer": 0,
+      "why": "Đứng một mình, số nhiều: others."
+    },
+    {
+      "id": "another-other-05",
+      "q": "We do not have _____ rooms available this weekend.",
+      "options": [
+        "any",
+        "some",
+        "no",
+        "none"
+      ],
+      "answer": 0,
+      "why": "Câu phủ định: any."
+    },
+    {
+      "id": "another-other-06",
+      "q": "Everyone in the department _____ invited to the party.",
+      "options": [
+        "is",
+        "are",
+        "were",
+        "have"
+      ],
+      "answer": 0,
+      "why": "everyone đi với động từ số ít: is."
+    },
+    {
+      "id": "another-other-07",
+      "q": "The two teams helped _____ to finish the project on time.",
+      "options": [
+        "each other",
+        "other",
+        "another",
+        "one other"
+      ],
+      "answer": 0,
+      "why": "Hai đội giúp lẫn nhau: each other."
+    },
+    {
+      "id": "another-other-08",
+      "q": "_____ left an umbrella in the conference room yesterday.",
+      "options": [
+        "Someone",
+        "Anything",
+        "Other",
+        "Each other"
+      ],
+      "answer": 0,
+      "why": "Một người nào đó, câu khẳng định: Someone."
+    },
+    {
+      "id": "another-other-09",
+      "q": "The printer is broken, and there is _____ we can do about it today.",
+      "options": [
+        "nothing",
+        "anything",
+        "none",
+        "no"
+      ],
+      "answer": 0,
+      "why": "Câu khẳng định mang nghĩa phủ định, không có danh từ: nothing."
+    },
+    {
+      "id": "another-other-10",
+      "q": "You may exchange the jacket at _____ of our stores.",
+      "options": [
+        "any",
+        "every",
+        "no",
+        "other"
+      ],
+      "answer": 0,
+      "why": "Bất cứ cửa hàng nào, có of theo sau: any of."
+    }
+  ]
+}

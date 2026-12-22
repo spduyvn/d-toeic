@@ -1,0 +1,192 @@
+{
+  "id": "hau-to",
+  "order": 31,
+  "stage": 3,
+  "title": "Đuôi từ và cặp danh từ dễ nhầm: applicant hay application",
+  "summary": "Nhận từ loại qua đuôi từ và phân biệt danh từ chỉ người với danh từ chỉ việc, vật.",
+  "explain": [
+    "Đuôi **danh từ**: -tion, -sion, -ment, -ness, -ity, -ance, -ence, -al (approval, proposal, arrival), -ure. Đuôi **tính từ**: -able, -ful, -less, -ous, -ive, -al (seasonal), -ic. Đuôi **động từ**: -ize, -ify, -en (widen).",
+    "Danh từ **chỉ người**: -er, -or, -ant, -ent, -ist, -ee (người nhận: employee, trainee). Cặp hay thi: **applicant/application, assistant/assistance, consultant/consultation, competitor/competition, attendee/attendance, resident/residence, accountant/account**.",
+    "Danh từ chỉ người đếm được, số ít phải có a/the. Chỗ trống không có mạo từ và ở số ít thì thường là danh từ chỉ việc, không đếm được: technical **assistance**.",
+    "Tính từ gần giống nhau cũng hay thi: **considerable** (đáng kể) và **considerate** (chu đáo); **successful** (thành công) và **successive** (liên tiếp)."
+  ],
+  "patterns": [
+    {
+      "form": "a/the + ___ + động từ chỉ việc của người",
+      "use": "Danh từ chỉ người",
+      "example": "The applicant called."
+    },
+    {
+      "form": "không mạo từ + ___",
+      "use": "Danh từ chỉ việc",
+      "example": "We need assistance."
+    },
+    {
+      "form": "___ + danh từ",
+      "use": "Tính từ (-able, -ful, -ive)",
+      "example": "a productive meeting"
+    },
+    {
+      "form": "to + ___",
+      "use": "Động từ (-ize, -ify, -en)",
+      "example": "to simplify the form"
+    }
+  ],
+  "examples": [
+    {
+      "en": "Each applicant must bring two photos.",
+      "vi": "Mỗi ứng viên phải mang hai tấm ảnh."
+    },
+    {
+      "en": "Call this number for technical assistance.",
+      "vi": "Gọi số này để được trợ giúp kỹ thuật."
+    },
+    {
+      "en": "We received approval from the city.",
+      "vi": "Chúng tôi đã được thành phố phê duyệt."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "The application was nervous at the interview.",
+      "right": "The applicant was nervous at the interview.",
+      "why": "Người dự phỏng vấn: applicant."
+    },
+    {
+      "wrong": "We need your assistant with this form.",
+      "right": "We need your assistance with this form.",
+      "why": "Sự giúp đỡ: assistance."
+    },
+    {
+      "wrong": "She made a considerate profit.",
+      "right": "She made a considerable profit.",
+      "why": "Đáng kể: considerable."
+    }
+  ],
+  "tips": [
+    "Bốn phương án cùng gốc và có hai danh từ: hỏi \"người hay việc?\" rồi nhìn mạo từ và động từ.",
+    "Đuôi -al có thể là danh từ (approval, proposal) hoặc tính từ (seasonal): kiểm tra vị trí trong câu."
+  ],
+  "exercises": [
+    {
+      "id": "hau-to-01",
+      "q": "The _____ for the position must have a driver's license.",
+      "options": [
+        "applicant",
+        "application",
+        "applied",
+        "applying"
+      ],
+      "answer": 0,
+      "why": "Người phải có bằng lái: danh từ chỉ người applicant."
+    },
+    {
+      "id": "hau-to-02",
+      "q": "For _____ with your booking, please call our front desk.",
+      "options": [
+        "assistance",
+        "assistant",
+        "assisted",
+        "assist"
+      ],
+      "answer": 0,
+      "why": "Không mạo từ, chỉ sự giúp đỡ: assistance."
+    },
+    {
+      "id": "hau-to-03",
+      "q": "The plan needs the _____ of the city council.",
+      "options": [
+        "approval",
+        "approve",
+        "approved",
+        "approvingly"
+      ],
+      "answer": 0,
+      "why": "Sau the, trước of cần danh từ: approval."
+    },
+    {
+      "id": "hau-to-04",
+      "q": "A _____ has just opened a store across the street from ours.",
+      "options": [
+        "competitor",
+        "competition",
+        "competitive",
+        "compete"
+      ],
+      "answer": 0,
+      "why": "Công ty đối thủ mở cửa hàng: danh từ chỉ chủ thể competitor."
+    },
+    {
+      "id": "hau-to-05",
+      "q": "The new law will _____ the process of opening a business.",
+      "options": [
+        "simplify",
+        "simple",
+        "simplicity",
+        "simply"
+      ],
+      "answer": 0,
+      "why": "Sau will cần động từ, đuôi -ify: simplify."
+    },
+    {
+      "id": "hau-to-06",
+      "q": "_____ at the workshop was higher than last year.",
+      "options": [
+        "Attendance",
+        "Attendee",
+        "Attended",
+        "Attend"
+      ],
+      "answer": 0,
+      "why": "Không mạo từ, động từ was số ít, chỉ số người dự: Attendance."
+    },
+    {
+      "id": "hau-to-07",
+      "q": "Ms. Kaur has made a _____ contribution to the project.",
+      "options": [
+        "valuable",
+        "value",
+        "valuably",
+        "valuation"
+      ],
+      "answer": 0,
+      "why": "Trước danh từ contribution cần tính từ: valuable."
+    },
+    {
+      "id": "hau-to-08",
+      "q": "The factory spent a _____ amount of money on new machines.",
+      "options": [
+        "considerable",
+        "considerate",
+        "consideration",
+        "consider"
+      ],
+      "answer": 0,
+      "why": "Đáng kể: considerable; considerate nghĩa là chu đáo."
+    },
+    {
+      "id": "hau-to-09",
+      "q": "The tax _____ suggested that we keep all receipts.",
+      "options": [
+        "consultant",
+        "consultation",
+        "consulting",
+        "consult"
+      ],
+      "answer": 0,
+      "why": "Người đưa ra lời khuyên: consultant."
+    },
+    {
+      "id": "hau-to-10",
+      "q": "Thanks to her _____, the event ran without any problems.",
+      "options": [
+        "creativity",
+        "creative",
+        "creatively",
+        "create"
+      ],
+      "answer": 0,
+      "why": "Sau her cần danh từ, đuôi -ity: creativity."
+    }
+  ]
+}

@@ -1813,5 +1813,596 @@
         ]
       }
     ]
+  },
+  {
+    "id": "p6-office-4",
+    "group": "office",
+    "kind": "Email",
+    "title": "Chuyển văn phòng lên tầng sáu",
+    "text": "To: All staff\nFrom: Joanna Pike, Office Manager\nSubject: Moving to the sixth floor\n\nOur department will move to the sixth floor next Friday. Please pack your personal items before you [1] the office on Thursday evening. Boxes and labels are available at the front desk. [2]. The moving company will carry all desks, chairs, and cabinets, so you do not need to move any [3] yourself. Computers will be set up again over the weekend. [4] your computer does not work on Monday morning, please call the help desk at extension 40.",
+    "blanks": [
+      {
+        "options": [
+          "leave",
+          "will leave",
+          "left",
+          "leaving"
+        ],
+        "answer": 0,
+        "why": "Mệnh đề before nói về tương lai dùng hiện tại đơn: leave.",
+        "topics": [
+          "tuong-lai"
+        ]
+      },
+      {
+        "options": [
+          "Write your name on every box",
+          "The front desk is closed on Fridays",
+          "We have always worked on the sixth floor",
+          "Lunch will be served in the lobby at noon today"
+        ],
+        "answer": 0,
+        "why": "Câu trước nói về thùng và nhãn dán, nên câu tiếp là dặn ghi tên lên thùng.",
+        "topics": []
+      },
+      {
+        "options": [
+          "furniture",
+          "furnitures",
+          "a furniture",
+          "furnished"
+        ],
+        "answer": 0,
+        "why": "furniture không đếm được, không thêm -s, không đi với a.",
+        "topics": [
+          "danh-tu-dem"
+        ]
+      },
+      {
+        "options": [
+          "If",
+          "Unless",
+          "Although",
+          "During"
+        ],
+        "answer": 0,
+        "why": "Nếu máy không chạy thì gọi hỗ trợ: If.",
+        "topics": [
+          "dieu-kien-1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-hr-4",
+    "group": "hr",
+    "kind": "Thư",
+    "title": "Thư mời phỏng vấn",
+    "text": "Dear Mr. Okoye,\n\nThank you for applying for the position of warehouse supervisor. We were very [1] by your experience, and we would like to invite you to an interview on Tuesday, March 9, at 10 A.M. The interview will take [2] one hour. Please bring a copy of your driver's license and the names of two references. [3]. If this time is not convenient, please call me so that we can find [4] time.\n\nSincerely,\nLaura Brandt\nHuman Resources",
+    "blanks": [
+      {
+        "options": [
+          "impressed",
+          "impressive",
+          "impressing",
+          "impression"
+        ],
+        "answer": 0,
+        "why": "Người có cảm xúc, có by phía sau: impressed.",
+        "topics": [
+          "tinh-tu-ing-ed"
+        ]
+      },
+      {
+        "options": [
+          "about",
+          "above",
+          "among",
+          "against"
+        ],
+        "answer": 0,
+        "why": "about one hour = khoảng một giờ.",
+        "topics": []
+      },
+      {
+        "options": [
+          "Parking is free for all visitors",
+          "The position was filled last month",
+          "We do not hold interviews in person",
+          "Your references have already called us about you"
+        ],
+        "answer": 0,
+        "why": "Thư đang dặn dò cho buổi phỏng vấn trực tiếp nên thông tin chỗ đỗ xe là hợp lý; các câu khác mâu thuẫn với thư.",
+        "topics": []
+      },
+      {
+        "options": [
+          "another",
+          "other",
+          "others",
+          "each other"
+        ],
+        "answer": 0,
+        "why": "time số ít, nghĩa một giờ khác: another.",
+        "topics": [
+          "another-other"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-business-4",
+    "group": "business",
+    "kind": "Thông cáo báo chí",
+    "title": "Hai công ty hợp tác",
+    "text": "PORTLAND (June 2) — Greenleaf Foods and Delmar Farms announced today that they [1] a three-year agreement. Under the agreement, Delmar Farms will supply fresh vegetables to all Greenleaf stores. \"Our customers want food that is grown nearby,\" said Greenleaf president Anita Rowe. \"[2] they need is fresh food at a fair price, and Delmar can provide it.\"\n\nThe first deliveries are [3] to begin in August. Greenleaf operates forty stores in the region. [4].",
+    "blanks": [
+      {
+        "options": [
+          "have signed",
+          "sign",
+          "signing",
+          "will be signed"
+        ],
+        "answer": 0,
+        "why": "Việc vừa hoàn tất, kết quả là hợp đồng: hiện tại hoàn thành have signed.",
+        "topics": [
+          "ht-hoan-thanh"
+        ]
+      },
+      {
+        "options": [
+          "What",
+          "That",
+          "Which",
+          "Whether"
+        ],
+        "answer": 0,
+        "why": "need thiếu tân ngữ, nghĩa \"điều mà\": What.",
+        "topics": [
+          "md-danh-ngu"
+        ]
+      },
+      {
+        "options": [
+          "expected",
+          "expecting",
+          "expect",
+          "expectation"
+        ],
+        "answer": 0,
+        "why": "be + V3 + to V: dự kiến bắt đầu.",
+        "topics": [
+          "bi-dong-nc"
+        ]
+      },
+      {
+        "options": [
+          "It plans to open five more next year",
+          "Vegetables should be washed in cold water",
+          "Ms. Rowe has never visited one of the stores",
+          "The agreement ended several years ago in August"
+        ],
+        "answer": 0,
+        "why": "Câu trước nói số cửa hàng hiện có, câu tiếp nói kế hoạch mở thêm.",
+        "topics": []
+      }
+    ]
+  },
+  {
+    "id": "p6-finance-4",
+    "group": "finance",
+    "kind": "Thư",
+    "title": "Thẻ tín dụng mới",
+    "text": "Dear Ms. Hoang,\n\nYour new credit card is enclosed with this letter. [1] using the card, please sign the back and call the number on the sticker. Your old card will stop working on May 31. [2], please cut it into small pieces and throw it away. If you pay any bills automatically, remember to give the companies [3] new card number. [4].\n\nSincerely,\nCustomer Services, Northside Bank",
+    "blanks": [
+      {
+        "options": [
+          "Before",
+          "Because",
+          "Until",
+          "Unless"
+        ],
+        "answer": 0,
+        "why": "Ký tên và gọi điện trước khi dùng thẻ; sau Before là V-ing: Before using.",
+        "topics": [
+          "rut-gon"
+        ]
+      },
+      {
+        "options": [
+          "After that",
+          "For example",
+          "Otherwise",
+          "On the other hand"
+        ],
+        "answer": 0,
+        "why": "Thẻ cũ hết hạn rồi mới cắt bỏ: After that.",
+        "topics": [
+          "trang-tu-noi"
+        ]
+      },
+      {
+        "options": [
+          "your",
+          "you",
+          "yours",
+          "yourself"
+        ],
+        "answer": 0,
+        "why": "Trước cụm danh từ new card number cần tính từ sở hữu: your.",
+        "topics": [
+          "dai-tu"
+        ]
+      },
+      {
+        "options": [
+          "Thank you for banking with us",
+          "We cannot offer you a new card",
+          "Please return the car by May 31",
+          "Your application was sent to the wrong bank"
+        ],
+        "answer": 0,
+        "why": "Câu kết thư lịch sự của ngân hàng; các câu khác trái với nội dung thư.",
+        "topics": []
+      }
+    ]
+  },
+  {
+    "id": "p6-commerce-4",
+    "group": "commerce",
+    "kind": "Email",
+    "title": "Đơn hàng bị trễ",
+    "text": "To: Ken Aoki\nFrom: Orders, Brightway Lamps\nSubject: Order 5521\n\nDear Mr. Aoki,\n\nWe are sorry to tell you that your order has been delayed. The blue lamp you chose is so [1] that it sold out within a week. We expect more lamps on October 12, and we will ship yours the same day. [2], you may choose a different color. The white and green lamps are in stock now. [3].\n\nBecause of the delay, we will not charge you for shipping. Please let us [4] which option you prefer.",
+    "blanks": [
+      {
+        "options": [
+          "popular",
+          "popularity",
+          "popularly",
+          "popularize"
+        ],
+        "answer": 0,
+        "why": "Sau is so cần tính từ, có that phía sau: so popular that.",
+        "topics": [
+          "so-such-too"
+        ]
+      },
+      {
+        "options": [
+          "Alternatively",
+          "Therefore",
+          "For instance",
+          "As a result"
+        ],
+        "answer": 0,
+        "why": "Đưa ra lựa chọn khác: Alternatively.",
+        "topics": [
+          "trang-tu-noi"
+        ]
+      },
+      {
+        "options": [
+          "They can be sent today",
+          "They are no longer made",
+          "The store is closed in October",
+          "Your lamp was delivered to you last week"
+        ],
+        "answer": 0,
+        "why": "Đèn trắng và xanh lá còn hàng nên có thể gửi ngay hôm nay.",
+        "topics": []
+      },
+      {
+        "options": [
+          "know",
+          "to know",
+          "knowing",
+          "known"
+        ],
+        "answer": 0,
+        "why": "let + người + động từ nguyên mẫu: let us know.",
+        "topics": [
+          "gay-khien"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-travel-4",
+    "group": "travel",
+    "kind": "Thông báo",
+    "title": "Thay đổi lịch phà",
+    "text": "NOTICE TO FERRY PASSENGERS\n\nFrom December 1 to February 28, ferries to Heron Island will run only three times [1] day. The first ferry will leave at 8 A.M., and the last one will return at 5 P.M. [2]. Passengers should arrive at least twenty minutes [3] to departure. Tickets may be bought online or at the ticket office. [4] the weather be too dangerous for travel, a message will be posted on our website, and all tickets will be refunded.",
+    "blanks": [
+      {
+        "options": [
+          "a",
+          "an",
+          "many",
+          "every of"
+        ],
+        "answer": 0,
+        "why": "three times a day = ba lần một ngày.",
+        "topics": [
+          "mao-tu",
+          "tan-suat"
+        ]
+      },
+      {
+        "options": [
+          "There is no evening service in winter",
+          "The island is famous for its beaches",
+          "Ferries will run every hour until midnight",
+          "Passengers may bring their own lunch on the plane"
+        ],
+        "answer": 0,
+        "why": "Phà cuối về lúc 5 giờ chiều nên mùa đông không có chuyến tối.",
+        "topics": []
+      },
+      {
+        "options": [
+          "prior",
+          "before",
+          "ahead",
+          "early"
+        ],
+        "answer": 0,
+        "why": "Có to phía sau, nghĩa trước khi: prior to.",
+        "topics": [
+          "gioi-tu-cum"
+        ]
+      },
+      {
+        "options": [
+          "Should",
+          "Had",
+          "If",
+          "Would"
+        ],
+        "answer": 0,
+        "why": "Đảo ngữ thay If the weather should be: Should + chủ ngữ + be.",
+        "topics": [
+          "dao-ngu"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-dining-4",
+    "group": "dining",
+    "kind": "Quảng cáo",
+    "title": "Lớp học nấu ăn",
+    "text": "LEARN TO COOK AT THE CORNER KITCHEN\n\nWould you like to cook like a professional chef? Join our Saturday cooking classes! Each class is taught by Marco Bellini, who [1] in top restaurants for over twenty years. You will learn to make fresh pasta, sauces, and desserts. You do not need any experience. [2].\n\nClasses are small, so there is enough [3] for everyone at the table. The price includes all food and a recipe book. To save your place, call us or visit our website. Students who [4] before March 1 will receive a free apron.",
+    "blanks": [
+      {
+        "options": [
+          "has worked",
+          "works",
+          "is working",
+          "working"
+        ],
+        "answer": 0,
+        "why": "for over twenty years đến nay: hiện tại hoàn thành has worked.",
+        "topics": [
+          "ht-hoan-thanh"
+        ]
+      },
+      {
+        "options": [
+          "Beginners are always welcome",
+          "Only trained chefs may join the class",
+          "Our restaurant is closed on Saturdays",
+          "Mr. Bellini has never worked in a real kitchen"
+        ],
+        "answer": 0,
+        "why": "Câu trước nói không cần kinh nghiệm, nên câu tiếp là chào đón người mới.",
+        "topics": []
+      },
+      {
+        "options": [
+          "space",
+          "spacious",
+          "spaces",
+          "spaciously"
+        ],
+        "answer": 0,
+        "why": "enough + danh từ không đếm được, động từ is số ít: space.",
+        "topics": [
+          "so-such-too",
+          "danh-tu-dem"
+        ]
+      },
+      {
+        "options": [
+          "register",
+          "registers",
+          "registering",
+          "is registering"
+        ],
+        "answer": 0,
+        "why": "Động từ theo students (số nhiều): register.",
+        "topics": [
+          "hoa-hop-nc",
+          "quan-he"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-entertainment-4",
+    "group": "entertainment",
+    "kind": "Bài báo",
+    "title": "Rạp hát cũ mở cửa lại",
+    "text": "OLD THEATER OPENS ITS DOORS AGAIN\n\nAfter two years of work, the Royal Theater will reopen this Friday. [1] in 1925, the theater was one of the first in the city to show movies. It closed in 2010 because the roof was no longer safe. The city wanted to sell the building, but local residents asked that it [2] saved. [3]. Their gifts paid for almost half of the work.\n\nThe [4] of seats has increased from 300 to 450. The first show, a concert by the city orchestra, is already sold out.",
+    "blanks": [
+      {
+        "options": [
+          "Built",
+          "Building",
+          "Builds",
+          "To build"
+        ],
+        "answer": 0,
+        "why": "Rạp hát được xây, cùng chủ ngữ the theater: V3 Built.",
+        "topics": [
+          "rut-gon"
+        ]
+      },
+      {
+        "options": [
+          "be",
+          "is",
+          "was",
+          "being"
+        ],
+        "answer": 0,
+        "why": "ask that + chủ ngữ + be + V3 (giả định): be saved.",
+        "topics": [
+          "gia-dinh"
+        ]
+      },
+      {
+        "options": [
+          "More than 2,000 people gave money",
+          "The roof was repaired in 1925",
+          "Nobody was interested in the old building",
+          "Tickets for the concert are still available at the door"
+        ],
+        "answer": 0,
+        "why": "Câu sau nhắc Their gifts, nên câu này phải nói có nhiều người góp tiền.",
+        "topics": []
+      },
+      {
+        "options": [
+          "number",
+          "numbers",
+          "amount",
+          "numerous"
+        ],
+        "answer": 0,
+        "why": "The number of + danh từ số nhiều, động từ has số ít: number.",
+        "topics": [
+          "hoa-hop-nc"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-health-4",
+    "group": "health",
+    "kind": "Thông tin",
+    "title": "Trước buổi khám sức khỏe",
+    "text": "BEFORE YOUR HEALTH CHECK\n\nPlease read this page carefully before your visit. You [1] eat anything for eight hours before the blood test, but you may drink water. Bring a list of any medicine you take. [2]. When you arrive, a nurse will ask you [3] a short form about your health.\n\nThe visit usually takes about an hour. Most of the results [4] ready within three days, and a doctor will call you to discuss them.",
+    "blanks": [
+      {
+        "options": [
+          "must not",
+          "don't have to",
+          "must",
+          "could"
+        ],
+        "answer": 0,
+        "why": "Có but you may drink water nên vế trước là cấm ăn: must not.",
+        "topics": [
+          "khuyet-thieu"
+        ]
+      },
+      {
+        "options": [
+          "The doctor may have questions about it",
+          "You can buy fresh fruit at the hospital shop",
+          "Blood tests are no longer offered at our clinic",
+          "Your results were sent to you early this morning"
+        ],
+        "answer": 0,
+        "why": "Câu trước dặn mang danh sách thuốc; it chỉ danh sách đó, bác sĩ có thể hỏi.",
+        "topics": []
+      },
+      {
+        "options": [
+          "to complete",
+          "complete",
+          "completing",
+          "completed"
+        ],
+        "answer": 0,
+        "why": "ask + người + to V.",
+        "topics": [
+          "gay-khien"
+        ]
+      },
+      {
+        "options": [
+          "are",
+          "is",
+          "was",
+          "being"
+        ],
+        "answer": 0,
+        "why": "Most of + the results số nhiều: are.",
+        "topics": [
+          "hoa-hop-nc"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-property-4",
+    "group": "property",
+    "kind": "Thư",
+    "title": "Sửa thang máy trong tòa nhà",
+    "text": "Dear Residents,\n\nThe elevator in our building is thirty years old. [1], it has stopped working four times since January. The owners have decided to replace it. If they had tried to repair it again, the work would [2] almost as much as a new elevator.\n\nWork will begin on April 5 and will last three weeks. During this time, everyone will need to use the stairs. [3]. If you need help carrying heavy bags, our [4] team will be happy to assist you. Please call the office at 555-0142.\n\nThank you for your patience.",
+    "blanks": [
+      {
+        "options": [
+          "Moreover",
+          "However",
+          "Otherwise",
+          "Instead"
+        ],
+        "answer": 0,
+        "why": "Thêm một lý do cùng chiều (cũ, lại hay hỏng): Moreover.",
+        "topics": [
+          "trang-tu-noi"
+        ]
+      },
+      {
+        "options": [
+          "have cost",
+          "cost",
+          "costs",
+          "be costing"
+        ],
+        "answer": 0,
+        "why": "Vế if had tried: vế chính would have + V3 (cost).",
+        "topics": [
+          "dieu-kien-3"
+        ]
+      },
+      {
+        "options": [
+          "We are sorry for the trouble",
+          "The stairs will also be closed until May",
+          "The new elevator was installed last year",
+          "All residents must move out before the end of March"
+        ],
+        "answer": 0,
+        "why": "Báo phải đi thang bộ nên câu tiếp là lời xin lỗi; các câu khác trái với thư.",
+        "topics": []
+      },
+      {
+        "options": [
+          "maintenance",
+          "maintain",
+          "maintained",
+          "maintains"
+        ],
+        "answer": 0,
+        "why": "Danh từ ghép maintenance team (đội bảo trì).",
+        "topics": [
+          "danh-tu-ghep"
+        ]
+      }
+    ]
   }
 ]

@@ -1,0 +1,192 @@
+{
+  "id": "gia-dinh",
+  "order": 42,
+  "stage": 4,
+  "title": "Thức giả định: recommend that he submit",
+  "summary": "Sau động từ hay tính từ mang nghĩa yêu cầu, đề nghị + that, động từ luôn ở dạng nguyên mẫu.",
+  "explain": [
+    "Sau **recommend, suggest, request, require, insist, ask, propose, demand + that + S**, động từ ở **dạng nguyên mẫu** cho mọi ngôi: We recommend that he **submit** the form early (không phải submits).",
+    "Tính từ cùng nhóm: **It is important/essential/necessary/vital/imperative that + S + V nguyên mẫu**: It is essential that every guest **have** a ticket.",
+    "Bị động: **that + S + be + V3**: The client requested that the order **be changed**. Phủ định: đặt **not** trước động từ: They asked that we **not park** here.",
+    "Lưu ý: **suggest** nghĩa \"cho thấy\" và **insist** nghĩa \"khăng khăng rằng đã\" không dùng giả định: The data suggest that sales **are** rising."
+  ],
+  "patterns": [
+    {
+      "form": "recommend/request + that + S + V",
+      "use": "Động từ nguyên mẫu",
+      "example": "request that he call"
+    },
+    {
+      "form": "... that + S + be + V3",
+      "use": "Bị động",
+      "example": "that it be sent today"
+    },
+    {
+      "form": "It is essential that + S + V",
+      "use": "Sau tính từ",
+      "example": "essential that she be there"
+    },
+    {
+      "form": "... that + S + not + V",
+      "use": "Phủ định",
+      "example": "that we not wait"
+    }
+  ],
+  "examples": [
+    {
+      "en": "The doctor recommended that he rest for a week.",
+      "vi": "Bác sĩ khuyên anh ấy nghỉ một tuần."
+    },
+    {
+      "en": "The rules require that all bags be checked.",
+      "vi": "Quy định yêu cầu mọi túi phải được kiểm tra."
+    },
+    {
+      "en": "It is important that everyone arrive on time.",
+      "vi": "Điều quan trọng là mọi người đến đúng giờ."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "I suggest that she goes by train.",
+      "right": "I suggest that she go by train.",
+      "why": "Lời đề nghị: động từ nguyên mẫu go."
+    },
+    {
+      "wrong": "They asked that the room is cleaned.",
+      "right": "They asked that the room be cleaned.",
+      "why": "Bị động trong giả định: be + V3."
+    },
+    {
+      "wrong": "She requested that we don't call.",
+      "right": "She requested that we not call.",
+      "why": "Phủ định: not + động từ nguyên mẫu."
+    }
+  ],
+  "tips": [
+    "Chủ ngữ số ít mà bốn phương án có cả dạng thêm -s lẫn nguyên mẫu: nhìn lại vế trước xem có recommend, request, essential... that không.",
+    "Có that + vật + chỗ trống + V3: chọn be."
+  ],
+  "exercises": [
+    {
+      "id": "gia-dinh-01",
+      "q": "The manager requested that Mr. Lind _____ the training session.",
+      "options": [
+        "attend",
+        "attends",
+        "attended",
+        "attending"
+      ],
+      "answer": 0,
+      "why": "request that + động từ nguyên mẫu: attend."
+    },
+    {
+      "id": "gia-dinh-02",
+      "q": "It is essential that every employee _____ a safety helmet.",
+      "options": [
+        "wear",
+        "wears",
+        "wearing",
+        "worn"
+      ],
+      "answer": 0,
+      "why": "It is essential that + động từ nguyên mẫu: wear."
+    },
+    {
+      "id": "gia-dinh-03",
+      "q": "The customer asked that the package _____ to a different address.",
+      "options": [
+        "be sent",
+        "is sent",
+        "sends",
+        "sent"
+      ],
+      "answer": 0,
+      "why": "Giả định bị động: be + V3."
+    },
+    {
+      "id": "gia-dinh-04",
+      "q": "We recommend that each guest _____ a table in advance.",
+      "options": [
+        "reserve",
+        "reserves",
+        "reserving",
+        "reserved"
+      ],
+      "answer": 0,
+      "why": "recommend that + động từ nguyên mẫu: reserve."
+    },
+    {
+      "id": "gia-dinh-05",
+      "q": "The rules require that visitors _____ take photos in the gallery.",
+      "options": [
+        "not",
+        "did",
+        "don't",
+        "no"
+      ],
+      "answer": 0,
+      "why": "Phủ định của giả định: not + động từ nguyên mẫu."
+    },
+    {
+      "id": "gia-dinh-06",
+      "q": "The lawyer advised that the contract _____ reviewed again.",
+      "options": [
+        "be",
+        "is",
+        "was",
+        "being"
+      ],
+      "answer": 0,
+      "why": "Sau advise that, động từ ở dạng nguyên mẫu; câu bị động nên dùng be + V3: be."
+    },
+    {
+      "id": "gia-dinh-07",
+      "q": "Ms. Sorensen insisted that her team _____ given more time.",
+      "options": [
+        "be",
+        "is",
+        "are",
+        "being"
+      ],
+      "answer": 0,
+      "why": "Đòi hỏi: insist that + be + V3."
+    },
+    {
+      "id": "gia-dinh-08",
+      "q": "It is necessary that he _____ his identification card with him.",
+      "options": [
+        "have",
+        "has",
+        "having",
+        "had had"
+      ],
+      "answer": 0,
+      "why": "It is necessary that + động từ nguyên mẫu: have."
+    },
+    {
+      "id": "gia-dinh-09",
+      "q": "The board proposed that the company _____ a second factory.",
+      "options": [
+        "build",
+        "builds",
+        "building",
+        "built"
+      ],
+      "answer": 0,
+      "why": "propose that + động từ nguyên mẫu: build."
+    },
+    {
+      "id": "gia-dinh-10",
+      "q": "The survey results suggest that customers _____ happy with the change.",
+      "options": [
+        "are",
+        "be",
+        "being",
+        "is"
+      ],
+      "answer": 0,
+      "why": "suggest nghĩa là cho thấy, không phải đề nghị: chia bình thường are."
+    }
+  ]
+}

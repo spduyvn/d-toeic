@@ -1,0 +1,192 @@
+{
+  "id": "dao-ngu",
+  "order": 43,
+  "stage": 4,
+  "title": "Đảo ngữ cơ bản: Not only, Rarely, Should you, Enclosed is",
+  "summary": "Khi từ phủ định hoặc từ nhấn mạnh đứng đầu câu, trợ động từ đứng trước chủ ngữ như câu hỏi.",
+  "explain": [
+    "**Never, Rarely, Seldom, Hardly, Not only, Not until, Only then/after/when, Under no circumstances** đứng đầu câu: **trợ động từ + chủ ngữ + động từ**: Rarely **do we** offer such discounts.",
+    "Điều kiện trang trọng bỏ if: **Should you + V** (= If you should), **Were S to V**, **Had S + V3**. Mẫu **Should you have any questions, please contact us** rất hay gặp trong thư.",
+    "Thư từ dùng đảo cả động từ: **Enclosed is/are ..., Attached is/are ...**: Enclosed **are** two copies of the contract; động từ theo danh từ đứng sau.",
+    "**So + trợ động từ + S** (cũng vậy) và **Neither/Nor + trợ động từ + S** (cũng không): He was late, and **so was I**."
+  ],
+  "patterns": [
+    {
+      "form": "Rarely/Never + trợ động từ + S + V",
+      "use": "Nhấn mạnh phủ định",
+      "example": "Never have I seen"
+    },
+    {
+      "form": "Not only + trợ động từ + S + V, but ... also",
+      "use": "Không những",
+      "example": "Not only does it save time"
+    },
+    {
+      "form": "Should + S + V nguyên mẫu",
+      "use": "Nếu",
+      "example": "Should you need help"
+    },
+    {
+      "form": "Enclosed/Attached + is/are + danh từ",
+      "use": "Gửi kèm là",
+      "example": "Enclosed is my résumé."
+    }
+  ],
+  "examples": [
+    {
+      "en": "Should you need more time, please let us know.",
+      "vi": "Nếu cần thêm thời gian, hãy cho chúng tôi biết."
+    },
+    {
+      "en": "Not only is the food good, but it is also cheap.",
+      "vi": "Đồ ăn không những ngon mà còn rẻ."
+    },
+    {
+      "en": "Attached are the photos from the event.",
+      "vi": "Đính kèm là ảnh của sự kiện."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Rarely we see such quality.",
+      "right": "Rarely do we see such quality.",
+      "why": "Rarely đứng đầu câu: đảo trợ động từ do."
+    },
+    {
+      "wrong": "Should you will need help, call us.",
+      "right": "Should you need help, call us.",
+      "why": "Sau Should you là động từ nguyên mẫu."
+    },
+    {
+      "wrong": "Enclosed are a check for $50.",
+      "right": "Enclosed is a check for $50.",
+      "why": "a check số ít: is."
+    }
+  ],
+  "tips": [
+    "Chỗ trống đầu câu, theo sau là you + động từ nguyên mẫu, vế sau là lời dặn: chọn Should.",
+    "Câu mở đầu bằng từ phủ định: tìm do, does, did, have, is ngay trước chủ ngữ."
+  ],
+  "exercises": [
+    {
+      "id": "dao-ngu-01",
+      "q": "_____ you have any questions about your order, please call us.",
+      "options": [
+        "Should",
+        "Were",
+        "Had",
+        "Did"
+      ],
+      "answer": 0,
+      "why": "Đảo ngữ thay If you should: Should you have."
+    },
+    {
+      "id": "dao-ngu-02",
+      "q": "Rarely _____ the museum open on public holidays.",
+      "options": [
+        "does",
+        "is it",
+        "do",
+        "has"
+      ],
+      "answer": 0,
+      "why": "Rarely đứng đầu câu, the museum số ít, động từ open: does."
+    },
+    {
+      "id": "dao-ngu-03",
+      "q": "Not only _____ the hotel offer free Wi-Fi, but it also provides breakfast.",
+      "options": [
+        "does",
+        "is",
+        "has",
+        "do"
+      ],
+      "answer": 0,
+      "why": "Đảo ngữ, chủ ngữ số ít, động từ offer: does."
+    },
+    {
+      "id": "dao-ngu-04",
+      "q": "Enclosed _____ two copies of the rental agreement.",
+      "options": [
+        "are",
+        "is",
+        "has",
+        "be"
+      ],
+      "answer": 0,
+      "why": "Động từ theo two copies, số nhiều: are."
+    },
+    {
+      "id": "dao-ngu-05",
+      "q": "Never before _____ the company received so many orders.",
+      "options": [
+        "has",
+        "is",
+        "does",
+        "had been"
+      ],
+      "answer": 0,
+      "why": "Đảo ngữ với V3 received: has the company received."
+    },
+    {
+      "id": "dao-ngu-06",
+      "q": "Only after the inspection _____ the building reopen.",
+      "options": [
+        "will",
+        "has",
+        "is",
+        "was"
+      ],
+      "answer": 0,
+      "why": "Only after đứng đầu câu, động từ nguyên mẫu reopen: will."
+    },
+    {
+      "id": "dao-ngu-07",
+      "q": "The first train was late, and so _____ the second one.",
+      "options": [
+        "was",
+        "did",
+        "has",
+        "is it"
+      ],
+      "answer": 0,
+      "why": "Cũng vậy, cùng động từ was: so was."
+    },
+    {
+      "id": "dao-ngu-08",
+      "q": "Ms. Greco did not attend the dinner, and neither _____ her assistant.",
+      "options": [
+        "did",
+        "was",
+        "does",
+        "has"
+      ],
+      "answer": 0,
+      "why": "Cũng không, cùng trợ động từ did: neither did."
+    },
+    {
+      "id": "dao-ngu-09",
+      "q": "Should the delivery _____ late, we will refund the shipping fee.",
+      "options": [
+        "be",
+        "is",
+        "was",
+        "being"
+      ],
+      "answer": 0,
+      "why": "Should + chủ ngữ + động từ nguyên mẫu: be."
+    },
+    {
+      "id": "dao-ngu-10",
+      "q": "Under no circumstances _____ this door be left open.",
+      "options": [
+        "should",
+        "does",
+        "has",
+        "is"
+      ],
+      "answer": 0,
+      "why": "Đảo ngữ, sau đó là be left: should."
+    }
+  ]
+}

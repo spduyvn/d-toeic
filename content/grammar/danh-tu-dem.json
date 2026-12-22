@@ -1,0 +1,191 @@
+{
+  "id": "danh-tu-dem",
+  "order": 9,
+  "stage": 1,
+  "title": "Danh từ đếm được, không đếm được và số nhiều",
+  "summary": "Nhận ra danh từ không đếm được hay gặp trong TOEIC và chọn đúng dạng số ít, số nhiều.",
+  "explain": [
+    "**Danh từ đếm được** có số ít và số nhiều; số ít phải có từ hạn định (a report, the report, this report). **Danh từ không đếm được** không thêm -s và không đi với a/an.",
+    "Danh từ không đếm được hay gặp trong TOEIC: **information, equipment, furniture, advice, luggage, baggage, merchandise, mail, software, research, staff (thường coi là tập thể), money, access, permission, work**.",
+    "Muốn đếm chúng thì dùng cụm: **a piece of** equipment/advice/furniture, **an item of** luggage. Cẩn thận cặp dễ nhầm: a job (đếm được) và work (không đếm được); a suggestion và advice; a machine và machinery."
+  ],
+  "patterns": [
+    {
+      "form": "a/an + ___",
+      "use": "Danh từ đếm được số ít",
+      "example": "a suggestion"
+    },
+    {
+      "form": "many/several/these + ___",
+      "use": "Danh từ số nhiều",
+      "example": "several machines"
+    },
+    {
+      "form": "much/little + ___",
+      "use": "Danh từ không đếm được",
+      "example": "much equipment"
+    },
+    {
+      "form": "a piece of + ___",
+      "use": "Đếm danh từ không đếm được",
+      "example": "a piece of advice"
+    }
+  ],
+  "examples": [
+    {
+      "en": "The new equipment arrived this morning.",
+      "vi": "Thiết bị mới đã về sáng nay."
+    },
+    {
+      "en": "She gave me two pieces of advice.",
+      "vi": "Cô ấy cho tôi hai lời khuyên."
+    },
+    {
+      "en": "All furniture is on sale this week.",
+      "vi": "Mọi đồ nội thất đều giảm giá tuần này."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "We bought new equipments.",
+      "right": "We bought new equipment.",
+      "why": "equipment không đếm được, không thêm -s."
+    },
+    {
+      "wrong": "Can you give me an advice?",
+      "right": "Can you give me some advice?",
+      "why": "advice không đếm được: some advice, a piece of advice."
+    },
+    {
+      "wrong": "Two luggages were lost.",
+      "right": "Two pieces of luggage were lost.",
+      "why": "luggage phải đếm bằng piece of."
+    }
+  ],
+  "tips": [
+    "Trước chỗ trống có a/an: loại ngay các danh từ không đếm được như information, equipment, furniture.",
+    "Không có gì đứng trước danh từ đếm được số ít thì chắc chắn sai: chọn số nhiều hoặc danh từ không đếm được."
+  ],
+  "exercises": [
+    {
+      "id": "danh-tu-dem-01",
+      "q": "The store sells office _____ such as desks and chairs.",
+      "options": [
+        "furniture",
+        "furnitures",
+        "a furniture",
+        "furnish"
+      ],
+      "answer": 0,
+      "why": "furniture không đếm được, không có a và không thêm -s."
+    },
+    {
+      "id": "danh-tu-dem-02",
+      "q": "Please keep your _____ with you at all times.",
+      "options": [
+        "luggage",
+        "luggages",
+        "a luggage",
+        "lug"
+      ],
+      "answer": 0,
+      "why": "luggage không đếm được, không thêm -s."
+    },
+    {
+      "id": "danh-tu-dem-03",
+      "q": "We received three _____ from customers about the new menu.",
+      "options": [
+        "suggestions",
+        "suggestion",
+        "advice",
+        "suggest"
+      ],
+      "answer": 0,
+      "why": "three + danh từ đếm được số nhiều: suggestions."
+    },
+    {
+      "id": "danh-tu-dem-04",
+      "q": "The brochure gives useful _____ about local restaurants.",
+      "options": [
+        "information",
+        "informations",
+        "an information",
+        "inform"
+      ],
+      "answer": 0,
+      "why": "information không đếm được."
+    },
+    {
+      "id": "danh-tu-dem-05",
+      "q": "Visitors need _____ to enter the research building.",
+      "options": [
+        "permission",
+        "permissions",
+        "a permission",
+        "permit to"
+      ],
+      "answer": 0,
+      "why": "permission (sự cho phép) không đếm được."
+    },
+    {
+      "id": "danh-tu-dem-06",
+      "q": "The technician installed new _____ on all computers.",
+      "options": [
+        "software",
+        "softwares",
+        "a software",
+        "soft"
+      ],
+      "answer": 0,
+      "why": "software không đếm được, không thêm -s."
+    },
+    {
+      "id": "danh-tu-dem-07",
+      "q": "Mr. Yoon offered me a _____ on how to improve my résumé.",
+      "options": [
+        "suggestion",
+        "suggestions",
+        "advice",
+        "information"
+      ],
+      "answer": 0,
+      "why": "Sau a cần danh từ đếm được số ít: suggestion."
+    },
+    {
+      "id": "danh-tu-dem-08",
+      "q": "The kitchen _____ is cleaned after every shift.",
+      "options": [
+        "equipment",
+        "equipments",
+        "machines",
+        "tools"
+      ],
+      "answer": 0,
+      "why": "Động từ is số ít và danh từ không đếm được: equipment."
+    },
+    {
+      "id": "danh-tu-dem-09",
+      "q": "We have two _____ for part-time drivers.",
+      "options": [
+        "openings",
+        "opening",
+        "work",
+        "employment"
+      ],
+      "answer": 0,
+      "why": "two + danh từ đếm được số nhiều: openings (vị trí trống)."
+    },
+    {
+      "id": "danh-tu-dem-10",
+      "q": "All _____ on the second floor is half price today.",
+      "options": [
+        "merchandise",
+        "products",
+        "items",
+        "goods"
+      ],
+      "answer": 0,
+      "why": "Động từ is số ít nên cần danh từ không đếm được: merchandise."
+    }
+  ]
+}

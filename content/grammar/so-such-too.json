@@ -1,0 +1,197 @@
+{
+  "id": "so-such-too",
+  "order": 33,
+  "stage": 3,
+  "title": "So, such, too, enough",
+  "summary": "Nói mức độ: quá ... đến nỗi, quá ... không thể, đủ ... để.",
+  "explain": [
+    "**so + tính từ/trạng từ + that**: The room was **so small that** we moved. **such + (a/an) + tính từ + danh từ + that**: It was **such a small room that** we moved.",
+    "Với lượng từ dùng so: **so many** + số nhiều, **so much** + không đếm được, so few, so little.",
+    "**too + tính từ + to V**: quá ... nên không thể: The box is **too heavy to** lift. **tính từ + enough + to V**: đủ ... để: He is **tall enough to** reach it.",
+    "enough đứng **sau** tính từ, trạng từ nhưng đứng **trước** danh từ: big enough, enough space."
+  ],
+  "patterns": [
+    {
+      "form": "so + tính từ + that",
+      "use": "Quá ... đến nỗi",
+      "example": "so busy that"
+    },
+    {
+      "form": "such + a/an + tính từ + danh từ + that",
+      "use": "Quá ... đến nỗi",
+      "example": "such a long line that"
+    },
+    {
+      "form": "too + tính từ + to V",
+      "use": "Quá ... không thể",
+      "example": "too late to call"
+    },
+    {
+      "form": "tính từ + enough + to V",
+      "use": "Đủ để",
+      "example": "old enough to drive"
+    },
+    {
+      "form": "enough + danh từ",
+      "use": "Đủ",
+      "example": "enough chairs"
+    }
+  ],
+  "examples": [
+    {
+      "en": "The line was so long that we left.",
+      "vi": "Hàng người dài đến nỗi chúng tôi bỏ về."
+    },
+    {
+      "en": "It was such a good offer that he accepted it at once.",
+      "vi": "Đó là lời đề nghị tốt đến nỗi anh ấy nhận ngay."
+    },
+    {
+      "en": "The hall is large enough to hold 300 people.",
+      "vi": "Hội trường đủ lớn để chứa 300 người."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "It was so a busy day that I forgot.",
+      "right": "It was such a busy day that I forgot.",
+      "why": "Có danh từ day: such a."
+    },
+    {
+      "wrong": "The desk is enough big.",
+      "right": "The desk is big enough.",
+      "why": "enough đứng sau tính từ."
+    },
+    {
+      "wrong": "This bag is too heavy that I can't lift it.",
+      "right": "This bag is so heavy that I can't lift it.",
+      "why": "Có that: so ... that."
+    }
+  ],
+  "tips": [
+    "Có that phía sau: chọn so hoặc such; có to V phía sau: chọn too hoặc enough.",
+    "Sau chỗ trống là a/an hoặc tính từ + danh từ: such."
+  ],
+  "exercises": [
+    {
+      "id": "so-such-too-01",
+      "q": "The presentation was _____ long that some people fell asleep.",
+      "options": [
+        "so",
+        "such",
+        "too",
+        "very"
+      ],
+      "answer": 0,
+      "why": "Tính từ long + that: so."
+    },
+    {
+      "id": "so-such-too-02",
+      "q": "It was _____ a popular show that extra dates were added.",
+      "options": [
+        "such",
+        "so",
+        "too",
+        "very"
+      ],
+      "answer": 0,
+      "why": "Có a + tính từ + danh từ + that: such."
+    },
+    {
+      "id": "so-such-too-03",
+      "q": "The suitcase is _____ heavy to carry on the plane.",
+      "options": [
+        "too",
+        "so",
+        "such",
+        "enough"
+      ],
+      "answer": 0,
+      "why": "Có to V, nghĩa quá nặng không thể: too."
+    },
+    {
+      "id": "so-such-too-04",
+      "q": "The meeting room is large _____ to seat fifty people.",
+      "options": [
+        "enough",
+        "too",
+        "so",
+        "very"
+      ],
+      "answer": 0,
+      "why": "Đứng sau tính từ, có to V: enough."
+    },
+    {
+      "id": "so-such-too-05",
+      "q": "We received so _____ applications that we need more time.",
+      "options": [
+        "many",
+        "much",
+        "few of",
+        "lot"
+      ],
+      "answer": 0,
+      "why": "applications số nhiều: so many."
+    },
+    {
+      "id": "so-such-too-06",
+      "q": "There was so _____ traffic that the bus arrived an hour late.",
+      "options": [
+        "much",
+        "many",
+        "few",
+        "lots"
+      ],
+      "answer": 0,
+      "why": "traffic không đếm được: so much."
+    },
+    {
+      "id": "so-such-too-07",
+      "q": "We do not have _____ chairs for all of the guests.",
+      "options": [
+        "enough",
+        "too",
+        "so",
+        "such"
+      ],
+      "answer": 0,
+      "why": "Đứng trước danh từ chairs, nghĩa là đủ: enough."
+    },
+    {
+      "id": "so-such-too-08",
+      "q": "The instructions were clear enough _____ without help.",
+      "options": [
+        "to follow",
+        "follow",
+        "following",
+        "followed"
+      ],
+      "answer": 0,
+      "why": "tính từ + enough + to V."
+    },
+    {
+      "id": "so-such-too-09",
+      "q": "They offer _____ good service that customers always return.",
+      "options": [
+        "such",
+        "so",
+        "too",
+        "very"
+      ],
+      "answer": 0,
+      "why": "Tính từ + danh từ service + that: such."
+    },
+    {
+      "id": "so-such-too-10",
+      "q": "The new phone sold so _____ that the store ran out in a day.",
+      "options": [
+        "quickly",
+        "quick",
+        "quicker",
+        "quickness"
+      ],
+      "answer": 0,
+      "why": "Bổ nghĩa cho động từ sold cần trạng từ: so quickly."
+    }
+  ]
+}
