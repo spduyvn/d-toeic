@@ -1,0 +1,26 @@
+# CLAUDE.md
+
+Hướng dẫn cho Claude Code khi làm việc trong repo này.
+
+## Dự án
+
+d-toeic: app học TOEIC L&R từ 0 đến ~650, Next.js 16 (App Router, `output: "export"`) + React 19 + Tailwind 4 + Zod 4 + Dexie 4. Toàn bộ giao diện, thông báo, lời giải và comment code viết bằng **tiếng Việt**. Nội dung được chuyển và dọn từ dự án Quizzuy (`D:\Personally\Project\Quizzuy`, `src/lib/toeic/`, `docs/toeic.md`), không phụ thuộc ngược và không mang phần game MonQuiz.
+
+Làm theo mốc (xem README). Mỗi mốc là một commit; không làm vượt mốc khi người dùng chưa duyệt.
+
+## Lệnh
+
+`npm run check` (tsc, vitest, validate-content), `npm run build` (next build rồi `scripts/build-sw.mjs`), `npm run serve`. Trong Git Bash, biến `NEXT_PUBLIC_BASE_PATH=/d-toeic` bị đổi thành đường dẫn Windows: chạy build có base path bằng PowerShell hoặc đặt `MSYS_NO_PATHCONV=1`.
+
+## Kiến trúc
+
+- **Luật học là hàm thuần** trong `src/lib/` có test Vitest (môi trường node). UI trong `src/components/` không chứa luật học.
+- **Nội dung** nằm ở `content/` (JSON/TS), schema Zod ở `src/lib/content/schema.ts`, kiểm tra ở `src/lib/content/checks.ts`. Bộ nội dung mới phải đăng ký một bước trong `scripts/validate-content.ts`; CI chặn khi có lỗi.
+- **Dữ liệu người học** ở IndexedDB (`src/db/`). `DB_VERSIONS` trong `schema.ts` là lịch sử phiên bản: không sửa phiên bản cũ, thêm phiên bản mới có `upgrade`, thêm bảng vào `BACKUP_TABLES`, thêm bước vào `BACKUP_MIGRATIONS` (`backup.ts`) nếu hình dạng dòng đổi, và viết test trong `db.test.ts` (dùng fake-indexeddb). Cài đặt (`lib/settings.ts`) đọc bằng `parseSettings`: trường mới luôn có mặc định. localStorage chỉ dùng cho bản sao nhỏ của chủ đề màu (tránh nháy màn hình).
+- **Offline**: `scripts/sw-template.js` là mẫu service worker; `scripts/build-sw.mjs` liệt kê `out/`, tính phiên bản theo nội dung và ghi `out/sw.js` (cache-first, cache `d-toeic-app-<phiên bản>`). Bản mới chờ đến khi người dùng bấm "Cập nhật" (`pwa-provider.tsx`). Cache `d-toeic-audio-*` dành cho gói âm thanh, không bị xóa khi đổi phiên bản. Script này cũng chép tệp RSC sang tên phẳng (`__next.x.__PAGE__.txt`) vì Next 16 xuất theo thư mục nhưng prefetch tên phẳng.
+- **Đường dẫn**: Pages phục vụ ở `/d-toeic` (`NEXT_PUBLIC_BASE_PATH`), `trailingSlash: true`. `<Link>` tự gắn base; tài nguyên tĩnh khác dùng `withBase()`. Danh sách trang ở `src/lib/nav.ts`.
+- Service worker không chạy ở `npm run dev` và không chạy trong trình duyệt tích hợp của Claude desktop; thử offline bằng Chrome với `npm run serve`.
+
+## Quyết định đã chốt
+
+Host GitHub Pages; SRS dùng FSRS (`ts-fsrs`); âm thanh dựng sẵn bằng Piper/Kokoro offline, Web Speech chỉ là dự phòng; ảnh Part 1 là SVG vẽ bằng code; v1 chỉ PWA (chưa Tauri/Capacitor).

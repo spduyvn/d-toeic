@@ -1,0 +1,37 @@
+{
+  "name": "d-toeic",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ứng dụng học TOEIC Listening & Reading từ 0 đến khoảng 650 điểm, chạy web và offline (PWA).",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/build-sw.mjs",
+    "serve": "node scripts/serve-out.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "validate-content": "tsx scripts/validate-content.ts",
+    "icons": "node scripts/build-icons.mjs",
+    "check": "npm run typecheck && npm test && npm run validate-content"
+  },
+  "dependencies": {
+    "dexie": "^4.4.7",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "fake-indexeddb": "^6.2.9",
+    "postcss": "^8.5.35",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

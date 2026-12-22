@@ -1,0 +1,35 @@
+# d-toeic
+
+Ứng dụng học TOEIC Listening & Reading từ 0 đến khoảng 650 điểm. Chạy trên web (GitHub Pages) và cài được như app, học được khi không có mạng (PWA).
+
+Mọi nội dung học là nguyên bản do dự án tự soạn, không chép đề thi thật hay tài liệu có bản quyền. Điểm ước lượng trong app chỉ là ước lượng, không phải điểm TOEIC chính thức.
+
+## Lệnh
+
+```bash
+npm run dev               # máy chủ phát triển (không có service worker)
+npm run check             # tsc + test + kiểm tra nội dung
+npm run build             # xuất tĩnh ra out/ và sinh out/sw.js
+npm run serve             # phục vụ out/ giống GitHub Pages để thử offline
+npm run icons             # sinh lại icon PWA từ scripts/build-icons.mjs
+```
+
+Thử bản build giống trên Pages (đường dẫn /d-toeic), trong PowerShell:
+
+```powershell
+$env:NEXT_PUBLIC_BASE_PATH="/d-toeic"; npm run build; $env:BASE="/d-toeic"; npm run serve
+```
+
+## Triển khai
+
+Push lên `main` thì GitHub Actions chạy kiểm tra, build và triển khai lên GitHub Pages (Settings → Pages → Source: GitHub Actions).
+
+## Lộ trình xây dựng
+
+1. Khung: CI, deploy tĩnh, PWA offline, IndexedDB và sao lưu. ✅
+2. Từ vựng: 600 từ gốc, ôn ngắt quãng FSRS, các kiểu câu hỏi, nhật ký ngày.
+3. Ngữ pháp và Part 5/6.
+4. Nghe: âm thanh dựng sẵn, Part 1-4, chép chính tả.
+5. Đọc Part 7 và đề thi thử 200 câu.
+6. Xếp lớp, lộ trình, bảng điều khiển.
+7. Mở rộng nội dung theo chặng, hoàn thiện truy cập và hiệu năng.

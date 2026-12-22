@@ -1,0 +1,177 @@
+"use client";
+
+import { useRef, useState, type ReactNode } from "react";
+import { BackupError, clearAll, exportBackup, importBackup, parseBackupJson } from "@/db/backup";
+import { getDb } from "@/db/schema";
+import { dayKey } from "@/lib/date";
+import type { Settings } from "@/lib/settings";
+import { usePwa } from "./pwa-provider";
+import { useSettings } from "./settings-provider";
+
+function Row({ label, htmlFor, children, hint }: { label: string; htmlFor: string; children: ReactNode; hint?: string }) {
+  return (
+    <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+      <label htmlFor={htmlFor} className="text-sm font-medium">
+        {label}
+        {hint && <span className="block text-xs font-normal text-slate-500 dark:text-slate-400">{hint}</span>}
+      </label>
+      {children}
+    </div>
+  );
+}
+
+export function SettingsPage() {
+  const { settings, update } = useSettings();
+  const pwa = usePwa();
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [msg, setMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
+
+  const set = <K extends keyof Settings>(k: K, v: Settings[K]) => void update({ [k]: v } as Partial<Settings>);
+
+  async function doExport() {
+    const backup = await exportBackup(getDb());
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `d-toeic-sao-luu-${dayKey()}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    setMsg({ kind: "ok", text: "Đã tạo tệp sao lưu." });
+  }
+
+  async function doImport(file: File) {
+    try {
+      const backup = parseBackupJson(await file.text());
+      const rows = Object.values(backup.tables).reduce((s, t) => s + t.length, 0);
+      if (!confirm(`Nhập bản sao lưu ngày ${backup.exportedAt.slice(0, 10)} (${rows} dòng dữ liệu)? Dữ liệu hiện tại trên máy sẽ bị thay thế.`)) return;
+      await importBackup(getDb(), backup);
+      setMsg({ kind: "ok", text: "Đã nhập bản sao lưu." });
+    } catch (e) {
+      setMsg({ kind: "err", text: e instanceof BackupError ? e.message : "Không nhập được tệp này." });
+    } finally {
+      if (fileRef.current) fileRef.current.value = "";
+    }
+  }
+
+  async function doClear() {
+    if (!confirm("Xóa toàn bộ dữ liệu học trên máy này (tiến độ, nhật ký, cài đặt)? Không hoàn tác được. Nên sao lưu trước.")) return;
+    await clearAll(getDb());
+    setMsg({ kind: "ok", text: "Đã xóa dữ liệu học trên máy." });
+  }
+
+  return (
+    <section aria-labelledby="tieu-de" className="space-y-5">
+      <h1 id="tieu-de" className="text-2xl font-bold">Cài đặt</h1>
+
+      {msg && (
+        <p
+          role={msg.kind === "err" ? "alert" : "status"}
+          className={`rounded-xl px-4 py-3 text-sm ${msg.kind === "ok" ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200" : "bg-red-50 text-red-800 dark:bg-red-950 dark:text-red-200"}`}
+        >
+          {msg.text}
+        </p>
+      )}
+
+      <div className="card space-y-4">
+        <h2 className="font-semibold">Học tập</h2>
+        <Row label="Thời gian mỗi ngày" htmlFor="phut" hint="Dùng để chia kế hoạch học hằng ngày">
+          <select id="phut" className="field" value={settings.dailyMinutes} onChange={(e) => set("dailyMinutes", Number(e.target.value))}>
+            {[10, 15, 20, 30, 45, 60, 90, 120].map((m) => (
+              <option key={m} value={m}>{m} phút</option>
+            ))}
+          </select>
+        </Row>
+        <Row label="Điểm mục tiêu" htmlFor="muc-tieu">
+          <select id="muc-tieu" className="field" value={settings.targetScore} onChange={(e) => set("targetScore", Number(e.target.value))}>
+            {[250, 400, 450, 500, 550, 600, 650, 700].map((m) => (
+              <option key={m} value={m}>{m}</option>
+            ))}
+          </select>
+        </Row>
+        <Row label="Giọng nghe ưu tiên" htmlFor="giong">
+          <select id="giong" className="field" value={settings.accent} onChange={(e) => set("accent", e.target.value as Settings["accent"])}>
+            <option value="us">Mỹ</option>
+            <option value="uk">Anh</option>
+            <option value="au">Úc</option>
+            <option value="ca">Canada</option>
+          </select>
+        </Row>
+      </div>
+
+      <div className="card space-y-4">
+        <h2 className="font-semibold">Giao diện</h2>
+        <Row label="Chế độ màu" htmlFor="mau">
+          <select id="mau" className="field" value={settings.theme} onChange={(e) => set("theme", e.target.value as Settings["theme"])}>
+            <option value="system">Theo thiết bị</option>
+            <option value="light">Sáng</option>
+            <option value="dark">Tối</option>
+          </select>
+        </Row>
+        <Row label="Giảm chuyển động" htmlFor="chuyen-dong">
+          <select id="chuyen-dong" className="field" value={settings.reducedMotion} onChange={(e) => set("reducedMotion", e.target.value as Settings["reducedMotion"])}>
+            <option value="system">Theo thiết bị</option>
+            <option value="on">Bật</option>
+            <option value="off">Tắt</option>
+          </select>
+        </Row>
+      </div>
+
+      <div className="card space-y-3">
+        <h2 className="font-semibold">Dùng offline</h2>
+        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+          <dt className="text-slate-500 dark:text-slate-400">Trạng thái</dt>
+          <dd>
+            {{ dev: "Chế độ phát triển, không có offline", unsupported: "Trình duyệt không hỗ trợ", installing: "Đang tải…", ready: "Đã sẵn sàng offline", error: "Lỗi, chưa dùng offline được" }[pwa.state]}
+          </dd>
+          <dt className="text-slate-500 dark:text-slate-400">Mạng</dt>
+          <dd>{pwa.online ? "Đang có mạng" : "Không có mạng"}</dd>
+          {pwa.total !== undefined && (
+            <>
+              <dt className="text-slate-500 dark:text-slate-400">Tệp đã lưu</dt>
+              <dd>{pwa.cached}/{pwa.total}</dd>
+              <dt className="text-slate-500 dark:text-slate-400">Phiên bản</dt>
+              <dd className="font-mono">{pwa.version}</dd>
+            </>
+          )}
+        </dl>
+        <div className="flex flex-wrap gap-2">
+          {pwa.updateReady ? (
+            <button type="button" className="btn-primary" onClick={pwa.applyUpdate}>Cập nhật lên bản mới</button>
+          ) : (
+            <button
+              type="button"
+              className="btn-ghost"
+              disabled={pwa.state === "dev" || pwa.state === "unsupported" || !pwa.online}
+              onClick={() => void pwa.checkUpdate().then(() => setMsg({ kind: "ok", text: "Đã kiểm tra bản mới." }))}
+            >
+              Kiểm tra bản mới
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div className="card space-y-3">
+        <h2 className="font-semibold">Dữ liệu học</h2>
+        <p className="text-sm text-slate-600 dark:text-slate-300">
+          Dữ liệu chỉ nằm trên máy này. Sao lưu thường xuyên để chuyển sang máy khác hoặc phòng khi xóa dữ liệu trình duyệt.
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className="btn-primary" onClick={() => void doExport()}>Tải bản sao lưu (JSON)</button>
+          <button type="button" className="btn-ghost" onClick={() => fileRef.current?.click()}>Nhập bản sao lưu</button>
+          <input
+            ref={fileRef}
+            type="file"
+            accept="application/json,.json"
+            className="sr-only"
+            aria-label="Chọn tệp sao lưu"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) void doImport(f);
+            }}
+          />
+          <button type="button" className="btn-danger" onClick={() => void doClear()}>Xóa dữ liệu</button>
+        </div>
+      </div>
+    </section>
+  );
+}
