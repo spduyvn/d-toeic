@@ -36,6 +36,6 @@ Push lên `main` thì GitHub Actions chạy kiểm tra, build và triển khai l
 6. Xếp lớp thích ứng 24 câu, lộ trình 4 chặng có mục tiêu và kiểm tra cuối chặng (giấy chứng nhận), kế hoạch học theo ngày, điểm dự đoán, cảnh báo bỏ bê kỹ năng, huy hiệu. ✅ (xem docs/lo-trinh.md)
 7. Mở rộng nội dung theo chặng, hoàn thiện truy cập và hiệu năng. Chia 4 phần:
    - 7a: luyện phát âm (cặp âm, trọng âm, đọc to có chấm), nhập từ riêng CSV/JSON, kiểm tra chất lượng nội dung. ✅ (xem docs/phat-am-tu-rieng.md)
-   - 7b: mở rộng từ vựng lên khoảng 1.500 từ.
+   - 7b: mở rộng từ vựng lên 1.491 từ (thêm nhóm Từ chung cho Part 5-7, cân lại chặng). ✅ (xem docs/tu-vung.md)
    - 7c: mở rộng ngữ pháp và Part 5/6.
    - 7d: thêm bài nghe/đọc, sửa lời giải Part 3/4/7, rà truy cập và hiệu năng.

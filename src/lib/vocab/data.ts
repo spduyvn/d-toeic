@@ -5,6 +5,7 @@ import commerce from "@content/vocab/words/commerce.json";
 import dining from "@content/vocab/words/dining.json";
 import entertainment from "@content/vocab/words/entertainment.json";
 import finance from "@content/vocab/words/finance.json";
+import general from "@content/vocab/words/general.json";
 import health from "@content/vocab/words/health.json";
 import hr from "@content/vocab/words/hr.json";
 import office from "@content/vocab/words/office.json";
@@ -14,7 +15,7 @@ import type { Group, Topic, Word } from "@/lib/content/schema";
 import { CUSTOM_TOPIC } from "./import";
 
 /** Tệp nội dung theo nhóm; thêm nhóm mới thì thêm vào đây và vào scripts/validate-content.ts. */
-export const WORD_FILES: Record<string, unknown> = { office, hr, business, finance, commerce, travel, dining, entertainment, health, property };
+export const WORD_FILES: Record<string, unknown> = { office, hr, business, finance, commerce, travel, dining, entertainment, health, property, general };
 
 // Dữ liệu đã được validate-content kiểm tra trong CI, nên ở đây chỉ ép kiểu.
 export const GROUPS = groupsJson as Group[];

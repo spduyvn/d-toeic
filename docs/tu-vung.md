@@ -1,10 +1,12 @@
-# Từ vựng (mốc 2)
+# Từ vựng (mốc 2, mở rộng ở mốc 7b)
 
 ## Nội dung
 
-- `content/vocab/groups.json`: 10 nhóm, mỗi nhóm 5 chủ đề (mã chủ đề giữ nguyên từ Quizzuy).
+- `content/vocab/groups.json`: 11 nhóm, mỗi nhóm 5 chủ đề (mã chủ đề giữ nguyên từ Quizzuy). Nhóm `general` (Từ chung cho Part 5-7, thêm ở mốc 7b) gom động từ, tính từ, trạng từ, từ nối và từ chỉ thời gian, số lượng gặp ở mọi chủ đề.
 - `content/vocab/words/<nhóm>.json`: mỗi dòng một từ. Trường bắt buộc: `id` (= slug của từ, là khóa lưu tiến độ, không được đổi), `word`, `pos`, `ipa` (giọng Mỹ, dạng `/.../`), `vi`, `topic`, `stage` (1-4), `freq` (1-3), `example`. Tùy chọn: `example2`, `family` [{form, pos}], `syn`, `ant`, `coll`, `mnemonic`, `confusable`.
-- 600 từ gốc chuyển từ Quizzuy. `stage` và `freq` là **ước lượng tay của người soạn** (chặng 1: 168, 2: 70, 3: 325, 4: 37 từ) và sẽ được chỉnh khi mở rộng kho lên 1.500 từ ở mốc 7. 25 từ có cảnh báo dễ nhầm (`confusable`): đồng âm (fare/fair), dễ nhầm chính tả (recipe/receipt), nhiều nghĩa (minutes, party, interest).
+- 1.491 từ: 600 từ gốc chuyển từ Quizzuy, 891 từ soạn mới ở mốc 7b (233 từ chung lúc đầu, sau đó thêm vào cả 11 nhóm). Mỗi nhóm chủ đề có 100-127 từ, nhóm chung 328 từ.
+- `stage` và `freq` là **ước lượng tay của người soạn**. Phân bố chặng: 1: 373, 2: 428, 3: 447, 4: 243 (mô tả chặng trong `stages.json` ghi số khớp). Ở mốc 7b, từ chặng 3 có `freq` 3 được hạ xuống chặng 2 và từ chặng 3 có `freq` 1 được nâng lên chặng 4 để các chặng cân hơn. Có từ cảnh báo dễ nhầm (`confusable`): đồng âm (fare/fair), dễ nhầm chính tả (recipe/receipt), nhiều nghĩa (minutes, party, interest, oversight).
+- Viết từ mới: nghĩa tiếng Việt phải khác mọi từ khác trong kho (không phân biệt hoa thường). Khi hai từ gần nghĩa, ghi rõ sắc thái trong ngoặc, vd `phí phục vụ tính sẵn` (gratuity) và `tiền boa` (tip). Ví dụ phải chứa đúng dạng từ: động từ bất quy tắc ở quá khứ (chose, grew) không khớp, nên đặt câu ở hiện tại hoặc tương lai.
 - Thêm nhóm mới: tạo tệp trong `words/`, thêm vào `WORD_FILES` (`src/lib/vocab/data.ts`); `validate-content` tự đọc mọi tệp trong thư mục.
 
 ## Kiểm tra chất lượng (`src/lib/content/vocab-checks.ts`, chạy trong CI và trong test)

@@ -328,5 +328,38 @@
         "en": "Maintenance and safety"
       }
     ]
+  },
+  {
+    "id": "general",
+    "name": "Từ chung cho Part 5-7",
+    "icon": "🔤",
+    "blurb": "Động từ, tính từ, trạng từ và từ nối gặp ở mọi chủ đề, nhất là trong câu Part 5 và bài đọc Part 7.",
+    "topics": [
+      {
+        "id": "common-verbs",
+        "name": "Động từ thông dụng",
+        "en": "Common verbs"
+      },
+      {
+        "id": "common-adjectives",
+        "name": "Tính từ thường gặp",
+        "en": "Common adjectives"
+      },
+      {
+        "id": "adverbs",
+        "name": "Trạng từ",
+        "en": "Adverbs"
+      },
+      {
+        "id": "linking-words",
+        "name": "Từ nối và giới từ",
+        "en": "Linking words and prepositions"
+      },
+      {
+        "id": "time-quantity",
+        "name": "Thời gian và số lượng",
+        "en": "Time and quantity"
+      }
+    ]
   }
 ]
