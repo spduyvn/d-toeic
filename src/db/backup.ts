@@ -21,6 +21,8 @@ export const BACKUP_MIGRATIONS: Record<number, (b: Backup) => Backup> = {
   1: (b) => ({ ...b, tables: { cards: [], answers: [], snapshots: [], ...b.tables } }),
   // v2 → v3: thêm bảng lượt thi thử (rỗng)
   2: (b) => ({ ...b, tables: { exams: [], ...b.tables } }),
+  // v3 → v4: thêm bảng bài xếp lớp và kiểm tra cuối chặng (rỗng)
+  3: (b) => ({ ...b, tables: { tests: [], ...b.tables } }),
 };
 
 export class BackupError extends Error {}

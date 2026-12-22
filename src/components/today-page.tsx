@@ -1,120 +1,148 @@
 "use client";
 
 import Link from "next/link";
-import { getDb } from "@/db/schema";
-import { useLive } from "@/hooks/use-live";
+import { useMemo } from "react";
 import { TOPICS } from "@/lib/grammar/data";
-import { nextTopic } from "@/lib/grammar/stats";
+import { nextTopic, topicStats } from "@/lib/grammar/stats";
 import { nextListening, PART_LABELS, partStats } from "@/lib/listening/stats";
-import { listeningAnswers } from "@/db/practice-repo";
 import { NAV } from "@/lib/nav";
-import { planDay } from "@/lib/srs/plan";
-import { WORDS } from "@/lib/vocab/data";
-import { useSettings } from "./settings-provider";
-import { useGrammarStats } from "./grammar/use-grammar-stats";
-import { DailyPanel } from "./vocab/daily-panel";
+import { SKILL_NAMES, type Skill } from "@/lib/placement/bank";
+import { dailyTasks, DONE_ANSWERS, SKILL_OF_SOURCE } from "@/lib/plan/progress";
+import { stageInfo } from "@/lib/plan/stages";
+import { hardWords, planDay } from "@/lib/srs/plan";
+import { getWord, WORDS } from "@/lib/vocab/data";
 import { MODE_OF } from "./listening/listening-home";
-import { readingAnswers } from "@/db/practice-repo";
+import { ScoreCard } from "./plan/score-card";
+import { useProgress } from "./plan/use-progress";
+import { useSettings } from "./settings-provider";
+import { DailyPanel } from "./vocab/daily-panel";
 
+const ICONS: Record<Skill, string> = { vocab: "📚", grammar: "🧩", listening: "🎧", reading: "📖" };
+const NEGLECT_LINK: Record<Skill, string> = { vocab: "/tu-vung/", grammar: "/ngu-phap/", listening: "/nghe/", reading: "/doc/" };
+
+/** Bảng điều khiển: việc hôm nay theo thời gian có, điểm dự đoán, chuỗi ngày, cảnh báo bỏ bê, từ khó. */
 export function TodayPage() {
   const { settings } = useSettings();
-  const cards = useLive(() => getDb().cards.toArray());
-  const plan = cards ? planDay({ cards, words: WORDS, now: Date.now(), newPerDay: settings.newPerDay, stage: settings.stage }) : null;
-  const todo = plan ? plan.review.length + plan.fresh.length : 0;
-  const grammar = useGrammarStats();
-  const lesson = grammar ? nextTopic(TOPICS, grammar.stats, settings.stage) : null;
-  const heard = useLive(() => listeningAnswers(getDb()));
-  const lstats = heard ? partStats(heard) : null;
-  const listen = lstats ? nextListening(lstats, settings.stage) : null;
-  const read = useLive(() => readingAnswers(getDb()));
-  const readToday = read?.filter((a) => a.at >= new Date().setHours(0, 0, 0, 0)).length ?? 0;
-  const exam = useLive(() => getDb().exams.where("status").equals("doing").count());
+  const p = useProgress();
+
+  const view = useMemo(() => {
+    if (!p) return null;
+    const plan = planDay({ cards: p.cards, words: WORDS, now: p.now, newPerDay: settings.newPerDay, stage: settings.stage });
+    const tasks = dailyTasks({ minutes: settings.dailyMinutes, vocabReview: plan.review.length, vocabNew: plan.fresh.length, answers: p.answers, now: p.now });
+    const lesson = nextTopic(TOPICS, topicStats(p.answers), settings.stage);
+    const listen = nextListening(partStats(p.answers.filter((a) => a.source in MODE_OF)), settings.stage);
+    const todayCount = (s: Skill) => p.answers.filter((a) => a.day === p.today && SKILL_OF_SOURCE[a.source] === s).length;
+    const detail: Record<Skill, { text: string; href: string; cta: string }> = {
+      vocab: plan.review.length + plan.fresh.length ? { text: `${plan.review.length} thẻ cần ôn, ${plan.fresh.length} từ mới`, href: "/tu-vung/hoc/?che-do=on", cta: "Học từ" } : { text: "Đã xong thẻ hôm nay", href: "/tu-vung/", cta: "Xem chủ đề" },
+      grammar: lesson
+        ? { text: `${lesson.reason === "weak" ? "Ôn lại" : lesson.reason === "new" ? "Bài mới" : "Luyện lại"}: ${lesson.topic.title}`, href: `/ngu-phap/bai/?id=${lesson.topic.id}`, cta: "Mở bài" }
+        : { text: "Luyện 10 câu Part 5", href: "/ngu-phap/luyen/?che-do=part5", cta: "Luyện" },
+      listening: { text: `Một bài ${PART_LABELS[listen]}`, href: `/nghe/luyen/?che-do=${MODE_OF[listen]}`, cta: "Nghe" },
+      reading: { text: "Một bài đọc Part 7", href: "/doc/luyen/?loai=don", cta: "Đọc" },
+    };
+    return { plan, tasks, detail, todayCount };
+  }, [p, settings.dailyMinutes, settings.newPerDay, settings.stage]);
+
+  if (!p || !view) return <p role="status">Đang tải…</p>;
+  const total = view.tasks.reduce((s, t) => s + (t.done ? 0 : t.minutes), 0);
+  const hard = hardWords(p.cards, 5);
+  const stage = stageInfo(settings.stage);
 
   return (
     <section aria-labelledby="tieu-de" className="space-y-5">
       <div>
         <h1 id="tieu-de" className="text-2xl font-bold">Hôm nay</h1>
         <p className="mt-1 text-slate-600 dark:text-slate-300">
-          Mục tiêu {settings.targetScore} điểm · {settings.dailyMinutes} phút mỗi ngày
+          {stage?.name} · mục tiêu {settings.targetScore} điểm · {settings.dailyMinutes} phút mỗi ngày
         </p>
       </div>
 
-      <div className="card">
-        <h2 className="font-semibold">Từ vựng</h2>
-        {plan === null ? (
-          <p className="mt-1 text-sm text-slate-500">Đang tải…</p>
-        ) : todo === 0 ? (
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Đã xong phần từ vựng hôm nay. Có thể luyện thêm theo chủ đề.</p>
-        ) : (
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-            {plan.review.length} thẻ cần ôn và {plan.fresh.length} từ mới.
-          </p>
-        )}
-        <Link href={todo ? "/tu-vung/hoc/?che-do=on" : "/tu-vung/"} className="btn-primary mt-3">
-          {todo ? "Bắt đầu học" : "Mở trang Từ vựng"}
-        </Link>
-      </div>
+      {!p.placement && (
+        <div className="card space-y-2 border-brand-500">
+          <h2 className="font-semibold">Bắt đầu bằng bài xếp lớp</h2>
+          <p className="text-sm">24 câu, khoảng 15 phút. App sẽ chọn chặng học phù hợp với trình độ của bạn.</p>
+          <Link href="/tien-do/xep-lop/" className="btn-primary">Làm bài xếp lớp</Link>
+        </div>
+      )}
+
+      {p.neglect.length > 0 && (
+        <div role="alert" className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-100">
+          {p.neglect.map((n) => (
+            <p key={n.skill}>
+              {n.days === null ? `Bạn chưa luyện ${SKILL_NAMES[n.skill]} lần nào.` : `Đã ${n.days} ngày bạn chưa luyện ${SKILL_NAMES[n.skill]}.`}{" "}
+              <Link href={NEGLECT_LINK[n.skill]} className="font-semibold underline">Luyện ngay</Link>
+            </p>
+          ))}
+        </div>
+      )}
 
       <div className="card">
-        <h2 className="font-semibold">Ngữ pháp</h2>
-        {!grammar ? (
-          <p className="mt-1 text-sm text-slate-500">Đang tải…</p>
-        ) : lesson ? (
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-            {lesson.reason === "weak" ? "Cần ôn lại" : lesson.reason === "new" ? "Bài tiếp theo" : "Luyện lại"}: <strong>{lesson.topic.title}</strong>
-          </p>
-        ) : (
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Đã học hết các chủ điểm hiện có. Luyện Part 5 để giữ phong độ.</p>
-        )}
-        <div className="mt-3 flex flex-wrap gap-2">
-          {lesson && <Link href={`/ngu-phap/bai/?id=${lesson.topic.id}`} className="btn-primary">Mở bài học</Link>}
-          <Link href="/ngu-phap/luyen/?che-do=part5" className={lesson ? "btn-ghost" : "btn-primary"}>Luyện 10 câu Part 5</Link>
+        <div className="flex items-baseline justify-between gap-2">
+          <h2 className="font-semibold">Việc hôm nay</h2>
+          <span className="text-sm text-slate-500 dark:text-slate-400">{total ? `còn khoảng ${total} phút` : "xong hết!"}</span>
+        </div>
+        <ul className="mt-3 divide-y divide-slate-200 dark:divide-slate-800">
+          {view.tasks.map((t) => {
+            const d = view.detail[t.skill];
+            const count = view.todayCount(t.skill);
+            return (
+              <li key={t.skill} className="flex items-center gap-3 py-3">
+                <span aria-hidden className="text-2xl">{t.done ? "✅" : ICONS[t.skill]}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-medium">
+                    {SKILL_NAMES[t.skill]}
+                    {t.minutes > 0 && !t.done && <span className="text-sm font-normal text-slate-500 dark:text-slate-400"> · {t.minutes} phút</span>}
+                    {t.done && <span className="sr-only"> (đã xong)</span>}
+                  </span>
+                  <span className="block text-sm text-slate-600 dark:text-slate-300">
+                    {d.text}
+                    {t.skill !== "vocab" && !t.done && count > 0 && ` · đã làm ${count}/${DONE_ANSWERS[t.skill]} câu`}
+                  </span>
+                </span>
+                <Link href={d.href} className={t.done ? "btn-ghost" : "btn-primary"}>{t.done ? "Thêm" : d.cta}</Link>
+              </li>
+            );
+          })}
+        </ul>
+        {view.tasks.length < 4 && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">Thời gian học mỗi ngày còn ít nên app chọn kỹ năng lâu chưa luyện. Đổi số phút ở Cài đặt.</p>}
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        <ScoreCard p={p.prediction} target={settings.targetScore} />
+        <div className="card space-y-2">
+          <h2 className="font-semibold">Lộ trình</h2>
+          <ul className="space-y-1 text-sm">
+            {p.goals.map((g) => (
+              <li key={g.skill} className="flex items-center gap-2">
+                <span className="w-20 shrink-0">{SKILL_NAMES[g.skill]}</span>
+                <span className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" aria-hidden>
+                  <span className="block h-full bg-brand-600" style={{ width: `${Math.round(g.value * 100)}%` }} />
+                </span>
+                <span className="w-10 text-right tabular-nums">{Math.round(g.value * 100)}%</span>
+              </li>
+            ))}
+          </ul>
+          <Link href="/tien-do/" className="text-sm underline">{p.ready ? "Sẵn sàng kiểm tra cuối chặng" : "Xem mục tiêu chặng"}</Link>
         </div>
       </div>
 
-      <div className="card">
-        <h2 className="font-semibold">Nghe</h2>
-        {!lstats || !listen ? (
-          <p className="mt-1 text-sm text-slate-500">Đang tải…</p>
-        ) : (
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-            Một bài nghe: <strong>{PART_LABELS[listen]}</strong> · đã làm {lstats[listen].done}/{lstats[listen].total}
+      {hard.length > 0 && (
+        <div className="card">
+          <h2 className="font-semibold">Từ khó</h2>
+          <p className="mt-1 text-sm" lang="en">
+            {hard.map((c) => getWord(c.wordId)?.word ?? c.wordId).join(", ")}
           </p>
-        )}
-        <div className="mt-3 flex flex-wrap gap-2">
-          {listen && <Link href={`/nghe/luyen/?che-do=${MODE_OF[listen]}`} className="btn-primary">Bắt đầu nghe</Link>}
-          <Link href="/nghe/luyen/?che-do=chinh-ta" className="btn-ghost">Chép chính tả 10 câu</Link>
+          <Link href="/tu-vung/hoc/?che-do=kho" className="btn-ghost mt-3">Luyện từ khó</Link>
         </div>
-      </div>
-
-      <div className="card">
-        <h2 className="font-semibold">Đọc</h2>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-          {readToday ? `Hôm nay đã làm ${readToday} câu Part 7.` : "Một bài đọc Part 7: email, thông báo hoặc chuỗi tin nhắn."}
-        </p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <Link href="/doc/luyen/?loai=don" className="btn-primary">Đọc một bài</Link>
-          <Link href={exam ? "/thi-thu/lam/" : "/thi-thu/"} className="btn-ghost">{exam ? "Làm tiếp đề thi thử" : "Thi thử 200 câu"}</Link>
-        </div>
-      </div>
+      )}
 
       <DailyPanel />
 
-      <div>
-        <h2 className="mb-2 font-semibold">Sắp có</h2>
-        <ul className="grid gap-2 sm:grid-cols-2">
-          {NAV.filter((n) => n.milestone > 5).map((n) => (
-            <li key={n.href}>
-              <Link href={n.href} className="card flex items-start gap-3 hover:border-brand-500">
-                <span aria-hidden className="text-xl">{n.icon}</span>
-                <span>
-                  <span className="block font-medium">{n.label}</span>
-                  <span className="block text-xs text-slate-500 dark:text-slate-400">Mốc {n.milestone}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+      <div className="flex flex-wrap gap-2 text-sm">
+        <Link href="/thi-thu/" className="btn-ghost">⏱️ Thi thử 200 câu</Link>
+        {NAV.filter((n) => n.milestone > 6).map((n) => (
+          <span key={n.href} className="text-slate-500">{n.label} (mốc {n.milestone})</span>
+        ))}
       </div>
     </section>
   );

@@ -61,6 +61,20 @@ export interface ExamRow {
   result?: unknown;
 }
 
+/** Một lần làm bài xếp lớp hoặc bài kiểm tra cuối chặng (lib/placement). */
+export interface TestRow {
+  id?: number;
+  kind: "placement" | "stage";
+  /** Chặng được kiểm tra (bài cuối chặng) hoặc chặng xếp được (bài xếp lớp). */
+  stage: number;
+  at: number;
+  /** Mã câu trong ngân hàng (lib/placement/bank.ts) theo thứ tự đã hỏi. */
+  items: string[];
+  correct: boolean[];
+  /** Kết quả: PlacementResult hoặc StageTestResult. */
+  result: unknown;
+}
+
 /**
  * Lịch sử phiên bản IndexedDB. Không bao giờ sửa phiên bản cũ: thêm phiên bản mới
  * (stores + upgrade) ở cuối, tăng DB_SCHEMA_VERSION, cập nhật BACKUP_MIGRATIONS trong
@@ -96,12 +110,19 @@ export const DB_VERSIONS: DbVersion[] = [
       exams: "++id, startedAt, status",
     },
   },
+  {
+    // Mốc 6: bài xếp lớp và bài kiểm tra cuối chặng
+    version: 4,
+    stores: {
+      tests: "++id, kind, at",
+    },
+  },
 ];
 
 export const DB_SCHEMA_VERSION = DB_VERSIONS[DB_VERSIONS.length - 1].version;
 
 /** Các bảng được sao lưu. Thêm bảng mới thì thêm vào đây. */
-export const BACKUP_TABLES = ["kv", "activity", "cards", "answers", "snapshots", "exams"] as const;
+export const BACKUP_TABLES = ["kv", "activity", "cards", "answers", "snapshots", "exams", "tests"] as const;
 export type BackupTable = (typeof BACKUP_TABLES)[number];
 
 export class ToeicDB extends Dexie {
@@ -111,6 +132,7 @@ export class ToeicDB extends Dexie {
   answers!: Table<AnswerRow, number>;
   snapshots!: Table<SnapshotRow, string>;
   exams!: Table<ExamRow, number>;
+  tests!: Table<TestRow, number>;
 
   constructor(name = "d-toeic", versions: DbVersion[] = DB_VERSIONS) {
     super(name);

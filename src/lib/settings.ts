@@ -16,12 +16,14 @@ export const SettingsSchema = z.object({
   newPerDay: z.number().int().min(0).max(50).default(10),
   /** Tỉ lệ nhớ mục tiêu của lịch ôn (FSRS). */
   retention: z.number().min(0.7).max(0.97).default(0.9),
-  /** Chặng bắt đầu (bài xếp lớp sẽ đặt ở mốc 6). */
+  /** Chặng đang học: bài xếp lớp đặt chặng đầu, qua bài kiểm tra cuối chặng thì lên chặng sau. */
   stage: z.number().int().min(1).max(4).default(1),
   /** Tự đọc từ khi hiện câu nghe và khi lật thẻ. */
   autoSpeak: z.boolean().default(true),
   /** Phát bài nghe chậm lại (0,75 lần) để luyện. */
   slowAudio: z.boolean().default(false),
+  /** Tên in trên giấy chứng nhận qua chặng (chỉ lưu trên máy). */
+  learnerName: z.string().max(60).default(""),
 });
 
 export type Settings = z.infer<typeof SettingsSchema>;

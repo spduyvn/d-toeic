@@ -16,7 +16,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
 
       {/* Thanh bên ở màn hình rộng */}
-      <nav aria-label="Điều hướng chính" className="hidden w-60 shrink-0 border-r border-slate-200 p-4 md:block dark:border-slate-800">
+      <nav aria-label="Điều hướng chính" className="hidden w-60 shrink-0 border-r print:!hidden border-slate-200 p-4 md:block dark:border-slate-800">
         <Link href="/" className="mb-6 flex items-center gap-2 px-2 text-lg font-bold">
           <span aria-hidden className="grid h-8 w-8 place-items-center rounded-lg bg-brand-600 text-white">D</span>
           d-toeic
@@ -43,7 +43,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </nav>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-slate-200 bg-slate-50/90 px-4 py-2 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
+        <header className="sticky top-0 z-30 flex print:hidden items-center justify-between gap-2 border-b border-slate-200 bg-slate-50/90 px-4 py-2 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
           <Link href="/" className="flex items-center gap-2 font-bold md:hidden">
             <span aria-hidden className="grid h-7 w-7 place-items-center rounded-lg bg-brand-600 text-sm text-white">D</span>
             d-toeic
@@ -73,7 +73,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </div>
 
       {/* Thanh dưới ở màn hình hẹp */}
-      <nav aria-label="Điều hướng nhanh" className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden dark:border-slate-800 dark:bg-slate-950/95">
+      <nav aria-label="Điều hướng nhanh" className="fixed inset-x-0 bottom-0 z-40 border-t print:hidden border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden dark:border-slate-800 dark:bg-slate-950/95">
         <ul className="grid grid-cols-5">
           {NAV.filter((n) => n.mobile).map((n) => {
             const active = isActive(pathname, n.href);

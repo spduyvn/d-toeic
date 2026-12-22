@@ -37,6 +37,10 @@ Chi tiết ở `docs/nghe.md`. Mã câu Part 1-4 là khóa câu trả lời: kh�
 
 Chi tiết ở `docs/doc-thi-thu.md`. Mã bộ Part 7 (`p7-<chủ đề>-<n>`) và mã câu `<mã bộ>-<n>` là khóa câu trả lời: không đổi mã. Lượt thi lưu ở bảng `exams` (DB v3) bằng danh sách mã bài + hạt giống, dựng lại bằng `paperFromUnits`; xóa hay đổi mã một bài làm lượt cũ không dựng lại được (app báo và dùng kết quả đã lưu). Ngân hàng phải luôn đủ một đề (test `exam.test.ts` bắt). Bảng quy đổi điểm trong `lib/exam/score.ts` là ước lượng tự lập; giao diện luôn ghi rõ.
 
+## Lộ trình
+
+Chi tiết ở `docs/lo-trinh.md`. Xếp lớp và kiểm tra cuối chặng dùng ngân hàng `src/lib/placement/bank.ts` (mã `w:`, `p5:`, `p1:`, `p2:`, `t:<bài>:<n>`, `p7:<bộ>:<n>`), lưu ở bảng `tests` (DB v4). Mục tiêu chặng, điểm dự đoán, kế hoạch ngày, cảnh báo bỏ bê và huy hiệu là hàm thuần trong `src/lib/plan/progress.ts`; trang Hôm nay và Tiến độ lấy dữ liệu qua `components/plan/use-progress.ts`.
+
 ## Quyết định đã chốt
 
 Host GitHub Pages; SRS dùng FSRS (`ts-fsrs`); âm thanh dựng sẵn bằng Piper/Kokoro offline, Web Speech chỉ là dự phòng; ảnh Part 1 là SVG vẽ bằng code; v1 chỉ PWA (chưa Tauri/Capacitor).

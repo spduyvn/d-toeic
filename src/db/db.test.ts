@@ -9,6 +9,7 @@ import { listeningAnswers, practiceAnswers, recordPracticeAnswer } from "./pract
 import { currentExam, finishExam, finishedExams, markPlayed, saveExamAnswer, startExam } from "./exam-repo";
 import { buildExamUnits, paperFromUnits } from "@/lib/exam/paper";
 import { scoreExam } from "@/lib/exam/score";
+import { allTests, lastPlacement, saveTest } from "./test-repo";
 import { partStats } from "@/lib/listening/stats";
 import { topicStats } from "@/lib/grammar/stats";
 
@@ -202,7 +203,7 @@ describe("phiên bản 3 (thi thử)", () => {
     const v2 = freshDb(DB_VERSIONS.slice(0, 2), name);
     await recordPracticeAnswer(v2, { source: "part5", itemId: "p5-office-05", correct: true, now: new Date(2026, 11, 21, 9).getTime() });
     v2.close();
-    const v3 = freshDb(DB_VERSIONS, name);
+    const v3 = freshDb(DB_VERSIONS.slice(0, 3), name);
     expect(v3.verno).toBe(3);
     expect(await v3.answers.count()).toBe(1);
     expect(await v3.exams.count()).toBe(0);
@@ -211,7 +212,7 @@ describe("phiên bản 3 (thi thử)", () => {
   it("bản sao lưu v2 nhập vào app v3", async () => {
     const v2Backup = { app: "d-toeic", schemaVersion: 2, exportedAt: "2026-12-01T00:00:00Z", tables: { kv: [], activity: [], cards: [], answers: [], snapshots: [] } };
     const b = migrateBackup(v2Backup);
-    expect(b.schemaVersion).toBe(3);
+    expect(b.schemaVersion).toBe(DB_SCHEMA_VERSION);
     expect(b.tables.exams).toEqual([]);
     const db = freshDb();
     await importBackup(db, b);
@@ -254,5 +255,38 @@ describe("phiên bản 3 (thi thử)", () => {
     await finishExam(db, id, paper, scoreExam(paper, {}));
     await saveExamAnswer(db, id, 5, 0);
     expect((await db.exams.get(id))!.answers).toEqual({});
+  });
+});
+
+describe("phiên bản 4 (xếp lớp, kiểm tra chặng)", () => {
+  it("CSDL v3 có lượt thi mở bằng v4 vẫn giữ dữ liệu và có bảng tests", async () => {
+    const name = `v3to4-${++n}`;
+    const v3 = freshDb(DB_VERSIONS.slice(0, 3), name);
+    await v3.exams.add({ startedAt: 1, deadline: 2, status: "done", seed: 1, units: [], answers: {}, played: [] });
+    v3.close();
+    const v4 = freshDb(DB_VERSIONS, name);
+    expect(v4.verno).toBe(4);
+    expect(await v4.exams.count()).toBe(1);
+    expect(await v4.tests.count()).toBe(0);
+  });
+
+  it("bản sao lưu v3 nhập vào app v4", () => {
+    const v3Backup = { app: "d-toeic", schemaVersion: 3, exportedAt: "2026-12-01T00:00:00Z", tables: { kv: [], activity: [], cards: [], answers: [], snapshots: [], exams: [] } };
+    const b = migrateBackup(v3Backup);
+    expect(b.schemaVersion).toBe(4);
+    expect(b.tables.tests).toEqual([]);
+  });
+
+  it("lưu bài xếp lớp, ghi nhật ký và sao lưu đủ", async () => {
+    const db = freshDb();
+    const at = new Date(2026, 11, 22, 9).getTime();
+    await saveTest(db, { kind: "placement", stage: 2, at, items: ["w:x", "t:p3-office-1:2"], correct: [true, false], result: { stage: 2 } });
+    await saveTest(db, { kind: "placement", stage: 3, at: at + 1000, items: ["p5:p5-office-05"], correct: [true], result: { stage: 3 } });
+    expect((await lastPlacement(db))?.stage).toBe(3);
+    const log = await db.answers.where("source").equals("test").toArray();
+    expect(log.map((r) => r.itemId).sort()).toEqual(["p3-office-1-2", "p5-office-05", "x"]);
+    const other = freshDb();
+    await importBackup(other, await exportBackup(db));
+    expect((await allTests(other)).map((t) => t.stage)).toEqual([2, 3]);
   });
 });

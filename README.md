@@ -33,5 +33,5 @@ Push lên `main` thì GitHub Actions chạy kiểm tra, build và triển khai l
 3. Ngữ pháp và Part 5/6: 15 chủ điểm, 153 bài tập, 160 câu Part 5 và 30 đoạn Part 6 gắn nhãn chủ điểm. ✅ (xem docs/ngu-phap.md)
 4. Nghe: 12 ảnh Part 1, 30 câu Part 2, 13 hội thoại, 10 bài nói, chép chính tả; âm thanh dựng sẵn bằng Kokoro, nghe offline. ✅ (xem docs/nghe.md)
 5. Đọc Part 7 (41 bộ: bài đơn, chuỗi tin nhắn, ghép đôi, ghép ba), đếm giờ theo chuẩn, đề thi thử 200 câu với điểm ước lượng và phân tích điểm yếu. ✅ (xem docs/doc-thi-thu.md)
-6. Xếp lớp, lộ trình, bảng điều khiển.
+6. Xếp lớp thích ứng 24 câu, lộ trình 4 chặng có mục tiêu và kiểm tra cuối chặng (giấy chứng nhận), kế hoạch học theo ngày, điểm dự đoán, cảnh báo bỏ bê kỹ năng, huy hiệu. ✅ (xem docs/lo-trinh.md)
 7. Mở rộng nội dung theo chặng, hoàn thiện truy cập và hiệu năng.
