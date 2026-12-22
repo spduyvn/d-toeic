@@ -5,7 +5,8 @@ import { activeDays, loadSettings, logActivity, saveSettings } from "./repo";
 import { WORDS } from "@/lib/vocab/data";
 import { DB_SCHEMA_VERSION, DB_VERSIONS, ToeicDB, type DbVersion } from "./schema";
 import { answersByDay, recordVocabAnswer } from "./vocab-repo";
-import { practiceAnswers, recordPracticeAnswer } from "./practice-repo";
+import { listeningAnswers, practiceAnswers, recordPracticeAnswer } from "./practice-repo";
+import { partStats } from "@/lib/listening/stats";
 import { topicStats } from "@/lib/grammar/stats";
 
 let n = 0;
@@ -173,5 +174,21 @@ describe("ngữ pháp và Part 5/6 (không đổi phiên bản CSDL)", () => {
     expect(st.get("tu-loai")?.correct).toBe(0);
     expect(await activeDays(db)).toContain("2026-12-22");
     expect((await answersByDay(db, "2026-12-01"))["2026-12-22"]).toBe(3);
+  });
+
+  it("câu trả lời nghe tách khỏi ngữ pháp và vẫn tính vào mục tiêu ngày", async () => {
+    const db = freshDb();
+    const now = new Date(2026, 11, 22, 9).getTime();
+    await recordPracticeAnswer(db, { source: "part2", itemId: "p2-01", correct: true, now });
+    await recordPracticeAnswer(db, { source: "part3", itemId: "p3-office-1", correct: false, now: now + 1 });
+    await recordPracticeAnswer(db, { source: "dictation", itemId: "p2-01:q", correct: true, now: now + 2 });
+    await recordPracticeAnswer(db, { source: "part5", itemId: "p5-office-05", correct: true, now: now + 3 });
+    const rows = await listeningAnswers(db);
+    expect(rows.map((r) => r.source).sort()).toEqual(["dictation", "part2", "part3"]);
+    expect((await practiceAnswers(db)).map((r) => r.itemId)).toEqual(["p5-office-05"]);
+    const st = partStats(rows);
+    expect(st.part3.done).toBe(1);
+    expect(st.part2.accuracy).toBe(1);
+    expect((await answersByDay(db, "2026-12-01"))["2026-12-22"]).toBe(4);
   });
 });

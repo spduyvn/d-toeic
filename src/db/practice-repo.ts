@@ -1,12 +1,13 @@
-/** Đọc/ghi câu trả lời ngữ pháp và Part 5/6. Luật luyện tập nằm ở lib/grammar; ở đây chỉ lưu. */
+/** Đọc/ghi câu trả lời ngữ pháp, Part 5/6 và nghe. Luật luyện tập nằm ở lib/grammar, lib/listening; ở đây chỉ lưu. */
 import { dayKey } from "@/lib/date";
 import type { PracticeSource } from "@/lib/grammar/practice";
+import { LISTENING_SOURCES, type ListeningSource } from "@/lib/listening/data";
 import type { AnswerRow, ToeicDB } from "./schema";
 
 export const PRACTICE_SOURCES: PracticeSource[] = ["grammar", "part5", "part6"];
 
 export interface PracticeAnswer {
-  source: PracticeSource;
+  source: PracticeSource | ListeningSource;
   itemId: string;
   correct: boolean;
   ms?: number;
@@ -22,4 +23,9 @@ export async function recordPracticeAnswer(db: ToeicDB, a: PracticeAnswer): Prom
 /** Mọi câu trả lời ngữ pháp và Part 5/6 (cả câu Part 5/6 trong đề thi sau này nếu dùng cùng mã mục). */
 export function practiceAnswers(db: ToeicDB): Promise<AnswerRow[]> {
   return db.answers.where("source").anyOf(PRACTICE_SOURCES).toArray();
+}
+
+/** Mọi câu trả lời nghe (Part 1-4 và chép chính tả). */
+export function listeningAnswers(db: ToeicDB): Promise<AnswerRow[]> {
+  return db.answers.where("source").anyOf(LISTENING_SOURCES).toArray();
 }

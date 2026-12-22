@@ -1,0 +1,182 @@
+[
+  {
+    "id": "p1-office-typing",
+    "scene": "office-typing",
+    "stage": 1,
+    "voice": "us-f1",
+    "skill": "nguoi",
+    "statements": [
+      "A woman is typing on a laptop.",
+      "A woman is watering a plant.",
+      "A woman is opening a window.",
+      "A woman is talking on the phone."
+    ],
+    "answer": 0,
+    "why": "Người phụ nữ đang gõ phím trên laptop. Cây và cửa sổ có trong ảnh nhưng cô không tưới cây hay mở cửa: đề hay dùng đồ vật có thật trong ảnh để gài bẫy."
+  },
+  {
+    "id": "p1-shelf-boxes",
+    "scene": "shelf-boxes",
+    "stage": 1,
+    "voice": "uk-m1",
+    "skill": "vat",
+    "statements": [
+      "Some boxes have been stacked on shelves.",
+      "A man is lifting a box.",
+      "The shelves are empty.",
+      "Some boxes are being loaded onto a truck."
+    ],
+    "answer": 0,
+    "why": "Ảnh không có người, nên loại câu có \"A man is...\" và câu bị động tiếp diễn \"are being loaded\" (đang được ai đó chất). \"have been stacked\" tả trạng thái đã xếp xong."
+  },
+  {
+    "id": "p1-meeting-chart",
+    "scene": "meeting-chart",
+    "stage": 1,
+    "voice": "us-m1",
+    "skill": "nguoi",
+    "statements": [
+      "A man is pointing at a chart.",
+      "The people are standing in a line.",
+      "A woman is writing on the board.",
+      "Some chairs are stacked in a corner."
+    ],
+    "answer": 0,
+    "why": "Người đàn ông đứng chỉ vào biểu đồ; hai người còn lại ngồi. \"board\" có trong ảnh nhưng không ai viết lên đó."
+  },
+  {
+    "id": "p1-bench-newspaper",
+    "scene": "bench-newspaper",
+    "stage": 1,
+    "voice": "uk-f1",
+    "skill": "nguoi",
+    "statements": [
+      "A man is reading a newspaper on a bench.",
+      "A man is planting a tree.",
+      "A man is folding a newspaper.",
+      "A bench is being painted."
+    ],
+    "answer": 0,
+    "why": "Ông ấy đang đọc báo. Cây có trong ảnh nhưng không ai trồng; \"folding\" (gấp) là hành động khác với \"reading\"."
+  },
+  {
+    "id": "p1-bicycles",
+    "scene": "bicycles",
+    "stage": 1,
+    "voice": "us-f2",
+    "skill": "vat",
+    "statements": [
+      "Some bicycles are parked in a row.",
+      "A woman is riding a bicycle.",
+      "Some bicycles are being repaired.",
+      "The street is crowded with cars."
+    ],
+    "answer": 0,
+    "why": "Các xe đạp đỗ thành hàng (\"in a row\"). Ảnh không có người nên loại câu có người đang đạp xe hay đang sửa xe."
+  },
+  {
+    "id": "p1-chef-pot",
+    "scene": "chef-pot",
+    "stage": 1,
+    "voice": "uk-m2",
+    "skill": "nguoi",
+    "statements": [
+      "A cook is stirring a pot.",
+      "A cook is cutting vegetables.",
+      "A cook is washing some dishes.",
+      "A cook is setting a table."
+    ],
+    "answer": 0,
+    "why": "Đầu bếp đang khuấy (\"stir\") nồi. Rau có trên bàn nhưng không bị cắt."
+  },
+  {
+    "id": "p1-ladder-lamp",
+    "scene": "ladder-lamp",
+    "stage": 2,
+    "voice": "us-m2",
+    "skill": "nguoi",
+    "statements": [
+      "A man is standing on a ladder.",
+      "A man is carrying a ladder.",
+      "A man is sitting on the floor.",
+      "A man is putting on a helmet."
+    ],
+    "answer": 0,
+    "why": "Người thợ đứng trên thang để thay đèn. \"carrying a ladder\" là đang vác thang, khác với đứng trên thang. Anh ấy đã đội mũ sẵn, không phải đang đội (\"putting on\")."
+  },
+  {
+    "id": "p1-checkout-bag",
+    "scene": "checkout-bag",
+    "stage": 2,
+    "voice": "uk-f2",
+    "skill": "nguoi",
+    "statements": [
+      "A woman is handing a bag to a customer.",
+      "A customer is trying on a jacket.",
+      "Some shoppers are waiting in a long line.",
+      "A woman is putting fruit on a shelf."
+    ],
+    "answer": 0,
+    "why": "Nhân viên thu ngân đưa túi cho khách. Chỉ có một khách, không có hàng dài người chờ."
+  },
+  {
+    "id": "p1-suitcase-board",
+    "scene": "suitcase-board",
+    "stage": 2,
+    "voice": "us-f1",
+    "skill": "nguoi",
+    "statements": [
+      "A woman is pulling a suitcase.",
+      "A woman is opening a suitcase.",
+      "A woman is boarding a bus.",
+      "Some suitcases are on a conveyor belt."
+    ],
+    "answer": 0,
+    "why": "Cô ấy kéo vali đi qua bảng giờ bay. Vali đang đóng; ảnh không có xe buýt hay băng chuyền."
+  },
+  {
+    "id": "p1-table-set",
+    "scene": "table-set",
+    "stage": 2,
+    "voice": "uk-m1",
+    "skill": "vat",
+    "statements": [
+      "A table has been set for a meal.",
+      "Some people are eating dinner.",
+      "A waiter is pouring water.",
+      "The chairs have been stacked on the table."
+    ],
+    "answer": 0,
+    "why": "Bàn đã bày sẵn đĩa, ly cho bữa ăn (\"has been set\"). Ảnh không có người; ghế đặt quanh bàn, không chồng lên bàn."
+  },
+  {
+    "id": "p1-watering-garden",
+    "scene": "watering-garden",
+    "stage": 1,
+    "voice": "us-m1",
+    "skill": "nguoi",
+    "statements": [
+      "A woman is watering some plants.",
+      "A woman is picking some flowers.",
+      "A woman is mowing the lawn.",
+      "A woman is sitting on the grass."
+    ],
+    "answer": 0,
+    "why": "Cô ấy đứng tưới cây bằng bình tưới. Hoa có trong ảnh nhưng không bị hái."
+  },
+  {
+    "id": "p1-phone-desk",
+    "scene": "phone-desk",
+    "stage": 2,
+    "voice": "uk-f1",
+    "skill": "nguoi",
+    "statements": [
+      "A man is talking on the phone.",
+      "A man is fixing a computer.",
+      "A man is drinking from a cup.",
+      "A man is leaving the office."
+    ],
+    "answer": 0,
+    "why": "Người đàn ông nghe điện thoại và nhìn màn hình. Cốc có trên bàn nhưng anh ấy không uống: bẫy đồ vật có trong ảnh."
+  }
+]

@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { SCENE_IDS } from "@/lib/listening/scenes";
+import { VOICE_IDS } from "@/lib/listening/voices";
 
 /** Chữ tiếng Việt hoặc tiếng Anh không rỗng, đã bỏ khoảng trắng thừa. */
 export const Text = z
@@ -122,3 +124,86 @@ export const Part6Schema = z.object({
 });
 export type Part6Item = z.infer<typeof Part6Schema>;
 export const Part6ListSchema = z.array(Part6Schema);
+
+// ===== Nghe Part 1-4 =====
+
+/** Câu nói thành tiếng: chữ thường in, có dấu câu cuối. Mỗi câu nói là một tệp âm thanh. */
+const Spoken = Text.refine((s) => /[.?!]$/.test(s), "câu nói phải kết thúc bằng dấu . ? hoặc !");
+const VoiceRef = z.enum(VOICE_IDS);
+const Stage = z.number().int().min(1).max(4);
+
+/** Part 1: một ảnh, bốn câu mô tả đọc lên; `answer` là câu mô tả đúng. */
+export const Part1Schema = z.object({
+  id: Id,
+  scene: z.enum(SCENE_IDS),
+  stage: Stage,
+  voice: VoiceRef,
+  /** nguoi: hành động của người; vat: đồ vật, khung cảnh. */
+  skill: z.enum(["nguoi", "vat"]),
+  statements: z.array(Spoken).length(4),
+  answer: z.number().int().min(0).max(3),
+  why: Text,
+});
+export type Part1Item = z.infer<typeof Part1Schema>;
+
+export const PART2_SKILLS = ["who", "what", "which", "when", "where", "why", "how", "yesno", "choice", "suggestion", "request", "statement"] as const;
+
+/** Part 2: một câu hỏi hoặc câu nói, ba lời đáp (giọng khác). */
+export const Part2Schema = z.object({
+  id: Id,
+  stage: Stage,
+  skill: z.enum(PART2_SKILLS),
+  voiceQ: VoiceRef,
+  voiceA: VoiceRef,
+  question: Spoken,
+  responses: z.array(Spoken).length(3),
+  answer: z.number().int().min(0).max(2),
+  why: Text,
+});
+export type Part2Item = z.infer<typeof Part2Schema>;
+
+export const TALK_SKILLS = ["chu-de", "chi-tiet", "suy-luan", "tiep-theo"] as const;
+
+/** Câu hỏi Part 3/4: in sẵn bằng tiếng Anh như đề thật, lời giải tiếng Việt. */
+export const TalkQuestionSchema = z.object({
+  q: Text.refine((s) => s.endsWith("?"), "câu hỏi phải kết thúc bằng dấu ?"),
+  options: z.array(Text).length(4),
+  answer: z.number().int().min(0).max(3),
+  why: Text,
+  skill: z.enum(TALK_SKILLS),
+});
+export type TalkQuestion = z.infer<typeof TalkQuestionSchema>;
+
+/** Part 3: hội thoại; mỗi lượt nói của một người, người nói phải có trong `speakers`. */
+export const Part3Schema = z.object({
+  id: Id,
+  stage: Stage,
+  title: Text,
+  speakers: z.record(Text, VoiceRef),
+  turns: z.array(z.object({ speaker: Text, text: Spoken })).min(3),
+  questions: z.array(TalkQuestionSchema).length(3),
+});
+export type Part3Item = z.infer<typeof Part3Schema>;
+
+/** Part 4: bài nói một người, chia đoạn. */
+export const Part4Schema = z.object({
+  id: Id,
+  stage: Stage,
+  title: Text,
+  voice: VoiceRef,
+  paragraphs: z.array(Spoken).min(1),
+  questions: z.array(TalkQuestionSchema).length(3),
+});
+export type Part4Item = z.infer<typeof Part4Schema>;
+
+export const Part1ListSchema = z.array(Part1Schema).min(1);
+export const Part2ListSchema = z.array(Part2Schema).min(1);
+export const Part3ListSchema = z.array(Part3Schema).min(1);
+export const Part4ListSchema = z.array(Part4Schema).min(1);
+
+/** public/audio/index.json do tools/audio/render.mjs ghi: mã tệp → số byte. */
+export const AudioIndexSchema = z.object({
+  engine: Text,
+  files: z.record(z.string().regex(/^[0-9a-z]+$/), z.number().int().positive()),
+});
+export type AudioIndex = z.infer<typeof AudioIndexSchema>;

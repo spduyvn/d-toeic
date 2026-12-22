@@ -29,6 +29,10 @@ Chi tiết ở `docs/tu-vung.md`. Mã từ (`id` = slug) là khóa lưu tiến �
 
 Chi tiết ở `docs/ngu-phap.md`. Mã chủ điểm, mã bài tập, mã câu Part 5 và mã đoạn Part 6 là khóa của câu trả lời đã lưu: không đổi mã. Chủ điểm mới phải thêm vào danh sách nhập trong `src/lib/grammar/data.ts` (có test bắt thiếu). Câu trả lời ghi qua `recordPracticeAnswer` (`src/db/practice-repo.ts`). Trắc nghiệm dùng chung `components/choice-view.tsx`.
 
+## Nghe
+
+Chi tiết ở `docs/nghe.md`. Mã câu Part 1-4 là khóa câu trả lời: không đổi mã. Mỗi câu nói là một tệp `public/audio/<băm giọng+chữ>.mp3`; sửa chữ hay giọng thì chạy `npm run audio` (validate-content chặn khi thiếu tệp). Công cụ dựng ở `tools/audio/` có package riêng, không thêm `kokoro-js` vào dependencies của app. Tệp mp3 không precache; gói âm thanh dùng cache `d-toeic-audio-v1` (`lib/audio-pack.ts`).
+
 ## Quyết định đã chốt
 
 Host GitHub Pages; SRS dùng FSRS (`ts-fsrs`); âm thanh dựng sẵn bằng Piper/Kokoro offline, Web Speech chỉ là dự phòng; ảnh Part 1 là SVG vẽ bằng code; v1 chỉ PWA (chưa Tauri/Capacitor).

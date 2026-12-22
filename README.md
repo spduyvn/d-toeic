@@ -12,6 +12,8 @@ npm run check             # tsc + test + kiểm tra nội dung
 npm run build             # xuất tĩnh ra out/ và sinh out/sw.js
 npm run serve             # phục vụ out/ giống GitHub Pages để thử offline
 npm run icons             # sinh lại icon PWA từ scripts/build-icons.mjs
+npm run audio:setup       # cài công cụ dựng âm thanh (một lần)
+npm run audio             # dựng âm thanh cho câu nghe mới hoặc đã sửa
 ```
 
 Thử bản build giống trên Pages (đường dẫn /d-toeic), trong PowerShell:
@@ -29,7 +31,7 @@ Push lên `main` thì GitHub Actions chạy kiểm tra, build và triển khai l
 1. Khung: CI, deploy tĩnh, PWA offline, IndexedDB và sao lưu. ✅
 2. Từ vựng: 600 từ gốc, ôn ngắt quãng FSRS, các kiểu câu hỏi, nhật ký ngày. ✅ (xem docs/tu-vung.md)
 3. Ngữ pháp và Part 5/6: 15 chủ điểm, 153 bài tập, 160 câu Part 5 và 30 đoạn Part 6 gắn nhãn chủ điểm. ✅ (xem docs/ngu-phap.md)
-4. Nghe: âm thanh dựng sẵn, Part 1-4, chép chính tả.
+4. Nghe: 12 ảnh Part 1, 30 câu Part 2, 10 hội thoại, 10 bài nói, chép chính tả; âm thanh dựng sẵn bằng Kokoro, nghe offline. ✅ (xem docs/nghe.md)
 5. Đọc Part 7 và đề thi thử 200 câu.
 6. Xếp lớp, lộ trình, bảng điều khiển.
 7. Mở rộng nội dung theo chặng, hoàn thiện truy cập và hiệu năng.

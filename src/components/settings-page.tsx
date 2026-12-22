@@ -5,6 +5,7 @@ import { BackupError, clearAll, exportBackup, importBackup, parseBackupJson } fr
 import { getDb } from "@/db/schema";
 import { dayKey } from "@/lib/date";
 import type { Settings } from "@/lib/settings";
+import { AudioPackPanel } from "./listening/audio-pack-panel";
 import { usePwa } from "./pwa-provider";
 import { useSettings } from "./settings-provider";
 
@@ -117,10 +118,13 @@ export function SettingsPage() {
             <option value={4}>Chặng 4 (550-650+)</option>
           </select>
         </Row>
-        <Row label="Tự đọc to" htmlFor="tu-doc" hint="Đọc từ khi hiện thẻ mới và câu nghe">
+        <Row label="Tự đọc to" htmlFor="tu-doc" hint="Đọc từ khi hiện thẻ mới, tự phát bài nghe khi mở câu">
           <input id="tu-doc" type="checkbox" className="h-5 w-5" checked={settings.autoSpeak} onChange={(e) => set("autoSpeak", e.target.checked)} />
         </Row>
-        <Row label="Giọng nghe ưu tiên" htmlFor="giong">
+        <Row label="Nghe chậm" htmlFor="nghe-cham" hint="Phát bài nghe 0,75 lần tốc độ (đổi được ngay trong bài)">
+          <input id="nghe-cham" type="checkbox" className="h-5 w-5" checked={settings.slowAudio} onChange={(e) => set("slowAudio", e.target.checked)} />
+        </Row>
+        <Row label="Giọng thiết bị ưu tiên" htmlFor="giong" hint="Cho từ vựng và khi thiếu tệp âm thanh. Bài nghe dựng sẵn trộn giọng Mỹ và Anh như đề thật">
           <select id="giong" className="field" value={settings.accent} onChange={(e) => set("accent", e.target.value as Settings["accent"])}>
             <option value="us">Mỹ</option>
             <option value="uk">Anh</option>
@@ -180,6 +184,8 @@ export function SettingsPage() {
             </button>
           )}
         </div>
+        <h3 className="pt-2 text-sm font-semibold">Gói âm thanh bài nghe</h3>
+        <AudioPackPanel compact />
       </div>
 
       <div className="card space-y-3">

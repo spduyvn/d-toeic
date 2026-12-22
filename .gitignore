@@ -8,3 +8,6 @@ next-env.d.ts
 # Âm thanh sinh bằng script, không commit file lớn
 audio/build/
 .DS_Store
+
+# Công cụ dựng âm thanh: danh sách tạm
+tools/audio/plan.json

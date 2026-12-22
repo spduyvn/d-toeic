@@ -1,9 +1,25 @@
 // Kiểm tra toàn bộ nội dung trong content/ (chạy trong CI: npm run validate-content).
 // Mỗi bộ nội dung mới đăng ký một bước kiểm tra trong CHECKS; lỗi nào cũng làm script thoát mã 1.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { schemaIssues, stageIssues, type ContentIssue } from "../src/lib/content/checks";
-import { GrammarTopicSchema, GroupsSchema, Part5ListSchema, Part6ListSchema, StagesSchema, WordsSchema, type GrammarTopic, type Word } from "../src/lib/content/schema";
+import {
+  AudioIndexSchema,
+  GrammarTopicSchema,
+  GroupsSchema,
+  Part1ListSchema,
+  Part2ListSchema,
+  Part3ListSchema,
+  Part4ListSchema,
+  Part5ListSchema,
+  Part6ListSchema,
+  StagesSchema,
+  WordsSchema,
+  type GrammarTopic,
+  type Word,
+} from "../src/lib/content/schema";
+import { audioIssues, listeningIssues } from "../src/lib/content/listening-checks";
+import { allClips, DICTATION } from "../src/lib/listening/data";
 import { grammarIssues } from "../src/lib/content/grammar-checks";
 import { vocabIssues } from "../src/lib/content/vocab-checks";
 import { readdirSync } from "node:fs";
@@ -63,6 +79,28 @@ const CHECKS: { name: string; run: () => ContentIssue[] }[] = [
       const ex = topics.reduce((n, t) => n + t.exercises.length, 0);
       const blanks = (p6.value ?? []).reduce((n, p) => n + p.blanks.length, 0);
       console.log(`   ${topics.length} chủ điểm, ${ex} bài tập, ${p5.value?.length ?? 0} câu Part 5, ${p6.value?.length ?? 0} đoạn Part 6 (${blanks} chỗ trống)`);
+      return issues;
+    },
+  },
+  {
+    name: "Nghe Part 1-4 và gói âm thanh (listening/, public/audio/)",
+    run: () => {
+      const p1 = schemaIssues("listening/part1.json", Part1ListSchema, readJson("listening/part1.json"));
+      const p2 = schemaIssues("listening/part2.json", Part2ListSchema, readJson("listening/part2.json"));
+      const p3 = schemaIssues("listening/part3.json", Part3ListSchema, readJson("listening/part3.json"));
+      const p4 = schemaIssues("listening/part4.json", Part4ListSchema, readJson("listening/part4.json"));
+      const issues = [...p1.issues, ...p2.issues, ...p3.issues, ...p4.issues];
+      issues.push(...listeningIssues({ part1: p1.value ?? [], part2: p2.value ?? [], part3: p3.value ?? [], part4: p4.value ?? [] }));
+      const audioDir = join(process.cwd(), "public", "audio");
+      const indexPath = join(audioDir, "index.json");
+      const idx = existsSync(indexPath) ? schemaIssues("public/audio/index.json", AudioIndexSchema, JSON.parse(readFileSync(indexPath, "utf8"))) : { issues: [] as ContentIssue[] };
+      issues.push(...idx.issues);
+      const clips = allClips();
+      issues.push(...audioIssues(clips, idx.value, (key) => existsSync(join(audioDir, `${key}.mp3`))));
+      const bytes = idx.value ? Object.values(idx.value.files).reduce((a, b) => a + b, 0) : 0;
+      console.log(
+        `   ${p1.value?.length ?? 0} ảnh Part 1, ${p2.value?.length ?? 0} câu Part 2, ${p3.value?.length ?? 0} hội thoại, ${p4.value?.length ?? 0} bài nói, ${DICTATION.length} câu chép chính tả; ${clips.length} câu âm thanh (${(bytes / 1024 / 1024).toFixed(1)} MB)`,
+      );
       return issues;
     },
   },

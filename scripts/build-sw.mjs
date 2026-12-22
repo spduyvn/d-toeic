@@ -28,10 +28,14 @@ for (const full of walk(OUT)) {
   if (!existsSync(join(OUT, flat))) copyFileSync(full, join(OUT, flat));
 }
 
-const files = walk(OUT)
+const all = walk(OUT)
   .map((f) => relative(OUT, f).split(sep).join("/"))
   .filter((f) => !SKIP.has(f))
   .sort();
+// Tệp âm thanh không precache (gói âm thanh tải riêng, xem src/lib/audio-pack.ts); audio/index.json thì có.
+const isAudio = (f) => f.startsWith("audio/") && f.endsWith(".mp3");
+const files = all.filter((f) => !isAudio(f));
+const audio = all.filter(isAudio);
 
 const hash = createHash("sha256");
 const urls = [];
@@ -53,4 +57,6 @@ const sw = template
 writeFileSync(join(OUT, "sw.js"), sw);
 writeFileSync(join(OUT, ".nojekyll"), "");
 const bytes = files.reduce((s, f) => s + statSync(join(OUT, f)).size, 0);
+const audioBytes = audio.reduce((s, f) => s + statSync(join(OUT, f)).size, 0);
 console.log(`sw.js: phiên bản ${version}, ${urls.length} tệp precache (${(bytes / 1024).toFixed(0)} KB), base "${base}"`);
+console.log(`gói âm thanh: ${audio.length} tệp (${(audioBytes / 1024).toFixed(0)} KB), tải riêng`);

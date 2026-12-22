@@ -20,6 +20,8 @@ export const SettingsSchema = z.object({
   stage: z.number().int().min(1).max(4).default(1),
   /** Tự đọc từ khi hiện câu nghe và khi lật thẻ. */
   autoSpeak: z.boolean().default(true),
+  /** Phát bài nghe chậm lại (0,75 lần) để luyện. */
+  slowAudio: z.boolean().default(false),
 });
 
 export type Settings = z.infer<typeof SettingsSchema>;

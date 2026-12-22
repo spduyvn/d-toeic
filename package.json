@@ -12,7 +12,9 @@
     "typecheck": "tsc --noEmit",
     "validate-content": "tsx scripts/validate-content.ts",
     "icons": "node scripts/build-icons.mjs",
-    "check": "npm run typecheck && npm test && npm run validate-content"
+    "check": "npm run typecheck && npm test && npm run validate-content",
+    "audio": "tsx scripts/audio-plan.ts && node tools/audio/render.mjs",
+    "audio:setup": "npm install --prefix tools/audio"
   },
   "dependencies": {
     "dexie": "^4.4.7",

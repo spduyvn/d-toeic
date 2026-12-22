@@ -5,12 +5,15 @@ import { getDb } from "@/db/schema";
 import { useLive } from "@/hooks/use-live";
 import { TOPICS } from "@/lib/grammar/data";
 import { nextTopic } from "@/lib/grammar/stats";
+import { nextListening, PART_LABELS, partStats } from "@/lib/listening/stats";
+import { listeningAnswers } from "@/db/practice-repo";
 import { NAV } from "@/lib/nav";
 import { planDay } from "@/lib/srs/plan";
 import { WORDS } from "@/lib/vocab/data";
 import { useSettings } from "./settings-provider";
 import { useGrammarStats } from "./grammar/use-grammar-stats";
 import { DailyPanel } from "./vocab/daily-panel";
+import { MODE_OF } from "./listening/listening-home";
 
 export function TodayPage() {
   const { settings } = useSettings();
@@ -19,6 +22,9 @@ export function TodayPage() {
   const todo = plan ? plan.review.length + plan.fresh.length : 0;
   const grammar = useGrammarStats();
   const lesson = grammar ? nextTopic(TOPICS, grammar.stats, settings.stage) : null;
+  const heard = useLive(() => listeningAnswers(getDb()));
+  const lstats = heard ? partStats(heard) : null;
+  const listen = lstats ? nextListening(lstats, settings.stage) : null;
 
   return (
     <section aria-labelledby="tieu-de" className="space-y-5">
@@ -62,12 +68,27 @@ export function TodayPage() {
         </div>
       </div>
 
+      <div className="card">
+        <h2 className="font-semibold">Nghe</h2>
+        {!lstats || !listen ? (
+          <p className="mt-1 text-sm text-slate-500">Đang tải…</p>
+        ) : (
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+            Một bài nghe: <strong>{PART_LABELS[listen]}</strong> · đã làm {lstats[listen].done}/{lstats[listen].total}
+          </p>
+        )}
+        <div className="mt-3 flex flex-wrap gap-2">
+          {listen && <Link href={`/nghe/luyen/?che-do=${MODE_OF[listen]}`} className="btn-primary">Bắt đầu nghe</Link>}
+          <Link href="/nghe/luyen/?che-do=chinh-ta" className="btn-ghost">Chép chính tả 10 câu</Link>
+        </div>
+      </div>
+
       <DailyPanel />
 
       <div>
         <h2 className="mb-2 font-semibold">Sắp có</h2>
         <ul className="grid gap-2 sm:grid-cols-2">
-          {NAV.filter((n) => n.milestone > 3).map((n) => (
+          {NAV.filter((n) => n.milestone > 4).map((n) => (
             <li key={n.href}>
               <Link href={n.href} className="card flex items-start gap-3 hover:border-brand-500">
                 <span aria-hidden className="text-xl">{n.icon}</span>

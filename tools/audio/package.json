@@ -1,0 +1,10 @@
+{
+  "name": "d-toeic-audio-tools",
+  "private": true,
+  "type": "module",
+  "description": "Công cụ dựng âm thanh offline (Kokoro). Tách riêng để CI của app không phải cài mô hình.",
+  "dependencies": {
+    "@breezystack/lamejs": "^1.2.7",
+    "kokoro-js": "^1.2.1"
+  }
+}

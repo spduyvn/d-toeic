@@ -1,0 +1,728 @@
+[
+  {
+    "id": "p3-office",
+    "stage": 2,
+    "title": "Máy photocopy bị kẹt",
+    "speakers": {
+      "Anna": "us-f1",
+      "Tom": "uk-m1"
+    },
+    "turns": [
+      {
+        "speaker": "Anna",
+        "text": "Hi, Tom. The photocopier on the third floor is jammed again."
+      },
+      {
+        "speaker": "Tom",
+        "text": "Again? I will call the technician right away. When do you need the copies?"
+      },
+      {
+        "speaker": "Anna",
+        "text": "I need fifty copies of the agenda before the meeting at two o'clock."
+      },
+      {
+        "speaker": "Tom",
+        "text": "Then use the machine in the sales department. It is on the second floor."
+      },
+      {
+        "speaker": "Anna",
+        "text": "Thanks. I will go there now."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is the problem with the photocopier?",
+        "options": [
+          "It is jammed.",
+          "It is out of ink.",
+          "It has no power.",
+          "It is too hot."
+        ],
+        "answer": 0,
+        "why": "Anna nói máy ở tầng ba \"is jammed again\" (lại bị kẹt).",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "When does Anna need the copies?",
+        "options": [
+          "Before a two o'clock meeting",
+          "Tomorrow morning",
+          "At the end of the week",
+          "Before lunch"
+        ],
+        "answer": 0,
+        "why": "\"before the meeting at two o'clock\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What does Tom suggest?",
+        "options": [
+          "Using a machine on another floor",
+          "Waiting for the technician",
+          "Printing at a copy shop",
+          "Sending the agenda by e-mail"
+        ],
+        "answer": 0,
+        "why": "Tom bảo dùng máy ở phòng kinh doanh tầng hai.",
+        "skill": "tiep-theo"
+      }
+    ]
+  },
+  {
+    "id": "p3-hr",
+    "stage": 2,
+    "title": "Buổi phỏng vấn",
+    "speakers": {
+      "Interviewer": "uk-m2",
+      "Ms. Lee": "us-f2"
+    },
+    "turns": [
+      {
+        "speaker": "Interviewer",
+        "text": "Good morning, Ms. Lee. Thank you for coming. Please have a seat."
+      },
+      {
+        "speaker": "Ms. Lee",
+        "text": "Thank you. I hope I am not late. The traffic was heavy this morning."
+      },
+      {
+        "speaker": "Interviewer",
+        "text": "Not at all. Now, I see that you worked at a bank for five years. Why did you decide to change careers?"
+      },
+      {
+        "speaker": "Ms. Lee",
+        "text": "I wanted a job where I could work more directly with people, and I have always been interested in training and development."
+      },
+      {
+        "speaker": "Interviewer",
+        "text": "That sounds good. Could you start next month if we offer you the position?"
+      },
+      {
+        "speaker": "Ms. Lee",
+        "text": "Yes, I could start on the first of the month."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is the purpose of the conversation?",
+        "options": [
+          "A job interview",
+          "A request for time off",
+          "A salary review",
+          "A training course"
+        ],
+        "answer": 0,
+        "why": "Người phỏng vấn hỏi kinh nghiệm và ngày có thể bắt đầu: đây là buổi phỏng vấn xin việc.",
+        "skill": "chu-de"
+      },
+      {
+        "q": "Where did Ms. Lee work before?",
+        "options": [
+          "At a bank",
+          "At a school",
+          "At a hospital",
+          "At a travel agency"
+        ],
+        "answer": 0,
+        "why": "\"you worked at a bank for five years\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "When can Ms. Lee start the new job?",
+        "options": [
+          "On the first of next month",
+          "Tomorrow",
+          "In three months",
+          "At the end of the year"
+        ],
+        "answer": 0,
+        "why": "\"Could you start next month?\" — \"Yes, I could start on the first of the month.\"",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p3-business",
+    "stage": 3,
+    "title": "Gia hạn hợp đồng",
+    "speakers": {
+      "Carol": "uk-f1",
+      "Mr. Evans": "us-m1"
+    },
+    "turns": [
+      {
+        "speaker": "Carol",
+        "text": "Mr. Evans, I am calling about the supply contract that ends at the end of this month."
+      },
+      {
+        "speaker": "Mr. Evans",
+        "text": "Yes, I was going to contact you. We would like to renew it for another year."
+      },
+      {
+        "speaker": "Carol",
+        "text": "Wonderful. Could we keep the same prices?"
+      },
+      {
+        "speaker": "Mr. Evans",
+        "text": "Our costs have increased, so we would need to raise them by about three percent."
+      },
+      {
+        "speaker": "Carol",
+        "text": "I will need to discuss that with my manager. Can I call you back on Thursday?"
+      },
+      {
+        "speaker": "Mr. Evans",
+        "text": "Of course. Thursday afternoon is fine."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What are the speakers mainly discussing?",
+        "options": [
+          "Renewing a contract",
+          "A new order",
+          "A late delivery",
+          "A missing payment"
+        ],
+        "answer": 0,
+        "why": "Họ nói về hợp đồng cung cấp sắp hết hạn và việc \"renew it for another year\".",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What does Mr. Evans say about the prices?",
+        "options": [
+          "They will go up slightly.",
+          "They will stay the same.",
+          "They will go down.",
+          "They depend on the quantity."
+        ],
+        "answer": 0,
+        "why": "\"raise them by about three percent\" = tăng nhẹ.",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What will Carol do next?",
+        "options": [
+          "Talk to her manager",
+          "Sign the contract",
+          "Send an e-mail",
+          "Visit Mr. Evans's office"
+        ],
+        "answer": 0,
+        "why": "\"I will need to discuss that with my manager\" rồi gọi lại vào thứ Năm.",
+        "skill": "tiep-theo"
+      }
+    ]
+  },
+  {
+    "id": "p3-finance",
+    "stage": 3,
+    "title": "Mở tài khoản tiết kiệm",
+    "speakers": {
+      "Teller": "us-f1",
+      "Customer": "uk-m1"
+    },
+    "turns": [
+      {
+        "speaker": "Teller",
+        "text": "Good afternoon. How can I help you?"
+      },
+      {
+        "speaker": "Customer",
+        "text": "I would like to open a savings account for my daughter. She is twelve years old."
+      },
+      {
+        "speaker": "Teller",
+        "text": "Certainly. I will need your identification and a document showing her date of birth."
+      },
+      {
+        "speaker": "Customer",
+        "text": "I have my passport and her birth certificate with me."
+      },
+      {
+        "speaker": "Teller",
+        "text": "Perfect. There is no monthly fee for accounts for children, and you can deposit money at any branch."
+      },
+      {
+        "speaker": "Customer",
+        "text": "That is great. How soon can she start using the account?"
+      },
+      {
+        "speaker": "Teller",
+        "text": "It will be active as soon as you make the first deposit today."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What does the man want to do?",
+        "options": [
+          "Open an account for his daughter",
+          "Borrow money",
+          "Exchange currency",
+          "Close an account"
+        ],
+        "answer": 0,
+        "why": "\"open a savings account for my daughter\".",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What does the man have with him?",
+        "options": [
+          "A passport and a birth certificate",
+          "A bank statement",
+          "An employment contract",
+          "An insurance card"
+        ],
+        "answer": 0,
+        "why": "\"I have my passport and her birth certificate with me.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "When will the account become active?",
+        "options": [
+          "After the first deposit today",
+          "In one week",
+          "Next month",
+          "When his daughter turns eighteen"
+        ],
+        "answer": 0,
+        "why": "\"active as soon as you make the first deposit today\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p3-commerce",
+    "stage": 2,
+    "title": "Đổi áo ở cửa hàng",
+    "speakers": {
+      "Customer": "us-f2",
+      "Clerk": "uk-m2"
+    },
+    "turns": [
+      {
+        "speaker": "Customer",
+        "text": "Hello. I bought this jacket last week, but it is too small. Can I exchange it?"
+      },
+      {
+        "speaker": "Clerk",
+        "text": "Of course. Do you have the receipt?"
+      },
+      {
+        "speaker": "Customer",
+        "text": "Yes, here it is."
+      },
+      {
+        "speaker": "Clerk",
+        "text": "Thank you. We have the same jacket in a larger size, but only in blue. The black one is sold out."
+      },
+      {
+        "speaker": "Customer",
+        "text": "Blue is fine. I will take it."
+      },
+      {
+        "speaker": "Clerk",
+        "text": "Great. Since the price is the same, there is nothing more to pay."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why does the woman want to exchange the jacket?",
+        "options": [
+          "It is too small.",
+          "It is damaged.",
+          "It is the wrong color.",
+          "She was charged twice."
+        ],
+        "answer": 0,
+        "why": "\"it is too small\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What does the clerk ask for?",
+        "options": [
+          "A receipt",
+          "A membership card",
+          "A coupon",
+          "A phone number"
+        ],
+        "answer": 0,
+        "why": "\"Do you have the receipt?\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What color jacket will the woman take?",
+        "options": [
+          "Blue",
+          "Black",
+          "Red",
+          "Gray"
+        ],
+        "answer": 0,
+        "why": "Màu đen đã hết (\"sold out\"), cô ấy nói \"Blue is fine\".",
+        "skill": "suy-luan"
+      }
+    ]
+  },
+  {
+    "id": "p3-travel",
+    "stage": 2,
+    "title": "Nhận phòng khách sạn",
+    "speakers": {
+      "Guest": "us-m2",
+      "Receptionist": "uk-f2"
+    },
+    "turns": [
+      {
+        "speaker": "Guest",
+        "text": "Hello. I have a reservation under the name Mendez for three nights."
+      },
+      {
+        "speaker": "Receptionist",
+        "text": "Yes, Mr. Mendez. A single room with a view of the garden. Breakfast is included in the price."
+      },
+      {
+        "speaker": "Guest",
+        "text": "Wonderful. By the way, is there a shuttle bus to the airport?"
+      },
+      {
+        "speaker": "Receptionist",
+        "text": "Yes, it leaves every hour on the hour. You can book a seat at the front desk."
+      },
+      {
+        "speaker": "Guest",
+        "text": "I will need one at seven on Friday morning."
+      },
+      {
+        "speaker": "Receptionist",
+        "text": "No problem. I will reserve it for you."
+      }
+    ],
+    "questions": [
+      {
+        "q": "How many nights will Mr. Mendez stay?",
+        "options": [
+          "Three",
+          "One",
+          "Two",
+          "Five"
+        ],
+        "answer": 0,
+        "why": "\"a reservation ... for three nights\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What is included in the room price?",
+        "options": [
+          "Breakfast",
+          "Dinner",
+          "Airport parking",
+          "Laundry service"
+        ],
+        "answer": 0,
+        "why": "\"Breakfast is included in the price.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What will the woman probably do next?",
+        "options": [
+          "Book a seat on the shuttle bus",
+          "Call a taxi",
+          "Change his room",
+          "Print a map"
+        ],
+        "answer": 0,
+        "why": "Cô ấy nói \"I will reserve it for you\": đặt chỗ xe đưa đón lúc bảy giờ sáng thứ Sáu.",
+        "skill": "tiep-theo"
+      }
+    ]
+  },
+  {
+    "id": "p3-dining",
+    "stage": 2,
+    "title": "Gọi món ở nhà hàng",
+    "speakers": {
+      "Waiter": "uk-m1",
+      "Customer": "us-f1"
+    },
+    "turns": [
+      {
+        "speaker": "Waiter",
+        "text": "Are you ready to order?"
+      },
+      {
+        "speaker": "Customer",
+        "text": "Yes. I would like the grilled chicken, please. Does it come with a salad?"
+      },
+      {
+        "speaker": "Waiter",
+        "text": "It comes with rice and vegetables. A salad costs three dollars extra."
+      },
+      {
+        "speaker": "Customer",
+        "text": "Then just the rice and vegetables. And I would like a glass of orange juice."
+      },
+      {
+        "speaker": "Waiter",
+        "text": "I am sorry, we have run out of orange juice. We have apple juice or iced tea."
+      },
+      {
+        "speaker": "Customer",
+        "text": "Iced tea, then."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What does the woman order?",
+        "options": [
+          "Grilled chicken",
+          "Salmon",
+          "Steak",
+          "Pasta"
+        ],
+        "answer": 0,
+        "why": "\"I would like the grilled chicken\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What comes with the meal?",
+        "options": [
+          "Rice and vegetables",
+          "A salad",
+          "Bread",
+          "Soup"
+        ],
+        "answer": 0,
+        "why": "\"It comes with rice and vegetables\"; salad phải trả thêm.",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Why does the woman order iced tea?",
+        "options": [
+          "The restaurant has no orange juice.",
+          "It is cheaper.",
+          "The waiter recommends it.",
+          "She does not like apple juice."
+        ],
+        "answer": 0,
+        "why": "\"we have run out of orange juice\" nên cô ấy đổi sang trà đá.",
+        "skill": "suy-luan"
+      }
+    ]
+  },
+  {
+    "id": "p3-entertainment",
+    "stage": 2,
+    "title": "Mua vé xem phim",
+    "speakers": {
+      "Customer": "us-m1",
+      "Clerk": "us-f2"
+    },
+    "turns": [
+      {
+        "speaker": "Customer",
+        "text": "Two tickets for the seven o'clock showing of Ocean Road, please."
+      },
+      {
+        "speaker": "Clerk",
+        "text": "I am sorry, that showing is sold out. The next one is at nine fifteen, or I have seats for the five o'clock showing."
+      },
+      {
+        "speaker": "Customer",
+        "text": "Five is too early for us. We will take the nine fifteen."
+      },
+      {
+        "speaker": "Clerk",
+        "text": "That will be eighteen dollars. Would you like to add popcorn for four dollars?"
+      },
+      {
+        "speaker": "Customer",
+        "text": "Just one small popcorn, please."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why can't the man buy tickets for seven o'clock?",
+        "options": [
+          "The showing is sold out.",
+          "The theater is closed.",
+          "The movie was canceled.",
+          "He is too late."
+        ],
+        "answer": 0,
+        "why": "\"that showing is sold out\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Which showing will the man attend?",
+        "options": [
+          "Nine fifteen",
+          "Five o'clock",
+          "Seven o'clock",
+          "Eleven o'clock"
+        ],
+        "answer": 0,
+        "why": "\"We will take the nine fifteen.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What else does the man buy?",
+        "options": [
+          "Some popcorn",
+          "Two drinks",
+          "A bag of candy",
+          "A movie poster"
+        ],
+        "answer": 0,
+        "why": "\"Just one small popcorn, please.\"",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p3-health",
+    "stage": 2,
+    "title": "Đặt lịch khám bệnh",
+    "speakers": {
+      "Receptionist": "uk-f1",
+      "Patient": "us-m2"
+    },
+    "turns": [
+      {
+        "speaker": "Receptionist",
+        "text": "Dr. Chen's office. How can I help you?"
+      },
+      {
+        "speaker": "Patient",
+        "text": "Hello, I have had a sore throat and a fever for three days. Can I see the doctor today?"
+      },
+      {
+        "speaker": "Receptionist",
+        "text": "I am afraid she is fully booked today. I can offer you an appointment tomorrow at nine thirty."
+      },
+      {
+        "speaker": "Patient",
+        "text": "That is fine. Should I bring anything?"
+      },
+      {
+        "speaker": "Receptionist",
+        "text": "Please bring your insurance card and arrive ten minutes early to fill out a form."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why is the man calling?",
+        "options": [
+          "To make an appointment",
+          "To cancel a visit",
+          "To ask for test results",
+          "To order medicine"
+        ],
+        "answer": 0,
+        "why": "Anh ấy bị đau họng, sốt và hỏi \"Can I see the doctor today?\".",
+        "skill": "chu-de"
+      },
+      {
+        "q": "Why can't the man see the doctor today?",
+        "options": [
+          "She is fully booked.",
+          "The office is closed.",
+          "She is on vacation.",
+          "He has no insurance."
+        ],
+        "answer": 0,
+        "why": "\"she is fully booked today\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What is the man asked to do?",
+        "options": [
+          "Arrive early to fill out a form",
+          "Call again tomorrow",
+          "Go to a hospital",
+          "Bring a doctor's letter"
+        ],
+        "answer": 0,
+        "why": "Mang thẻ bảo hiểm và \"arrive ten minutes early to fill out a form\".",
+        "skill": "tiep-theo"
+      }
+    ]
+  },
+  {
+    "id": "p3-property",
+    "stage": 3,
+    "title": "Xem căn hộ cho thuê",
+    "speakers": {
+      "Agent": "us-f1",
+      "Client": "uk-m2"
+    },
+    "turns": [
+      {
+        "speaker": "Agent",
+        "text": "This is the living room, and the kitchen is just through here."
+      },
+      {
+        "speaker": "Client",
+        "text": "It is bigger than I expected. What is the monthly rent?"
+      },
+      {
+        "speaker": "Agent",
+        "text": "Nine hundred and fifty dollars, and that includes water and gas. Electricity is paid separately."
+      },
+      {
+        "speaker": "Client",
+        "text": "Is it possible to have a cat?"
+      },
+      {
+        "speaker": "Agent",
+        "text": "Small pets are allowed, but there is a deposit of two hundred dollars."
+      },
+      {
+        "speaker": "Client",
+        "text": "I like it. Can I move in at the beginning of next month?"
+      },
+      {
+        "speaker": "Agent",
+        "text": "Yes, the apartment will be ready by then."
+      }
+    ],
+    "questions": [
+      {
+        "q": "How much is the monthly rent?",
+        "options": [
+          "$950",
+          "$590",
+          "$1,250",
+          "$200"
+        ],
+        "answer": 0,
+        "why": "\"Nine hundred and fifty dollars\". 200 đô la là tiền đặt cọc nuôi thú.",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What must the tenant pay for separately?",
+        "options": [
+          "Electricity",
+          "Water",
+          "Gas",
+          "Parking"
+        ],
+        "answer": 0,
+        "why": "\"Electricity is paid separately.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What does the man ask about?",
+        "options": [
+          "Keeping a pet",
+          "Parking spaces",
+          "An elevator",
+          "Free repairs"
+        ],
+        "answer": 0,
+        "why": "\"Is it possible to have a cat?\"",
+        "skill": "chi-tiet"
+      }
+    ]
+  }
+]

@@ -1,0 +1,492 @@
+[
+  {
+    "id": "p4-office",
+    "stage": 2,
+    "title": "Thông báo diễn tập thoát hiểm",
+    "voice": "uk-m1",
+    "paragraphs": [
+      "Attention, all employees. This is a reminder that a fire drill will take place tomorrow at ten thirty in the morning.",
+      "When you hear the alarm, please stop working and leave the building by the nearest stairway. Do not use the elevators.",
+      "Gather in the parking lot behind the building and wait for your floor manager to check your name. The drill should take about fifteen minutes."
+    ],
+    "questions": [
+      {
+        "q": "What is the announcement about?",
+        "options": [
+          "A fire drill",
+          "A new parking policy",
+          "Elevator repairs",
+          "A staff meeting"
+        ],
+        "answer": 0,
+        "why": "\"a fire drill will take place tomorrow\".",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What are employees told not to do?",
+        "options": [
+          "Use the elevators",
+          "Bring their laptops",
+          "Talk during the drill",
+          "Use the stairs"
+        ],
+        "answer": 0,
+        "why": "\"Do not use the elevators.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Where should employees gather?",
+        "options": [
+          "Behind the building",
+          "In the main lobby",
+          "In the park across the street",
+          "In the basement"
+        ],
+        "answer": 0,
+        "why": "\"Gather in the parking lot behind the building\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p4-hr",
+    "stage": 2,
+    "title": "Chào mừng nhân viên mới",
+    "voice": "us-f1",
+    "paragraphs": [
+      "Good morning, everyone, and welcome to Hartley Industries. My name is Carla, and I am from the human resources department.",
+      "Today we will start with a tour of the building, followed by lunch with your team. After lunch, you will receive your computer and learn how to use our company e-mail system.",
+      "Please remember to bring your signed contracts and bank details to my office before five o'clock this afternoon so that we can set up your salary payments."
+    ],
+    "questions": [
+      {
+        "q": "Who most likely are the listeners?",
+        "options": [
+          "New employees",
+          "Customers",
+          "Job applicants",
+          "Bank staff"
+        ],
+        "answer": 0,
+        "why": "\"welcome to Hartley Industries\", có hợp đồng và cài đặt trả lương: người nghe là nhân viên mới.",
+        "skill": "suy-luan"
+      },
+      {
+        "q": "What will the listeners do first?",
+        "options": [
+          "Take a tour of the building",
+          "Have lunch",
+          "Receive their computers",
+          "Sign their contracts"
+        ],
+        "answer": 0,
+        "why": "\"we will start with a tour of the building\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What should the listeners bring before five o'clock?",
+        "options": [
+          "Contracts and bank details",
+          "Their diplomas",
+          "Photographs",
+          "Their computers"
+        ],
+        "answer": 0,
+        "why": "\"bring your signed contracts and bank details to my office before five o'clock\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p4-business",
+    "stage": 3,
+    "title": "Giới thiệu sản phẩm mới",
+    "voice": "us-m1",
+    "paragraphs": [
+      "Thank you for joining today's presentation. I am pleased to introduce our newest product, the Breeze portable fan.",
+      "It is half the weight of our previous model, it runs for ten hours on one charge, and it can be folded to fit inside a coat pocket.",
+      "The Breeze will go on sale next month at a price of twenty-nine dollars. If you place an order today, you will receive a free carrying case."
+    ],
+    "questions": [
+      {
+        "q": "What product is being introduced?",
+        "options": [
+          "A portable fan",
+          "A hair dryer",
+          "A desk lamp",
+          "An air purifier"
+        ],
+        "answer": 0,
+        "why": "\"the Breeze portable fan\".",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What is mentioned about the product?",
+        "options": [
+          "It runs for ten hours on one charge.",
+          "It is waterproof.",
+          "It has a remote control.",
+          "It comes in two sizes."
+        ],
+        "answer": 0,
+        "why": "\"it runs for ten hours on one charge\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What will customers who order today receive?",
+        "options": [
+          "A free carrying case",
+          "A ten percent discount",
+          "An extra battery",
+          "Free delivery"
+        ],
+        "answer": 0,
+        "why": "\"If you place an order today, you will receive a free carrying case.\"",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p4-finance",
+    "stage": 3,
+    "title": "Bản tin tài chính",
+    "voice": "uk-f1",
+    "paragraphs": [
+      "Good evening. In financial news, stock prices rose today for the third day in a row, led by technology and energy companies.",
+      "The central bank announced that it will keep interest rates unchanged for the rest of the year, which pleased many investors.",
+      "Meanwhile, the price of oil fell slightly, and the dollar gained against the euro. We will bring you more tomorrow morning."
+    ],
+    "questions": [
+      {
+        "q": "What happened to stock prices today?",
+        "options": [
+          "They rose for the third day.",
+          "They fell sharply.",
+          "They did not change.",
+          "They rose for the first time this year."
+        ],
+        "answer": 0,
+        "why": "\"stock prices rose today for the third day in a row\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What did the central bank announce?",
+        "options": [
+          "Interest rates will stay the same.",
+          "Interest rates will go up.",
+          "Interest rates will go down.",
+          "It will print new money."
+        ],
+        "answer": 0,
+        "why": "\"keep interest rates unchanged for the rest of the year\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What happened to the price of oil?",
+        "options": [
+          "It fell slightly.",
+          "It rose sharply.",
+          "It stayed the same.",
+          "It rose slightly."
+        ],
+        "answer": 0,
+        "why": "\"the price of oil fell slightly\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p4-commerce",
+    "stage": 2,
+    "title": "Thông báo trong siêu thị",
+    "voice": "us-f2",
+    "paragraphs": [
+      "Attention, shoppers. For the next thirty minutes, all fresh fruit and vegetables in aisle three are twenty percent off.",
+      "We would also like to remind you that our bakery has just taken fresh bread out of the oven.",
+      "Customers who spend more than fifty dollars today will receive a coupon for ten dollars off their next purchase. Thank you for shopping with us."
+    ],
+    "questions": [
+      {
+        "q": "Where is the announcement being made?",
+        "options": [
+          "In a supermarket",
+          "In a bakery",
+          "In a restaurant",
+          "At a farm"
+        ],
+        "answer": 0,
+        "why": "\"Attention, shoppers\", có quầy rau, quầy bánh: đây là siêu thị.",
+        "skill": "suy-luan"
+      },
+      {
+        "q": "What is on sale?",
+        "options": [
+          "Fruit and vegetables",
+          "Meat and fish",
+          "Bread",
+          "Drinks"
+        ],
+        "answer": 0,
+        "why": "\"all fresh fruit and vegetables in aisle three are twenty percent off\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What will customers who spend over fifty dollars receive?",
+        "options": [
+          "A coupon for their next purchase",
+          "A free gift bag",
+          "Free bread",
+          "Double reward points"
+        ],
+        "answer": 0,
+        "why": "\"a coupon for ten dollars off their next purchase\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p4-travel",
+    "stage": 2,
+    "title": "Thông báo trên tàu",
+    "voice": "uk-m2",
+    "paragraphs": [
+      "Good morning, passengers. This is the express train to Central Station. We will be arriving in approximately forty minutes.",
+      "Due to track work ahead, the train will stop for a short time at Greenfield. We apologize for the delay.",
+      "Please remember to take all of your belongings with you when you leave the train. The café car in the middle of the train is open until noon."
+    ],
+    "questions": [
+      {
+        "q": "When will the train arrive at Central Station?",
+        "options": [
+          "In about forty minutes",
+          "In about ten minutes",
+          "In about an hour",
+          "In about two hours"
+        ],
+        "answer": 0,
+        "why": "\"arriving in approximately forty minutes\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Why will the train stop at Greenfield?",
+        "options": [
+          "Because of track work",
+          "To wait for another train",
+          "Because a passenger is sick",
+          "Because of bad weather"
+        ],
+        "answer": 0,
+        "why": "\"Due to track work ahead\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Until when is the café car open?",
+        "options": [
+          "Noon",
+          "Six p.m.",
+          "Nine a.m.",
+          "All day"
+        ],
+        "answer": 0,
+        "why": "\"open until noon\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p4-dining",
+    "stage": 2,
+    "title": "Quảng cáo nhà hàng",
+    "voice": "us-m2",
+    "paragraphs": [
+      "Looking for a place to celebrate? Come to Sunset Garden Restaurant, where you can enjoy fresh seafood and a beautiful view of the lake.",
+      "This month only, groups of six or more receive a free dessert for every guest. Reservations are recommended on weekends.",
+      "We are open every day from eleven in the morning until ten at night. Call 555-0188 to book your table today."
+    ],
+    "questions": [
+      {
+        "q": "What is special about the restaurant?",
+        "options": [
+          "Seafood and a lake view",
+          "Vegetarian dishes",
+          "Live music",
+          "Fast service"
+        ],
+        "answer": 0,
+        "why": "\"fresh seafood and a beautiful view of the lake\".",
+        "skill": "chu-de"
+      },
+      {
+        "q": "Who can receive a free dessert?",
+        "options": [
+          "Groups of six or more",
+          "Guests who come alone",
+          "Children",
+          "Regular customers"
+        ],
+        "answer": 0,
+        "why": "\"groups of six or more receive a free dessert for every guest\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What time does the restaurant close?",
+        "options": [
+          "10 p.m.",
+          "9 p.m.",
+          "Midnight",
+          "6 p.m."
+        ],
+        "answer": 0,
+        "why": "\"until ten at night\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p4-entertainment",
+    "stage": 2,
+    "title": "Hướng dẫn viên bảo tàng",
+    "voice": "uk-f2",
+    "paragraphs": [
+      "Welcome to the City Art Museum. My name is Linda, and I will be your guide for the next hour.",
+      "We will start in the east gallery, where you can see paintings from the nineteenth century, and then move to the modern sculpture hall.",
+      "Please do not touch the artworks, and remember that photographs are allowed but flash is not. The tour will end at the museum shop, where you can find postcards and books."
+    ],
+    "questions": [
+      {
+        "q": "How long will the tour last?",
+        "options": [
+          "One hour",
+          "Thirty minutes",
+          "Two hours",
+          "Three hours"
+        ],
+        "answer": 0,
+        "why": "\"I will be your guide for the next hour\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What are visitors not allowed to do?",
+        "options": [
+          "Use a flash",
+          "Take photographs",
+          "Walk in groups",
+          "Ask questions"
+        ],
+        "answer": 0,
+        "why": "\"photographs are allowed but flash is not\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Where will the tour end?",
+        "options": [
+          "At the museum shop",
+          "In the east gallery",
+          "At the café",
+          "At the main entrance"
+        ],
+        "answer": 0,
+        "why": "\"The tour will end at the museum shop\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p4-health",
+    "stage": 2,
+    "title": "Lời dặn của dược sĩ",
+    "voice": "us-f1",
+    "paragraphs": [
+      "Here is your prescription. This is an antibiotic, so it is important to take all of the tablets even if you feel better after a few days.",
+      "Take one tablet in the morning and one in the evening, with food. Do not drink alcohol while you are taking this medicine.",
+      "If you notice a rash or have difficulty breathing, stop taking the tablets and call your doctor immediately."
+    ],
+    "questions": [
+      {
+        "q": "Who most likely is the speaker?",
+        "options": [
+          "A pharmacist",
+          "A nurse",
+          "A receptionist",
+          "A patient"
+        ],
+        "answer": 0,
+        "why": "Người nói đưa đơn thuốc và dặn cách uống: dược sĩ.",
+        "skill": "suy-luan"
+      },
+      {
+        "q": "How should the medicine be taken?",
+        "options": [
+          "Twice a day with food",
+          "Three times a day before meals",
+          "Once a day at bedtime",
+          "Only when needed"
+        ],
+        "answer": 0,
+        "why": "\"one tablet in the morning and one in the evening, with food\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "When should the listener call the doctor?",
+        "options": [
+          "If a rash appears",
+          "When the tablets run out",
+          "If he feels sleepy",
+          "After three days"
+        ],
+        "answer": 0,
+        "why": "\"If you notice a rash or have difficulty breathing ... call your doctor\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p4-property",
+    "stage": 3,
+    "title": "Thông báo của ban quản lý tòa nhà",
+    "voice": "uk-m1",
+    "paragraphs": [
+      "Good afternoon, residents. This is a message from the building management.",
+      "Because of repairs to the water pipes, the water will be turned off tomorrow from nine in the morning until one in the afternoon.",
+      "We recommend that you store some water for drinking and cooking in advance. We are sorry for the inconvenience and thank you for your understanding."
+    ],
+    "questions": [
+      {
+        "q": "What is the message mainly about?",
+        "options": [
+          "A water shutoff",
+          "A power outage",
+          "Garbage collection",
+          "An elevator inspection"
+        ],
+        "answer": 0,
+        "why": "Nước sẽ bị cắt để sửa đường ống.",
+        "skill": "chu-de"
+      },
+      {
+        "q": "When will the water be turned off?",
+        "options": [
+          "Tomorrow morning until 1 p.m.",
+          "All day today",
+          "This evening",
+          "From 10 a.m. to noon"
+        ],
+        "answer": 0,
+        "why": "\"tomorrow from nine in the morning until one in the afternoon\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What are residents advised to do?",
+        "options": [
+          "Store water in advance",
+          "Leave the building",
+          "Call a plumber",
+          "Turn off their lights"
+        ],
+        "answer": 0,
+        "why": "\"store some water for drinking and cooking in advance\".",
+        "skill": "tiep-theo"
+      }
+    ]
+  }
+]
