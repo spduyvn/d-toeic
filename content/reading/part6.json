@@ -1,0 +1,1817 @@
+[
+  {
+    "id": "p6-office-1",
+    "group": "office",
+    "kind": "Email",
+    "title": "Thay máy photocopy",
+    "text": "To: All staff\nSubject: New photocopier\n\nThe old photocopier on the third floor will be [1] on Friday. A technician will [2] the new machine in the afternoon, so please do not use the copy room after noon. The new model is faster and can also [3] documents to your e-mail. A short guide will be placed next to the machine. If you have any questions, please contact the office manager at extension 215. We thank you for your [4].",
+    "blanks": [
+      {
+        "options": [
+          "replaced",
+          "replace",
+          "replacing",
+          "replacement of"
+        ],
+        "answer": 0,
+        "why": "Bị động sau will be: replaced.",
+        "topics": [
+          "bi-dong"
+        ]
+      },
+      {
+        "options": [
+          "install",
+          "installation",
+          "installed",
+          "installing"
+        ],
+        "answer": 0,
+        "why": "Sau will dùng động từ nguyên mẫu: install.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      },
+      {
+        "options": [
+          "scan",
+          "fax",
+          "shred",
+          "laminate"
+        ],
+        "answer": 0,
+        "why": "Gửi tài liệu đến e-mail là chức năng quét (scan).",
+        "topics": []
+      },
+      {
+        "options": [
+          "cooperation",
+          "cooperate",
+          "cooperative",
+          "cooperatively"
+        ],
+        "answer": 0,
+        "why": "Sau your cần danh từ: cooperation.",
+        "topics": [
+          "tu-loai"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-office-2",
+    "group": "office",
+    "kind": "Thông báo",
+    "title": "Nâng cấp mạng nội bộ",
+    "text": "Dear colleagues,\n\nThe IT department will [1] the company network this Saturday from 8 a.m. to 2 p.m. During this time, e-mail and shared folders will be [2]. Please save your work and log out before you leave on Friday. A short guide to the new password rules is [3] to this notice. If you have trouble logging in on Monday, please contact the help desk at extension 110, and a technician will [4] you.",
+    "blanks": [
+      {
+        "options": [
+          "upgrade",
+          "upgrading",
+          "upgraded",
+          "upgrades"
+        ],
+        "answer": 0,
+        "why": "Sau will dùng động từ nguyên mẫu: upgrade.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      },
+      {
+        "options": [
+          "unavailable",
+          "unavailably",
+          "unavailability",
+          "unavailable to"
+        ],
+        "answer": 0,
+        "why": "Sau be cần tính từ: unavailable.",
+        "topics": [
+          "tinh-trang"
+        ]
+      },
+      {
+        "options": [
+          "attached",
+          "attach",
+          "attaching",
+          "attachment"
+        ],
+        "answer": 0,
+        "why": "Bị động is attached to: được đính kèm.",
+        "topics": [
+          "bi-dong"
+        ]
+      },
+      {
+        "options": [
+          "assist",
+          "assistance",
+          "assistant",
+          "assisted"
+        ],
+        "answer": 0,
+        "why": "Sau will dùng động từ nguyên mẫu: assist.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-office-3",
+    "group": "office",
+    "kind": "Email",
+    "title": "Đổi giờ họp phòng ban",
+    "text": "To: All team members\nSubject: Change of meeting time\n\nPlease note that the weekly meeting will now be held on Tuesdays at 9:30 a.m. instead of Mondays. The change is [1] to give everyone more time to prepare their reports. The agenda will be [2] by e-mail one day before each meeting. If you cannot attend, please send your [3] to Ms. Park by noon on Monday. Thank you for your [4].",
+    "blanks": [
+      {
+        "options": [
+          "intended",
+          "intend",
+          "intending",
+          "intention"
+        ],
+        "answer": 0,
+        "why": "Bị động is intended to: nhằm để.",
+        "topics": [
+          "bi-dong"
+        ]
+      },
+      {
+        "options": [
+          "circulated",
+          "circulate",
+          "circulating",
+          "circulation"
+        ],
+        "answer": 0,
+        "why": "Bị động sau will be: circulated (gửi đi).",
+        "topics": [
+          "bi-dong"
+        ]
+      },
+      {
+        "options": [
+          "apologies",
+          "apologize",
+          "apologetic",
+          "apologetically"
+        ],
+        "answer": 0,
+        "why": "Sau your cần danh từ: apologies (lời xin lỗi vắng mặt).",
+        "topics": [
+          "tu-loai"
+        ]
+      },
+      {
+        "options": [
+          "understanding",
+          "understand",
+          "understood",
+          "understandable"
+        ],
+        "answer": 0,
+        "why": "Sau your cần danh từ: understanding.",
+        "topics": [
+          "tu-loai"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-hr-1",
+    "group": "hr",
+    "kind": "Thông báo tuyển dụng",
+    "title": "Tuyển điều phối viên nhân sự",
+    "text": "Greenfield Logistics is looking for a human resources coordinator to [1] our growing team. The successful candidate will [2] the hiring process, from posting job advertisements to arranging interviews. [3] have at least two years of experience in a similar position. We offer a competitive salary and a full [4] package, including health insurance. Please send your résumé by March 15.",
+    "blanks": [
+      {
+        "options": [
+          "join",
+          "joined",
+          "joining",
+          "joins"
+        ],
+        "answer": 0,
+        "why": "Sau to dùng động từ nguyên mẫu: join.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      },
+      {
+        "options": [
+          "manage",
+          "managing",
+          "management",
+          "manager"
+        ],
+        "answer": 0,
+        "why": "Sau will dùng động từ nguyên mẫu: manage.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      },
+      {
+        "options": [
+          "Applicants should",
+          "Applicants to",
+          "Applicants being",
+          "Applying to"
+        ],
+        "answer": 0,
+        "why": "Chủ ngữ số nhiều Applicants + should + động từ nguyên mẫu.",
+        "topics": [
+          "hoa-hop"
+        ]
+      },
+      {
+        "options": [
+          "benefits",
+          "benefit",
+          "beneficial",
+          "beneficially"
+        ],
+        "answer": 0,
+        "why": "benefits package = gói phúc lợi (danh từ ghép).",
+        "topics": [
+          "tu-loai"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-hr-2",
+    "group": "hr",
+    "kind": "Email",
+    "title": "Mời phỏng vấn",
+    "text": "Dear Ms. Hale,\n\nThank you for your application for the marketing assistant position. We were [1] with your résumé and would like to invite you for an interview on Thursday, April 10, at 2 p.m. The interview will [2] about forty-five minutes. Please bring a copy of your résumé and two letters of [3]. If this time is not convenient, please call us to arrange another date. We look forward to [4] you.",
+    "blanks": [
+      {
+        "options": [
+          "impressed",
+          "impressing",
+          "impressive",
+          "impression"
+        ],
+        "answer": 0,
+        "why": "be impressed with: ấn tượng với.",
+        "topics": [
+          "phan-tu"
+        ]
+      },
+      {
+        "options": [
+          "last",
+          "lasting",
+          "lasted",
+          "lasts"
+        ],
+        "answer": 0,
+        "why": "Sau will dùng động từ nguyên mẫu: last (kéo dài).",
+        "topics": [
+          "nguyen-mau"
+        ]
+      },
+      {
+        "options": [
+          "reference",
+          "refer",
+          "referred",
+          "referring"
+        ],
+        "answer": 0,
+        "why": "letters of reference = thư giới thiệu (danh từ).",
+        "topics": [
+          "tu-loai"
+        ]
+      },
+      {
+        "options": [
+          "meeting",
+          "meet",
+          "met",
+          "meets"
+        ],
+        "answer": 0,
+        "why": "Sau look forward to dùng V-ing: meeting.",
+        "topics": [
+          "ving-to"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-hr-3",
+    "group": "hr",
+    "kind": "Thông báo",
+    "title": "Chính sách nghỉ phép",
+    "text": "Starting next year, every full-time employee will receive twenty days of paid [1] leave. Employees who have worked here for more than five years will be [2] to an extra three days. Leave requests must be [3] at least two weeks in advance through the online system. Managers will respond [4] three working days. Questions about the new policy should be sent to the personnel office.",
+    "blanks": [
+      {
+        "options": [
+          "annual",
+          "annually",
+          "annuals",
+          "annualize"
+        ],
+        "answer": 0,
+        "why": "Tính từ bổ nghĩa cho leave: annual leave (nghỉ phép năm).",
+        "topics": [
+          "tinh-trang"
+        ]
+      },
+      {
+        "options": [
+          "entitled",
+          "entitling",
+          "entitle",
+          "entitlement"
+        ],
+        "answer": 0,
+        "why": "be entitled to: được hưởng.",
+        "topics": [
+          "bi-dong"
+        ]
+      },
+      {
+        "options": [
+          "submitted",
+          "submit",
+          "submitting",
+          "submission"
+        ],
+        "answer": 0,
+        "why": "Bị động sau must be: submitted.",
+        "topics": [
+          "bi-dong"
+        ]
+      },
+      {
+        "options": [
+          "within",
+          "between",
+          "among",
+          "toward"
+        ],
+        "answer": 0,
+        "why": "within three working days: trong vòng ba ngày làm việc.",
+        "topics": [
+          "gioi-tu"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-business-1",
+    "group": "business",
+    "kind": "Email",
+    "title": "Gia hạn hợp đồng",
+    "text": "Dear Mr. Alvarez,\n\nThank you for your inquiry about our service agreement. Our current contract will [1] on June 30. To [2] the agreement for another two years, please sign the enclosed form and return it by May 31. The new agreement [3] a ten percent discount for a two-year term. Please read each clause carefully, as both parties will be legally [4] by its terms.\n\nSincerely,\nHelen Park",
+    "blanks": [
+      {
+        "options": [
+          "expire",
+          "expiry",
+          "expired",
+          "expiring"
+        ],
+        "answer": 0,
+        "why": "Sau will dùng động từ nguyên mẫu: expire (hết hạn).",
+        "topics": [
+          "nguyen-mau"
+        ]
+      },
+      {
+        "options": [
+          "renew",
+          "terminate",
+          "breach",
+          "bargain"
+        ],
+        "answer": 0,
+        "why": "Ký mẫu đơn kèm theo để gia hạn: renew.",
+        "topics": []
+      },
+      {
+        "options": [
+          "includes",
+          "include",
+          "including",
+          "inclusion"
+        ],
+        "answer": 0,
+        "why": "Chủ ngữ số ít, hiện tại đơn: includes.",
+        "topics": [
+          "hoa-hop"
+        ]
+      },
+      {
+        "options": [
+          "bound",
+          "bind",
+          "binding",
+          "binds"
+        ],
+        "answer": 0,
+        "why": "Bị động be bound by = bị ràng buộc bởi.",
+        "topics": [
+          "bi-dong"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-business-2",
+    "group": "business",
+    "kind": "Email",
+    "title": "Báo giá sản phẩm",
+    "text": "Dear Mr. Tanaka,\n\nThank you for your [1] about our office chairs. I am pleased to send you a quote for fifty units of the Ergo 200 model. The price includes delivery and a three-year [2]. Orders of more than forty units also [3] for a five percent discount. This quote is valid for thirty days. Please let me know if you would like to [4] with your order.\n\nBest regards,\nLaura Kim",
+    "blanks": [
+      {
+        "options": [
+          "inquiry",
+          "inquire",
+          "inquired",
+          "inquiring"
+        ],
+        "answer": 0,
+        "why": "Sau your cần danh từ: inquiry (yêu cầu thông tin).",
+        "topics": [
+          "tu-loai"
+        ]
+      },
+      {
+        "options": [
+          "warranty",
+          "warrant",
+          "warranted",
+          "warrantable"
+        ],
+        "answer": 0,
+        "why": "Sau a three-year cần danh từ: warranty (bảo hành).",
+        "topics": [
+          "tu-loai"
+        ]
+      },
+      {
+        "options": [
+          "qualify",
+          "qualified",
+          "qualifying",
+          "qualification"
+        ],
+        "answer": 0,
+        "why": "Sau also (động từ thường) dùng nguyên mẫu: qualify for.",
+        "topics": [
+          "hoa-hop"
+        ]
+      },
+      {
+        "options": [
+          "proceed",
+          "proceeding",
+          "proceeded",
+          "procedure"
+        ],
+        "answer": 0,
+        "why": "Sau would like to dùng nguyên mẫu: proceed with.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-business-3",
+    "group": "business",
+    "kind": "Thông báo",
+    "title": "Khảo sát khách hàng",
+    "text": "Greenway Foods is conducting a short survey to [1] how satisfied customers are with our new packaging. The survey takes only five minutes and is completely [2]. Everyone who completes it will be [3] to win one of ten gift cards. Your answers will help us improve our products and [4] the quality of our service. Please complete the survey by June 30.",
+    "blanks": [
+      {
+        "options": [
+          "determine",
+          "determined",
+          "determining",
+          "determination"
+        ],
+        "answer": 0,
+        "why": "Sau to dùng động từ nguyên mẫu: determine.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      },
+      {
+        "options": [
+          "anonymous",
+          "anonymously",
+          "anonymity",
+          "anonym"
+        ],
+        "answer": 0,
+        "why": "Sau is completely cần tính từ: anonymous (ẩn danh).",
+        "topics": [
+          "tinh-trang"
+        ]
+      },
+      {
+        "options": [
+          "entered",
+          "enter",
+          "entering",
+          "entrance"
+        ],
+        "answer": 0,
+        "why": "Bị động be entered (vào danh sách rút thăm) + to win.",
+        "topics": [
+          "bi-dong"
+        ]
+      },
+      {
+        "options": [
+          "enhance",
+          "enhanced",
+          "enhancing",
+          "enhancement"
+        ],
+        "answer": 0,
+        "why": "Sau will help us improve ... and dùng nguyên mẫu song song: enhance.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-finance-1",
+    "group": "finance",
+    "kind": "Thông báo ngân hàng",
+    "title": "Thay đổi phí tài khoản",
+    "text": "Dear customer,\n\nStarting July 1, a monthly fee of five dollars will be [1] to accounts with a balance below five hundred dollars. You can avoid the fee by keeping a higher balance or by [2] up for online statements. In addition, the interest rate on savings accounts will [3] from one percent to one and a half percent. If you have any questions about these changes, please speak to a [4] at your local branch.",
+    "blanks": [
+      {
+        "options": [
+          "charged",
+          "charge",
+          "charging",
+          "charges"
+        ],
+        "answer": 0,
+        "why": "Bị động sau will be: charged.",
+        "topics": [
+          "bi-dong"
+        ]
+      },
+      {
+        "options": [
+          "signing",
+          "sign",
+          "signed",
+          "signs"
+        ],
+        "answer": 0,
+        "why": "Sau giới từ by dùng V-ing: signing up.",
+        "topics": [
+          "ving-to"
+        ]
+      },
+      {
+        "options": [
+          "increase",
+          "increasing",
+          "increased",
+          "increases"
+        ],
+        "answer": 0,
+        "why": "Sau will dùng động từ nguyên mẫu: increase.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      },
+      {
+        "options": [
+          "teller",
+          "tell",
+          "told",
+          "telling"
+        ],
+        "answer": 0,
+        "why": "Sau a cần danh từ chỉ người: teller (nhân viên giao dịch).",
+        "topics": [
+          "tu-loai"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-finance-2",
+    "group": "finance",
+    "kind": "Thông báo ngân hàng",
+    "title": "Cảnh báo lừa đảo",
+    "text": "Dear customer,\n\nWe have recently noticed an increase in fraudulent e-mails that [1] to come from our bank. Please be aware that we will never ask for your password or account number by e-mail. If you receive a [2] message, do not click on any links. Instead, forward it to security@riverbank.example and then delete it. You may also call our hotline to [3] a suspicious transaction. Thank you for helping us [4] your account safe.",
+    "blanks": [
+      {
+        "options": [
+          "claim",
+          "claiming",
+          "claimed",
+          "claims"
+        ],
+        "answer": 0,
+        "why": "Mệnh đề quan hệ số nhiều: e-mails that claim to come from.",
+        "topics": [
+          "quan-he",
+          "hoa-hop"
+        ]
+      },
+      {
+        "options": [
+          "suspicious",
+          "suspiciously",
+          "suspicion",
+          "suspect"
+        ],
+        "answer": 0,
+        "why": "Tính từ trước danh từ message: suspicious.",
+        "topics": [
+          "tinh-trang"
+        ]
+      },
+      {
+        "options": [
+          "report",
+          "reporting",
+          "reported",
+          "reports"
+        ],
+        "answer": 0,
+        "why": "Sau to dùng nguyên mẫu: report (báo cáo).",
+        "topics": [
+          "nguyen-mau"
+        ]
+      },
+      {
+        "options": [
+          "keep",
+          "keeping",
+          "kept",
+          "keeps"
+        ],
+        "answer": 0,
+        "why": "help us keep your account safe: nguyên mẫu sau help us.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-finance-3",
+    "group": "finance",
+    "kind": "Email",
+    "title": "Đề xuất ngân sách",
+    "text": "To: Finance Committee\nFrom: Daniel Ortiz\n\nAttached is the proposed budget for next year. Total spending is [1] to rise by four percent, mainly because of higher rent. However, we plan to [2] costs in travel and printing. Revenue is expected to grow faster than expenses, which would [3] a profit of about two million dollars. I would be grateful if the committee could [4] the proposal before the end of the month.",
+    "blanks": [
+      {
+        "options": [
+          "expected",
+          "expect",
+          "expecting",
+          "expectation"
+        ],
+        "answer": 0,
+        "why": "Bị động is expected to: dự kiến.",
+        "topics": [
+          "bi-dong"
+        ]
+      },
+      {
+        "options": [
+          "reduce",
+          "reduced",
+          "reducing",
+          "reduction"
+        ],
+        "answer": 0,
+        "why": "Sau plan to dùng nguyên mẫu: reduce.",
+        "topics": [
+          "ving-to"
+        ]
+      },
+      {
+        "options": [
+          "produce",
+          "produced",
+          "producing",
+          "production"
+        ],
+        "answer": 0,
+        "why": "Sau would dùng nguyên mẫu: produce (tạo ra lợi nhuận).",
+        "topics": [
+          "nguyen-mau"
+        ]
+      },
+      {
+        "options": [
+          "review",
+          "reviewing",
+          "reviewed",
+          "reviews"
+        ],
+        "answer": 0,
+        "why": "Sau could dùng nguyên mẫu: review.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-commerce-1",
+    "group": "commerce",
+    "kind": "Email",
+    "title": "Đơn hàng bị chậm",
+    "text": "Dear Ms. Chen,\n\nWe are sorry to inform you that your order No. 4821 has been [1]. One of our suppliers had a [2] of parts, so the shipment will leave our warehouse on May 12 instead of May 8. We will send you a [3] number as soon as the parcel is dispatched. As an apology, we are happy to offer you a ten percent [4] on your next purchase.\n\nCustomer Service",
+    "blanks": [
+      {
+        "options": [
+          "delayed",
+          "delay",
+          "delaying",
+          "delays"
+        ],
+        "answer": 0,
+        "why": "Bị động sau has been: delayed.",
+        "topics": [
+          "bi-dong"
+        ]
+      },
+      {
+        "options": [
+          "shortage",
+          "surplus",
+          "receipt",
+          "coupon"
+        ],
+        "answer": 0,
+        "why": "Thiếu linh kiện làm chậm hàng: shortage.",
+        "topics": []
+      },
+      {
+        "options": [
+          "tracking",
+          "tracked",
+          "track",
+          "tracker is"
+        ],
+        "answer": 0,
+        "why": "tracking number = mã theo dõi đơn hàng.",
+        "topics": [
+          "tu-loai"
+        ]
+      },
+      {
+        "options": [
+          "discount",
+          "discounted",
+          "discounting",
+          "discounts are"
+        ],
+        "answer": 0,
+        "why": "Sau a ten percent cần danh từ số ít: discount.",
+        "topics": [
+          "tu-loai"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-commerce-2",
+    "group": "commerce",
+    "kind": "Email",
+    "title": "Xác nhận giao hàng",
+    "text": "Dear Mr. Silva,\n\nYour order No. 7741 has been [1] and will be delivered on Wednesday between 9 a.m. and 12 noon. Someone must be [2] to sign for the package. If no one is home, the driver will leave a note with instructions for [3] the delivery. You can also change the delivery date online up to 24 hours [4] the scheduled time.\n\nThank you for shopping with us.",
+    "blanks": [
+      {
+        "options": [
+          "dispatched",
+          "dispatch",
+          "dispatching",
+          "dispatches"
+        ],
+        "answer": 0,
+        "why": "Bị động sau has been: dispatched (đã gửi đi).",
+        "topics": [
+          "bi-dong"
+        ]
+      },
+      {
+        "options": [
+          "present",
+          "presence",
+          "presently",
+          "presented"
+        ],
+        "answer": 0,
+        "why": "be present: có mặt (tính từ).",
+        "topics": [
+          "tinh-trang"
+        ]
+      },
+      {
+        "options": [
+          "rescheduling",
+          "reschedule",
+          "rescheduled",
+          "reschedules"
+        ],
+        "answer": 0,
+        "why": "Sau giới từ for dùng V-ing: rescheduling.",
+        "topics": [
+          "ving-to"
+        ]
+      },
+      {
+        "options": [
+          "before",
+          "after",
+          "during",
+          "since"
+        ],
+        "answer": 0,
+        "why": "up to 24 hours before the scheduled time: trước giờ hẹn.",
+        "topics": [
+          "gioi-tu"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-commerce-3",
+    "group": "commerce",
+    "kind": "Quảng cáo",
+    "title": "Khuyến mãi mùa hè",
+    "text": "SUMMER SALE AT METRO MARKET\n\nFor one week only, everything in the store is [1] twenty to fifty percent. Customers who spend more than one hundred dollars will [2] a free canvas bag. Our online shop offers the [3] discounts, and all orders ship free. The sale ends on Sunday, so [4] this chance to save.",
+    "blanks": [
+      {
+        "options": [
+          "discounted by",
+          "discounting",
+          "discount",
+          "discounts"
+        ],
+        "answer": 0,
+        "why": "Bị động discounted by: giảm giá bao nhiêu phần trăm.",
+        "topics": [
+          "bi-dong"
+        ]
+      },
+      {
+        "options": [
+          "receive",
+          "receiving",
+          "received",
+          "receipt"
+        ],
+        "answer": 0,
+        "why": "Sau will dùng nguyên mẫu: receive.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      },
+      {
+        "options": [
+          "same",
+          "sames",
+          "samely",
+          "sameness"
+        ],
+        "answer": 0,
+        "why": "the same discounts: cùng mức giảm giá.",
+        "topics": []
+      },
+      {
+        "options": [
+          "don't miss",
+          "not missing",
+          "missed",
+          "missing"
+        ],
+        "answer": 0,
+        "why": "Câu mệnh lệnh phủ định: don't miss.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-travel-1",
+    "group": "travel",
+    "kind": "Email",
+    "title": "Xác nhận đặt phòng khách sạn",
+    "text": "Dear Mr. Novak,\n\nThank you for [1] a room at the Harbor Hotel. Your reservation is confirmed for three nights, from August 5 to August 8. Check-in begins at three o'clock, but you may leave your [2] at the front desk if you arrive earlier. A [3] breakfast is served daily in the lobby restaurant. If you need an airport pickup, please [4] us at least one day in advance.\n\nSincerely,\nHarbor Hotel Reservations",
+    "blanks": [
+      {
+        "options": [
+          "booking",
+          "book",
+          "booked",
+          "books"
+        ],
+        "answer": 0,
+        "why": "Sau giới từ for dùng V-ing: booking.",
+        "topics": [
+          "ving-to"
+        ]
+      },
+      {
+        "options": [
+          "luggage",
+          "currency",
+          "itinerary",
+          "turbulence"
+        ],
+        "answer": 0,
+        "why": "Gửi hành lý ở quầy lễ tân: luggage.",
+        "topics": []
+      },
+      {
+        "options": [
+          "complimentary",
+          "compliment",
+          "complimented",
+          "complimenting"
+        ],
+        "answer": 0,
+        "why": "Tính từ đứng trước breakfast: complimentary (miễn phí).",
+        "topics": [
+          "tinh-trang"
+        ]
+      },
+      {
+        "options": [
+          "notify",
+          "notified",
+          "notifying",
+          "notification"
+        ],
+        "answer": 0,
+        "why": "Sau please dùng động từ nguyên mẫu: notify.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-travel-2",
+    "group": "travel",
+    "kind": "Thông báo",
+    "title": "Thay đổi cổng lên máy bay",
+    "text": "Attention passengers on Flight 208 to Singapore. Because of a [1] in our schedule, boarding will now take place at gate 22 instead of gate 15. Passengers [2] extra help may board first. Please have your boarding pass and passport ready, and [3] that all carry-on bags must fit under the seat or in the overhead bin. The flight is scheduled to [4] at 6:40 p.m.",
+    "blanks": [
+      {
+        "options": [
+          "change",
+          "changing",
+          "changed",
+          "changes are"
+        ],
+        "answer": 0,
+        "why": "Sau a cần danh từ số ít: change.",
+        "topics": [
+          "tu-loai"
+        ]
+      },
+      {
+        "options": [
+          "needing",
+          "needed",
+          "need",
+          "needs"
+        ],
+        "answer": 0,
+        "why": "Rút gọn mệnh đề quan hệ chủ động: passengers needing extra help.",
+        "topics": [
+          "phan-tu"
+        ]
+      },
+      {
+        "options": [
+          "remember",
+          "remembering",
+          "remembered",
+          "remembrance"
+        ],
+        "answer": 0,
+        "why": "Câu mệnh lệnh nối bằng and: remember that.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      },
+      {
+        "options": [
+          "depart",
+          "departure",
+          "departing",
+          "departed"
+        ],
+        "answer": 0,
+        "why": "be scheduled to + nguyên mẫu: depart.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-travel-3",
+    "group": "travel",
+    "kind": "Email",
+    "title": "Xác nhận thuê xe",
+    "text": "Dear Ms. Evans,\n\nYour car rental has been [1]. You will pick up a compact car at the airport office on June 3 at 10 a.m. and return it on June 7. The price includes full insurance and unlimited [2]. Please bring a valid driver's license and the credit card you used to [3] the car. If you [4] to return the car with a full tank, a refueling fee will be charged.",
+    "blanks": [
+      {
+        "options": [
+          "confirmed",
+          "confirm",
+          "confirming",
+          "confirmation"
+        ],
+        "answer": 0,
+        "why": "Bị động sau has been: confirmed.",
+        "topics": [
+          "bi-dong"
+        ]
+      },
+      {
+        "options": [
+          "mileage",
+          "mile",
+          "miles are",
+          "mileages"
+        ],
+        "answer": 0,
+        "why": "unlimited mileage: số dặm không giới hạn (danh từ không đếm được).",
+        "topics": [
+          "tu-loai"
+        ]
+      },
+      {
+        "options": [
+          "reserve",
+          "reserved",
+          "reserving",
+          "reservation"
+        ],
+        "answer": 0,
+        "why": "Sau to dùng nguyên mẫu: reserve (đặt trước).",
+        "topics": [
+          "nguyen-mau"
+        ]
+      },
+      {
+        "options": [
+          "fail",
+          "failure",
+          "failed",
+          "failing"
+        ],
+        "answer": 0,
+        "why": "Sau chủ ngữ you + hiện tại đơn: fail to return.",
+        "topics": [
+          "thi-don"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-dining-1",
+    "group": "dining",
+    "kind": "Thông báo",
+    "title": "Tiệc cuối năm của công ty",
+    "text": "All employees are [1] to the annual dinner on December 12 at the Riverside Banquet Hall. The evening will begin with a [2] at six o'clock, followed by a buffet dinner. Please let us know about any food [3] by December 1 so that the chef can prepare suitable dishes. Guests may bring one family member. We look forward to [4] with you.",
+    "blanks": [
+      {
+        "options": [
+          "invited",
+          "invite",
+          "inviting",
+          "invitation"
+        ],
+        "answer": 0,
+        "why": "Bị động sau are: invited.",
+        "topics": [
+          "bi-dong"
+        ]
+      },
+      {
+        "options": [
+          "reception",
+          "receipt",
+          "recipe",
+          "receiver"
+        ],
+        "answer": 0,
+        "why": "Buổi đón khách trước bữa tiệc: reception.",
+        "topics": []
+      },
+      {
+        "options": [
+          "allergies",
+          "allergy is",
+          "allergic",
+          "allergically"
+        ],
+        "answer": 0,
+        "why": "Sau any food cần danh từ: allergies.",
+        "topics": [
+          "tu-loai"
+        ]
+      },
+      {
+        "options": [
+          "celebrating",
+          "celebrate",
+          "celebrated",
+          "celebration"
+        ],
+        "answer": 0,
+        "why": "Sau look forward to dùng V-ing: celebrating.",
+        "topics": [
+          "ving-to"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-dining-2",
+    "group": "dining",
+    "kind": "Thực đơn",
+    "title": "Giới thiệu nhà hàng",
+    "text": "Welcome to Olive Garden Bistro, where every dish is made from [1] ingredients. Our chef creates a new menu each season, so there is always something [2] to try. Vegetarian and gluten-free options are clearly [3] on the menu. For groups of eight or more, we recommend [4] a table at least two days in advance.",
+    "blanks": [
+      {
+        "options": [
+          "fresh",
+          "freshly",
+          "freshness",
+          "freshen"
+        ],
+        "answer": 0,
+        "why": "Tính từ trước danh từ ingredients: fresh.",
+        "topics": [
+          "tinh-trang"
+        ]
+      },
+      {
+        "options": [
+          "new",
+          "newly",
+          "news",
+          "newness"
+        ],
+        "answer": 0,
+        "why": "something + tính từ: something new.",
+        "topics": [
+          "tinh-trang"
+        ]
+      },
+      {
+        "options": [
+          "marked",
+          "mark",
+          "marking",
+          "marker"
+        ],
+        "answer": 0,
+        "why": "Bị động sau are clearly: marked.",
+        "topics": [
+          "bi-dong"
+        ]
+      },
+      {
+        "options": [
+          "reserving",
+          "reserve",
+          "reserved",
+          "reserves"
+        ],
+        "answer": 0,
+        "why": "recommend + V-ing: reserving.",
+        "topics": [
+          "ving-to"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-dining-3",
+    "group": "dining",
+    "kind": "Email",
+    "title": "Xác nhận đặt tiệc",
+    "text": "Dear Mr. Lopez,\n\nThank you for choosing our restaurant for your company dinner. We have [1] the private room for Friday, May 9, from 7 p.m. to 10 p.m. The menu you selected includes three courses and unlimited [2]. Because the room can hold only sixty people, please let us know the final number of guests by May 2. Any changes made after that date may [3] an extra charge. We are looking forward to [4] you.",
+    "blanks": [
+      {
+        "options": [
+          "reserved",
+          "reserve",
+          "reserving",
+          "reservation"
+        ],
+        "answer": 0,
+        "why": "have + quá khứ phân từ: have reserved.",
+        "topics": [
+          "ht-hoan-thanh"
+        ]
+      },
+      {
+        "options": [
+          "beverages",
+          "beverage is",
+          "beverage to",
+          "beveraged"
+        ],
+        "answer": 0,
+        "why": "unlimited + danh từ số nhiều: beverages (đồ uống).",
+        "topics": [
+          "tu-loai"
+        ]
+      },
+      {
+        "options": [
+          "incur",
+          "incurred",
+          "incurring",
+          "incurrence"
+        ],
+        "answer": 0,
+        "why": "Sau may dùng nguyên mẫu: incur (phát sinh) an extra charge.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      },
+      {
+        "options": [
+          "serving",
+          "serve",
+          "served",
+          "service"
+        ],
+        "answer": 0,
+        "why": "look forward to + V-ing: serving.",
+        "topics": [
+          "ving-to"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-entertainment-1",
+    "group": "entertainment",
+    "kind": "Quảng cáo",
+    "title": "Mùa hòa nhạc mới",
+    "text": "The City Orchestra is proud to [1] its new concert season. Our first [2] will take place on September 20 at the Grand Theater and will feature works by local composers. Season tickets are now on sale at a [3] price of one hundred dollars, which saves you twenty percent. Seating is limited, so we advise you to [4] early.",
+    "blanks": [
+      {
+        "options": [
+          "announce",
+          "announcement",
+          "announced",
+          "announcing"
+        ],
+        "answer": 0,
+        "why": "Sau proud to dùng động từ nguyên mẫu: announce.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      },
+      {
+        "options": [
+          "performance",
+          "perform",
+          "performed",
+          "performing"
+        ],
+        "answer": 0,
+        "why": "Sau Our first cần danh từ: performance.",
+        "topics": [
+          "tu-loai"
+        ]
+      },
+      {
+        "options": [
+          "reduced",
+          "reduce",
+          "reducing",
+          "reduction"
+        ],
+        "answer": 0,
+        "why": "Tính từ trước price: reduced (đã giảm).",
+        "topics": [
+          "phan-tu"
+        ]
+      },
+      {
+        "options": [
+          "book",
+          "booked",
+          "booking",
+          "books"
+        ],
+        "answer": 0,
+        "why": "Sau advise you to dùng động từ nguyên mẫu: book.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-entertainment-2",
+    "group": "entertainment",
+    "kind": "Bài báo",
+    "title": "Lễ hội phim quốc tế",
+    "text": "The annual City Film Festival opens on Friday with a [1] of the new drama Harbor Lights. More than one hundred films from thirty countries will be [2] over ten days. Several directors will attend the festival and [3] questions from the audience after their screenings. Tickets are available online, but seats are [4], so early booking is advised.",
+    "blanks": [
+      {
+        "options": [
+          "screening",
+          "screen",
+          "screened",
+          "screens"
+        ],
+        "answer": 0,
+        "why": "Sau a cần danh từ: screening (buổi chiếu).",
+        "topics": [
+          "tu-loai"
+        ]
+      },
+      {
+        "options": [
+          "shown",
+          "show",
+          "showing",
+          "shows"
+        ],
+        "answer": 0,
+        "why": "Bị động sau will be: shown.",
+        "topics": [
+          "bi-dong"
+        ]
+      },
+      {
+        "options": [
+          "answer",
+          "answering",
+          "answered",
+          "answers to"
+        ],
+        "answer": 0,
+        "why": "Nối với will attend ... and answer: nguyên mẫu song song.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      },
+      {
+        "options": [
+          "limited",
+          "limit",
+          "limiting",
+          "limitation"
+        ],
+        "answer": 0,
+        "why": "Sau are cần tính từ: limited (có hạn).",
+        "topics": [
+          "tinh-trang"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-entertainment-3",
+    "group": "entertainment",
+    "kind": "Email",
+    "title": "Mời tham gia dàn nhạc",
+    "text": "Dear friends of music,\n\nThe Riverside Community Orchestra is looking for new [1]. We welcome players of all ages and levels who are [2] about classical music. Rehearsals take place on Wednesday evenings at the town hall, and our next concert is [3] for December 15. If you would like to join us, please send a short [4] of your musical experience to Ms. Abbott by November 1.",
+    "blanks": [
+      {
+        "options": [
+          "members",
+          "membership",
+          "membered",
+          "memberships are"
+        ],
+        "answer": 0,
+        "why": "looking for new + danh từ số nhiều: members.",
+        "topics": [
+          "tu-loai"
+        ]
+      },
+      {
+        "options": [
+          "passionate",
+          "passion",
+          "passionately",
+          "passions"
+        ],
+        "answer": 0,
+        "why": "be passionate about: đam mê.",
+        "topics": [
+          "tinh-trang"
+        ]
+      },
+      {
+        "options": [
+          "scheduled",
+          "schedule",
+          "scheduling",
+          "schedules"
+        ],
+        "answer": 0,
+        "why": "Bị động is scheduled for: dự kiến vào.",
+        "topics": [
+          "bi-dong"
+        ]
+      },
+      {
+        "options": [
+          "summary",
+          "summarize",
+          "summarized",
+          "summarily"
+        ],
+        "answer": 0,
+        "why": "Sau a short cần danh từ: summary.",
+        "topics": [
+          "tu-loai"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-health-1",
+    "group": "health",
+    "kind": "Email",
+    "title": "Nhắc lịch khám",
+    "text": "Dear Mr. Silva,\n\nThis is a reminder that you have a dental [1] on Tuesday, May 6, at 10:30 a.m. Please arrive fifteen minutes early to [2] a short form. If you cannot attend, we ask you to call us at least 24 hours in [3]. Please remember to bring your insurance card and a [4] of the medication you are taking.\n\nBright Smile Dental Clinic",
+    "blanks": [
+      {
+        "options": [
+          "appointment",
+          "appoint",
+          "appointed",
+          "appointing"
+        ],
+        "answer": 0,
+        "why": "Sau tính từ dental cần danh từ: appointment.",
+        "topics": [
+          "tu-loai"
+        ]
+      },
+      {
+        "options": [
+          "complete",
+          "completion",
+          "completed",
+          "completely"
+        ],
+        "answer": 0,
+        "why": "Sau to dùng động từ nguyên mẫu: complete (điền).",
+        "topics": [
+          "nguyen-mau"
+        ]
+      },
+      {
+        "options": [
+          "advance",
+          "advanced",
+          "advancing",
+          "advances"
+        ],
+        "answer": 0,
+        "why": "in advance = trước.",
+        "topics": [
+          "gioi-tu"
+        ]
+      },
+      {
+        "options": [
+          "list",
+          "listed",
+          "listing to",
+          "lists are"
+        ],
+        "answer": 0,
+        "why": "Sau a cần danh từ: list (danh sách thuốc).",
+        "topics": [
+          "tu-loai"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-health-2",
+    "group": "health",
+    "kind": "Thông báo",
+    "title": "Tiêm phòng cúm",
+    "text": "Each autumn, the clinic offers a flu vaccine to all staff [1] charge. Appointments are available on October 3 and 4 in the first-floor meeting room. Staff who are allergic to eggs should [2] the nurse before the appointment. The vaccine takes about two weeks to become fully [3]. Please wear a short-sleeved shirt and [4] a form at the entrance.",
+    "blanks": [
+      {
+        "options": [
+          "free of",
+          "free",
+          "freely",
+          "freedom"
+        ],
+        "answer": 0,
+        "why": "free of charge: miễn phí.",
+        "topics": []
+      },
+      {
+        "options": [
+          "inform",
+          "information",
+          "informed",
+          "informing"
+        ],
+        "answer": 0,
+        "why": "Sau should dùng nguyên mẫu: inform.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      },
+      {
+        "options": [
+          "effective",
+          "effect",
+          "effectively",
+          "effectiveness"
+        ],
+        "answer": 0,
+        "why": "become + tính từ: effective.",
+        "topics": [
+          "tinh-trang"
+        ]
+      },
+      {
+        "options": [
+          "complete",
+          "completion",
+          "completely",
+          "completing"
+        ],
+        "answer": 0,
+        "why": "Nối với please wear ... and complete: nguyên mẫu.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-health-3",
+    "group": "health",
+    "kind": "Email",
+    "title": "Hướng dẫn sau phẫu thuật",
+    "text": "Dear Mr. Brooks,\n\nYour surgery went well, and you may go home tomorrow morning. For the next two weeks, please [1] heavy lifting and avoid standing for long periods. Take the prescribed medication [2] as directed on the label. If you notice any swelling or a high [3], call our emergency number immediately. Your follow-up appointment has been [4] for the 20th.",
+    "blanks": [
+      {
+        "options": [
+          "avoid",
+          "avoiding",
+          "avoided",
+          "avoidance"
+        ],
+        "answer": 0,
+        "why": "Sau please dùng nguyên mẫu: avoid.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      },
+      {
+        "options": [
+          "exactly",
+          "exact",
+          "exactness",
+          "exacting"
+        ],
+        "answer": 0,
+        "why": "Trạng từ bổ nghĩa cho as directed: exactly.",
+        "topics": [
+          "tinh-trang"
+        ]
+      },
+      {
+        "options": [
+          "fever",
+          "feverish",
+          "feverishly",
+          "fevers are"
+        ],
+        "answer": 0,
+        "why": "a high + danh từ: fever (sốt cao).",
+        "topics": [
+          "tu-loai"
+        ]
+      },
+      {
+        "options": [
+          "scheduled",
+          "schedule",
+          "scheduling",
+          "schedules"
+        ],
+        "answer": 0,
+        "why": "Bị động sau has been: scheduled.",
+        "topics": [
+          "bi-dong"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-property-1",
+    "group": "property",
+    "kind": "Thông báo",
+    "title": "Bảo trì tòa nhà",
+    "text": "Notice to all tenants: The management will [1] maintenance work on the main elevator from Monday to Wednesday. During this [2], please use the stairs or the service elevator at the rear of the building. The work is [3] to finish on Wednesday afternoon. We apologize for any inconvenience and thank you for your [4].",
+    "blanks": [
+      {
+        "options": [
+          "carry out",
+          "carried",
+          "carrying",
+          "carries"
+        ],
+        "answer": 0,
+        "why": "Sau will dùng động từ nguyên mẫu: carry out.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      },
+      {
+        "options": [
+          "period",
+          "periodic",
+          "periodically",
+          "periods are"
+        ],
+        "answer": 0,
+        "why": "Sau this cần danh từ số ít: period.",
+        "topics": [
+          "tu-loai"
+        ]
+      },
+      {
+        "options": [
+          "expected",
+          "expect",
+          "expecting",
+          "expects"
+        ],
+        "answer": 0,
+        "why": "Bị động: is expected to finish.",
+        "topics": [
+          "bi-dong"
+        ]
+      },
+      {
+        "options": [
+          "patience",
+          "patient",
+          "patiently",
+          "patients are"
+        ],
+        "answer": 0,
+        "why": "Sau your cần danh từ: patience (sự kiên nhẫn).",
+        "topics": [
+          "tu-loai"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-property-2",
+    "group": "property",
+    "kind": "Thông báo",
+    "title": "Họp cư dân",
+    "text": "Notice to all residents of Maple Court: A meeting will be held on Thursday, March 6, at 7 p.m. in the community room to [1] the proposed changes to the parking rules. All residents are strongly [2] to attend. Those who cannot come may send their comments to the building manager in [3]. A summary of the decisions will be posted on the notice board [4] the meeting.",
+    "blanks": [
+      {
+        "options": [
+          "discuss",
+          "discussion",
+          "discussing",
+          "discussed"
+        ],
+        "answer": 0,
+        "why": "Sau to dùng nguyên mẫu: discuss.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      },
+      {
+        "options": [
+          "encouraged",
+          "encourage",
+          "encouraging",
+          "encouragement"
+        ],
+        "answer": 0,
+        "why": "be strongly encouraged to: được khuyến khích.",
+        "topics": [
+          "bi-dong"
+        ]
+      },
+      {
+        "options": [
+          "writing",
+          "write",
+          "written",
+          "writes"
+        ],
+        "answer": 0,
+        "why": "in writing = bằng văn bản.",
+        "topics": []
+      },
+      {
+        "options": [
+          "after",
+          "during",
+          "among",
+          "unless"
+        ],
+        "answer": 0,
+        "why": "after the meeting: sau cuộc họp.",
+        "topics": [
+          "gioi-tu"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p6-property-3",
+    "group": "property",
+    "kind": "Email",
+    "title": "Yêu cầu sửa chữa",
+    "text": "Dear Ms. Park,\n\nThank you for reporting the leak in your bathroom. A plumber will [1] your apartment on Tuesday morning between 9 and 11. Please make sure that someone is [2] to let him in. If the repair takes longer than expected, we will arrange for you to use the guest room [3] the building. We apologize for the [4] and will keep you informed.\n\nSincerely,\nBuilding Management",
+    "blanks": [
+      {
+        "options": [
+          "visit",
+          "visiting",
+          "visited",
+          "visitor"
+        ],
+        "answer": 0,
+        "why": "Sau will dùng nguyên mẫu: visit.",
+        "topics": [
+          "nguyen-mau"
+        ]
+      },
+      {
+        "options": [
+          "available",
+          "availability",
+          "availably",
+          "avail"
+        ],
+        "answer": 0,
+        "why": "be available: có mặt, sẵn sàng.",
+        "topics": [
+          "tinh-trang"
+        ]
+      },
+      {
+        "options": [
+          "in",
+          "on",
+          "of",
+          "by"
+        ],
+        "answer": 0,
+        "why": "in the building = trong tòa nhà.",
+        "topics": [
+          "gioi-tu"
+        ]
+      },
+      {
+        "options": [
+          "inconvenience",
+          "inconvenient",
+          "inconveniently",
+          "convenience"
+        ],
+        "answer": 0,
+        "why": "Sau the cần danh từ: inconvenience.",
+        "topics": [
+          "tu-loai"
+        ]
+      }
+    ]
+  }
+]

@@ -3,7 +3,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { schemaIssues, stageIssues, type ContentIssue } from "../src/lib/content/checks";
-import { GroupsSchema, StagesSchema, WordsSchema, type Word } from "../src/lib/content/schema";
+import { GrammarTopicSchema, GroupsSchema, Part5ListSchema, Part6ListSchema, StagesSchema, WordsSchema, type GrammarTopic, type Word } from "../src/lib/content/schema";
+import { grammarIssues } from "../src/lib/content/grammar-checks";
 import { vocabIssues } from "../src/lib/content/vocab-checks";
 import { readdirSync } from "node:fs";
 
@@ -36,6 +37,32 @@ const CHECKS: { name: string; run: () => ContentIssue[] }[] = [
       }
       if (g.value) issues.push(...vocabIssues(g.value, words, (w) => fileOf.get(w) ?? "?"));
       console.log(`   ${words.length} từ`);
+      return issues;
+    },
+  },
+  {
+    name: "Ngữ pháp và Part 5/6 (grammar/, reading/)",
+    run: () => {
+      const groups = GroupsSchema.parse(readJson("vocab/groups.json"));
+      const issues: ContentIssue[] = [];
+      const topics: GrammarTopic[] = [];
+      const fileOf = new Map<GrammarTopic, string>();
+      for (const f of readdirSync(join(root, "grammar")).filter((x) => x.endsWith(".json")).sort()) {
+        const file = `grammar/${f}`;
+        const r = schemaIssues(file, GrammarTopicSchema, readJson(file));
+        issues.push(...r.issues);
+        if (r.value) {
+          topics.push(r.value);
+          fileOf.set(r.value, file);
+        }
+      }
+      const p5 = schemaIssues("reading/part5.json", Part5ListSchema, readJson("reading/part5.json"));
+      const p6 = schemaIssues("reading/part6.json", Part6ListSchema, readJson("reading/part6.json"));
+      issues.push(...p5.issues, ...p6.issues);
+      issues.push(...grammarIssues(topics, p5.value ?? [], p6.value ?? [], groups, (t) => fileOf.get(t) ?? "?"));
+      const ex = topics.reduce((n, t) => n + t.exercises.length, 0);
+      const blanks = (p6.value ?? []).reduce((n, p) => n + p.blanks.length, 0);
+      console.log(`   ${topics.length} chủ điểm, ${ex} bài tập, ${p5.value?.length ?? 0} câu Part 5, ${p6.value?.length ?? 0} đoạn Part 6 (${blanks} chỗ trống)`);
       return issues;
     },
   },

@@ -1,0 +1,197 @@
+{
+  "id": "thi-don",
+  "order": 4,
+  "stage": 1,
+  "title": "Hiện tại đơn, quá khứ đơn, tương lai đơn",
+  "summary": "Chọn thì theo dấu hiệu thời gian, và nhớ dùng hiện tại đơn sau when, if, before khi nói về tương lai.",
+  "explain": [
+    "**Hiện tại đơn** cho thói quen, lịch cố định, sự thật: The store opens at 9 a.m. Chủ ngữ số ít ngôi thứ ba thêm -s/-es.",
+    "**Quá khứ đơn** cho việc đã xong ở thời điểm xác định trong quá khứ: yesterday, last week, in 2020, two days ago.",
+    "**Tương lai đơn** (will + nguyên mẫu) hoặc be going to cho việc sắp tới: tomorrow, next month, soon. **Hiện tại tiếp diễn** (am/is/are + V-ing) cho việc đang diễn ra: currently, at the moment, this week.",
+    "Trong mệnh đề thời gian và điều kiện (when, before, after, as soon as, once, if, unless) nói về tương lai thì dùng **hiện tại đơn**, không dùng will: When the shipment arrives, we will call you."
+  ],
+  "patterns": [
+    {
+      "form": "usually/every day + ___",
+      "use": "Hiện tại đơn",
+      "example": "The shuttle leaves every hour."
+    },
+    {
+      "form": "yesterday/last.../...ago + ___",
+      "use": "Quá khứ đơn",
+      "example": "The CEO spoke at the event last week."
+    },
+    {
+      "form": "tomorrow/next.../soon + ___",
+      "use": "will + nguyên mẫu",
+      "example": "The results will be posted tomorrow."
+    },
+    {
+      "form": "currently/at the moment + ___",
+      "use": "am/is/are + V-ing",
+      "example": "We are currently updating the website."
+    },
+    {
+      "form": "If/When + ___ (việc tương lai)",
+      "use": "Hiện tại đơn",
+      "example": "If it rains, the event will move indoors."
+    }
+  ],
+  "examples": [
+    {
+      "en": "The museum closes at six o'clock on weekdays.",
+      "vi": "Bảo tàng đóng cửa lúc sáu giờ vào các ngày trong tuần."
+    },
+    {
+      "en": "Ms. Sato joined the company three years ago.",
+      "vi": "Chị Sato vào công ty ba năm trước."
+    },
+    {
+      "en": "We will send the invoice when the order ships.",
+      "vi": "Chúng tôi sẽ gửi hóa đơn khi đơn hàng được gửi đi."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "When the parts will arrive, we will start production.",
+      "right": "When the parts arrive, we will start production.",
+      "why": "Sau when nói về tương lai dùng hiện tại đơn."
+    },
+    {
+      "wrong": "The training session start at 9 a.m. every Monday.",
+      "right": "The training session starts at 9 a.m. every Monday.",
+      "why": "Chủ ngữ số ít, hiện tại đơn: thêm -s."
+    },
+    {
+      "wrong": "The company opens a new branch last year.",
+      "right": "The company opened a new branch last year.",
+      "why": "last year là quá khứ: dùng quá khứ đơn."
+    }
+  ],
+  "tips": [
+    "Tìm dấu hiệu thời gian trong câu (last, ago, next, currently, every) trước khi chọn thì.",
+    "Một câu chỉ có một will: nếu chỗ trống nằm sau if, when, before, as soon as thì dùng hiện tại đơn."
+  ],
+  "exercises": [
+    {
+      "id": "thi-don-01",
+      "q": "The shuttle bus _____ the hotel every thirty minutes.",
+      "options": [
+        "leaves",
+        "leave",
+        "is left",
+        "leaving"
+      ],
+      "answer": 0,
+      "why": "Lịch cố định (every thirty minutes), chủ ngữ số ít: hiện tại đơn leaves."
+    },
+    {
+      "id": "thi-don-02",
+      "q": "Mr. Chen _____ the sales conference in Singapore last month.",
+      "options": [
+        "attended",
+        "attends",
+        "will attend",
+        "is attending"
+      ],
+      "answer": 0,
+      "why": "last month là quá khứ: quá khứ đơn attended."
+    },
+    {
+      "id": "thi-don-03",
+      "q": "The new branch _____ next spring, according to the manager.",
+      "options": [
+        "will open",
+        "opened",
+        "has opened",
+        "was opening"
+      ],
+      "answer": 0,
+      "why": "next spring là tương lai: will open."
+    },
+    {
+      "id": "thi-don-04",
+      "q": "Please call me as soon as the client _____.",
+      "options": [
+        "arrives",
+        "will arrive",
+        "arrived",
+        "arriving"
+      ],
+      "answer": 0,
+      "why": "Sau as soon as nói về tương lai dùng hiện tại đơn: arrives."
+    },
+    {
+      "id": "thi-don-05",
+      "q": "Our team is _____ working on the annual report.",
+      "options": [
+        "currently",
+        "yesterday",
+        "last week",
+        "ago"
+      ],
+      "answer": 0,
+      "why": "is working (hiện tại tiếp diễn) đi với currently; yesterday, last week, ago chỉ quá khứ."
+    },
+    {
+      "id": "thi-don-06",
+      "q": "The supplier _____ the order two days ago.",
+      "options": [
+        "shipped",
+        "ships",
+        "will ship",
+        "has shipped"
+      ],
+      "answer": 0,
+      "why": "ago chỉ thời điểm xác định trong quá khứ: quá khứ đơn shipped (không dùng hiện tại hoàn thành)."
+    },
+    {
+      "id": "thi-don-07",
+      "q": "If sales _____ next quarter, the company will hire more staff.",
+      "options": [
+        "improve",
+        "will improve",
+        "improved",
+        "improving"
+      ],
+      "answer": 0,
+      "why": "Mệnh đề if nói về tương lai dùng hiện tại đơn: improve."
+    },
+    {
+      "id": "thi-don-08",
+      "q": "The accounting department usually _____ salaries on the 25th.",
+      "options": [
+        "pays",
+        "paid",
+        "is paid",
+        "paying"
+      ],
+      "answer": 0,
+      "why": "usually chỉ thói quen, chủ ngữ số ít, có tân ngữ salaries: pays."
+    },
+    {
+      "id": "thi-don-09",
+      "q": "The director _____ the new policy at tomorrow's meeting.",
+      "options": [
+        "will explain",
+        "explained",
+        "has explained",
+        "explaining"
+      ],
+      "answer": 0,
+      "why": "tomorrow là tương lai: will explain."
+    },
+    {
+      "id": "thi-don-10",
+      "q": "Before the guests _____, the staff will set up the tables.",
+      "options": [
+        "arrive",
+        "will arrive",
+        "arrived",
+        "arriving"
+      ],
+      "answer": 0,
+      "why": "Sau before nói về tương lai dùng hiện tại đơn: arrive."
+    }
+  ]
+}

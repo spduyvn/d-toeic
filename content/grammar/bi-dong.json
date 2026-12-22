@@ -1,0 +1,197 @@
+{
+  "id": "bi-dong",
+  "order": 7,
+  "stage": 2,
+  "title": "Câu bị động",
+  "summary": "be + quá khứ phân từ khi chủ ngữ nhận hành động; nhận ra qua việc không có tân ngữ sau chỗ trống.",
+  "explain": [
+    "Câu bị động = **be + quá khứ phân từ (V3)**, dùng khi chủ ngữ **nhận** hành động: The package was delivered (gói hàng được giao).",
+    "be chia theo thì: is/are + V3, was/were + V3, will be + V3, has/have been + V3, must/can/should be + V3, is/are being + V3.",
+    "Cách nhận ra: sau chỗ trống không có tân ngữ, hoặc có by + người làm. Nếu sau chỗ trống có tân ngữ thì thường cần chủ động.",
+    "Cấu trúc bị động hay gặp: be required to, be expected to, be scheduled for, be located in, be entitled to, be invited to, be asked to, be advised to."
+  ],
+  "patterns": [
+    {
+      "form": "is/are + V3",
+      "use": "Hiện tại",
+      "example": "Breakfast is served from 7 a.m."
+    },
+    {
+      "form": "was/were + V3",
+      "use": "Quá khứ",
+      "example": "The order was shipped yesterday."
+    },
+    {
+      "form": "will be + V3",
+      "use": "Tương lai",
+      "example": "The winners will be announced on Friday."
+    },
+    {
+      "form": "has/have been + V3",
+      "use": "Hiện tại hoàn thành",
+      "example": "The meeting has been postponed."
+    },
+    {
+      "form": "must/should/can be + V3",
+      "use": "Với động từ khuyết thiếu",
+      "example": "Forms must be signed by a manager."
+    }
+  ],
+  "examples": [
+    {
+      "en": "The new bridge was designed by a local firm.",
+      "vi": "Cây cầu mới do một công ty địa phương thiết kế."
+    },
+    {
+      "en": "All passengers are required to show their tickets.",
+      "vi": "Mọi hành khách phải xuất trình vé."
+    },
+    {
+      "en": "Your order has been confirmed.",
+      "vi": "Đơn hàng của bạn đã được xác nhận."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "The meeting has been postpone until Friday.",
+      "right": "The meeting has been postponed until Friday.",
+      "why": "Bị động cần quá khứ phân từ: postponed."
+    },
+    {
+      "wrong": "The letters were send yesterday.",
+      "right": "The letters were sent yesterday.",
+      "why": "Quá khứ phân từ của send là sent."
+    },
+    {
+      "wrong": "The manager was approved the budget.",
+      "right": "The manager approved the budget.",
+      "why": "Người quản lý là người làm và có tân ngữ the budget: dùng chủ động."
+    }
+  ],
+  "tips": [
+    "Phương án có V3 sau be hoặc been: kiểm tra sau chỗ trống có tân ngữ không. Không có tân ngữ → bị động.",
+    "Chủ ngữ là vật (report, order, meeting, room) thường đi với bị động."
+  ],
+  "exercises": [
+    {
+      "id": "bi-dong-01",
+      "q": "The annual report will be _____ to all shareholders next week.",
+      "options": [
+        "sent",
+        "send",
+        "sending",
+        "sends"
+      ],
+      "answer": 0,
+      "why": "will be + V3 (bị động): sent."
+    },
+    {
+      "id": "bi-dong-02",
+      "q": "The office _____ cleaned every evening after six.",
+      "options": [
+        "is",
+        "does",
+        "has",
+        "being"
+      ],
+      "answer": 0,
+      "why": "Văn phòng được dọn: is cleaned (bị động hiện tại đơn)."
+    },
+    {
+      "id": "bi-dong-03",
+      "q": "Your application has been _____, and we will contact you soon.",
+      "options": [
+        "received",
+        "receive",
+        "receiving",
+        "receipt"
+      ],
+      "answer": 0,
+      "why": "has been + V3: received."
+    },
+    {
+      "id": "bi-dong-04",
+      "q": "Guests are _____ to check out by 11 a.m.",
+      "options": [
+        "required",
+        "require",
+        "requiring",
+        "requirement"
+      ],
+      "answer": 0,
+      "why": "be required to: được yêu cầu."
+    },
+    {
+      "id": "bi-dong-05",
+      "q": "The new shopping center is _____ near the train station.",
+      "options": [
+        "located",
+        "locate",
+        "locating",
+        "location"
+      ],
+      "answer": 0,
+      "why": "be located: nằm ở."
+    },
+    {
+      "id": "bi-dong-06",
+      "q": "The building _____ by a famous architect in 1965.",
+      "options": [
+        "was designed",
+        "designed",
+        "is designing",
+        "has designed"
+      ],
+      "answer": 0,
+      "why": "Tòa nhà được thiết kế (có by + người làm), năm 1965: was designed."
+    },
+    {
+      "id": "bi-dong-07",
+      "q": "All expense reports must be _____ by a department head.",
+      "options": [
+        "approved",
+        "approve",
+        "approving",
+        "approval"
+      ],
+      "answer": 0,
+      "why": "must be + V3: approved."
+    },
+    {
+      "id": "bi-dong-08",
+      "q": "Ms. Novak _____ the contract yesterday afternoon.",
+      "options": [
+        "signed",
+        "was signed",
+        "has been signed",
+        "is signed"
+      ],
+      "answer": 0,
+      "why": "Chị Novak là người ký, có tân ngữ the contract: chủ động signed."
+    },
+    {
+      "id": "bi-dong-09",
+      "q": "The road is _____ repaired, so please use another route.",
+      "options": [
+        "being",
+        "been",
+        "be",
+        "to be"
+      ],
+      "answer": 0,
+      "why": "is being + V3: đang được sửa."
+    },
+    {
+      "id": "bi-dong-10",
+      "q": "Employees will be _____ of any changes to the schedule.",
+      "options": [
+        "notified",
+        "notify",
+        "notifying",
+        "notification"
+      ],
+      "answer": 0,
+      "why": "be notified of: được thông báo về."
+    }
+  ]
+}

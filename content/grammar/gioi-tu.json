@@ -1,0 +1,209 @@
+{
+  "id": "gioi-tu",
+  "order": 6,
+  "stage": 1,
+  "title": "Giới từ chỉ thời gian và nơi chốn",
+  "summary": "at, on, in, by, until, for, since, during, within: chọn theo danh từ đứng sau.",
+  "explain": [
+    "**at** + giờ, thời điểm (at 3 p.m., at noon, at the end of); **on** + thứ, ngày (on Monday, on May 5); **in** + tháng, năm, mùa, buổi (in June, in 2025, in the morning).",
+    "**by** = muộn nhất là, trước (submit by Friday); **until** = kéo dài liên tục đến (open until 9 p.m.).",
+    "**for** + khoảng thời gian (for three years); **since** + mốc bắt đầu (since 2019); **during** + danh từ chỉ khoảng (during the meeting); **within** = trong vòng (within 30 days).",
+    "Nơi chốn: **at** một điểm (at the front desk, at the airport), **on** bề mặt, tầng (on the third floor), **in** bên trong, thành phố (in the lobby, in Hanoi)."
+  ],
+  "patterns": [
+    {
+      "form": "at + giờ",
+      "use": "Thời điểm",
+      "example": "at 9:30 a.m."
+    },
+    {
+      "form": "on + thứ/ngày",
+      "use": "Ngày",
+      "example": "on Friday, June 6"
+    },
+    {
+      "form": "in + tháng/năm/mùa",
+      "use": "Khoảng dài",
+      "example": "in March"
+    },
+    {
+      "form": "by + hạn chót",
+      "use": "Muộn nhất là",
+      "example": "by the end of the month"
+    },
+    {
+      "form": "within + khoảng thời gian",
+      "use": "Trong vòng",
+      "example": "within two business days"
+    }
+  ],
+  "examples": [
+    {
+      "en": "The store is open from 9 a.m. until 8 p.m.",
+      "vi": "Cửa hàng mở từ 9 giờ sáng đến 8 giờ tối."
+    },
+    {
+      "en": "Please return the form by Thursday.",
+      "vi": "Vui lòng gửi lại mẫu đơn muộn nhất là thứ Năm."
+    },
+    {
+      "en": "Our office is on the fifth floor.",
+      "vi": "Văn phòng chúng tôi ở tầng năm."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "The meeting is on 10 a.m.",
+      "right": "The meeting is at 10 a.m.",
+      "why": "Giờ đi với at."
+    },
+    {
+      "wrong": "Please submit the report until Friday.",
+      "right": "Please submit the report by Friday.",
+      "why": "Hạn chót dùng by; until chỉ việc kéo dài liên tục."
+    },
+    {
+      "wrong": "She has worked here since five years.",
+      "right": "She has worked here for five years.",
+      "why": "Khoảng thời gian dùng for; since đi với mốc."
+    }
+  ],
+  "tips": [
+    "Nhìn danh từ ngay sau chỗ trống: giờ → at, thứ và ngày → on, tháng và năm → in, hạn chót → by, khoảng → for, within, during.",
+    "Hỏi: hành động xảy ra một lần trước hạn (by) hay kéo dài liên tục đến lúc đó (until)?"
+  ],
+  "exercises": [
+    {
+      "id": "gioi-tu-01",
+      "q": "The conference will begin _____ 9 a.m. on Monday.",
+      "options": [
+        "at",
+        "in",
+        "on",
+        "for"
+      ],
+      "answer": 0,
+      "why": "Giờ đi với at."
+    },
+    {
+      "id": "gioi-tu-02",
+      "q": "The museum is closed _____ Mondays.",
+      "options": [
+        "on",
+        "in",
+        "at",
+        "by"
+      ],
+      "answer": 0,
+      "why": "Thứ trong tuần đi với on."
+    },
+    {
+      "id": "gioi-tu-03",
+      "q": "All reports must be submitted _____ the end of the week.",
+      "options": [
+        "by",
+        "until",
+        "since",
+        "for"
+      ],
+      "answer": 0,
+      "why": "Hạn chót: by the end of the week."
+    },
+    {
+      "id": "gioi-tu-04",
+      "q": "The office was renovated _____ 2021.",
+      "options": [
+        "in",
+        "on",
+        "at",
+        "for"
+      ],
+      "answer": 0,
+      "why": "Năm đi với in."
+    },
+    {
+      "id": "gioi-tu-05",
+      "q": "Mr. Kim has been the branch manager _____ three years.",
+      "options": [
+        "for",
+        "since",
+        "during",
+        "within"
+      ],
+      "answer": 0,
+      "why": "Khoảng thời gian với hiện tại hoàn thành: for three years."
+    },
+    {
+      "id": "gioi-tu-06",
+      "q": "Customers can return items _____ thirty days of purchase.",
+      "options": [
+        "within",
+        "during",
+        "since",
+        "until"
+      ],
+      "answer": 0,
+      "why": "within thirty days of purchase: trong vòng 30 ngày kể từ khi mua."
+    },
+    {
+      "id": "gioi-tu-07",
+      "q": "The pharmacy stays open _____ midnight on Fridays.",
+      "options": [
+        "until",
+        "by",
+        "since",
+        "within"
+      ],
+      "answer": 0,
+      "why": "Mở cửa liên tục đến nửa đêm: until."
+    },
+    {
+      "id": "gioi-tu-08",
+      "q": "Please do not use your phone _____ the presentation.",
+      "options": [
+        "during",
+        "while",
+        "for",
+        "since"
+      ],
+      "answer": 0,
+      "why": "Trước cụm danh từ the presentation dùng giới từ during; while cần một mệnh đề."
+    },
+    {
+      "id": "gioi-tu-09",
+      "q": "The accounting office is _____ the second floor.",
+      "options": [
+        "on",
+        "in",
+        "at",
+        "by"
+      ],
+      "answer": 0,
+      "why": "Tầng đi với on."
+    },
+    {
+      "id": "gioi-tu-10",
+      "q": "Ms. Ruiz has lived in Seoul _____ 2018.",
+      "options": [
+        "since",
+        "for",
+        "during",
+        "within"
+      ],
+      "answer": 0,
+      "why": "Mốc bắt đầu với hiện tại hoàn thành: since 2018."
+    },
+    {
+      "id": "gioi-tu-11",
+      "q": "You can pick up your tickets _____ the box office.",
+      "options": [
+        "at",
+        "on",
+        "to",
+        "by"
+      ],
+      "answer": 0,
+      "why": "Một địa điểm cụ thể (quầy vé): at."
+    }
+  ]
+}

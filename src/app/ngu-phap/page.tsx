@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/coming-soon";
+import { GrammarHome } from "@/components/grammar/grammar-home";
 
 export const metadata: Metadata = { title: "Ngữ pháp" };
 
 export default function Page() {
-  return <ComingSoon href="/ngu-phap/" />;
+  return <GrammarHome />;
 }

@@ -25,6 +25,10 @@ Làm theo mốc (xem README). Mỗi mốc là một commit; không làm vượt 
 
 Chi tiết ở `docs/tu-vung.md`. Mã từ (`id` = slug) là khóa lưu tiến độ: không đổi mã khi sửa từ. Mọi câu trả lời đi qua `recordVocabAnswer` (`src/db/vocab-repo.ts`) để thẻ FSRS, nhật ký và ảnh chụp ngày luôn khớp nhau. Dùng `ts-fsrs` 5.x (bản 6 đòi Node 24).
 
+## Ngữ pháp và Part 5/6
+
+Chi tiết ở `docs/ngu-phap.md`. Mã chủ điểm, mã bài tập, mã câu Part 5 và mã đoạn Part 6 là khóa của câu trả lời đã lưu: không đổi mã. Chủ điểm mới phải thêm vào danh sách nhập trong `src/lib/grammar/data.ts` (có test bắt thiếu). Câu trả lời ghi qua `recordPracticeAnswer` (`src/db/practice-repo.ts`). Trắc nghiệm dùng chung `components/choice-view.tsx`.
+
 ## Quyết định đã chốt
 
 Host GitHub Pages; SRS dùng FSRS (`ts-fsrs`); âm thanh dựng sẵn bằng Piper/Kokoro offline, Web Speech chỉ là dự phòng; ảnh Part 1 là SVG vẽ bằng code; v1 chỉ PWA (chưa Tauri/Capacitor).

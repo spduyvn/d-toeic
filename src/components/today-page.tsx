@@ -3,10 +3,13 @@
 import Link from "next/link";
 import { getDb } from "@/db/schema";
 import { useLive } from "@/hooks/use-live";
+import { TOPICS } from "@/lib/grammar/data";
+import { nextTopic } from "@/lib/grammar/stats";
 import { NAV } from "@/lib/nav";
 import { planDay } from "@/lib/srs/plan";
 import { WORDS } from "@/lib/vocab/data";
 import { useSettings } from "./settings-provider";
+import { useGrammarStats } from "./grammar/use-grammar-stats";
 import { DailyPanel } from "./vocab/daily-panel";
 
 export function TodayPage() {
@@ -14,6 +17,8 @@ export function TodayPage() {
   const cards = useLive(() => getDb().cards.toArray());
   const plan = cards ? planDay({ cards, words: WORDS, now: Date.now(), newPerDay: settings.newPerDay, stage: settings.stage }) : null;
   const todo = plan ? plan.review.length + plan.fresh.length : 0;
+  const grammar = useGrammarStats();
+  const lesson = grammar ? nextTopic(TOPICS, grammar.stats, settings.stage) : null;
 
   return (
     <section aria-labelledby="tieu-de" className="space-y-5">
@@ -40,12 +45,29 @@ export function TodayPage() {
         </Link>
       </div>
 
+      <div className="card">
+        <h2 className="font-semibold">Ngữ pháp</h2>
+        {!grammar ? (
+          <p className="mt-1 text-sm text-slate-500">Đang tải…</p>
+        ) : lesson ? (
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+            {lesson.reason === "weak" ? "Cần ôn lại" : lesson.reason === "new" ? "Bài tiếp theo" : "Luyện lại"}: <strong>{lesson.topic.title}</strong>
+          </p>
+        ) : (
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Đã học hết các chủ điểm hiện có. Luyện Part 5 để giữ phong độ.</p>
+        )}
+        <div className="mt-3 flex flex-wrap gap-2">
+          {lesson && <Link href={`/ngu-phap/bai/?id=${lesson.topic.id}`} className="btn-primary">Mở bài học</Link>}
+          <Link href="/ngu-phap/luyen/?che-do=part5" className={lesson ? "btn-ghost" : "btn-primary"}>Luyện 10 câu Part 5</Link>
+        </div>
+      </div>
+
       <DailyPanel />
 
       <div>
         <h2 className="mb-2 font-semibold">Sắp có</h2>
         <ul className="grid gap-2 sm:grid-cols-2">
-          {NAV.filter((n) => n.milestone > 2).map((n) => (
+          {NAV.filter((n) => n.milestone > 3).map((n) => (
             <li key={n.href}>
               <Link href={n.href} className="card flex items-start gap-3 hover:border-brand-500">
                 <span aria-hidden className="text-xl">{n.icon}</span>

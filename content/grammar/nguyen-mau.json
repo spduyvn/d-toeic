@@ -1,0 +1,196 @@
+{
+  "id": "nguyen-mau",
+  "order": 3,
+  "stage": 1,
+  "title": "Động từ nguyên mẫu",
+  "summary": "Dạng động từ sau will, can, must, please, to và sau let, make, help + tân ngữ.",
+  "explain": [
+    "Động từ **nguyên mẫu không to** đứng sau: động từ khuyết thiếu (can, could, will, would, should, may, might, must), do/does/did, please và đầu câu mệnh lệnh, sau let, make, help + tân ngữ.",
+    "Động từ **to + nguyên mẫu** đứng sau: want, plan, decide, hope, agree, need, expect, offer, fail, would like; sau tính từ (happy to, able to, proud to); và để chỉ mục đích (We called to confirm the order).",
+    "Động từ sau to luôn ở dạng nguyên mẫu, trừ khi to là giới từ (look forward to, be committed to): xem chủ điểm \"V-ing hay to + động từ\"."
+  ],
+  "patterns": [
+    {
+      "form": "will/can/must/should + ___",
+      "use": "Nguyên mẫu không to",
+      "example": "must submit the form"
+    },
+    {
+      "form": "Please + ___",
+      "use": "Nguyên mẫu không to",
+      "example": "Please contact the front desk."
+    },
+    {
+      "form": "plan/want/decide/need + to + ___",
+      "use": "Nguyên mẫu",
+      "example": "plan to open a store"
+    },
+    {
+      "form": "let/make/help + tân ngữ + ___",
+      "use": "Nguyên mẫu không to",
+      "example": "Please let us know."
+    },
+    {
+      "form": "be able/happy/pleased + to + ___",
+      "use": "Nguyên mẫu",
+      "example": "We are pleased to announce..."
+    }
+  ],
+  "examples": [
+    {
+      "en": "Employees must wear their badges at all times.",
+      "vi": "Nhân viên phải luôn đeo thẻ."
+    },
+    {
+      "en": "Please let us know if you need anything.",
+      "vi": "Xin cho chúng tôi biết nếu bạn cần gì."
+    },
+    {
+      "en": "The company plans to hire twenty new staff.",
+      "vi": "Công ty dự định tuyển hai mươi nhân viên mới."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "All visitors must signing in at the front desk.",
+      "right": "All visitors must sign in at the front desk.",
+      "why": "Sau must dùng động từ nguyên mẫu."
+    },
+    {
+      "wrong": "Please to call me back.",
+      "right": "Please call me back.",
+      "why": "Sau please không có to."
+    },
+    {
+      "wrong": "The manager let us to leave early.",
+      "right": "The manager let us leave early.",
+      "why": "let + tân ngữ + nguyên mẫu không to."
+    }
+  ],
+  "tips": [
+    "Thấy will, can, must, should, may, please ngay trước chỗ trống: chọn dạng nguyên mẫu, không cần đọc phần còn lại.",
+    "Có to trước chỗ trống: kiểm tra to có phải giới từ không (look forward to, be used to)."
+  ],
+  "exercises": [
+    {
+      "id": "nguyen-mau-01",
+      "q": "Visitors should _____ their passes at the reception desk.",
+      "options": [
+        "return",
+        "returned",
+        "returning",
+        "returns"
+      ],
+      "answer": 0,
+      "why": "Sau should dùng động từ nguyên mẫu: return."
+    },
+    {
+      "id": "nguyen-mau-02",
+      "q": "Please _____ the attached form and send it back by Friday.",
+      "options": [
+        "complete",
+        "completing",
+        "completed",
+        "completion"
+      ],
+      "answer": 0,
+      "why": "Câu mệnh lệnh sau Please dùng nguyên mẫu: complete."
+    },
+    {
+      "id": "nguyen-mau-03",
+      "q": "The company hopes to _____ its sales by fifteen percent.",
+      "options": [
+        "increase",
+        "increasing",
+        "increased",
+        "increases"
+      ],
+      "answer": 0,
+      "why": "hope to + nguyên mẫu: increase."
+    },
+    {
+      "id": "nguyen-mau-04",
+      "q": "Our new app will let customers _____ their orders online.",
+      "options": [
+        "track",
+        "to track",
+        "tracking",
+        "tracked"
+      ],
+      "answer": 0,
+      "why": "let + tân ngữ + nguyên mẫu không to: let customers track."
+    },
+    {
+      "id": "nguyen-mau-05",
+      "q": "We are pleased to _____ that Ms. Kwon has joined our team.",
+      "options": [
+        "announce",
+        "announcing",
+        "announced",
+        "announcement"
+      ],
+      "answer": 0,
+      "why": "be pleased to + nguyên mẫu: announce."
+    },
+    {
+      "id": "nguyen-mau-06",
+      "q": "Could you _____ me with the presentation tomorrow?",
+      "options": [
+        "help",
+        "helping",
+        "helped",
+        "helps"
+      ],
+      "answer": 0,
+      "why": "Sau could dùng nguyên mẫu: help."
+    },
+    {
+      "id": "nguyen-mau-07",
+      "q": "Mr. Patel called the supplier to _____ the delivery date.",
+      "options": [
+        "confirm",
+        "confirmed",
+        "confirming",
+        "confirmation"
+      ],
+      "answer": 0,
+      "why": "to + nguyên mẫu chỉ mục đích (gọi để xác nhận): confirm."
+    },
+    {
+      "id": "nguyen-mau-08",
+      "q": "The new manager made everyone _____ the safety rules again.",
+      "options": [
+        "read",
+        "to read",
+        "reading",
+        "reads"
+      ],
+      "answer": 0,
+      "why": "make + tân ngữ + nguyên mẫu không to: made everyone read."
+    },
+    {
+      "id": "nguyen-mau-09",
+      "q": "Customers who wish to _____ a complaint should call this number.",
+      "options": [
+        "make",
+        "making",
+        "made",
+        "makes"
+      ],
+      "answer": 0,
+      "why": "wish to + nguyên mẫu: make a complaint."
+    },
+    {
+      "id": "nguyen-mau-10",
+      "q": "The director did not _____ the budget proposal.",
+      "options": [
+        "approve",
+        "approved",
+        "approving",
+        "approves"
+      ],
+      "answer": 0,
+      "why": "Sau did not dùng nguyên mẫu: approve."
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "id": "tu-loai",
+  "order": 1,
+  "stage": 1,
+  "title": "Từ loại và vị trí trong câu",
+  "summary": "Chọn đúng danh từ, động từ, tính từ hay trạng từ trong bốn phương án cùng gốc, dạng câu nhiều nhất của Part 5.",
+  "explain": [
+    "Phần lớn câu Part 5 có bốn phương án cùng gốc (submit, submission, submitted, submitting). Không cần dịch cả câu: nhìn **từ đứng ngay trước và sau chỗ trống** để biết cần từ loại nào.",
+    "**Danh từ** đứng sau mạo từ (a, an, the), tính từ sở hữu (my, your, their, the company's), giới từ (of, for, in...) và lượng từ (some, every, many); danh từ làm chủ ngữ hoặc tân ngữ.",
+    "**Tính từ** đứng trước danh từ hoặc sau động từ nối (be, become, seem, remain). **Trạng từ** bổ nghĩa cho động từ, tính từ hoặc cả câu. **Động từ** đứng sau chủ ngữ hoặc sau động từ khuyết thiếu.",
+    "Hậu tố giúp đoán từ loại. Danh từ: -tion, -sion, -ment, -ness, -ity, -ance, -ence; danh từ chỉ người: -er, -or, -ee, -ant, -ist. Tính từ: -ful, -less, -ous, -ive, -able, -ible, -al, -ic. Trạng từ: tính từ + -ly. Động từ: -ize, -ify, -en."
+  ],
+  "patterns": [
+    {
+      "form": "a/an/the + (tính từ) + ___",
+      "use": "Danh từ",
+      "example": "the completion of the project"
+    },
+    {
+      "form": "tính từ sở hữu + ___",
+      "use": "Danh từ",
+      "example": "Thank you for your cooperation."
+    },
+    {
+      "form": "giới từ + ___",
+      "use": "Danh từ hoặc V-ing",
+      "example": "two years of experience"
+    },
+    {
+      "form": "a/the + ___ + danh từ",
+      "use": "Tính từ",
+      "example": "a wise decision"
+    },
+    {
+      "form": "will/can/must + ___",
+      "use": "Động từ nguyên mẫu",
+      "example": "The system will simplify billing."
+    }
+  ],
+  "examples": [
+    {
+      "en": "We appreciate your participation in the survey.",
+      "vi": "Chúng tôi cảm ơn bạn đã tham gia khảo sát."
+    },
+    {
+      "en": "The new system is efficient and easy to use.",
+      "vi": "Hệ thống mới hiệu quả và dễ dùng."
+    },
+    {
+      "en": "Ms. Lin was promoted after a careful review of her work.",
+      "vi": "Chị Lin được thăng chức sau khi công việc của chị được xem xét kỹ."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Thank you for your cooperate.",
+      "right": "Thank you for your cooperation.",
+      "why": "Sau tính từ sở hữu your cần danh từ; cooperate là động từ."
+    },
+    {
+      "wrong": "The manager approved the expand of the office.",
+      "right": "The manager approved the expansion of the office.",
+      "why": "Giữa the và of cần danh từ: expansion."
+    },
+    {
+      "wrong": "The director will announcement the results tomorrow.",
+      "right": "The director will announce the results tomorrow.",
+      "why": "Sau will cần động từ nguyên mẫu; announcement là danh từ."
+    }
+  ],
+  "tips": [
+    "Đọc từ ngay trước chỗ trống trước tiên: the, a, your, of → danh từ; will, can, must → động từ nguyên mẫu; be, become → tính từ.",
+    "Chỗ trống nằm giữa mạo từ và danh từ (a ___ decision) thì cần tính từ.",
+    "Hai phương án đều là danh từ (contribution, contributor): xét nghĩa, cần người hay cần việc."
+  ],
+  "exercises": [
+    {
+      "id": "tu-loai-01",
+      "q": "The board approved the _____ of a new branch in Da Nang.",
+      "options": [
+        "establishment",
+        "establish",
+        "established",
+        "establishing"
+      ],
+      "answer": 0,
+      "why": "Giữa the và of cần danh từ: establishment (việc thành lập)."
+    },
+    {
+      "id": "tu-loai-02",
+      "q": "Please read the safety _____ carefully before using the machine.",
+      "options": [
+        "instructions",
+        "instruct",
+        "instructive",
+        "instructed"
+      ],
+      "answer": 0,
+      "why": "safety instructions là danh từ ghép; read cần tân ngữ là danh từ: instructions."
+    },
+    {
+      "id": "tu-loai-03",
+      "q": "Mr. Hoang made a _____ decision to delay the launch.",
+      "options": [
+        "wise",
+        "wisely",
+        "wisdom",
+        "wiseness"
+      ],
+      "answer": 0,
+      "why": "Giữa a và danh từ decision cần tính từ: wise."
+    },
+    {
+      "id": "tu-loai-04",
+      "q": "Our customers expect fast and _____ service.",
+      "options": [
+        "reliable",
+        "reliably",
+        "reliability",
+        "rely"
+      ],
+      "answer": 0,
+      "why": "Nối với tính từ fast bằng and, đứng trước danh từ service: tính từ reliable."
+    },
+    {
+      "id": "tu-loai-05",
+      "q": "The new software will _____ the billing process.",
+      "options": [
+        "simplify",
+        "simple",
+        "simplicity",
+        "simply"
+      ],
+      "answer": 0,
+      "why": "Sau will cần động từ nguyên mẫu: simplify."
+    },
+    {
+      "id": "tu-loai-06",
+      "q": "All _____ must wear their name tags during the conference.",
+      "options": [
+        "participants",
+        "participate",
+        "participation",
+        "participatory"
+      ],
+      "answer": 0,
+      "why": "Sau All cần danh từ số nhiều chỉ người (người đeo thẻ tên): participants."
+    },
+    {
+      "id": "tu-loai-07",
+      "q": "The hotel staff were very _____ to our requests.",
+      "options": [
+        "responsive",
+        "response",
+        "respond",
+        "responsively"
+      ],
+      "answer": 0,
+      "why": "Sau were very cần tính từ: responsive (phản hồi nhanh)."
+    },
+    {
+      "id": "tu-loai-08",
+      "q": "We are grateful for your _____ to the project.",
+      "options": [
+        "contribution",
+        "contribute",
+        "contributed",
+        "contributor"
+      ],
+      "answer": 0,
+      "why": "Sau your cần danh từ. contribution (sự đóng góp) hợp nghĩa; contributor là người đóng góp."
+    },
+    {
+      "id": "tu-loai-09",
+      "q": "Sales staff receive a bonus based on their _____.",
+      "options": [
+        "performance",
+        "perform",
+        "performed",
+        "performing"
+      ],
+      "answer": 0,
+      "why": "Sau tính từ sở hữu their cần danh từ: performance (kết quả làm việc)."
+    },
+    {
+      "id": "tu-loai-10",
+      "q": "The _____ of the new policy surprised many employees.",
+      "options": [
+        "announcement",
+        "announce",
+        "announced",
+        "announcing"
+      ],
+      "answer": 0,
+      "why": "Giữa The và of cần danh từ làm chủ ngữ: announcement."
+    }
+  ]
+}

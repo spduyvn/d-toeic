@@ -1,0 +1,192 @@
+{
+  "id": "lien-gioi",
+  "order": 11,
+  "stage": 2,
+  "title": "Liên từ hay giới từ: because và because of",
+  "summary": "Liên từ đi với mệnh đề, giới từ đi với cụm danh từ: because/because of, although/despite, while/during.",
+  "explain": [
+    "**Liên từ** (because, although, though, while, when, if, unless, so that) nối với **một mệnh đề** có chủ ngữ và động từ: because the road was closed.",
+    "**Giới từ** (because of, due to, despite, in spite of, during, owing to, instead of) đi với **danh từ, cụm danh từ hoặc V-ing**: because of the road closure.",
+    "Cặp hay gặp: because / because of, due to; although / despite, in spite of; while / during; so that / in order to.",
+    "**Trạng từ nối** (however, therefore, moreover, nevertheless) không nối hai mệnh đề bằng dấu phẩy; thường đứng đầu câu mới, theo sau là dấu phẩy."
+  ],
+  "patterns": [
+    {
+      "form": "___ + chủ ngữ + động từ",
+      "use": "Liên từ: because, although, while",
+      "example": "although the price was high"
+    },
+    {
+      "form": "___ + cụm danh từ",
+      "use": "Giới từ: because of, despite, during",
+      "example": "despite the high price"
+    },
+    {
+      "form": "Câu. ___, câu.",
+      "use": "Trạng từ nối: however, therefore",
+      "example": "Sales fell. However, profits rose."
+    },
+    {
+      "form": "so that + mệnh đề / in order to + V",
+      "use": "Mục đích",
+      "example": "so that everyone can attend"
+    }
+  ],
+  "examples": [
+    {
+      "en": "The flight was delayed because of bad weather.",
+      "vi": "Chuyến bay bị hoãn vì thời tiết xấu."
+    },
+    {
+      "en": "Although the budget was small, the event was a success.",
+      "vi": "Dù ngân sách nhỏ, sự kiện vẫn thành công."
+    },
+    {
+      "en": "Please speak quietly during the performance.",
+      "vi": "Vui lòng nói nhỏ trong buổi biểu diễn."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Despite the price was high, many people bought it.",
+      "right": "Although the price was high, many people bought it.",
+      "why": "Sau chỗ trống là mệnh đề: dùng liên từ although."
+    },
+    {
+      "wrong": "The game was cancelled because the rain.",
+      "right": "The game was cancelled because of the rain.",
+      "why": "Trước cụm danh từ dùng because of."
+    },
+    {
+      "wrong": "Please turn off your phone while the meeting.",
+      "right": "Please turn off your phone during the meeting.",
+      "why": "Trước cụm danh từ dùng during."
+    }
+  ],
+  "tips": [
+    "Đọc phần sau chỗ trống: có động từ chia → liên từ; chỉ có cụm danh từ → giới từ.",
+    "Sau đó mới xét nghĩa: nguyên nhân (because), nhượng bộ (although), thời gian (while, during)."
+  ],
+  "exercises": [
+    {
+      "id": "lien-gioi-01",
+      "q": "The outdoor concert was cancelled _____ the heavy rain.",
+      "options": [
+        "because of",
+        "because",
+        "although",
+        "so that"
+      ],
+      "answer": 0,
+      "why": "Trước cụm danh từ the heavy rain, nghĩa nguyên nhân: because of."
+    },
+    {
+      "id": "lien-gioi-02",
+      "q": "_____ the hotel was full, the staff found us a room.",
+      "options": [
+        "Although",
+        "Despite",
+        "Because of",
+        "During"
+      ],
+      "answer": 0,
+      "why": "Sau chỗ trống là mệnh đề, nghĩa nhượng bộ: Although."
+    },
+    {
+      "id": "lien-gioi-03",
+      "q": "Please do not take photos _____ the performance.",
+      "options": [
+        "during",
+        "while",
+        "although",
+        "because"
+      ],
+      "answer": 0,
+      "why": "Trước cụm danh từ the performance: during."
+    },
+    {
+      "id": "lien-gioi-04",
+      "q": "The store closed early _____ the manager was sick.",
+      "options": [
+        "because",
+        "because of",
+        "despite",
+        "due to"
+      ],
+      "answer": 0,
+      "why": "Sau chỗ trống là mệnh đề, nghĩa nguyên nhân: because."
+    },
+    {
+      "id": "lien-gioi-05",
+      "q": "_____ the high cost, the company decided to buy the new machines.",
+      "options": [
+        "Despite",
+        "Although",
+        "Because",
+        "Even if"
+      ],
+      "answer": 0,
+      "why": "Trước cụm danh từ, nghĩa nhượng bộ: Despite."
+    },
+    {
+      "id": "lien-gioi-06",
+      "q": "Ms. Ito read the report _____ she was waiting for the train.",
+      "options": [
+        "while",
+        "during",
+        "despite",
+        "because of"
+      ],
+      "answer": 0,
+      "why": "Sau chỗ trống là mệnh đề, nghĩa trong khi: while."
+    },
+    {
+      "id": "lien-gioi-07",
+      "q": "The shipment arrived late _____ a problem at the port.",
+      "options": [
+        "due to",
+        "because",
+        "although",
+        "whereas"
+      ],
+      "answer": 0,
+      "why": "Trước cụm danh từ, nghĩa nguyên nhân: due to."
+    },
+    {
+      "id": "lien-gioi-08",
+      "q": "Sales fell in March. _____, profits remained stable.",
+      "options": [
+        "However",
+        "Although",
+        "Despite",
+        "Because"
+      ],
+      "answer": 0,
+      "why": "Đầu câu mới, theo sau là dấu phẩy, nghĩa đối lập: trạng từ nối However."
+    },
+    {
+      "id": "lien-gioi-09",
+      "q": "We will send the agenda early _____ everyone can prepare.",
+      "options": [
+        "so that",
+        "in order to",
+        "because of",
+        "despite"
+      ],
+      "answer": 0,
+      "why": "Mục đích + mệnh đề (everyone can prepare): so that; in order to cần động từ nguyên mẫu."
+    },
+    {
+      "id": "lien-gioi-10",
+      "q": "The event was successful _____ the small budget.",
+      "options": [
+        "in spite of",
+        "although",
+        "even though",
+        "because"
+      ],
+      "answer": 0,
+      "why": "Trước cụm danh từ, nghĩa nhượng bộ: in spite of."
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "id": "luong-tu",
+  "order": 12,
+  "stage": 2,
+  "title": "Lượng từ: each, every, all, few, little, almost",
+  "summary": "Chọn lượng từ theo danh từ đi sau: số ít, số nhiều hay không đếm được.",
+  "explain": [
+    "**each, every** + danh từ số ít đếm được (each employee, every month). **all** + danh từ số nhiều hoặc không đếm được (all employees, all information).",
+    "**many, few, a few, several, a number of** + danh từ số nhiều; **much, little, a little, an amount of** + danh từ không đếm được. So sánh: **fewer** + số nhiều (fewer complaints), **less** + không đếm được (less time).",
+    "**most** + danh từ (most customers), nhưng **almost** là trạng từ, đi với all, every, no hoặc tính từ (almost all customers, almost ready).",
+    "**another** + danh từ số ít; **other** + danh từ số nhiều; **each of, one of, most of** + the/my/these + danh từ số nhiều."
+  ],
+  "patterns": [
+    {
+      "form": "each/every + ___",
+      "use": "Danh từ số ít",
+      "example": "every Monday"
+    },
+    {
+      "form": "many/few/several + ___",
+      "use": "Danh từ số nhiều",
+      "example": "several options"
+    },
+    {
+      "form": "much/little + ___",
+      "use": "Danh từ không đếm được",
+      "example": "much information"
+    },
+    {
+      "form": "almost + all/every/tính từ",
+      "use": "Gần như",
+      "example": "almost every day"
+    },
+    {
+      "form": "one of/each of + the + ___",
+      "use": "Danh từ số nhiều",
+      "example": "one of the best hotels"
+    }
+  ],
+  "examples": [
+    {
+      "en": "Each participant will receive a certificate.",
+      "vi": "Mỗi người tham gia sẽ nhận một giấy chứng nhận."
+    },
+    {
+      "en": "We had fewer complaints this month.",
+      "vi": "Tháng này chúng tôi nhận ít lời phàn nàn hơn."
+    },
+    {
+      "en": "Almost all of the seats were taken.",
+      "vi": "Gần như mọi ghế đều có người ngồi."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Every employees must attend.",
+      "right": "Every employee must attend.",
+      "why": "every + danh từ số ít."
+    },
+    {
+      "wrong": "There are less people here today.",
+      "right": "There are fewer people here today.",
+      "why": "people đếm được: fewer."
+    },
+    {
+      "wrong": "Most of employees agreed.",
+      "right": "Most of the employees agreed.",
+      "why": "most of + the + danh từ; hoặc bỏ of: Most employees agreed."
+    }
+  ],
+  "tips": [
+    "Nhìn danh từ sau chỗ trống: số ít, số nhiều hay không đếm được, rồi chọn lượng từ phù hợp.",
+    "almost không đứng ngay trước danh từ: almost all customers, không viết almost customers."
+  ],
+  "exercises": [
+    {
+      "id": "luong-tu-01",
+      "q": "_____ employee must complete the online training by June.",
+      "options": [
+        "Every",
+        "All",
+        "Many",
+        "Several"
+      ],
+      "answer": 0,
+      "why": "Danh từ số ít employee: Every."
+    },
+    {
+      "id": "luong-tu-02",
+      "q": "We received _____ complaints this month than last month.",
+      "options": [
+        "fewer",
+        "less",
+        "little",
+        "much"
+      ],
+      "answer": 0,
+      "why": "complaints đếm được, số nhiều, có than: fewer."
+    },
+    {
+      "id": "luong-tu-03",
+      "q": "There is not _____ time left before the deadline.",
+      "options": [
+        "much",
+        "many",
+        "few",
+        "several"
+      ],
+      "answer": 0,
+      "why": "time không đếm được: much."
+    },
+    {
+      "id": "luong-tu-04",
+      "q": "_____ all the tickets for the concert have been sold.",
+      "options": [
+        "Almost",
+        "Most",
+        "Mostly",
+        "Much"
+      ],
+      "answer": 0,
+      "why": "Đứng trước all: Almost (gần như tất cả)."
+    },
+    {
+      "id": "luong-tu-05",
+      "q": "_____ of the applicants has a degree in business.",
+      "options": [
+        "Each",
+        "Every",
+        "All",
+        "Many"
+      ],
+      "answer": 0,
+      "why": "Động từ số ít has, có of: Each of; every không đi với of."
+    },
+    {
+      "id": "luong-tu-06",
+      "q": "Mr. Silva is one of our most experienced _____.",
+      "options": [
+        "engineers",
+        "engineer",
+        "engineering",
+        "engineered"
+      ],
+      "answer": 0,
+      "why": "one of + danh từ số nhiều: engineers."
+    },
+    {
+      "id": "luong-tu-07",
+      "q": "The hotel offers _____ services, including laundry and car rental.",
+      "options": [
+        "several",
+        "much",
+        "a little",
+        "every"
+      ],
+      "answer": 0,
+      "why": "services số nhiều: several."
+    },
+    {
+      "id": "luong-tu-08",
+      "q": "Please give the visitors _____ information about parking.",
+      "options": [
+        "some",
+        "many",
+        "a few",
+        "several"
+      ],
+      "answer": 0,
+      "why": "information không đếm được: some."
+    },
+    {
+      "id": "luong-tu-09",
+      "q": "If you need _____ copy, please ask the receptionist.",
+      "options": [
+        "another",
+        "other",
+        "others",
+        "the others"
+      ],
+      "answer": 0,
+      "why": "Danh từ số ít copy: another."
+    },
+    {
+      "id": "luong-tu-10",
+      "q": "_____ customers prefer to pay by credit card.",
+      "options": [
+        "Most",
+        "Almost",
+        "Mostly",
+        "The most of"
+      ],
+      "answer": 0,
+      "why": "Trước danh từ customers: Most (phần lớn)."
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "id": "tinh-trang",
+  "order": 2,
+  "stage": 1,
+  "title": "Tính từ hay trạng từ",
+  "summary": "Phân biệt careful và carefully: tính từ mô tả danh từ, trạng từ mô tả động từ, tính từ và cả câu.",
+  "explain": [
+    "**Tính từ** mô tả danh từ: đứng trước danh từ (a careful review) hoặc sau động từ nối be, become, seem, remain, look, stay (The results remain stable).",
+    "**Trạng từ** mô tả động từ (review carefully), tính từ (extremely busy), trạng từ khác (very quickly) hoặc cả câu (Unfortunately, ...). Phần lớn trạng từ là tính từ + -ly.",
+    "Trạng từ hay chen giữa trợ động từ và động từ chính: has **recently** opened, will **soon** announce, is **currently** reviewing, was **carefully** packed.",
+    "Cẩn thận: một số từ có đuôi -ly là tính từ (friendly, costly, timely, likely). hard, fast, late vừa là tính từ vừa là trạng từ; hardly (hầu như không) và lately (gần đây) mang nghĩa khác."
+  ],
+  "patterns": [
+    {
+      "form": "a/the + ___ + danh từ",
+      "use": "Tính từ",
+      "example": "a quick response"
+    },
+    {
+      "form": "be/become/remain/seem + ___",
+      "use": "Tính từ",
+      "example": "The price remains competitive."
+    },
+    {
+      "form": "động từ + (tân ngữ) + ___",
+      "use": "Trạng từ",
+      "example": "She checked the figures carefully."
+    },
+    {
+      "form": "trợ động từ + ___ + động từ chính",
+      "use": "Trạng từ",
+      "example": "The store has recently expanded."
+    },
+    {
+      "form": "___ + tính từ",
+      "use": "Trạng từ",
+      "example": "an extremely popular product"
+    }
+  ],
+  "examples": [
+    {
+      "en": "The new printer works quietly and efficiently.",
+      "vi": "Máy in mới chạy êm và hiệu quả."
+    },
+    {
+      "en": "Prices have risen sharply this quarter.",
+      "vi": "Giá đã tăng mạnh trong quý này."
+    },
+    {
+      "en": "The staff were friendly and helpful.",
+      "vi": "Nhân viên thân thiện và nhiệt tình."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "The team worked very efficient.",
+      "right": "The team worked very efficiently.",
+      "why": "Bổ nghĩa cho động từ worked cần trạng từ."
+    },
+    {
+      "wrong": "The cost of the repair is extreme high.",
+      "right": "The cost of the repair is extremely high.",
+      "why": "Bổ nghĩa cho tính từ high cần trạng từ."
+    },
+    {
+      "wrong": "She answered the customer friendly.",
+      "right": "She answered the customer in a friendly way.",
+      "why": "friendly là tính từ dù có đuôi -ly, không dùng làm trạng từ."
+    }
+  ],
+  "tips": [
+    "Nếu câu đã đủ chủ ngữ, động từ, tân ngữ thì chỗ trống còn lại gần như chắc chắn là trạng từ.",
+    "Chỗ trống giữa has, have, is, will và động từ chính: chọn trạng từ.",
+    "Sau become, remain, seem, stay: chọn tính từ, không chọn trạng từ."
+  ],
+  "exercises": [
+    {
+      "id": "tinh-trang-01",
+      "q": "The technician _____ repaired the air conditioner in an hour.",
+      "options": [
+        "quickly",
+        "quick",
+        "quickness",
+        "quicken"
+      ],
+      "answer": 0,
+      "why": "Đứng giữa chủ ngữ và động từ repaired, bổ nghĩa cho động từ: trạng từ quickly."
+    },
+    {
+      "id": "tinh-trang-02",
+      "q": "Our sales figures remained _____ throughout the year.",
+      "options": [
+        "stable",
+        "stably",
+        "stability",
+        "stabilize"
+      ],
+      "answer": 0,
+      "why": "Sau động từ nối remained cần tính từ: stable."
+    },
+    {
+      "id": "tinh-trang-03",
+      "q": "The museum has _____ reopened after a two-year renovation.",
+      "options": [
+        "recently",
+        "recent",
+        "recency",
+        "more recent"
+      ],
+      "answer": 0,
+      "why": "Giữa has và phân từ reopened cần trạng từ: recently."
+    },
+    {
+      "id": "tinh-trang-04",
+      "q": "The instructions were written in _____ simple language.",
+      "options": [
+        "extremely",
+        "extreme",
+        "extremity",
+        "extremes"
+      ],
+      "answer": 0,
+      "why": "Bổ nghĩa cho tính từ simple cần trạng từ: extremely."
+    },
+    {
+      "id": "tinh-trang-05",
+      "q": "Please handle the glass items _____.",
+      "options": [
+        "carefully",
+        "careful",
+        "care",
+        "cared"
+      ],
+      "answer": 0,
+      "why": "Câu đã đủ (handle the glass items); chỗ trống cuối câu bổ nghĩa cho động từ: trạng từ carefully."
+    },
+    {
+      "id": "tinh-trang-06",
+      "q": "The company offers _____ prices on all its products.",
+      "options": [
+        "competitive",
+        "competitively",
+        "competition",
+        "compete"
+      ],
+      "answer": 0,
+      "why": "Trước danh từ prices cần tính từ: competitive."
+    },
+    {
+      "id": "tinh-trang-07",
+      "q": "The new manager seems very _____ with the staff.",
+      "options": [
+        "popular",
+        "popularly",
+        "popularity",
+        "popularize"
+      ],
+      "answer": 0,
+      "why": "Sau seems very cần tính từ: popular."
+    },
+    {
+      "id": "tinh-trang-08",
+      "q": "Ms. Diaz is _____ reviewing the applications.",
+      "options": [
+        "currently",
+        "current",
+        "currency",
+        "currents"
+      ],
+      "answer": 0,
+      "why": "Giữa is và reviewing cần trạng từ: currently (hiện đang)."
+    },
+    {
+      "id": "tinh-trang-09",
+      "q": "The report was _____ perfect, with only one small error.",
+      "options": [
+        "nearly",
+        "near",
+        "nearest",
+        "nearness"
+      ],
+      "answer": 0,
+      "why": "Bổ nghĩa cho tính từ perfect cần trạng từ: nearly (gần như)."
+    },
+    {
+      "id": "tinh-trang-10",
+      "q": "Customers found the staff _____ and helpful.",
+      "options": [
+        "friendly",
+        "friendship",
+        "friendliness",
+        "befriend"
+      ],
+      "answer": 0,
+      "why": "find + tân ngữ + tính từ, nối với tính từ helpful: friendly (là tính từ dù có đuôi -ly)."
+    },
+    {
+      "id": "tinh-trang-11",
+      "q": "Prices increased _____ after the new tax was introduced.",
+      "options": [
+        "sharply",
+        "sharp",
+        "sharpen",
+        "sharpness"
+      ],
+      "answer": 0,
+      "why": "Bổ nghĩa cho động từ increased cần trạng từ: sharply."
+    }
+  ]
+}

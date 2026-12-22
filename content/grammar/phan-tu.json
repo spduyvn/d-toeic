@@ -1,0 +1,197 @@
+{
+  "id": "phan-tu",
+  "order": 14,
+  "stage": 3,
+  "title": "Phân từ: V-ing hay V3",
+  "summary": "interesting hay interested, workers needing hay items ordered: chủ động dùng V-ing, bị động dùng V3.",
+  "explain": [
+    "**V-ing** (hiện tại phân từ) mang nghĩa **chủ động**: vật gây ra cảm xúc hoặc người, vật tự làm việc đó (an exciting offer, workers handling the boxes).",
+    "**V3** (quá khứ phân từ) mang nghĩa **bị động**: người cảm thấy, vật được làm (excited customers, the documents attached).",
+    "Tính từ cảm xúc: interesting/interested, satisfying/satisfied, confusing/confused, disappointing/disappointed. Người cảm thấy → -ed; vật gây ra cảm xúc → -ing.",
+    "**Rút gọn mệnh đề quan hệ**: danh từ + V-ing (chủ động: passengers needing help = who need help), danh từ + V3 (bị động: the items ordered online = which were ordered online)."
+  ],
+  "patterns": [
+    {
+      "form": "danh từ + ___ + tân ngữ",
+      "use": "V-ing (chủ động)",
+      "example": "staff working overtime"
+    },
+    {
+      "form": "danh từ + ___ + by/cụm bổ nghĩa",
+      "use": "V3 (bị động)",
+      "example": "the report written by Ms. Ha"
+    },
+    {
+      "form": "người + be + ___",
+      "use": "-ed (cảm thấy)",
+      "example": "We are pleased with the results."
+    },
+    {
+      "form": "vật + be + ___",
+      "use": "-ing (gây ra cảm xúc)",
+      "example": "The results are encouraging."
+    },
+    {
+      "form": "the + ___ + danh từ",
+      "use": "-ed nếu được làm, -ing nếu tự diễn ra",
+      "example": "the revised schedule, the rising costs"
+    }
+  ],
+  "examples": [
+    {
+      "en": "Customers ordering online receive free shipping.",
+      "vi": "Khách đặt hàng trực tuyến được miễn phí vận chuyển."
+    },
+    {
+      "en": "Please read the instructions included in the box.",
+      "vi": "Vui lòng đọc hướng dẫn có trong hộp."
+    },
+    {
+      "en": "The staff were disappointed by the decision.",
+      "vi": "Nhân viên thất vọng vì quyết định đó."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "I am very interesting in the position.",
+      "right": "I am very interested in the position.",
+      "why": "Người cảm thấy quan tâm: interested."
+    },
+    {
+      "wrong": "The products ordering last week have arrived.",
+      "right": "The products ordered last week have arrived.",
+      "why": "Sản phẩm được đặt (bị động): ordered."
+    },
+    {
+      "wrong": "The results were very satisfied.",
+      "right": "The results were very satisfying.",
+      "why": "Kết quả gây ra sự hài lòng: satisfying."
+    }
+  ],
+  "tips": [
+    "Hỏi: danh từ tự làm hành động (→ V-ing) hay được, bị làm (→ V3)?",
+    "Có tân ngữ ngay sau chỗ trống → thường là V-ing; có by + người làm → V3."
+  ],
+  "exercises": [
+    {
+      "id": "phan-tu-01",
+      "q": "Passengers _____ to Tokyo should go to gate 12.",
+      "options": [
+        "traveling",
+        "traveled",
+        "travel",
+        "travels"
+      ],
+      "answer": 0,
+      "why": "Hành khách tự đi (chủ động), rút gọn của who are traveling: traveling."
+    },
+    {
+      "id": "phan-tu-02",
+      "q": "Please fill out the form _____ to this e-mail.",
+      "options": [
+        "attached",
+        "attaching",
+        "attach",
+        "attaches"
+      ],
+      "answer": 0,
+      "why": "Mẫu đơn được đính kèm (bị động): attached."
+    },
+    {
+      "id": "phan-tu-03",
+      "q": "The customers were _____ with the quick service.",
+      "options": [
+        "satisfied",
+        "satisfying",
+        "satisfy",
+        "satisfaction"
+      ],
+      "answer": 0,
+      "why": "Người cảm thấy hài lòng: satisfied."
+    },
+    {
+      "id": "phan-tu-04",
+      "q": "The sales results for this quarter are very _____.",
+      "options": [
+        "encouraging",
+        "encouraged",
+        "encourage",
+        "encouragement"
+      ],
+      "answer": 0,
+      "why": "Kết quả gây ra sự khích lệ: encouraging."
+    },
+    {
+      "id": "phan-tu-05",
+      "q": "All items _____ on our website come with a one-year warranty.",
+      "options": [
+        "sold",
+        "selling",
+        "sell",
+        "sells"
+      ],
+      "answer": 0,
+      "why": "Hàng được bán (bị động): sold."
+    },
+    {
+      "id": "phan-tu-06",
+      "q": "Staff _____ overtime will receive extra pay.",
+      "options": [
+        "working",
+        "worked",
+        "works",
+        "to working"
+      ],
+      "answer": 0,
+      "why": "Nhân viên tự làm thêm giờ (chủ động): working."
+    },
+    {
+      "id": "phan-tu-07",
+      "q": "The manager gave a _____ presentation about the new market.",
+      "options": [
+        "fascinating",
+        "fascinated",
+        "fascinate",
+        "fascination"
+      ],
+      "answer": 0,
+      "why": "Bài thuyết trình gây cuốn hút: fascinating."
+    },
+    {
+      "id": "phan-tu-08",
+      "q": "Please use the _____ schedule, not the old one.",
+      "options": [
+        "revised",
+        "revising",
+        "revise",
+        "revision"
+      ],
+      "answer": 0,
+      "why": "Lịch được sửa lại (bị động): revised."
+    },
+    {
+      "id": "phan-tu-09",
+      "q": "Visitors _____ in the history of the city should join the guided tour.",
+      "options": [
+        "interested",
+        "interesting",
+        "interest",
+        "interests"
+      ],
+      "answer": 0,
+      "why": "Người cảm thấy quan tâm: interested in."
+    },
+    {
+      "id": "phan-tu-10",
+      "q": "The company is facing _____ costs for raw materials.",
+      "options": [
+        "rising",
+        "risen",
+        "rose",
+        "rises"
+      ],
+      "answer": 0,
+      "why": "Chi phí tự tăng (chủ động, đang diễn ra): rising."
+    }
+  ]
+}

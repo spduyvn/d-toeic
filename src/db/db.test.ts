@@ -5,6 +5,8 @@ import { activeDays, loadSettings, logActivity, saveSettings } from "./repo";
 import { WORDS } from "@/lib/vocab/data";
 import { DB_SCHEMA_VERSION, DB_VERSIONS, ToeicDB, type DbVersion } from "./schema";
 import { answersByDay, recordVocabAnswer } from "./vocab-repo";
+import { practiceAnswers, recordPracticeAnswer } from "./practice-repo";
+import { topicStats } from "@/lib/grammar/stats";
 
 let n = 0;
 const dbs: ToeicDB[] = [];
@@ -154,5 +156,22 @@ describe("phiên bản 2 (từ vựng)", () => {
     await importBackup(other, backup);
     expect((await other.cards.get(words[0].id))?.wrong).toBe(1);
     expect(await other.answers.count()).toBe(2);
+  });
+});
+
+describe("ngữ pháp và Part 5/6 (không đổi phiên bản CSDL)", () => {
+  it("ghi câu trả lời, lọc theo nguồn, tính được thống kê chủ điểm và vào chuỗi ngày", async () => {
+    const db = freshDb();
+    const now = new Date(2026, 11, 22, 9).getTime();
+    await recordPracticeAnswer(db, { source: "grammar", itemId: "bi-dong-01", correct: true, now });
+    await recordPracticeAnswer(db, { source: "part5", itemId: "p5-office-05", correct: false, now: now + 1 });
+    await recordVocabAnswer(db, WORDS, { wordId: WORDS[0].id, kind: "meaning", correct: true, now });
+    const rows = await practiceAnswers(db);
+    expect(rows.map((r) => r.itemId).sort()).toEqual(["bi-dong-01", "p5-office-05"]);
+    const st = topicStats(rows);
+    expect(st.get("bi-dong")?.attempts).toBe(1);
+    expect(st.get("tu-loai")?.correct).toBe(0);
+    expect(await activeDays(db)).toContain("2026-12-22");
+    expect((await answersByDay(db, "2026-12-01"))["2026-12-22"]).toBe(3);
   });
 });

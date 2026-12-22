@@ -1,0 +1,197 @@
+{
+  "id": "ht-hoan-thanh",
+  "order": 8,
+  "stage": 2,
+  "title": "Hiện tại hoàn thành, since và for",
+  "summary": "have/has + V3 với since, for, already, so far; phân biệt với quá khứ đơn có thời điểm xác định.",
+  "explain": [
+    "**Hiện tại hoàn thành** = have/has + V3: việc bắt đầu trong quá khứ và còn kéo dài đến nay, hoặc việc đã xảy ra mà không nêu thời điểm cụ thể.",
+    "Dấu hiệu: since + mốc (since 2020), for + khoảng (for ten years), already, yet, just, recently, so far, over the past/last + khoảng thời gian.",
+    "**Quá khứ đơn** khi có thời điểm xác định đã qua: yesterday, last year, ago, in 2019. Không dùng hiện tại hoàn thành với ago hay last year.",
+    "Mệnh đề sau since thường ở quá khứ đơn: Sales have doubled since she joined the company."
+  ],
+  "patterns": [
+    {
+      "form": "have/has + V3 + since + mốc",
+      "use": "Kéo dài từ mốc đến nay",
+      "example": "The company has grown since 2015."
+    },
+    {
+      "form": "have/has + V3 + for + khoảng",
+      "use": "Kéo dài một khoảng",
+      "example": "He has worked here for six years."
+    },
+    {
+      "form": "have/has + already/just + V3",
+      "use": "Vừa, đã xong",
+      "example": "We have already sent the invoice."
+    },
+    {
+      "form": "over the past + khoảng",
+      "use": "Đến nay",
+      "example": "Prices have risen over the past year."
+    },
+    {
+      "form": "have not + V3 ... yet",
+      "use": "Chưa",
+      "example": "The results have not arrived yet."
+    }
+  ],
+  "examples": [
+    {
+      "en": "Mr. Ito has managed the team since last spring.",
+      "vi": "Anh Ito quản lý nhóm từ mùa xuân năm ngoái."
+    },
+    {
+      "en": "We have just received your payment.",
+      "vi": "Chúng tôi vừa nhận được khoản thanh toán của bạn."
+    },
+    {
+      "en": "Our profits have increased over the past three years.",
+      "vi": "Lợi nhuận của chúng tôi tăng trong ba năm qua."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "The company has opened a new branch last month.",
+      "right": "The company opened a new branch last month.",
+      "why": "last month là thời điểm xác định: quá khứ đơn."
+    },
+    {
+      "wrong": "I work here since 2020.",
+      "right": "I have worked here since 2020.",
+      "why": "since + mốc: hiện tại hoàn thành."
+    },
+    {
+      "wrong": "Sales have rose this year.",
+      "right": "Sales have risen this year.",
+      "why": "have + V3: risen."
+    }
+  ],
+  "tips": [
+    "since, for, over the past, so far trong câu → hiện tại hoàn thành; ago, last, yesterday, in + năm → quá khứ đơn.",
+    "Chủ ngữ số ít dùng has, số nhiều dùng have."
+  ],
+  "exercises": [
+    {
+      "id": "ht-hoan-thanh-01",
+      "q": "Ms. Lee _____ at the bank since 2017.",
+      "options": [
+        "has worked",
+        "worked",
+        "works",
+        "is working"
+      ],
+      "answer": 0,
+      "why": "since 2017: hiện tại hoàn thành has worked."
+    },
+    {
+      "id": "ht-hoan-thanh-02",
+      "q": "The price of fuel _____ steadily over the past six months.",
+      "options": [
+        "has risen",
+        "rose",
+        "rises",
+        "rising"
+      ],
+      "answer": 0,
+      "why": "over the past six months: has risen."
+    },
+    {
+      "id": "ht-hoan-thanh-03",
+      "q": "We _____ the new software two weeks ago.",
+      "options": [
+        "installed",
+        "have installed",
+        "install",
+        "have been installed"
+      ],
+      "answer": 0,
+      "why": "ago: quá khứ đơn installed."
+    },
+    {
+      "id": "ht-hoan-thanh-04",
+      "q": "The client has not _____ the contract yet.",
+      "options": [
+        "signed",
+        "sign",
+        "signing",
+        "signs"
+      ],
+      "answer": 0,
+      "why": "has not + V3 ... yet: signed."
+    },
+    {
+      "id": "ht-hoan-thanh-05",
+      "q": "Our team has _____ completed the first phase of the project.",
+      "options": [
+        "already",
+        "yet",
+        "ago",
+        "since"
+      ],
+      "answer": 0,
+      "why": "has already + V3: đã xong; yet đứng cuối câu phủ định hoặc câu hỏi."
+    },
+    {
+      "id": "ht-hoan-thanh-06",
+      "q": "The restaurant has been popular _____ it opened in 2019.",
+      "options": [
+        "since",
+        "for",
+        "ago",
+        "during"
+      ],
+      "answer": 0,
+      "why": "since + mệnh đề mốc thời gian: since it opened."
+    },
+    {
+      "id": "ht-hoan-thanh-07",
+      "q": "Mr. Garcia has lived in Hanoi _____ more than ten years.",
+      "options": [
+        "for",
+        "since",
+        "ago",
+        "by"
+      ],
+      "answer": 0,
+      "why": "Khoảng thời gian: for more than ten years."
+    },
+    {
+      "id": "ht-hoan-thanh-08",
+      "q": "So far, more than five hundred people _____ for the event.",
+      "options": [
+        "have registered",
+        "registers",
+        "is registering",
+        "register"
+      ],
+      "answer": 0,
+      "why": "So far (tính đến nay): have registered."
+    },
+    {
+      "id": "ht-hoan-thanh-09",
+      "q": "The company _____ three new stores since January.",
+      "options": [
+        "has opened",
+        "opened",
+        "opens",
+        "is opened"
+      ],
+      "answer": 0,
+      "why": "since January: has opened."
+    },
+    {
+      "id": "ht-hoan-thanh-10",
+      "q": "Sales _____ by ten percent last quarter.",
+      "options": [
+        "increased",
+        "have increased",
+        "increase",
+        "have been increased"
+      ],
+      "answer": 0,
+      "why": "last quarter là thời điểm đã qua: quá khứ đơn increased."
+    }
+  ]
+}

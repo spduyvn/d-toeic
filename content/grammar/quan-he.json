@@ -1,0 +1,197 @@
+{
+  "id": "quan-he",
+  "order": 13,
+  "stage": 3,
+  "title": "Mệnh đề quan hệ",
+  "summary": "who, whom, which, that, whose, where, when: chọn theo danh từ đứng trước và phần đứng sau chỗ trống.",
+  "explain": [
+    "Đại từ quan hệ nối một mệnh đề bổ nghĩa cho danh từ đứng trước: **who** (người, làm chủ ngữ), **whom** (người, làm tân ngữ), **which** (vật), **that** (người hoặc vật, không dùng sau dấu phẩy), **whose** (của ai, của cái gì, + danh từ).",
+    "Chọn theo **danh từ đứng trước** (người hay vật) và **phần sau chỗ trống**: sau chỗ trống là động từ → who, which, that; là chủ ngữ + động từ → whom, which, that; là danh từ → whose.",
+    "**where** (nơi chốn) và **when** (thời gian) theo sau là một mệnh đề đầy đủ: the hotel where we stayed.",
+    "Mệnh đề có dấu phẩy (thêm thông tin) dùng who, which, không dùng that. **what** = the thing that, không đứng sau danh từ."
+  ],
+  "patterns": [
+    {
+      "form": "người + ___ + động từ",
+      "use": "who/that",
+      "example": "the employee who won the award"
+    },
+    {
+      "form": "vật + ___ + động từ",
+      "use": "which/that",
+      "example": "the report which was published"
+    },
+    {
+      "form": "người + ___ + chủ ngữ + động từ",
+      "use": "whom/that",
+      "example": "the candidate whom we interviewed"
+    },
+    {
+      "form": "danh từ + ___ + danh từ",
+      "use": "whose",
+      "example": "the company whose profits rose"
+    },
+    {
+      "form": "nơi chốn + ___ + mệnh đề đủ",
+      "use": "where",
+      "example": "the city where the factory is located"
+    }
+  ],
+  "examples": [
+    {
+      "en": "Customers who order before noon receive same-day delivery.",
+      "vi": "Khách đặt hàng trước trưa được giao trong ngày."
+    },
+    {
+      "en": "The museum, which opened in 1950, is being renovated.",
+      "vi": "Bảo tàng, mở cửa năm 1950, đang được sửa chữa."
+    },
+    {
+      "en": "Ms. Kim is the manager whose team won the award.",
+      "vi": "Chị Kim là người quản lý có nhóm đoạt giải."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "The man which called you is my boss.",
+      "right": "The man who called you is my boss.",
+      "why": "Người dùng who, không dùng which."
+    },
+    {
+      "wrong": "Our office, that is near the park, is small.",
+      "right": "Our office, which is near the park, is small.",
+      "why": "Sau dấu phẩy không dùng that."
+    },
+    {
+      "wrong": "This is the product what I told you about.",
+      "right": "This is the product that I told you about.",
+      "why": "what không đứng sau danh từ."
+    }
+  ],
+  "tips": [
+    "Bước 1: danh từ trước chỗ trống là người hay vật. Bước 2: sau chỗ trống thiếu chủ ngữ, thiếu tân ngữ hay là một danh từ.",
+    "Có dấu phẩy trước chỗ trống: loại that."
+  ],
+  "exercises": [
+    {
+      "id": "quan-he-01",
+      "q": "Employees _____ want to join the trip should sign up by Friday.",
+      "options": [
+        "who",
+        "which",
+        "whose",
+        "whom"
+      ],
+      "answer": 0,
+      "why": "Người, sau chỗ trống là động từ want: who."
+    },
+    {
+      "id": "quan-he-02",
+      "q": "The report, _____ was published last week, shows strong growth.",
+      "options": [
+        "which",
+        "that",
+        "who",
+        "what"
+      ],
+      "answer": 0,
+      "why": "Vật, có dấu phẩy: which (không dùng that)."
+    },
+    {
+      "id": "quan-he-03",
+      "q": "Ms. Diaz is the consultant _____ we hired last year.",
+      "options": [
+        "whom",
+        "whose",
+        "which",
+        "where"
+      ],
+      "answer": 0,
+      "why": "Người, sau chỗ trống là chủ ngữ we + động từ: whom (tân ngữ)."
+    },
+    {
+      "id": "quan-he-04",
+      "q": "We visited the factory _____ the new cars are produced.",
+      "options": [
+        "where",
+        "which",
+        "when",
+        "whose"
+      ],
+      "answer": 0,
+      "why": "Nơi chốn, sau chỗ trống là mệnh đề đầy đủ: where."
+    },
+    {
+      "id": "quan-he-05",
+      "q": "The company _____ products won the award is based in Osaka.",
+      "options": [
+        "whose",
+        "which",
+        "who",
+        "that"
+      ],
+      "answer": 0,
+      "why": "Sau chỗ trống là danh từ products (sản phẩm của công ty): whose."
+    },
+    {
+      "id": "quan-he-06",
+      "q": "Anyone _____ has questions should contact Mr. Ong.",
+      "options": [
+        "who",
+        "whom",
+        "which",
+        "whose"
+      ],
+      "answer": 0,
+      "why": "Người, sau chỗ trống là động từ has: who."
+    },
+    {
+      "id": "quan-he-07",
+      "q": "The laptop _____ I bought last month has stopped working.",
+      "options": [
+        "that",
+        "who",
+        "whose",
+        "where"
+      ],
+      "answer": 0,
+      "why": "Vật, làm tân ngữ của bought: that."
+    },
+    {
+      "id": "quan-he-08",
+      "q": "Please tell me _____ you need for the meeting.",
+      "options": [
+        "what",
+        "that",
+        "who",
+        "whose"
+      ],
+      "answer": 0,
+      "why": "Không có danh từ đứng trước, nghĩa là cái mà: what."
+    },
+    {
+      "id": "quan-he-09",
+      "q": "Mr. Tanaka, _____ has worked here for 20 years, will retire in May.",
+      "options": [
+        "who",
+        "that",
+        "which",
+        "whom"
+      ],
+      "answer": 0,
+      "why": "Người, có dấu phẩy, làm chủ ngữ: who."
+    },
+    {
+      "id": "quan-he-10",
+      "q": "The day _____ the store opened, hundreds of people came.",
+      "options": [
+        "when",
+        "where",
+        "which",
+        "whose"
+      ],
+      "answer": 0,
+      "why": "Thời gian (The day), sau là mệnh đề đầy đủ: when."
+    }
+  ]
+}

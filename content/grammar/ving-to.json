@@ -1,0 +1,209 @@
+{
+  "id": "ving-to",
+  "order": 9,
+  "stage": 2,
+  "title": "V-ing hay to + động từ",
+  "summary": "Sau giới từ và một số động từ dùng V-ing; sau plan, decide, agree và ask sb dùng to + động từ.",
+  "explain": [
+    "**V-ing (danh động từ)** đứng sau giới từ (for, by, before, after, without, about, of, in): Thank you for coming. Save money by booking early.",
+    "Một số cụm có **to là giới từ** nên theo sau là V-ing: look forward to, be committed to, be used to, be dedicated to, contribute to, in addition to.",
+    "Động từ + V-ing: enjoy, finish, avoid, consider, suggest, recommend, keep, mind, postpone. Động từ + to V: want, plan, decide, hope, agree, offer, refuse, fail, afford, intend, would like.",
+    "Động từ + tân ngữ + to V: ask, require, encourage, allow, invite, remind, advise, expect sb **to do**."
+  ],
+  "patterns": [
+    {
+      "form": "giới từ + ___",
+      "use": "V-ing",
+      "example": "before leaving the office"
+    },
+    {
+      "form": "look forward to + ___",
+      "use": "V-ing",
+      "example": "We look forward to meeting you."
+    },
+    {
+      "form": "enjoy/avoid/recommend + ___",
+      "use": "V-ing",
+      "example": "We recommend arriving early."
+    },
+    {
+      "form": "plan/decide/agree/hope + ___",
+      "use": "to V",
+      "example": "They decided to expand."
+    },
+    {
+      "form": "ask/encourage/remind + tân ngữ + ___",
+      "use": "to V",
+      "example": "Please remind staff to lock the door."
+    }
+  ],
+  "examples": [
+    {
+      "en": "Thank you for choosing our hotel.",
+      "vi": "Cảm ơn bạn đã chọn khách sạn của chúng tôi."
+    },
+    {
+      "en": "The board agreed to delay the project.",
+      "vi": "Hội đồng đồng ý hoãn dự án."
+    },
+    {
+      "en": "We encourage all employees to attend the workshop.",
+      "vi": "Chúng tôi khuyến khích mọi nhân viên dự hội thảo."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "We look forward to hear from you.",
+      "right": "We look forward to hearing from you.",
+      "why": "to trong look forward to là giới từ: V-ing."
+    },
+    {
+      "wrong": "The manager suggested to postpone the meeting.",
+      "right": "The manager suggested postponing the meeting.",
+      "why": "suggest + V-ing."
+    },
+    {
+      "wrong": "Please remember turning off the lights.",
+      "right": "Please remember to turn off the lights.",
+      "why": "remember to + V: nhớ phải làm việc chưa làm."
+    }
+  ],
+  "tips": [
+    "Trước chỗ trống là giới từ (for, by, before, without...) → chọn V-ing.",
+    "Gặp look forward to, be committed to: to là giới từ, chọn V-ing."
+  ],
+  "exercises": [
+    {
+      "id": "ving-to-01",
+      "q": "Thank you for _____ our annual conference.",
+      "options": [
+        "attending",
+        "attend",
+        "to attend",
+        "attended"
+      ],
+      "answer": 0,
+      "why": "Sau giới từ for dùng V-ing: attending."
+    },
+    {
+      "id": "ving-to-02",
+      "q": "We look forward to _____ with you on this project.",
+      "options": [
+        "working",
+        "work",
+        "worked",
+        "works"
+      ],
+      "answer": 0,
+      "why": "look forward to + V-ing: working."
+    },
+    {
+      "id": "ving-to-03",
+      "q": "The company has decided _____ its headquarters to Busan.",
+      "options": [
+        "to move",
+        "moving",
+        "move",
+        "moved"
+      ],
+      "answer": 0,
+      "why": "decide + to V: to move."
+    },
+    {
+      "id": "ving-to-04",
+      "q": "Customers can save ten percent by _____ online.",
+      "options": [
+        "ordering",
+        "order",
+        "ordered",
+        "to order"
+      ],
+      "answer": 0,
+      "why": "Sau giới từ by dùng V-ing: ordering."
+    },
+    {
+      "id": "ving-to-05",
+      "q": "Ms. Park recommended _____ the hotel at least one month in advance.",
+      "options": [
+        "booking",
+        "to book",
+        "book",
+        "booked"
+      ],
+      "answer": 0,
+      "why": "recommend + V-ing: booking."
+    },
+    {
+      "id": "ving-to-06",
+      "q": "All staff are encouraged _____ the safety training.",
+      "options": [
+        "to complete",
+        "completing",
+        "complete",
+        "completed"
+      ],
+      "answer": 0,
+      "why": "be encouraged + to V: to complete."
+    },
+    {
+      "id": "ving-to-07",
+      "q": "Please read the manual before _____ the equipment.",
+      "options": [
+        "using",
+        "use",
+        "used",
+        "to use"
+      ],
+      "answer": 0,
+      "why": "Sau before (giới từ) dùng V-ing: using."
+    },
+    {
+      "id": "ving-to-08",
+      "q": "The supplier agreed _____ a discount on large orders.",
+      "options": [
+        "to offer",
+        "offering",
+        "offer",
+        "offered"
+      ],
+      "answer": 0,
+      "why": "agree + to V: to offer."
+    },
+    {
+      "id": "ving-to-09",
+      "q": "Our team is committed to _____ high-quality service.",
+      "options": [
+        "providing",
+        "provide",
+        "provided",
+        "provides"
+      ],
+      "answer": 0,
+      "why": "be committed to + V-ing: providing."
+    },
+    {
+      "id": "ving-to-10",
+      "q": "The manager asked the staff _____ the room before noon.",
+      "options": [
+        "to leave",
+        "leaving",
+        "leave",
+        "left"
+      ],
+      "answer": 0,
+      "why": "ask + tân ngữ + to V: to leave."
+    },
+    {
+      "id": "ving-to-11",
+      "q": "Please avoid _____ your car in front of the main entrance.",
+      "options": [
+        "parking",
+        "to park",
+        "park",
+        "parked"
+      ],
+      "answer": 0,
+      "why": "avoid + V-ing: parking."
+    }
+  ]
+}

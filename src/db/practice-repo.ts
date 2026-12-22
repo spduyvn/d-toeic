@@ -1,0 +1,25 @@
+/** Đọc/ghi câu trả lời ngữ pháp và Part 5/6. Luật luyện tập nằm ở lib/grammar; ở đây chỉ lưu. */
+import { dayKey } from "@/lib/date";
+import type { PracticeSource } from "@/lib/grammar/practice";
+import type { AnswerRow, ToeicDB } from "./schema";
+
+export const PRACTICE_SOURCES: PracticeSource[] = ["grammar", "part5", "part6"];
+
+export interface PracticeAnswer {
+  source: PracticeSource;
+  itemId: string;
+  correct: boolean;
+  ms?: number;
+  now?: number;
+}
+
+/** Ghi một câu trả lời vào nhật ký (dùng cho chuỗi ngày, mục tiêu ngày và thống kê chủ điểm). */
+export async function recordPracticeAnswer(db: ToeicDB, a: PracticeAnswer): Promise<void> {
+  const now = a.now ?? Date.now();
+  await db.answers.add({ at: now, day: dayKey(new Date(now)), source: a.source, itemId: a.itemId, kind: a.source, correct: a.correct, ms: a.ms });
+}
+
+/** Mọi câu trả lời ngữ pháp và Part 5/6 (cả câu Part 5/6 trong đề thi sau này nếu dùng cùng mã mục). */
+export function practiceAnswers(db: ToeicDB): Promise<AnswerRow[]> {
+  return db.answers.where("source").anyOf(PRACTICE_SOURCES).toArray();
+}

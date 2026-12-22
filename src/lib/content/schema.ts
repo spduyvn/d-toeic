@@ -61,3 +61,64 @@ export type Topic = z.infer<typeof TopicSchema>;
 export type Group = z.infer<typeof GroupSchema>;
 export const GroupsSchema = z.array(GroupSchema).min(1);
 export const WordsSchema = z.array(WordSchema);
+
+// ===== Ngữ pháp và Part 5/6 =====
+
+/** Câu trắc nghiệm một chỗ trống: câu có đúng một "_____", bốn phương án, chỉ số đáp án, lời giải tiếng Việt. */
+export const ChoiceSchema = z.object({
+  q: Text,
+  options: z.array(Text).length(4),
+  answer: z.number().int().min(0).max(3),
+  why: Text,
+});
+
+export const ExerciseSchema = ChoiceSchema.extend({ id: Id });
+export type Exercise = z.infer<typeof ExerciseSchema>;
+
+export const GrammarTopicSchema = z.object({
+  /** Mã ổn định; tiến độ và nhãn câu Part 5/6 trỏ tới mã này, không được đổi. */
+  id: Id,
+  order: z.number().int().min(1),
+  stage: z.number().int().min(1).max(4),
+  title: Text,
+  /** Một câu tóm tắt: chủ điểm này giúp làm loại câu nào. */
+  summary: Text,
+  /** Giải thích ngắn, mỗi phần tử một đoạn. Cho phép **in đậm**. */
+  explain: z.array(Text).min(1),
+  /** Bảng công thức: dạng, cách dùng, ví dụ. */
+  patterns: z.array(z.object({ form: Text, use: Text, example: Text })).min(1),
+  examples: z.array(z.object({ en: Text, vi: Text })).min(2),
+  /** Lỗi hay gặp trong TOEIC: câu sai, câu đúng, vì sao. */
+  mistakes: z.array(z.object({ wrong: Text, right: Text, why: Text })).min(2),
+  /** Mẹo nhận dạng câu hỏi Part 5/6. */
+  tips: z.array(Text).min(1),
+  exercises: z.array(ExerciseSchema).min(8).max(15),
+});
+export type GrammarTopic = z.infer<typeof GrammarTopicSchema>;
+
+/** Câu Part 5. `topics` rỗng nghĩa là câu chọn từ theo nghĩa (từ vựng). */
+export const Part5Schema = ChoiceSchema.extend({ id: Id, group: Id, topics: z.array(Id) });
+export type Part5Item = z.infer<typeof Part5Schema>;
+export const Part5ListSchema = z.array(Part5Schema);
+
+export const BlankSchema = z.object({
+  options: z.array(Text).length(4),
+  answer: z.number().int().min(0).max(3),
+  why: Text,
+  topics: z.array(Id),
+});
+export type Blank = z.infer<typeof BlankSchema>;
+
+/** Đoạn Part 6: chỗ trống đánh dấu [1], [2]... theo thứ tự của `blanks`. */
+export const Part6Schema = z.object({
+  id: Id,
+  group: Id,
+  /** Loại văn bản: Email, Thông báo... */
+  kind: Text,
+  /** Tên tiếng Việt của đoạn. */
+  title: Text,
+  text: z.string().min(1),
+  blanks: z.array(BlankSchema).min(1).max(4),
+});
+export type Part6Item = z.infer<typeof Part6Schema>;
+export const Part6ListSchema = z.array(Part6Schema);

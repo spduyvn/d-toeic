@@ -1,0 +1,197 @@
+{
+  "id": "so-sanh",
+  "order": 10,
+  "stage": 2,
+  "title": "So sánh hơn, so sánh nhất, so sánh bằng",
+  "summary": "Nhận ra than, the ... of/in, as ... as để chọn dạng so sánh đúng.",
+  "explain": [
+    "**So sánh hơn**: tính từ ngắn + -er (cheaper), tính từ dài: more + tính từ (more efficient), theo sau là **than**. Kém hơn: less + tính từ + than.",
+    "**So sánh nhất**: the + tính từ ngắn + -est (the largest), the most + tính từ dài (the most popular); hay đi với in, of + nhóm hoặc ever.",
+    "**So sánh bằng**: as + tính từ/trạng từ nguyên dạng + as (as soon as possible).",
+    "Bất quy tắc: good/well → better → best; bad → worse → worst; many/much → more → most; little → less → least. Nhấn mạnh so sánh hơn bằng much, far, even, significantly (much faster), không dùng very."
+  ],
+  "patterns": [
+    {
+      "form": "___ + than",
+      "use": "So sánh hơn",
+      "example": "more reliable than"
+    },
+    {
+      "form": "the + ___ + in/of",
+      "use": "So sánh nhất",
+      "example": "the largest in the region"
+    },
+    {
+      "form": "as + ___ + as",
+      "use": "Nguyên dạng",
+      "example": "as soon as possible"
+    },
+    {
+      "form": "much/far/even + ___",
+      "use": "So sánh hơn",
+      "example": "much cheaper"
+    },
+    {
+      "form": "the + so sánh hơn, the + so sánh hơn",
+      "use": "Càng... càng",
+      "example": "The earlier you book, the cheaper it is."
+    }
+  ],
+  "examples": [
+    {
+      "en": "The new model is lighter and more durable than the old one.",
+      "vi": "Mẫu mới nhẹ hơn và bền hơn mẫu cũ."
+    },
+    {
+      "en": "This is the most successful product in our history.",
+      "vi": "Đây là sản phẩm thành công nhất trong lịch sử công ty."
+    },
+    {
+      "en": "Please reply as soon as possible.",
+      "vi": "Vui lòng trả lời sớm nhất có thể."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "This printer is more faster than that one.",
+      "right": "This printer is faster than that one.",
+      "why": "Không dùng more với dạng -er."
+    },
+    {
+      "wrong": "It was the most good year for sales.",
+      "right": "It was the best year for sales.",
+      "why": "good → better → best."
+    },
+    {
+      "wrong": "The new office is very bigger than the old one.",
+      "right": "The new office is much bigger than the old one.",
+      "why": "Nhấn mạnh so sánh hơn dùng much, không dùng very."
+    }
+  ],
+  "tips": [
+    "Thấy than → so sánh hơn; thấy the + ... + in/of → so sánh nhất; thấy as ... as → nguyên dạng.",
+    "Bốn phương án là các dạng so sánh của cùng một từ: tìm than, the, as trong câu trước."
+  ],
+  "exercises": [
+    {
+      "id": "so-sanh-01",
+      "q": "The new delivery service is _____ than the old one.",
+      "options": [
+        "faster",
+        "fastest",
+        "fast",
+        "more fast"
+      ],
+      "answer": 0,
+      "why": "Có than: so sánh hơn faster."
+    },
+    {
+      "id": "so-sanh-02",
+      "q": "This is the _____ hotel in the city.",
+      "options": [
+        "largest",
+        "larger",
+        "large",
+        "most large"
+      ],
+      "answer": 0,
+      "why": "the ... in the city: so sánh nhất largest."
+    },
+    {
+      "id": "so-sanh-03",
+      "q": "The second proposal was _____ expensive than the first.",
+      "options": [
+        "less",
+        "least",
+        "little",
+        "fewer"
+      ],
+      "answer": 0,
+      "why": "Kém hơn: less + tính từ + than."
+    },
+    {
+      "id": "so-sanh-04",
+      "q": "Please send us your comments as _____ as possible.",
+      "options": [
+        "soon",
+        "sooner",
+        "soonest",
+        "more soon"
+      ],
+      "answer": 0,
+      "why": "as ... as dùng nguyên dạng: soon."
+    },
+    {
+      "id": "so-sanh-05",
+      "q": "Our sales this year were _____ better than last year.",
+      "options": [
+        "much",
+        "very",
+        "more",
+        "most"
+      ],
+      "answer": 0,
+      "why": "Nhấn mạnh so sánh hơn: much better."
+    },
+    {
+      "id": "so-sanh-06",
+      "q": "Ms. Tran is the _____ experienced engineer on the team.",
+      "options": [
+        "most",
+        "more",
+        "much",
+        "many"
+      ],
+      "answer": 0,
+      "why": "the ... on the team, tính từ dài: the most experienced."
+    },
+    {
+      "id": "so-sanh-07",
+      "q": "The final version of the report is _____ than the draft.",
+      "options": [
+        "clearer",
+        "clearest",
+        "clear",
+        "more clearer"
+      ],
+      "answer": 0,
+      "why": "Có than: clearer (không thêm more)."
+    },
+    {
+      "id": "so-sanh-08",
+      "q": "Of all the candidates, Mr. Lim gave the _____ presentation.",
+      "options": [
+        "best",
+        "better",
+        "good",
+        "well"
+      ],
+      "answer": 0,
+      "why": "Of all + the: so sánh nhất của good là best."
+    },
+    {
+      "id": "so-sanh-09",
+      "q": "The new software runs as _____ as the old version.",
+      "options": [
+        "smoothly",
+        "smoother",
+        "smoothest",
+        "more smoothly"
+      ],
+      "answer": 0,
+      "why": "as ... as dùng nguyên dạng; bổ nghĩa cho runs nên là trạng từ smoothly."
+    },
+    {
+      "id": "so-sanh-10",
+      "q": "The earlier you register, the _____ the fee will be.",
+      "options": [
+        "lower",
+        "lowest",
+        "low",
+        "more low"
+      ],
+      "answer": 0,
+      "why": "the + so sánh hơn, the + so sánh hơn: lower."
+    }
+  ]
+}

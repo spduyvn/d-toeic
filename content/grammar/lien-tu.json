@@ -1,0 +1,197 @@
+{
+  "id": "lien-tu",
+  "order": 15,
+  "stage": 3,
+  "title": "Liên từ: thời gian, điều kiện, đối lập",
+  "summary": "once, as soon as, unless, as long as, whereas, so ... that, either ... or: chọn theo quan hệ nghĩa giữa hai vế.",
+  "explain": [
+    "Liên từ thời gian: when, while, before, after, as soon as, once (một khi), until, since. Nói về tương lai thì động từ sau các liên từ này ở **hiện tại đơn**.",
+    "Liên từ điều kiện: if, unless (= if not), as long as, provided that (miễn là), in case (phòng khi). **Should + chủ ngữ + V** đứng đầu câu thay cho if: Should you have questions, please call us.",
+    "Liên từ nhượng bộ và đối lập: although, even though, though (mặc dù), whereas, while (trong khi, còn), even if (cho dù).",
+    "Kết quả và cặp liên từ: so + tính từ + that, such + cụm danh từ + that; both A and B, either A or B, neither A nor B, not only A but also B."
+  ],
+  "patterns": [
+    {
+      "form": "once/as soon as + hiện tại đơn",
+      "use": "Ngay khi (tương lai)",
+      "example": "Once the payment clears, we will ship."
+    },
+    {
+      "form": "unless + mệnh đề khẳng định",
+      "use": "Trừ khi, nếu không",
+      "example": "unless you cancel by Friday"
+    },
+    {
+      "form": "Should + chủ ngữ + V",
+      "use": "Đảo ngữ điều kiện",
+      "example": "Should you need help, call us."
+    },
+    {
+      "form": "so + tính từ + that",
+      "use": "Đến nỗi",
+      "example": "so popular that it sold out"
+    },
+    {
+      "form": "either A or B / neither A nor B",
+      "use": "Cặp liên từ",
+      "example": "either by phone or by e-mail"
+    }
+  ],
+  "examples": [
+    {
+      "en": "We will start the meeting as soon as everyone arrives.",
+      "vi": "Chúng ta sẽ bắt đầu họp ngay khi mọi người đến đủ."
+    },
+    {
+      "en": "Unless you cancel 24 hours in advance, a fee will be charged.",
+      "vi": "Nếu bạn không hủy trước 24 giờ, sẽ bị tính phí."
+    },
+    {
+      "en": "The workshop was so useful that we plan to repeat it.",
+      "vi": "Buổi hội thảo hữu ích đến nỗi chúng tôi định tổ chức lại."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Unless you don't pay on time, there is a late fee.",
+      "right": "If you don't pay on time, there is a late fee.",
+      "why": "unless đã mang nghĩa phủ định; không thêm don't."
+    },
+    {
+      "wrong": "The book was too popular that it sold out.",
+      "right": "The book was so popular that it sold out.",
+      "why": "Đến nỗi: so ... that; too đi với to + V."
+    },
+    {
+      "wrong": "You can contact us either by phone and by e-mail.",
+      "right": "You can contact us either by phone or by e-mail.",
+      "why": "either đi với or."
+    }
+  ],
+  "tips": [
+    "Hai mệnh đề và một chỗ trống: xét quan hệ nghĩa giữa hai vế (thời gian, điều kiện, đối lập).",
+    "Thấy that ở vế sau: nghĩ đến so, such ... that. Thấy or, nor, and ở vế sau: nghĩ đến either, neither, both."
+  ],
+  "exercises": [
+    {
+      "id": "lien-tu-01",
+      "q": "_____ the contract is signed, the work will begin.",
+      "options": [
+        "Once",
+        "Despite",
+        "Because of",
+        "During"
+      ],
+      "answer": 0,
+      "why": "Sau chỗ trống là mệnh đề, nghĩa một khi: Once; ba phương án còn lại là giới từ."
+    },
+    {
+      "id": "lien-tu-02",
+      "q": "A late fee will be charged _____ the payment is received by May 1.",
+      "options": [
+        "unless",
+        "if",
+        "so that",
+        "because"
+      ],
+      "answer": 0,
+      "why": "Bị tính phí nếu không nhận được tiền trước 1/5: unless."
+    },
+    {
+      "id": "lien-tu-03",
+      "q": "_____ you have any questions, please contact our help desk.",
+      "options": [
+        "Should",
+        "Would",
+        "Unless",
+        "Despite"
+      ],
+      "answer": 0,
+      "why": "Đảo ngữ điều kiện: Should you have = If you have."
+    },
+    {
+      "id": "lien-tu-04",
+      "q": "The new phone was _____ popular that it sold out in a day.",
+      "options": [
+        "so",
+        "such",
+        "too",
+        "very"
+      ],
+      "answer": 0,
+      "why": "so + tính từ + that: so popular that."
+    },
+    {
+      "id": "lien-tu-05",
+      "q": "Please keep your receipt _____ you need to return the item.",
+      "options": [
+        "in case",
+        "unless",
+        "whereas",
+        "so"
+      ],
+      "answer": 0,
+      "why": "Phòng khi cần trả hàng: in case."
+    },
+    {
+      "id": "lien-tu-06",
+      "q": "Applications can be submitted either online _____ by mail.",
+      "options": [
+        "or",
+        "and",
+        "nor",
+        "but"
+      ],
+      "answer": 0,
+      "why": "either ... or."
+    },
+    {
+      "id": "lien-tu-07",
+      "q": "We will wait _____ all the guests have arrived.",
+      "options": [
+        "until",
+        "by",
+        "during",
+        "since"
+      ],
+      "answer": 0,
+      "why": "Chờ liên tục đến khi khách đến đủ, sau là mệnh đề: until."
+    },
+    {
+      "id": "lien-tu-08",
+      "q": "Mr. Ha prefers to work in the morning, _____ his partner works best at night.",
+      "options": [
+        "whereas",
+        "because",
+        "unless",
+        "so that"
+      ],
+      "answer": 0,
+      "why": "Đối lập hai người: whereas (trong khi đó)."
+    },
+    {
+      "id": "lien-tu-09",
+      "q": "Neither the manager _____ her assistant could attend the meeting.",
+      "options": [
+        "nor",
+        "or",
+        "and",
+        "but"
+      ],
+      "answer": 0,
+      "why": "neither ... nor."
+    },
+    {
+      "id": "lien-tu-10",
+      "q": "The event will be held outdoors _____ it rains.",
+      "options": [
+        "unless",
+        "because",
+        "whereas",
+        "so that"
+      ],
+      "answer": 0,
+      "why": "Tổ chức ngoài trời trừ khi trời mưa: unless."
+    }
+  ]
+}

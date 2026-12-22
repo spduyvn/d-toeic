@@ -1,0 +1,198 @@
+{
+  "id": "hoa-hop",
+  "order": 5,
+  "stage": 1,
+  "title": "Hòa hợp chủ ngữ và động từ",
+  "summary": "Tìm đúng chủ ngữ thật để chọn is hay are, has hay have.",
+  "explain": [
+    "Chủ ngữ số ít đi với động từ số ít (is, was, has, thêm -s); chủ ngữ số nhiều đi với động từ số nhiều (are, were, have, nguyên mẫu).",
+    "Tìm **chủ ngữ thật**, bỏ qua cụm giới từ và mệnh đề chen giữa: The list of new products **is** ready (chủ ngữ là list). The employees who work at night **receive** extra pay.",
+    "each, every, either, neither, everyone, anyone, the number of + động từ số ít. a number of, both, several, many + động từ số nhiều. A along with/together with B: động từ theo A.",
+    "neither A nor B, either A or B, not only A but also B: động từ hòa hợp với B (chủ ngữ gần nhất). Danh từ không đếm được (information, equipment, furniture, luggage, advice) luôn số ít."
+  ],
+  "patterns": [
+    {
+      "form": "Danh từ + of + danh từ số nhiều",
+      "use": "Động từ theo danh từ đầu",
+      "example": "The cost of the materials has risen."
+    },
+    {
+      "form": "Each/Every + danh từ số ít",
+      "use": "Động từ số ít",
+      "example": "Every room has a view."
+    },
+    {
+      "form": "A number of + danh từ số nhiều",
+      "use": "Động từ số nhiều",
+      "example": "A number of guests have complained."
+    },
+    {
+      "form": "Neither A nor B",
+      "use": "Theo B",
+      "example": "Neither the manager nor the assistants are here."
+    },
+    {
+      "form": "Danh từ không đếm được",
+      "use": "Động từ số ít",
+      "example": "The equipment is new."
+    }
+  ],
+  "examples": [
+    {
+      "en": "The results of the survey are on your desk.",
+      "vi": "Kết quả khảo sát ở trên bàn của bạn."
+    },
+    {
+      "en": "Each applicant receives an e-mail confirmation.",
+      "vi": "Mỗi ứng viên nhận một e-mail xác nhận."
+    },
+    {
+      "en": "The furniture in the lobby was replaced last week.",
+      "vi": "Đồ nội thất ở sảnh được thay tuần trước."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "The quality of the products have improved.",
+      "right": "The quality of the products has improved.",
+      "why": "Chủ ngữ là quality (số ít), không phải products."
+    },
+    {
+      "wrong": "Every employee have a locker.",
+      "right": "Every employee has a locker.",
+      "why": "every + danh từ số ít + động từ số ít."
+    },
+    {
+      "wrong": "The information are available online.",
+      "right": "The information is available online.",
+      "why": "information không đếm được, luôn số ít."
+    }
+  ],
+  "tips": [
+    "Gạch bỏ cụm giới từ (of..., in..., with...) và mệnh đề who, which để tìm chủ ngữ.",
+    "Phương án có cả số ít và số nhiều (is/are, has/have): câu đang kiểm tra hòa hợp chủ ngữ và động từ.",
+    "Trong mệnh đề who, that, which, động từ hòa hợp với danh từ đứng trước who, that, which."
+  ],
+  "exercises": [
+    {
+      "id": "hoa-hop-01",
+      "q": "The price of the new laptops _____ higher than we expected.",
+      "options": [
+        "is",
+        "are",
+        "were",
+        "be"
+      ],
+      "answer": 0,
+      "why": "Chủ ngữ là price (số ít): is."
+    },
+    {
+      "id": "hoa-hop-02",
+      "q": "Each of the rooms _____ a private bathroom.",
+      "options": [
+        "has",
+        "have",
+        "having",
+        "are had"
+      ],
+      "answer": 0,
+      "why": "Each of + danh từ số nhiều + động từ số ít: has."
+    },
+    {
+      "id": "hoa-hop-03",
+      "q": "A number of customers _____ asked for a refund.",
+      "options": [
+        "have",
+        "has",
+        "is",
+        "was"
+      ],
+      "answer": 0,
+      "why": "A number of + danh từ số nhiều + động từ số nhiều: have asked."
+    },
+    {
+      "id": "hoa-hop-04",
+      "q": "Neither the CEO nor the board members _____ attending the event.",
+      "options": [
+        "are",
+        "is",
+        "was",
+        "has"
+      ],
+      "answer": 0,
+      "why": "neither A nor B: theo B (the board members, số nhiều): are."
+    },
+    {
+      "id": "hoa-hop-05",
+      "q": "The equipment in the laboratory _____ checked every month.",
+      "options": [
+        "is",
+        "are",
+        "were",
+        "have"
+      ],
+      "answer": 0,
+      "why": "equipment không đếm được, số ít: is checked."
+    },
+    {
+      "id": "hoa-hop-06",
+      "q": "Employees who _____ late must sign in at the security desk.",
+      "options": [
+        "arrive",
+        "arrives",
+        "arriving",
+        "has arrived"
+      ],
+      "answer": 0,
+      "why": "who thay cho employees (số nhiều): arrive."
+    },
+    {
+      "id": "hoa-hop-07",
+      "q": "The number of applicants _____ increased this year.",
+      "options": [
+        "has",
+        "have",
+        "are",
+        "were"
+      ],
+      "answer": 0,
+      "why": "The number of + động từ số ít: has increased."
+    },
+    {
+      "id": "hoa-hop-08",
+      "q": "Every package _____ a tracking number.",
+      "options": [
+        "includes",
+        "include",
+        "including",
+        "are including"
+      ],
+      "answer": 0,
+      "why": "every + danh từ số ít + động từ số ít: includes."
+    },
+    {
+      "id": "hoa-hop-09",
+      "q": "The manager, along with her assistants, _____ visiting the factory today.",
+      "options": [
+        "is",
+        "are",
+        "were",
+        "have"
+      ],
+      "answer": 0,
+      "why": "A along with B: động từ theo A (the manager, số ít): is."
+    },
+    {
+      "id": "hoa-hop-10",
+      "q": "Both the hotel and the conference center _____ close to the station.",
+      "options": [
+        "are",
+        "is",
+        "was",
+        "has"
+      ],
+      "answer": 0,
+      "why": "both A and B là số nhiều: are."
+    }
+  ]
+}
