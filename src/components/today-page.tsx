@@ -2,18 +2,18 @@
 
 import Link from "next/link";
 import { getDb } from "@/db/schema";
-import { activeDays, logActivity } from "@/db/repo";
 import { useLive } from "@/hooks/use-live";
-import { dayKey, streak } from "@/lib/date";
 import { NAV } from "@/lib/nav";
+import { planDay } from "@/lib/srs/plan";
+import { WORDS } from "@/lib/vocab/data";
 import { useSettings } from "./settings-provider";
+import { DailyPanel } from "./vocab/daily-panel";
 
 export function TodayPage() {
   const { settings } = useSettings();
-  const days = useLive(() => activeDays(getDb()));
-  const today = dayKey();
-  const studiedToday = days?.includes(today) ?? false;
-  const s = days ? streak(days) : 0;
+  const cards = useLive(() => getDb().cards.toArray());
+  const plan = cards ? planDay({ cards, words: WORDS, now: Date.now(), newPerDay: settings.newPerDay, stage: settings.stage }) : null;
+  const todo = plan ? plan.review.length + plan.fresh.length : 0;
 
   return (
     <section aria-labelledby="tieu-de" className="space-y-5">
@@ -24,37 +24,28 @@ export function TodayPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
-        <div className="card">
-          <p className="text-sm text-slate-500 dark:text-slate-400">Chuỗi ngày học</p>
-          <p className="mt-1 text-3xl font-bold" aria-live="polite">
-            {days === undefined ? "…" : s} <span className="text-base font-medium">ngày</span>
+      <div className="card">
+        <h2 className="font-semibold">Từ vựng</h2>
+        {plan === null ? (
+          <p className="mt-1 text-sm text-slate-500">Đang tải…</p>
+        ) : todo === 0 ? (
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Đã xong phần từ vựng hôm nay. Có thể luyện thêm theo chủ đề.</p>
+        ) : (
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+            {plan.review.length} thẻ cần ôn và {plan.fresh.length} từ mới.
           </p>
-        </div>
-        <div className="card">
-          <p className="text-sm text-slate-500 dark:text-slate-400">Số ngày đã học</p>
-          <p className="mt-1 text-3xl font-bold">{days === undefined ? "…" : days.length}</p>
-        </div>
+        )}
+        <Link href={todo ? "/tu-vung/hoc/?che-do=on" : "/tu-vung/"} className="btn-primary mt-3">
+          {todo ? "Bắt đầu học" : "Mở trang Từ vựng"}
+        </Link>
       </div>
 
-      <div className="card">
-        <h2 className="font-semibold">Điểm danh thử</h2>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-          Bản khung chưa có bài học. Nút này ghi một lượt học vào máy (IndexedDB) để thử chuỗi ngày, sao lưu và offline.
-        </p>
-        <button
-          type="button"
-          className="btn-primary mt-3"
-          onClick={() => void logActivity(getDb(), "checkin")}
-        >
-          {studiedToday ? "Ghi thêm một lượt" : "Điểm danh hôm nay"}
-        </button>
-      </div>
+      <DailyPanel />
 
       <div>
         <h2 className="mb-2 font-semibold">Sắp có</h2>
         <ul className="grid gap-2 sm:grid-cols-2">
-          {NAV.filter((n) => n.href !== "/" && n.href !== "/cai-dat/").map((n) => (
+          {NAV.filter((n) => n.milestone > 2).map((n) => (
             <li key={n.href}>
               <Link href={n.href} className="card flex items-start gap-3 hover:border-brand-500">
                 <span aria-hidden className="text-xl">{n.icon}</span>

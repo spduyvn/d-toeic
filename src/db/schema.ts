@@ -1,4 +1,5 @@
 import Dexie, { type Table, type Transaction } from "dexie";
+import type { StoredCard } from "@/lib/srs/card";
 
 /** Một dòng cài đặt hoặc giá trị lẻ (khóa → giá trị JSON). */
 export interface KvRow {
@@ -17,6 +18,29 @@ export interface ActivityRow {
   at: number;
   /** Số câu hoặc số giây, tùy loại. */
   amount?: number;
+}
+
+/** Một câu trả lời (mọi nguồn: từ vựng, ngữ pháp, nghe, đọc), dùng cho nhật ký và phân tích điểm yếu. */
+export interface AnswerRow {
+  id?: number;
+  at: number;
+  day: string;
+  /** Nguồn: vocab, grammar, listening, reading, exam... */
+  source: string;
+  /** Mã mục được hỏi: mã từ, mã câu... */
+  itemId: string;
+  /** Kiểu câu (meaning, cloze, part5...). */
+  kind: string;
+  correct: boolean;
+  ms?: number;
+}
+
+/** Ảnh chụp mức thuộc cuối mỗi ngày, cho biểu đồ tiến bộ. */
+export interface SnapshotRow {
+  day: string;
+  mastered: number;
+  known: number;
+  learning: number;
 }
 
 /**
@@ -38,17 +62,29 @@ export const DB_VERSIONS: DbVersion[] = [
       activity: "++id, day, kind, at",
     },
   },
+  {
+    // Mốc 2: thẻ ôn FSRS, nhật ký câu trả lời, ảnh chụp mức thuộc theo ngày
+    version: 2,
+    stores: {
+      cards: "wordId, due, state, addedAt",
+      answers: "++id, day, at, source, itemId",
+      snapshots: "day",
+    },
+  },
 ];
 
 export const DB_SCHEMA_VERSION = DB_VERSIONS[DB_VERSIONS.length - 1].version;
 
 /** Các bảng được sao lưu. Thêm bảng mới thì thêm vào đây. */
-export const BACKUP_TABLES = ["kv", "activity"] as const;
+export const BACKUP_TABLES = ["kv", "activity", "cards", "answers", "snapshots"] as const;
 export type BackupTable = (typeof BACKUP_TABLES)[number];
 
 export class ToeicDB extends Dexie {
   kv!: Table<KvRow, string>;
   activity!: Table<ActivityRow, number>;
+  cards!: Table<StoredCard, string>;
+  answers!: Table<AnswerRow, number>;
+  snapshots!: Table<SnapshotRow, string>;
 
   constructor(name = "d-toeic", versions: DbVersion[] = DB_VERSIONS) {
     super(name);

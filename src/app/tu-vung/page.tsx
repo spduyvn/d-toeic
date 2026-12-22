@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/coming-soon";
+import { VocabHome } from "@/components/vocab/vocab-home";
 
 export const metadata: Metadata = { title: "Từ vựng" };
 
 export default function Page() {
-  return <ComingSoon href="/tu-vung/" />;
+  return <VocabHome />;
 }

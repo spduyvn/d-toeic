@@ -10,6 +10,16 @@ export const SettingsSchema = z.object({
   /** Giọng ưu tiên khi nghe. */
   accent: z.enum(["us", "uk", "au", "ca"]).default("us"),
   reducedMotion: z.enum(["system", "on", "off"]).default("system"),
+  /** Mục tiêu số câu trả lời mỗi ngày. */
+  dailyGoal: z.number().int().min(5).max(300).default(20),
+  /** Số từ mới tối đa mỗi ngày. */
+  newPerDay: z.number().int().min(0).max(50).default(10),
+  /** Tỉ lệ nhớ mục tiêu của lịch ôn (FSRS). */
+  retention: z.number().min(0.7).max(0.97).default(0.9),
+  /** Chặng bắt đầu (bài xếp lớp sẽ đặt ở mốc 6). */
+  stage: z.number().int().min(1).max(4).default(1),
+  /** Tự đọc từ khi hiện câu nghe và khi lật thẻ. */
+  autoSpeak: z.boolean().default(true),
 });
 
 export type Settings = z.infer<typeof SettingsSchema>;

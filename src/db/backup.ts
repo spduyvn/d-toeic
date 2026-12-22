@@ -16,7 +16,10 @@ export type Backup = z.infer<typeof RawBackupSchema>;
  * Chuyển bản sao lưu từ phiên bản n lên n + 1. Khi tăng DB_SCHEMA_VERSION mà hình dạng
  * dòng dữ liệu đổi, thêm một hàm vào đây (khóa là phiên bản cũ) cùng test.
  */
-export const BACKUP_MIGRATIONS: Record<number, (b: Backup) => Backup> = {};
+export const BACKUP_MIGRATIONS: Record<number, (b: Backup) => Backup> = {
+  // v1 → v2: thêm bảng thẻ ôn, câu trả lời, ảnh chụp (rỗng)
+  1: (b) => ({ ...b, tables: { cards: [], answers: [], snapshots: [], ...b.tables } }),
+};
 
 export class BackupError extends Error {}
 

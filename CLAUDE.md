@@ -21,6 +21,10 @@ Làm theo mốc (xem README). Mỗi mốc là một commit; không làm vượt 
 - **Đường dẫn**: Pages phục vụ ở `/d-toeic` (`NEXT_PUBLIC_BASE_PATH`), `trailingSlash: true`. `<Link>` tự gắn base; tài nguyên tĩnh khác dùng `withBase()`. Danh sách trang ở `src/lib/nav.ts`.
 - Service worker không chạy ở `npm run dev` và không chạy trong trình duyệt tích hợp của Claude desktop; thử offline bằng Chrome với `npm run serve`.
 
+## Từ vựng
+
+Chi tiết ở `docs/tu-vung.md`. Mã từ (`id` = slug) là khóa lưu tiến độ: không đổi mã khi sửa từ. Mọi câu trả lời đi qua `recordVocabAnswer` (`src/db/vocab-repo.ts`) để thẻ FSRS, nhật ký và ảnh chụp ngày luôn khớp nhau. Dùng `ts-fsrs` 5.x (bản 6 đòi Node 24).
+
 ## Quyết định đã chốt
 
 Host GitHub Pages; SRS dùng FSRS (`ts-fsrs`); âm thanh dựng sẵn bằng Piper/Kokoro offline, Web Speech chỉ là dự phòng; ảnh Part 1 là SVG vẽ bằng code; v1 chỉ PWA (chưa Tauri/Capacitor).

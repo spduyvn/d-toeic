@@ -2,7 +2,9 @@ import "fake-indexeddb/auto";
 import { afterEach, describe, expect, it } from "vitest";
 import { BackupError, clearAll, exportBackup, importBackup, migrateBackup, parseBackupJson, type Backup } from "./backup";
 import { activeDays, loadSettings, logActivity, saveSettings } from "./repo";
+import { WORDS } from "@/lib/vocab/data";
 import { DB_SCHEMA_VERSION, DB_VERSIONS, ToeicDB, type DbVersion } from "./schema";
+import { answersByDay, recordVocabAnswer } from "./vocab-repo";
 
 let n = 0;
 const dbs: ToeicDB[] = [];
@@ -108,5 +110,49 @@ describe("migration IndexedDB", () => {
     const rows = await v2.activity.toArray();
     expect(rows[0].amount).toBe(1);
     expect(v2.verno).toBe(DB_SCHEMA_VERSION + 1);
+  });
+});
+
+describe("phiên bản 2 (từ vựng)", () => {
+  it("CSDL v1 có dữ liệu mở bằng v2 vẫn giữ dữ liệu và có bảng mới", async () => {
+    const name = `v1to2-${++n}`;
+    const v1 = freshDb([DB_VERSIONS[0]], name);
+    await saveSettings(v1, { theme: "dark" });
+    await logActivity(v1, "checkin", 1, new Date(2026, 11, 20));
+    v1.close();
+    const v2 = freshDb(DB_VERSIONS, name);
+    expect(v2.verno).toBe(2);
+    expect((await loadSettings(v2)).theme).toBe("dark");
+    expect((await loadSettings(v2)).newPerDay).toBe(10);
+    expect(await v2.cards.count()).toBe(0);
+    expect(await activeDays(v2)).toEqual(["2026-12-20"]);
+  });
+
+  it("bản sao lưu v1 nhập vào app v2", async () => {
+    const v1Backup = { app: "d-toeic", schemaVersion: 1, exportedAt: "2026-12-01T00:00:00Z", tables: { kv: [{ key: "settings", value: { accent: "au" } }], activity: [] } };
+    const db = freshDb();
+    await importBackup(db, migrateBackup(v1Backup));
+    expect((await loadSettings(db)).accent).toBe("au");
+    expect(migrateBackup(v1Backup).tables.cards).toEqual([]);
+  });
+
+  it("ghi câu trả lời từ vựng: thẻ, nhật ký, ảnh chụp ngày, và sao lưu đủ", async () => {
+    const db = freshDb();
+    const words = WORDS.slice(0, 5);
+    const now = new Date(2026, 11, 22, 9).getTime();
+    await recordVocabAnswer(db, words, { wordId: words[0].id, kind: "meaning", correct: true, now });
+    const c = await recordVocabAnswer(db, words, { wordId: words[0].id, kind: "cloze", correct: false, now: now + 60_000 });
+    expect(c.right).toBe(1);
+    expect(c.wrong).toBe(1);
+    expect(await db.answers.count()).toBe(2);
+    expect(await answersByDay(db, "2026-12-01")).toEqual({ "2026-12-22": 2 });
+    expect((await db.snapshots.get("2026-12-22"))?.learning).toBe(1);
+    expect(await activeDays(db)).toEqual(["2026-12-22"]);
+
+    const backup = await exportBackup(db);
+    const other = freshDb();
+    await importBackup(other, backup);
+    expect((await other.cards.get(words[0].id))?.wrong).toBe(1);
+    expect(await other.answers.count()).toBe(2);
   });
 });

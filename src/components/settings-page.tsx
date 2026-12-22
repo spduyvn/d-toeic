@@ -88,6 +88,38 @@ export function SettingsPage() {
             ))}
           </select>
         </Row>
+        <Row label="Mục tiêu mỗi ngày" htmlFor="muc-tieu-cau" hint="Số câu trả lời">
+          <select id="muc-tieu-cau" className="field" value={settings.dailyGoal} onChange={(e) => set("dailyGoal", Number(e.target.value))}>
+            {[10, 20, 30, 50, 80, 100].map((m) => (
+              <option key={m} value={m}>{m} câu</option>
+            ))}
+          </select>
+        </Row>
+        <Row label="Từ mới mỗi ngày" htmlFor="tu-moi" hint="Nhiều từ mới thì các ngày sau nhiều thẻ ôn">
+          <select id="tu-moi" className="field" value={settings.newPerDay} onChange={(e) => set("newPerDay", Number(e.target.value))}>
+            {[0, 5, 10, 15, 20, 30].map((m) => (
+              <option key={m} value={m}>{m} từ</option>
+            ))}
+          </select>
+        </Row>
+        <Row label="Tỉ lệ nhớ mục tiêu" htmlFor="ti-le" hint="Cao hơn thì ôn thường xuyên hơn">
+          <select id="ti-le" className="field" value={settings.retention} onChange={(e) => set("retention", Number(e.target.value))}>
+            {[0.8, 0.85, 0.9, 0.93, 0.95].map((m) => (
+              <option key={m} value={m}>{Math.round(m * 100)}%</option>
+            ))}
+          </select>
+        </Row>
+        <Row label="Chặng hiện tại" htmlFor="chang" hint="Từ mới lấy từ chặng này trước (bài xếp lớp ở mốc 6)">
+          <select id="chang" className="field" value={settings.stage} onChange={(e) => set("stage", Number(e.target.value))}>
+            <option value={1}>Chặng 1 (0-250)</option>
+            <option value={2}>Chặng 2 (250-400)</option>
+            <option value={3}>Chặng 3 (400-550)</option>
+            <option value={4}>Chặng 4 (550-650+)</option>
+          </select>
+        </Row>
+        <Row label="Tự đọc to" htmlFor="tu-doc" hint="Đọc từ khi hiện thẻ mới và câu nghe">
+          <input id="tu-doc" type="checkbox" className="h-5 w-5" checked={settings.autoSpeak} onChange={(e) => set("autoSpeak", e.target.checked)} />
+        </Row>
         <Row label="Giọng nghe ưu tiên" htmlFor="giong">
           <select id="giong" className="field" value={settings.accent} onChange={(e) => set("accent", e.target.value as Settings["accent"])}>
             <option value="us">Mỹ</option>

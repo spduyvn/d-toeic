@@ -1,0 +1,332 @@
+[
+  {
+    "id": "office",
+    "name": "Văn phòng",
+    "icon": "🏢",
+    "blurb": "Máy móc, quy trình, thư từ và những cuộc họp của một ngày làm việc.",
+    "topics": [
+      {
+        "id": "office-equipment",
+        "name": "Thiết bị văn phòng",
+        "en": "Office equipment"
+      },
+      {
+        "id": "office-procedures",
+        "name": "Quy trình văn phòng",
+        "en": "Office procedures"
+      },
+      {
+        "id": "computers",
+        "name": "Máy tính và phần mềm",
+        "en": "Computers and software"
+      },
+      {
+        "id": "correspondence",
+        "name": "Thư tín và email",
+        "en": "Correspondence"
+      },
+      {
+        "id": "meetings",
+        "name": "Cuộc họp và hội nghị",
+        "en": "Meetings and conferences"
+      }
+    ]
+  },
+  {
+    "id": "hr",
+    "name": "Nhân sự",
+    "icon": "🧑‍💼",
+    "blurb": "Từ tin tuyển dụng đến ngày nghỉ hưu.",
+    "topics": [
+      {
+        "id": "recruitment",
+        "name": "Tuyển dụng",
+        "en": "Recruitment"
+      },
+      {
+        "id": "interviews",
+        "name": "Phỏng vấn",
+        "en": "Interviews"
+      },
+      {
+        "id": "training",
+        "name": "Đào tạo",
+        "en": "Training"
+      },
+      {
+        "id": "salary",
+        "name": "Lương và phúc lợi",
+        "en": "Salary and benefits"
+      },
+      {
+        "id": "promotion",
+        "name": "Thăng tiến và nghỉ hưu",
+        "en": "Promotion and retirement"
+      }
+    ]
+  },
+  {
+    "id": "business",
+    "name": "Kinh doanh",
+    "icon": "📈",
+    "blurb": "Hợp đồng, tiếp thị, kế hoạch và chất lượng sản phẩm.",
+    "topics": [
+      {
+        "id": "contracts",
+        "name": "Hợp đồng",
+        "en": "Contracts"
+      },
+      {
+        "id": "marketing",
+        "name": "Tiếp thị",
+        "en": "Marketing"
+      },
+      {
+        "id": "planning",
+        "name": "Kế hoạch kinh doanh",
+        "en": "Business planning"
+      },
+      {
+        "id": "development",
+        "name": "Phát triển sản phẩm",
+        "en": "Product development"
+      },
+      {
+        "id": "quality",
+        "name": "Kiểm soát chất lượng",
+        "en": "Quality control"
+      }
+    ]
+  },
+  {
+    "id": "finance",
+    "name": "Tài chính",
+    "icon": "🏦",
+    "blurb": "Tiền gửi, sổ sách, đầu tư, thuế và báo cáo.",
+    "topics": [
+      {
+        "id": "banking",
+        "name": "Ngân hàng",
+        "en": "Banking"
+      },
+      {
+        "id": "accounting",
+        "name": "Kế toán",
+        "en": "Accounting"
+      },
+      {
+        "id": "investment",
+        "name": "Đầu tư",
+        "en": "Investment"
+      },
+      {
+        "id": "taxes",
+        "name": "Thuế",
+        "en": "Taxes"
+      },
+      {
+        "id": "statements",
+        "name": "Báo cáo tài chính",
+        "en": "Financial statements"
+      }
+    ]
+  },
+  {
+    "id": "commerce",
+    "name": "Thương mại",
+    "icon": "🛒",
+    "blurb": "Mua sắm, đặt hàng, vận chuyển, hóa đơn và kho bãi.",
+    "topics": [
+      {
+        "id": "shopping",
+        "name": "Mua sắm",
+        "en": "Shopping"
+      },
+      {
+        "id": "ordering",
+        "name": "Đặt hàng và vật tư",
+        "en": "Ordering supplies"
+      },
+      {
+        "id": "shipping",
+        "name": "Vận chuyển",
+        "en": "Shipping"
+      },
+      {
+        "id": "invoices",
+        "name": "Hóa đơn và thanh toán",
+        "en": "Invoices and payment"
+      },
+      {
+        "id": "inventory",
+        "name": "Kho bãi và tồn kho",
+        "en": "Inventory and warehouses"
+      }
+    ]
+  },
+  {
+    "id": "travel",
+    "name": "Du lịch",
+    "icon": "✈️",
+    "blurb": "Sân bay, ga tàu, khách sạn và những chuyến đi.",
+    "topics": [
+      {
+        "id": "travel-general",
+        "name": "Du lịch chung",
+        "en": "General travel"
+      },
+      {
+        "id": "airlines",
+        "name": "Hàng không",
+        "en": "Airlines"
+      },
+      {
+        "id": "transport",
+        "name": "Tàu xe",
+        "en": "Trains and transport"
+      },
+      {
+        "id": "hotels",
+        "name": "Khách sạn",
+        "en": "Hotels"
+      },
+      {
+        "id": "car-rental",
+        "name": "Thuê xe",
+        "en": "Car rental"
+      }
+    ]
+  },
+  {
+    "id": "dining",
+    "name": "Ăn uống",
+    "icon": "🍽️",
+    "blurb": "Chọn quán, gọi món, vào bếp và tổ chức tiệc.",
+    "topics": [
+      {
+        "id": "restaurants",
+        "name": "Chọn nhà hàng",
+        "en": "Choosing a restaurant"
+      },
+      {
+        "id": "eating-out",
+        "name": "Ăn ngoài",
+        "en": "Eating out"
+      },
+      {
+        "id": "lunch",
+        "name": "Gọi món trưa",
+        "en": "Ordering lunch"
+      },
+      {
+        "id": "cooking",
+        "name": "Nghề bếp",
+        "en": "Cooking as a career"
+      },
+      {
+        "id": "events",
+        "name": "Tiệc và sự kiện",
+        "en": "Events and catering"
+      }
+    ]
+  },
+  {
+    "id": "entertainment",
+    "name": "Giải trí và truyền thông",
+    "icon": "🎭",
+    "blurb": "Phim, sân khấu, âm nhạc, bảo tàng và báo chí.",
+    "topics": [
+      {
+        "id": "movies",
+        "name": "Phim ảnh",
+        "en": "Movies"
+      },
+      {
+        "id": "theater",
+        "name": "Sân khấu",
+        "en": "Theater"
+      },
+      {
+        "id": "music",
+        "name": "Âm nhạc",
+        "en": "Music"
+      },
+      {
+        "id": "museums",
+        "name": "Bảo tàng",
+        "en": "Museums"
+      },
+      {
+        "id": "media",
+        "name": "Truyền thông",
+        "en": "Media"
+      }
+    ]
+  },
+  {
+    "id": "health",
+    "name": "Sức khỏe",
+    "icon": "🏥",
+    "blurb": "Phòng khám, nha khoa, bảo hiểm, bệnh viện và hiệu thuốc.",
+    "topics": [
+      {
+        "id": "doctor",
+        "name": "Phòng khám",
+        "en": "Doctor's office"
+      },
+      {
+        "id": "dentist",
+        "name": "Nha khoa",
+        "en": "Dentist's office"
+      },
+      {
+        "id": "health-insurance",
+        "name": "Bảo hiểm y tế",
+        "en": "Health insurance"
+      },
+      {
+        "id": "hospital",
+        "name": "Bệnh viện",
+        "en": "Hospitals"
+      },
+      {
+        "id": "pharmacy",
+        "name": "Hiệu thuốc",
+        "en": "Pharmacy"
+      }
+    ]
+  },
+  {
+    "id": "property",
+    "name": "Nhà đất và quản trị",
+    "icon": "🏛️",
+    "blurb": "Thuê nhà, mua nhà, hội đồng quản trị, dự án và an toàn.",
+    "topics": [
+      {
+        "id": "renting",
+        "name": "Thuê và cho thuê",
+        "en": "Renting and leasing"
+      },
+      {
+        "id": "property",
+        "name": "Mua nhà và bất động sản",
+        "en": "Buying property"
+      },
+      {
+        "id": "board",
+        "name": "Hội đồng quản trị",
+        "en": "Board and governance"
+      },
+      {
+        "id": "projects",
+        "name": "Quản lý dự án",
+        "en": "Project management"
+      },
+      {
+        "id": "maintenance",
+        "name": "Bảo trì và an toàn",
+        "en": "Maintenance and safety"
+      }
+    ]
+  }
+]

@@ -3,7 +3,9 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { schemaIssues, stageIssues, type ContentIssue } from "../src/lib/content/checks";
-import { StagesSchema } from "../src/lib/content/schema";
+import { GroupsSchema, StagesSchema, WordsSchema, type Word } from "../src/lib/content/schema";
+import { vocabIssues } from "../src/lib/content/vocab-checks";
+import { readdirSync } from "node:fs";
 
 const root = join(process.cwd(), "content");
 const readJson = (file: string): unknown => JSON.parse(readFileSync(join(root, file), "utf8"));
@@ -14,6 +16,27 @@ const CHECKS: { name: string; run: () => ContentIssue[] }[] = [
     run: () => {
       const { value, issues } = schemaIssues("stages.json", StagesSchema, readJson("stages.json"));
       return value ? [...issues, ...stageIssues("stages.json", value)] : issues;
+    },
+  },
+  {
+    name: "Từ vựng (vocab/)",
+    run: () => {
+      const g = schemaIssues("vocab/groups.json", GroupsSchema, readJson("vocab/groups.json"));
+      const issues = [...g.issues];
+      const words: Word[] = [];
+      const fileOf = new Map<Word, string>();
+      for (const f of readdirSync(join(root, "vocab/words")).filter((x) => x.endsWith(".json")).sort()) {
+        const file = `vocab/words/${f}`;
+        const r = schemaIssues(file, WordsSchema, readJson(file));
+        issues.push(...r.issues);
+        for (const w of r.value ?? []) {
+          words.push(w);
+          fileOf.set(w, file);
+        }
+      }
+      if (g.value) issues.push(...vocabIssues(g.value, words, (w) => fileOf.get(w) ?? "?"));
+      console.log(`   ${words.length} từ`);
+      return issues;
     },
   },
 ];

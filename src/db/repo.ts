@@ -19,7 +19,9 @@ export async function logActivity(db: ToeicDB, kind: string, amount = 1, at = ne
   await db.activity.add({ day: dayKey(at), kind, at: at.getTime(), amount });
 }
 
-/** Các ngày có hoạt động (không trùng). */
+/** Các ngày có hoạt động hoặc có câu trả lời (không trùng, tăng dần). */
 export async function activeDays(db: ToeicDB): Promise<string[]> {
-  return (await db.activity.orderBy("day").uniqueKeys()) as string[];
+  const a = (await db.activity.orderBy("day").uniqueKeys()) as string[];
+  const b = (await db.answers.orderBy("day").uniqueKeys()) as string[];
+  return [...new Set([...a, ...b])].sort();
 }
