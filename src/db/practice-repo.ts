@@ -7,7 +7,7 @@ import type { AnswerRow, ToeicDB } from "./schema";
 export const PRACTICE_SOURCES: PracticeSource[] = ["grammar", "part5", "part6"];
 
 export interface PracticeAnswer {
-  source: PracticeSource | ListeningSource;
+  source: PracticeSource | ListeningSource | "part7";
   itemId: string;
   correct: boolean;
   ms?: number;
@@ -28,4 +28,9 @@ export function practiceAnswers(db: ToeicDB): Promise<AnswerRow[]> {
 /** Mọi câu trả lời nghe (Part 1-4 và chép chính tả). */
 export function listeningAnswers(db: ToeicDB): Promise<AnswerRow[]> {
   return db.answers.where("source").anyOf(LISTENING_SOURCES).toArray();
+}
+
+/** Mọi câu trả lời Part 7 khi luyện (không tính đề thi thử). */
+export function readingAnswers(db: ToeicDB): Promise<AnswerRow[]> {
+  return db.answers.where("source").equals("part7").toArray();
 }

@@ -14,6 +14,7 @@ import { useSettings } from "./settings-provider";
 import { useGrammarStats } from "./grammar/use-grammar-stats";
 import { DailyPanel } from "./vocab/daily-panel";
 import { MODE_OF } from "./listening/listening-home";
+import { readingAnswers } from "@/db/practice-repo";
 
 export function TodayPage() {
   const { settings } = useSettings();
@@ -25,6 +26,9 @@ export function TodayPage() {
   const heard = useLive(() => listeningAnswers(getDb()));
   const lstats = heard ? partStats(heard) : null;
   const listen = lstats ? nextListening(lstats, settings.stage) : null;
+  const read = useLive(() => readingAnswers(getDb()));
+  const readToday = read?.filter((a) => a.at >= new Date().setHours(0, 0, 0, 0)).length ?? 0;
+  const exam = useLive(() => getDb().exams.where("status").equals("doing").count());
 
   return (
     <section aria-labelledby="tieu-de" className="space-y-5">
@@ -83,12 +87,23 @@ export function TodayPage() {
         </div>
       </div>
 
+      <div className="card">
+        <h2 className="font-semibold">Đọc</h2>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+          {readToday ? `Hôm nay đã làm ${readToday} câu Part 7.` : "Một bài đọc Part 7: email, thông báo hoặc chuỗi tin nhắn."}
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href="/doc/luyen/?loai=don" className="btn-primary">Đọc một bài</Link>
+          <Link href={exam ? "/thi-thu/lam/" : "/thi-thu/"} className="btn-ghost">{exam ? "Làm tiếp đề thi thử" : "Thi thử 200 câu"}</Link>
+        </div>
+      </div>
+
       <DailyPanel />
 
       <div>
         <h2 className="mb-2 font-semibold">Sắp có</h2>
         <ul className="grid gap-2 sm:grid-cols-2">
-          {NAV.filter((n) => n.milestone > 4).map((n) => (
+          {NAV.filter((n) => n.milestone > 5).map((n) => (
             <li key={n.href}>
               <Link href={n.href} className="card flex items-start gap-3 hover:border-brand-500">
                 <span aria-hidden className="text-xl">{n.icon}</span>

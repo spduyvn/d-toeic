@@ -19,6 +19,8 @@ export type Backup = z.infer<typeof RawBackupSchema>;
 export const BACKUP_MIGRATIONS: Record<number, (b: Backup) => Backup> = {
   // v1 → v2: thêm bảng thẻ ôn, câu trả lời, ảnh chụp (rỗng)
   1: (b) => ({ ...b, tables: { cards: [], answers: [], snapshots: [], ...b.tables } }),
+  // v2 → v3: thêm bảng lượt thi thử (rỗng)
+  2: (b) => ({ ...b, tables: { exams: [], ...b.tables } }),
 };
 
 export class BackupError extends Error {}

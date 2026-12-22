@@ -724,5 +724,221 @@
         "skill": "chi-tiet"
       }
     ]
+  },
+  {
+    "id": "p3-office-2",
+    "stage": 2,
+    "title": "Chuẩn bị hội thảo khách hàng (ba người)",
+    "speakers": {
+      "Megan": "us-f2",
+      "Luis": "uk-m1",
+      "Priya": "uk-f1"
+    },
+    "turns": [
+      {
+        "speaker": "Megan",
+        "text": "Luis, Priya, do we have everything ready for the client workshop on Thursday?"
+      },
+      {
+        "speaker": "Luis",
+        "text": "Almost. The handouts are printed, but the projector in Room B still isn't working."
+      },
+      {
+        "speaker": "Priya",
+        "text": "I asked the IT team about it this morning. They said they can't fix it until next week."
+      },
+      {
+        "speaker": "Megan",
+        "text": "Then let's hold the workshop in the main conference room instead. Priya, could you book it?"
+      },
+      {
+        "speaker": "Priya",
+        "text": "Sure. I'll also send the clients an e-mail about the room change."
+      },
+      {
+        "speaker": "Luis",
+        "text": "And I'll move the handouts over there on Wednesday afternoon."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What are the speakers preparing for?",
+        "options": [
+          "A client workshop",
+          "A job interview",
+          "A company party",
+          "A product launch"
+        ],
+        "answer": 0,
+        "why": "Megan hỏi đã chuẩn bị xong \"the client workshop on Thursday\" chưa.",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What problem does Luis mention?",
+        "options": [
+          "A projector does not work.",
+          "The handouts have errors.",
+          "A client canceled.",
+          "The room is too small."
+        ],
+        "answer": 0,
+        "why": "\"the projector in Room B still isn't working\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What will Priya do?",
+        "options": [
+          "Reserve a room and contact the clients",
+          "Repair the projector",
+          "Print more handouts",
+          "Call the IT team again"
+        ],
+        "answer": 0,
+        "why": "Priya đặt phòng hội nghị chính và gửi email báo khách đổi phòng.",
+        "skill": "tiep-theo"
+      }
+    ]
+  },
+  {
+    "id": "p3-commerce-2",
+    "stage": 2,
+    "title": "Gọi điện hỏi đơn hàng",
+    "speakers": {
+      "Woman": "uk-f2",
+      "Man": "us-m2"
+    },
+    "turns": [
+      {
+        "speaker": "Woman",
+        "text": "Hello, I'm calling about an order I placed on your Web site last Monday. It was supposed to arrive yesterday."
+      },
+      {
+        "speaker": "Man",
+        "text": "I'm sorry about that. Could you give me your order number?"
+      },
+      {
+        "speaker": "Woman",
+        "text": "It's four, seven, two, nine."
+      },
+      {
+        "speaker": "Man",
+        "text": "Thank you. It looks like the desk lamp you ordered was out of stock at our warehouse, so it was sent from another store."
+      },
+      {
+        "speaker": "Man",
+        "text": "It should arrive on Friday. To make up for the delay, I'll refund your shipping charge."
+      },
+      {
+        "speaker": "Woman",
+        "text": "That's kind of you. Thanks."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why is the woman calling?",
+        "options": [
+          "An order has not arrived.",
+          "She received the wrong item.",
+          "She wants to cancel an order.",
+          "A product is damaged."
+        ],
+        "answer": 0,
+        "why": "Đơn hàng lẽ ra đến hôm qua nhưng chưa đến.",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What caused the delay?",
+        "options": [
+          "An item was out of stock.",
+          "The address was wrong.",
+          "A delivery truck broke down.",
+          "The payment failed."
+        ],
+        "answer": 0,
+        "why": "\"the desk lamp ... was out of stock at our warehouse\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What does the man offer to do?",
+        "options": [
+          "Refund a shipping charge",
+          "Send a free lamp",
+          "Give a discount on the next order",
+          "Deliver the order today"
+        ],
+        "answer": 0,
+        "why": "\"I'll refund your shipping charge\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p3-health-2",
+    "stage": 2,
+    "title": "Đổi lịch tập ở phòng gym",
+    "speakers": {
+      "Trainer": "us-m1",
+      "Client": "us-f1"
+    },
+    "turns": [
+      {
+        "speaker": "Trainer",
+        "text": "Hi, Emma. You missed your training session on Tuesday. Is everything all right?"
+      },
+      {
+        "speaker": "Client",
+        "text": "Yes, sorry. I had to work late. Actually, my schedule has changed, so evenings are difficult now."
+      },
+      {
+        "speaker": "Trainer",
+        "text": "No problem. I have openings at seven in the morning on Mondays and Wednesdays."
+      },
+      {
+        "speaker": "Client",
+        "text": "Seven is a bit early, but I'll give it a try."
+      },
+      {
+        "speaker": "Trainer",
+        "text": "Great. And remember, the gym opens at six thirty, so you can warm up before we start."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Where most likely are the speakers?",
+        "options": [
+          "At a gym",
+          "At a hospital",
+          "At an office",
+          "At a school"
+        ],
+        "answer": 0,
+        "why": "Có huấn luyện viên, buổi tập và \"the gym opens at six thirty\".",
+        "skill": "suy-luan"
+      },
+      {
+        "q": "Why did the woman miss her session?",
+        "options": [
+          "She had to work late.",
+          "She was sick.",
+          "She forgot about it.",
+          "She was traveling."
+        ],
+        "answer": 0,
+        "why": "\"I had to work late.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What does the woman imply when she says, \"Seven is a bit early\"?",
+        "options": [
+          "She is not sure the time is ideal.",
+          "She wants to start at six thirty.",
+          "She cannot come on Mondays.",
+          "She prefers evening sessions on Wednesdays."
+        ],
+        "answer": 0,
+        "why": "Cô thấy hơi sớm nhưng vẫn sẽ thử: giờ đó chưa thật hợp nhưng chấp nhận.",
+        "skill": "suy-luan"
+      }
+    ]
   }
 ]

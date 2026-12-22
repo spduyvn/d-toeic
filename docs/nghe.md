@@ -21,7 +21,7 @@ Câu chép chính tả không soạn riêng: lấy từ câu đúng của Part 1
 - Giọng trong nội dung là mã trung tính (`us-f1`, `uk-m2`...), nối với giọng Kokoro trong `src/lib/listening/voices.ts`.
 - Dựng: `npm run audio:setup` (một lần, cài `kokoro-js` vào `tools/audio`, tải mô hình Kokoro-82M ONNX khoảng 330 MB từ Hugging Face), rồi `npm run audio`. Chỉ câu chưa có tệp mới được dựng; tệp không còn dùng bị xóa; `public/audio/index.json` được ghi lại. Khoảng 1 giây CPU mỗi câu (fp32).
 - `validate-content` báo lỗi nếu có câu thiếu tệp, nên sửa nội dung mà quên dựng thì CI chặn.
-- Tệp âm thanh được commit (khoảng 4,4 MB cho 330 câu) để CI không phải chạy mô hình.
+- Tệp âm thanh được commit (khoảng 4,9 MB cho 362 câu) để CI không phải chạy mô hình.
 
 ## Offline
 
@@ -40,4 +40,4 @@ Câu chép chính tả không soạn riêng: lấy từ câu đúng của Part 1
 ## Giới hạn hiện tại
 
 - Kokoro chỉ có giọng Mỹ và Anh; chưa có giọng Úc, Canada chạy offline. Cài đặt "Giọng thiết bị ưu tiên" chỉ áp dụng cho Web Speech.
-- Part 3 chưa có hội thoại ba người và câu hỏi kèm biểu đồ; chưa có chế độ đếm giờ như đề thật (mốc 5).
+- Part 3 có một hội thoại ba người (`p3-office-2`), chưa có câu hỏi kèm biểu đồ. Nghe như đề thật (phát một lần, tự sang bài) có trong Thi thử.

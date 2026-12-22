@@ -207,3 +207,32 @@ export const AudioIndexSchema = z.object({
   files: z.record(z.string().regex(/^[0-9a-z]+$/), z.number().int().positive()),
 });
 export type AudioIndex = z.infer<typeof AudioIndexSchema>;
+
+// ===== Đọc Part 7 =====
+
+export const P7_FORMATS = ["don", "chuoi", "kep", "ba"] as const;
+export const P7_SKILLS = ["chu-de", "chi-tiet", "suy-luan", "khong-dung", "tu-dong-nghia", "chen-cau", "lien-ket", "y-dinh", "tiep-theo"] as const;
+
+/** Câu hỏi Part 7. `ordered`: giữ nguyên thứ tự phương án (câu chèn câu [1]-[4]). */
+export const ReadingQuestionSchema = z.object({
+  q: Text,
+  options: z.array(Text).length(4),
+  answer: z.number().int().min(0).max(3),
+  why: Text,
+  skill: z.enum(P7_SKILLS),
+  ordered: z.boolean().optional(),
+});
+export type ReadingQuestion = z.infer<typeof ReadingQuestionSchema>;
+
+/** Bộ Part 7: đơn (1 bài), chuỗi tin nhắn (1 bài), ghép đôi (2 bài), ghép ba (3 bài). */
+export const Part7Schema = z.object({
+  id: Id,
+  group: Id,
+  stage: Stage,
+  format: z.enum(P7_FORMATS),
+  title: Text,
+  passages: z.array(z.object({ kind: Text, text: z.string().min(1) })).min(1).max(3),
+  questions: z.array(ReadingQuestionSchema).min(2).max(5),
+});
+export type Part7Item = z.infer<typeof Part7Schema>;
+export const Part7ListSchema = z.array(Part7Schema).min(1);

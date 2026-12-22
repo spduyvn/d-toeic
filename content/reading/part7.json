@@ -1,0 +1,2238 @@
+[
+  {
+    "id": "p7-office-1",
+    "group": "office",
+    "stage": 1,
+    "format": "don",
+    "title": "Quy định dùng phòng họp",
+    "passages": [
+      {
+        "kind": "Memo",
+        "text": "MEMO\nTo: All departments\nFrom: Rita Gomez, Office Manager\nDate: April 2\n\nStarting April 15, meeting rooms must be reserved through the online calendar instead of by e-mail. Each booking may last up to two hours. If a meeting ends early, please cancel the rest of the booking so that others can use the room. Rooms that are not used within fifteen minutes of the start time will be released automatically. Please remember to turn off the projector and erase the whiteboard before you leave."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is the purpose of the memo?",
+        "options": [
+          "To explain a new way to book meeting rooms",
+          "To invite staff to a meeting",
+          "To request more projectors",
+          "To announce that a room has closed"
+        ],
+        "answer": 0,
+        "why": "Memo nói từ 15/4 phải đặt phòng họp qua lịch trực tuyến.",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What happens if a booked room is not used within fifteen minutes?",
+        "options": [
+          "It becomes available to others.",
+          "The person who booked it pays a fee.",
+          "It is locked for the day.",
+          "The office manager calls the user."
+        ],
+        "answer": 0,
+        "why": "\"Rooms that are not used within fifteen minutes ... will be released automatically.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What is suggested about the meeting rooms?",
+        "options": [
+          "They used to be booked by e-mail.",
+          "They will be removed soon.",
+          "Every meeting must last two hours.",
+          "They have no whiteboards."
+        ],
+        "answer": 0,
+        "why": "\"instead of by e-mail\" cho thấy trước đây đặt phòng qua e-mail.",
+        "skill": "suy-luan"
+      }
+    ]
+  },
+  {
+    "id": "p7-hr-1",
+    "group": "hr",
+    "stage": 1,
+    "format": "don",
+    "title": "Chương trình đào tạo",
+    "passages": [
+      {
+        "kind": "Email",
+        "text": "To: Daniel Wu\nFrom: Human Resources\nSubject: Leadership workshop\n\nDear Mr. Wu,\n\nCongratulations on your recent promotion to team leader. As part of our training program, all new leaders attend a two-day leadership workshop. Your session will be held on June 10 and 11 in Conference Room B. Lunch will be provided on both days. Please confirm your attendance by May 28 and let us know of any dietary needs. A certificate will be awarded to everyone who completes the course.\n\nSincerely,\nMaria Lopez"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why was the e-mail sent to Mr. Wu?",
+        "options": [
+          "He was recently promoted.",
+          "He was recently hired.",
+          "He asked for training.",
+          "He is retiring."
+        ],
+        "answer": 0,
+        "why": "\"Congratulations on your recent promotion to team leader.\"",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What should Mr. Wu do by May 28?",
+        "options": [
+          "Confirm that he will attend",
+          "Request time off",
+          "Reserve a conference room",
+          "Send his certificate"
+        ],
+        "answer": 0,
+        "why": "\"Please confirm your attendance by May 28.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What is mentioned about the workshop?",
+        "options": [
+          "Lunch is provided on both days.",
+          "It lasts three days.",
+          "Participants pay for their own meals.",
+          "It takes place in another city."
+        ],
+        "answer": 0,
+        "why": "\"Lunch will be provided on both days\"; người hoàn thành còn được cấp chứng nhận.",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p7-business-1",
+    "group": "business",
+    "stage": 1,
+    "format": "don",
+    "title": "Ra mắt sản phẩm mới",
+    "passages": [
+      {
+        "kind": "Quảng cáo",
+        "text": "INTRODUCING THE AURA SPEAKER\n\nTired of speakers that break after a year? The Aura is built with a durable aluminum case and has been tested for ten thousand hours. It connects to any phone in seconds and plays for up to twenty hours on one charge. Order before March 31 and receive a free carrying bag. Every Aura comes with a two-year warranty, and our team is available by phone every day from 8 a.m. to 8 p.m."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What feature of the Aura speaker is emphasized?",
+        "options": [
+          "Its durability",
+          "Its low price",
+          "Its small size",
+          "Its many colors"
+        ],
+        "answer": 0,
+        "why": "\"durable aluminum case\" và \"tested for ten thousand hours\".",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What will customers receive if they order before March 31?",
+        "options": [
+          "A free carrying bag",
+          "A 20 percent discount",
+          "A free phone",
+          "A ten-year warranty"
+        ],
+        "answer": 0,
+        "why": "\"Order before March 31 and receive a free carrying bag.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What is true about the speaker?",
+        "options": [
+          "It comes with a two-year warranty.",
+          "It plays for up to ten hours.",
+          "Support is available only by e-mail.",
+          "It must stay plugged in."
+        ],
+        "answer": 0,
+        "why": "\"Every Aura comes with a two-year warranty\". Loa chạy 20 giờ, hỗ trợ qua điện thoại.",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p7-finance-1",
+    "group": "finance",
+    "stage": 1,
+    "format": "don",
+    "title": "Hoàn thuế",
+    "passages": [
+      {
+        "kind": "Email",
+        "text": "To: Priya Nair\nFrom: Westside Tax Services\nSubject: Your tax return\n\nDear Ms. Nair,\n\nWe have finished preparing your tax return for last year. Our review shows that you are eligible for a refund of 1,240 dollars because of the education expenses you declared. To file the return, please sign the attached form and return it to us by April 10. The filing deadline is April 15, and late returns may be subject to a penalty. The refund will usually reach your bank account within three weeks of filing.\n\nBest regards,\nTom Reed"
+      }
+    ],
+    "questions": [
+      {
+        "q": "How much will Ms. Nair receive as a refund?",
+        "options": [
+          "$1,240",
+          "$124",
+          "$12,400",
+          "Nothing"
+        ],
+        "answer": 0,
+        "why": "\"a refund of 1,240 dollars\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What is Ms. Nair asked to do by April 10?",
+        "options": [
+          "Sign and return a form",
+          "Pay a service fee",
+          "Open a new account",
+          "Call the tax office"
+        ],
+        "answer": 0,
+        "why": "\"please sign the attached form and return it to us by April 10\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "According to the e-mail, what may happen to late returns?",
+        "options": [
+          "They may be charged a penalty.",
+          "They will lose the refund.",
+          "They must pay twice.",
+          "They will be audited."
+        ],
+        "answer": 0,
+        "why": "\"late returns may be subject to a penalty\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p7-commerce-1",
+    "group": "commerce",
+    "stage": 1,
+    "format": "don",
+    "title": "Phiếu bán văn phòng phẩm",
+    "passages": [
+      {
+        "kind": "Hóa đơn",
+        "text": "BRIGHT OFFICE SUPPLY\nInvoice No. 5307 · Date: May 6\nCustomer: Harlow Design Studio\n\nPrinter paper (box) × 10 — 250.00\nBlack ink cartridge × 4 — 160.00\nStapler × 2 — 24.00\n\nSubtotal: 434.00\nDelivery charge: 15.00\nTotal due: 449.00\n\nPayment is due within thirty days of the invoice date. A two percent discount applies if the invoice is paid within ten days. Late payments are subject to a monthly charge of one percent."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Who is the invoice addressed to?",
+        "options": [
+          "Harlow Design Studio",
+          "Bright Office Supply",
+          "A paper store",
+          "A delivery company"
+        ],
+        "answer": 0,
+        "why": "\"Customer: Harlow Design Studio\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "How can the customer receive a discount?",
+        "options": [
+          "By paying within ten days",
+          "By ordering more than ten boxes",
+          "By paying in cash",
+          "By accepting a weekend delivery"
+        ],
+        "answer": 0,
+        "why": "\"A two percent discount applies if the invoice is paid within ten days.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What is the total amount due?",
+        "options": [
+          "$449",
+          "$434",
+          "$15",
+          "$425"
+        ],
+        "answer": 0,
+        "why": "Total due 449 = 434 tiền hàng + 15 phí giao hàng.",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p7-travel-1",
+    "group": "travel",
+    "stage": 1,
+    "format": "don",
+    "title": "Thay đổi lịch tàu",
+    "passages": [
+      {
+        "kind": "Thông báo",
+        "text": "RAIL NOTICE\n\nFrom June 1, the Coastal Express between Port Lane and Harbor City will leave thirty minutes earlier. The new departure time is 7:30 a.m. instead of 8:00 a.m., and the train will arrive at 10:45 a.m. Because of track repairs, trains will not stop at Maple Street Station until August 31. Passengers traveling to Maple Street should get off at Central Station and take the free shuttle bus. Tickets bought before June 1 remain valid. Timetables are available at ticket windows."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What time will the Coastal Express leave from June 1?",
+        "options": [
+          "At 7:30 a.m.",
+          "At 8:00 a.m.",
+          "At 10:45 a.m.",
+          "At 8:30 a.m."
+        ],
+        "answer": 0,
+        "why": "\"The new departure time is 7:30 a.m. instead of 8:00 a.m.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What should passengers going to Maple Street do?",
+        "options": [
+          "Get off at Central Station and take a shuttle bus",
+          "Change their tickets at Harbor City",
+          "Take a different train for free",
+          "Wait until September"
+        ],
+        "answer": 0,
+        "why": "\"get off at Central Station and take the free shuttle bus\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Why will trains not stop at Maple Street Station?",
+        "options": [
+          "Because of track repairs",
+          "Because the station has closed",
+          "Because few passengers use it",
+          "Because the waiting room is being rebuilt"
+        ],
+        "answer": 0,
+        "why": "\"Because of track repairs\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p7-dining-1",
+    "group": "dining",
+    "stage": 1,
+    "format": "don",
+    "title": "Nhà hàng mở thêm giờ ăn trưa",
+    "passages": [
+      {
+        "kind": "Thực đơn và thông báo",
+        "text": "MARINA CAFÉ\n\nWe are pleased to announce that, starting Monday, we will serve lunch from 11 a.m. to 3 p.m. on weekdays. Our new lunch combo includes a sandwich or salad, a side dish, and a drink for only nine dollars. Vegetarian options are marked on the menu, and our staff can help if you have a food allergy. Groups of ten or more should reserve a table in advance by calling 555-0148. We also offer catering for office events."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is the restaurant announcing?",
+        "options": [
+          "It will start serving lunch.",
+          "It will close for repairs.",
+          "It has a new owner.",
+          "It is raising its prices."
+        ],
+        "answer": 0,
+        "why": "\"starting Monday, we will serve lunch from 11 a.m. to 3 p.m.\"",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What is included in the lunch combo?",
+        "options": [
+          "A sandwich or salad, a side dish, and a drink",
+          "Only a drink",
+          "Soup and dessert",
+          "A main dish and two side dishes"
+        ],
+        "answer": 0,
+        "why": "\"a sandwich or salad, a side dish, and a drink for only nine dollars\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What should groups of ten or more do?",
+        "options": [
+          "Reserve a table in advance",
+          "Arrive before 11 a.m.",
+          "Order online",
+          "Pay in cash"
+        ],
+        "answer": 0,
+        "why": "\"Groups of ten or more should reserve a table in advance\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p7-entertainment-1",
+    "group": "entertainment",
+    "stage": 1,
+    "format": "don",
+    "title": "Triển lãm mới ở bảo tàng",
+    "passages": [
+      {
+        "kind": "Bài báo",
+        "text": "The City Museum will open a new exhibit, Treasures of the River, on Saturday. The exhibit features more than two hundred artifacts found along the river over the past decade, including ancient tools and jewelry. Curator Lena Ortiz said that the collection took three years to prepare. Admission is free for children under twelve, and adult tickets cost eight dollars. Guided tours run every hour from ten o'clock, and the exhibit will remain open until the end of November."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What does the exhibit feature?",
+        "options": [
+          "Objects found along a river",
+          "Paintings by local artists",
+          "Modern sculptures",
+          "Photographs of the river"
+        ],
+        "answer": 0,
+        "why": "\"more than two hundred artifacts found along the river\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Who can enter the exhibit for free?",
+        "options": [
+          "Children under twelve",
+          "Senior citizens",
+          "Students",
+          "Museum members"
+        ],
+        "answer": 0,
+        "why": "\"Admission is free for children under twelve\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Who most likely is Lena Ortiz?",
+        "options": [
+          "The person in charge of the collection",
+          "A journalist",
+          "A tour guide",
+          "A sponsor"
+        ],
+        "answer": 0,
+        "why": "\"Curator\" là người phụ trách bộ sưu tập.",
+        "skill": "suy-luan"
+      }
+    ]
+  },
+  {
+    "id": "p7-health-1",
+    "group": "health",
+    "stage": 1,
+    "format": "don",
+    "title": "Nhãn thuốc",
+    "passages": [
+      {
+        "kind": "Hướng dẫn",
+        "text": "COUGH RELIEF SYRUP\n\nDirections: Adults and children over twelve should take two teaspoons every six hours. Do not take more than eight teaspoons in 24 hours. Children between six and twelve should take one teaspoon every six hours. Do not give this medication to children under six without asking a doctor. This product may cause drowsiness, so do not drive after taking it. Store at room temperature. Check the expiration date on the bottle before use. If symptoms last more than seven days, stop using the product and see a physician."
+      }
+    ],
+    "questions": [
+      {
+        "q": "How much should an adult take each time?",
+        "options": [
+          "Two teaspoons",
+          "One teaspoon",
+          "Four teaspoons",
+          "Eight teaspoons"
+        ],
+        "answer": 0,
+        "why": "\"Adults ... should take two teaspoons every six hours.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What side effect is mentioned?",
+        "options": [
+          "Sleepiness",
+          "Headaches",
+          "Nausea",
+          "Sleeplessness"
+        ],
+        "answer": 0,
+        "why": "\"may cause drowsiness\" (buồn ngủ). Đề hay đổi từ: drowsiness = sleepiness.",
+        "skill": "tu-dong-nghia"
+      },
+      {
+        "q": "When should users see a doctor?",
+        "options": [
+          "If symptoms last more than a week",
+          "After finishing the bottle",
+          "Before each dose",
+          "Before driving"
+        ],
+        "answer": 0,
+        "why": "\"If symptoms last more than seven days ... see a physician.\"",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p7-property-1",
+    "group": "property",
+    "stage": 1,
+    "format": "don",
+    "title": "Căn hộ cho thuê",
+    "passages": [
+      {
+        "kind": "Quảng cáo cho thuê",
+        "text": "FOR RENT: Bright two-bedroom apartment near Central Park. Fully furnished, with a new kitchen and a large balcony. The monthly rent is 1,400 dollars, and utilities are included. The lease is for twelve months, and a deposit equal to one month's rent is required. Pets are not allowed. The apartment is five minutes from the subway and close to shops and restaurants. To arrange a viewing, contact the property manager, Mr. Hale, at 555-0192 before May 20. The apartment will be available on June 1."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is included in the rent?",
+        "options": [
+          "Utilities",
+          "A parking space",
+          "New furniture",
+          "High-speed Internet"
+        ],
+        "answer": 0,
+        "why": "\"utilities are included\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "How can people arrange to see the apartment?",
+        "options": [
+          "By contacting Mr. Hale before May 20",
+          "By visiting on the weekend",
+          "By applying online",
+          "By paying a deposit"
+        ],
+        "answer": 0,
+        "why": "\"contact the property manager, Mr. Hale ... before May 20\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What is NOT true about the apartment?",
+        "options": [
+          "Pets are allowed.",
+          "It is near the subway.",
+          "It has a large balcony.",
+          "It is fully furnished."
+        ],
+        "answer": 0,
+        "why": "\"Pets are not allowed\". Câu hỏi NOT: tìm ý sai so với bài.",
+        "skill": "khong-dung"
+      }
+    ]
+  },
+  {
+    "id": "p7-office-2",
+    "group": "office",
+    "stage": 1,
+    "format": "don",
+    "title": "Đặt mua máy in mới",
+    "passages": [
+      {
+        "kind": "Email",
+        "text": "To: Purchasing Department\nFrom: Hana Kim, Office Manager\nSubject: New printer request\n\nThe printer on the second floor has broken down three times this month, and the repair technician says it is not worth fixing again. I would like to order a new model that can print on both sides of the page and scan documents directly to e-mail. The model I recommend costs 640 dollars, which is within our equipment budget for this quarter. Please let me know by Friday if you approve, so that the printer can be installed before the end of the month."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why did Ms. Kim write the e-mail?",
+        "options": [
+          "To ask permission to buy a printer",
+          "To report that a printer was repaired",
+          "To ask about repair prices",
+          "To invite a technician"
+        ],
+        "answer": 0,
+        "why": "Bà đề nghị mua máy in mới vì máy cũ hỏng nhiều lần.",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What can the recommended printer do?",
+        "options": [
+          "Scan documents directly to e-mail",
+          "Print large color posters",
+          "Send faxes",
+          "Bind documents"
+        ],
+        "answer": 0,
+        "why": "\"print on both sides ... and scan documents directly to e-mail\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What is mentioned about the price of the printer?",
+        "options": [
+          "It is within the budget.",
+          "It is over the budget.",
+          "It has not been quoted yet.",
+          "It was already approved."
+        ],
+        "answer": 0,
+        "why": "\"within our equipment budget for this quarter\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p7-office-3",
+    "group": "office",
+    "stage": 1,
+    "format": "don",
+    "title": "Giờ làm việc mùa hè",
+    "passages": [
+      {
+        "kind": "Thông báo",
+        "text": "SUMMER SCHEDULE\n\nFrom June 1 to August 31, the office will close at 4:00 p.m. on Fridays. In return, employees are asked to start at 8:00 a.m. instead of 8:30 a.m. from Monday to Thursday. The reception desk will remain open until 5:00 p.m. every day. Employees who need to work late on a Friday should inform their supervisors in advance and make sure that the last person leaving turns off the lights and locks the main door."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is the notice mainly about?",
+        "options": [
+          "Changes to summer working hours",
+          "A holiday schedule",
+          "A new dress code",
+          "An office move"
+        ],
+        "answer": 0,
+        "why": "Tiêu đề SUMMER SCHEDULE và nội dung đều nói về giờ làm mùa hè.",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What time will employees start work from Monday to Thursday?",
+        "options": [
+          "At 8:00 a.m.",
+          "At 8:30 a.m.",
+          "At 9:00 a.m.",
+          "At 7:30 a.m."
+        ],
+        "answer": 0,
+        "why": "\"start at 8:00 a.m. instead of 8:30 a.m.\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Who should inform a supervisor in advance?",
+        "options": [
+          "Employees who will work late on a Friday",
+          "Reception staff",
+          "Managers",
+          "The last person to leave"
+        ],
+        "answer": 0,
+        "why": "\"Employees who need to work late on a Friday should inform their supervisors\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p7-hr-2",
+    "group": "hr",
+    "stage": 1,
+    "format": "don",
+    "title": "Tuyển quản lý cửa hàng",
+    "passages": [
+      {
+        "kind": "Quảng cáo tuyển dụng",
+        "text": "STORE MANAGER WANTED\n\nBrightMart, a growing chain of grocery stores, is looking for an experienced store manager for its new branch on Pine Street. The successful candidate will supervise a team of twenty employees, manage the monthly budget, and ensure excellent customer service. Applicants must have at least three years of retail management experience. A degree in business is preferred but not required. We offer a competitive salary, health insurance, and paid training. Send your résumé to jobs@brightmart.example by April 30."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What position is being advertised?",
+        "options": [
+          "Store manager",
+          "Cashier",
+          "Delivery driver",
+          "Regional director"
+        ],
+        "answer": 0,
+        "why": "\"STORE MANAGER WANTED\".",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What is a requirement for the position?",
+        "options": [
+          "Three years of retail management experience",
+          "A degree in business",
+          "Several foreign languages",
+          "Previous work at BrightMart"
+        ],
+        "answer": 0,
+        "why": "Ba năm kinh nghiệm là bắt buộc; bằng kinh doanh chỉ là \"preferred but not required\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What should applicants do by April 30?",
+        "options": [
+          "Send a résumé by e-mail",
+          "Visit the store for an interview",
+          "Call to make an appointment",
+          "Submit original diplomas"
+        ],
+        "answer": 0,
+        "why": "\"Send your résumé to jobs@brightmart.example by April 30.\"",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p7-hr-3",
+    "group": "hr",
+    "stage": 1,
+    "format": "don",
+    "title": "Xác nhận khóa đào tạo",
+    "passages": [
+      {
+        "kind": "Email",
+        "text": "To: Peter Wong\nFrom: Training Office\nSubject: Time management workshop\n\nDear Mr. Wong,\n\nYour registration for the Time Management workshop has been confirmed. The workshop will be held on Wednesday, September 18, from 9 a.m. to 4 p.m. in Room 305. Lunch and course materials will be provided. Please note that the registration fee of 120 dollars will be deducted from your department's training budget, so you do not need to pay in advance. If you are unable to attend, please let us know at least three days before the workshop so that your place can be offered to someone else.\n\nRegards,\nTraining Office"
+      }
+    ],
+    "questions": [
+      {
+        "q": "What workshop will Mr. Wong attend?",
+        "options": [
+          "Time management",
+          "Sales skills",
+          "Team leadership",
+          "Business English"
+        ],
+        "answer": 0,
+        "why": "\"Your registration for the Time Management workshop has been confirmed.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Who will pay the registration fee?",
+        "options": [
+          "Mr. Wong's department",
+          "Mr. Wong",
+          "The Training Office",
+          "The workshop organizer"
+        ],
+        "answer": 0,
+        "why": "\"deducted from your department's training budget\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What should Mr. Wong do if he cannot attend?",
+        "options": [
+          "Give notice at least three days before",
+          "Pay a cancellation fee",
+          "Send a replacement",
+          "Nothing"
+        ],
+        "answer": 0,
+        "why": "\"let us know at least three days before the workshop\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p7-business-2",
+    "group": "business",
+    "stage": 2,
+    "format": "don",
+    "title": "Hợp nhất hai công ty",
+    "passages": [
+      {
+        "kind": "Bài báo",
+        "text": "Two regional food companies, Sunfield Farms and Greenleaf Foods, announced yesterday that they will merge by the end of the year. The new company, which will keep the name Sunfield, will have more than two thousand employees and operate in eight countries. Executives said that no jobs would be lost in the first year. Instead, the merger is expected to save money by combining the companies' delivery networks. Shareholders will vote on the agreement at a special meeting in November."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is the article mainly about?",
+        "options": [
+          "A merger of two food companies",
+          "A company going out of business",
+          "A new product",
+          "A new factory"
+        ],
+        "answer": 0,
+        "why": "\"will merge by the end of the year\".",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What will the new company be called?",
+        "options": [
+          "Sunfield",
+          "Greenleaf",
+          "Sungreen",
+          "It has not been decided."
+        ],
+        "answer": 0,
+        "why": "\"which will keep the name Sunfield\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What will shareholders do in November?",
+        "options": [
+          "Vote on the agreement",
+          "Elect a new director",
+          "Receive a payment",
+          "Tour a factory"
+        ],
+        "answer": 0,
+        "why": "\"Shareholders will vote on the agreement at a special meeting in November.\"",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p7-business-3",
+    "group": "business",
+    "stage": 2,
+    "format": "don",
+    "title": "Hướng dẫn kiểm tra chất lượng",
+    "passages": [
+      {
+        "kind": "Hướng dẫn",
+        "text": "QUALITY CHECK PROCEDURE\n\nBefore any product leaves the factory, it must pass three checks. First, an inspector examines the product for visible defects such as scratches or loose parts. Second, a sample from each batch is tested for durability. Third, the product is weighed and measured to make sure that it meets the specifications on the order form. Any product that fails a check must be marked with a red label and sent to the repair area. Products that pass all three checks receive a green label and may be packed for shipping."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is the second check?",
+        "options": [
+          "Testing a sample for durability",
+          "Looking for visible defects",
+          "Weighing and measuring the product",
+          "Packing the product"
+        ],
+        "answer": 0,
+        "why": "\"Second, a sample from each batch is tested for durability.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What happens to a product that fails a check?",
+        "options": [
+          "It receives a red label.",
+          "It receives a green label.",
+          "It is destroyed.",
+          "It is returned to the supplier."
+        ],
+        "answer": 0,
+        "why": "\"must be marked with a red label and sent to the repair area\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What can be inferred from the procedure?",
+        "options": [
+          "Only products with green labels are shipped.",
+          "Every product is tested for durability.",
+          "A red label means the repair is finished.",
+          "Inspectors check products only after complaints."
+        ],
+        "answer": 0,
+        "why": "Chỉ sản phẩm nhãn xanh \"may be packed for shipping\"; độ bền chỉ thử một mẫu mỗi lô.",
+        "skill": "suy-luan"
+      }
+    ]
+  },
+  {
+    "id": "p7-finance-2",
+    "group": "finance",
+    "stage": 2,
+    "format": "don",
+    "title": "Thay đổi lãi suất",
+    "passages": [
+      {
+        "kind": "Email",
+        "text": "To: All savings customers\nFrom: First Harbor Bank\n\nDear customer,\n\nWe are writing to let you know that, effective July 1, the interest rate on our Standard Savings account will increase from 1.2 percent to 1.8 percent. The rate on Premium Savings accounts remains unchanged at 2.5 percent. You do not need to take any action; the new rate will be applied automatically. If you would like to move your money to a Premium account, you can do so at any branch or through our mobile app. A minimum balance of 5,000 dollars is required for Premium accounts."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What will happen on July 1?",
+        "options": [
+          "A savings rate will increase.",
+          "A savings rate will decrease.",
+          "A new account will be launched.",
+          "Branches will close."
+        ],
+        "answer": 0,
+        "why": "Lãi suất Standard Savings tăng từ 1,2% lên 1,8%.",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What must customers do to receive the new rate?",
+        "options": [
+          "Nothing",
+          "Visit a branch",
+          "Call customer service",
+          "Open a new account"
+        ],
+        "answer": 0,
+        "why": "\"You do not need to take any action; the new rate will be applied automatically.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What is required for a Premium account?",
+        "options": [
+          "A minimum balance of $5,000",
+          "A monthly fee of $5,000",
+          "A monthly branch visit",
+          "Being a new customer"
+        ],
+        "answer": 0,
+        "why": "\"A minimum balance of 5,000 dollars is required for Premium accounts.\"",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p7-finance-3",
+    "group": "finance",
+    "stage": 2,
+    "format": "don",
+    "title": "Thông báo nộp thuế",
+    "passages": [
+      {
+        "kind": "Hóa đơn thuế",
+        "text": "CITY TAX OFFICE\nNOTICE OF PAYMENT DUE\n\nTaxpayer: Moore Bakery\nTax year: 2024\nAmount due: 1,850.00\nDue date: October 15\n\nPayments received after the due date will be charged a late fee of two percent per month. You may pay online, by mail, or in person at the tax office. Taxpayers who cannot pay the full amount on time may apply for a payment plan before the due date. Applications must be submitted online and take about five business days to process."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Who is the notice for?",
+        "options": [
+          "Moore Bakery",
+          "The City Tax Office",
+          "A bank",
+          "An accountant"
+        ],
+        "answer": 0,
+        "why": "\"Taxpayer: Moore Bakery\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What is the late fee?",
+        "options": [
+          "Two percent per month",
+          "Two percent per year",
+          "A fixed fee of $50",
+          "There is no late fee."
+        ],
+        "answer": 0,
+        "why": "\"a late fee of two percent per month\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What should taxpayers who cannot pay in full do?",
+        "options": [
+          "Apply online for a payment plan",
+          "Visit the tax office after the due date",
+          "Send a letter of explanation",
+          "Pay half the amount"
+        ],
+        "answer": 0,
+        "why": "\"may apply for a payment plan before the due date. Applications must be submitted online\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p7-commerce-2",
+    "group": "commerce",
+    "stage": 1,
+    "format": "don",
+    "title": "Chính sách đổi trả",
+    "passages": [
+      {
+        "kind": "Chính sách",
+        "text": "RETURN POLICY\n\nItems may be returned within thirty days of purchase with the original receipt. Products must be unused and in their original packaging. Refunds are issued to the original method of payment within seven business days. Sale items can be exchanged for another item but cannot be refunded. Items purchased online may be returned by mail or in any of our stores. Customers who return items by mail are responsible for the shipping cost unless the item was damaged or incorrect."
+      }
+    ],
+    "questions": [
+      {
+        "q": "How long do customers have to return an item?",
+        "options": [
+          "Thirty days",
+          "Seven days",
+          "Fourteen days",
+          "Sixty days"
+        ],
+        "answer": 0,
+        "why": "\"within thirty days of purchase\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What is stated about sale items?",
+        "options": [
+          "They can be exchanged but not refunded.",
+          "They can be fully refunded.",
+          "They cannot be returned at all.",
+          "They can be half refunded."
+        ],
+        "answer": 0,
+        "why": "\"Sale items can be exchanged for another item but cannot be refunded.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "When does the store pay the shipping cost for a return?",
+        "options": [
+          "When the item was damaged or incorrect",
+          "When the item is returned in a store",
+          "When the item was bought online",
+          "Never"
+        ],
+        "answer": 0,
+        "why": "\"unless the item was damaged or incorrect\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p7-commerce-3",
+    "group": "commerce",
+    "stage": 1,
+    "format": "don",
+    "title": "Khiếu nại đơn hàng",
+    "passages": [
+      {
+        "kind": "Email",
+        "text": "To: Customer Service\nFrom: Rosa Alvarez\nSubject: Order No. 3092\n\nI ordered a set of six drinking glasses two weeks ago, but when the package arrived this morning, two of them were broken. The box itself was not damaged, so I believe they were not packed with enough protection. I have attached photographs of the glasses and the packaging. I would prefer to receive replacements for the broken glasses rather than a refund, since I need the full set for a party next weekend. Please let me know how soon you can ship them."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What problem does Ms. Alvarez report?",
+        "options": [
+          "Some glasses arrived broken.",
+          "Her order was late.",
+          "She received the wrong product.",
+          "She was charged twice."
+        ],
+        "answer": 0,
+        "why": "\"two of them were broken\".",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What does Ms. Alvarez want?",
+        "options": [
+          "Replacement glasses",
+          "A full refund",
+          "A discount on her next order",
+          "To cancel the order"
+        ],
+        "answer": 0,
+        "why": "\"I would prefer to receive replacements ... rather than a refund\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Why does Ms. Alvarez need a quick response?",
+        "options": [
+          "She is hosting a party soon.",
+          "She is going on a trip.",
+          "The return period is ending.",
+          "She plans to resell the glasses."
+        ],
+        "answer": 0,
+        "why": "\"I need the full set for a party next weekend\".",
+        "skill": "suy-luan"
+      }
+    ]
+  },
+  {
+    "id": "p7-travel-2",
+    "group": "travel",
+    "stage": 2,
+    "format": "don",
+    "title": "Chương trình bay thường xuyên",
+    "passages": [
+      {
+        "kind": "Thông báo",
+        "text": "SKYWAY MILES PROGRAM\n\nEarn one mile for every kilometer you fly with Skyway Airlines. Members who fly more than 20,000 kilometers in a year become Silver members and enjoy priority boarding and one extra checked bag. Gold members, who fly more than 50,000 kilometers, also receive free access to our airport lounges. Miles expire after three years if there has been no activity on the account. To join, visit our Web site and complete the short registration form. Membership is free."
+      }
+    ],
+    "questions": [
+      {
+        "q": "How far must members fly in a year to become Silver members?",
+        "options": [
+          "More than 20,000 kilometers",
+          "More than 50,000 kilometers",
+          "More than 5,000 kilometers",
+          "There is no requirement."
+        ],
+        "answer": 0,
+        "why": "\"Members who fly more than 20,000 kilometers in a year become Silver members\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What benefit do only Gold members receive?",
+        "options": [
+          "Free lounge access",
+          "Priority boarding",
+          "An extra checked bag",
+          "Miles for every kilometer"
+        ],
+        "answer": 0,
+        "why": "Gold \"also receive free access to our airport lounges\"; hai quyền lợi kia hạng Bạc cũng có.",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "When do miles expire?",
+        "options": [
+          "After three years without account activity",
+          "After one year",
+          "When a member is upgraded",
+          "Never"
+        ],
+        "answer": 0,
+        "why": "\"Miles expire after three years if there has been no activity\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p7-travel-3",
+    "group": "travel",
+    "stage": 1,
+    "format": "don",
+    "title": "Tour tham quan thành phố",
+    "passages": [
+      {
+        "kind": "Quảng cáo",
+        "text": "DISCOVER LISBON BY BIKE\n\nJoin our friendly guides for a three-hour cycling tour through the historic center of Lisbon. The tour starts every morning at 10 a.m. from Rossio Square and includes stops at the cathedral, the old market, and a riverside café. Helmets and bottled water are provided. Tours are limited to twelve people, so booking is recommended. The price is 35 euros per person, and children under twelve ride for half price. In case of heavy rain, the tour will be moved to the next available day at no extra cost."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What time does the tour start?",
+        "options": [
+          "At 10 a.m.",
+          "At 9 a.m.",
+          "At noon",
+          "At 3 p.m."
+        ],
+        "answer": 0,
+        "why": "\"The tour starts every morning at 10 a.m.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "How much do children under twelve pay?",
+        "options": [
+          "Half price",
+          "Nothing",
+          "Full price",
+          "One third of the price"
+        ],
+        "answer": 0,
+        "why": "\"children under twelve ride for half price\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What happens in case of heavy rain?",
+        "options": [
+          "The tour is moved to another day.",
+          "The tour is canceled and refunded.",
+          "The tour continues as planned.",
+          "Participants pay an extra fee."
+        ],
+        "answer": 0,
+        "why": "\"moved to the next available day at no extra cost\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p7-dining-2",
+    "group": "dining",
+    "stage": 2,
+    "format": "don",
+    "title": "Phản hồi của khách",
+    "passages": [
+      {
+        "kind": "Email",
+        "text": "To: Manager, Harbor View Restaurant\nFrom: Jim Foster\n\nMy wife and I celebrated our anniversary at your restaurant on Saturday evening. The food was excellent, especially the grilled salmon, and our waiter, Marco, was friendly and attentive. However, we had to wait almost forty minutes for a table even though we had a reservation for seven o'clock. We were told that the previous guests had stayed longer than expected. I understand that this can happen, but a short apology or a free drink would have made the wait more pleasant. I hope this can be avoided in future."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why did Mr. Foster visit the restaurant?",
+        "options": [
+          "To celebrate an anniversary",
+          "For a company party",
+          "To meet a client",
+          "For a friend's birthday"
+        ],
+        "answer": 0,
+        "why": "\"My wife and I celebrated our anniversary\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What was Mr. Foster unhappy about?",
+        "options": [
+          "The long wait for a table",
+          "The quality of the food",
+          "An unfriendly waiter",
+          "The high prices"
+        ],
+        "answer": 0,
+        "why": "Phải chờ gần 40 phút dù đã đặt bàn; đồ ăn và người phục vụ thì được khen.",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What does Mr. Foster suggest the restaurant do?",
+        "options": [
+          "Apologize or offer a drink to waiting guests",
+          "Give a discount on the meal",
+          "Offer a different table",
+          "Send letters of apology"
+        ],
+        "answer": 0,
+        "why": "\"a short apology or a free drink would have made the wait more pleasant\".",
+        "skill": "suy-luan"
+      }
+    ]
+  },
+  {
+    "id": "p7-dining-3",
+    "group": "dining",
+    "stage": 1,
+    "format": "don",
+    "title": "Cách làm súp cà chua",
+    "passages": [
+      {
+        "kind": "Công thức",
+        "text": "TOMATO SOUP (serves four)\n\nHeat two tablespoons of olive oil in a large pot and cook one chopped onion for about five minutes until soft. Add two cloves of garlic and cook for one more minute. Pour in a can of chopped tomatoes and three cups of vegetable stock. Bring to a boil, then reduce the heat and simmer for twenty minutes. Use a blender to make the soup smooth, then season with salt and pepper. Serve hot with a spoonful of cream and fresh bread. The soup can be kept in the refrigerator for up to three days."
+      }
+    ],
+    "questions": [
+      {
+        "q": "How long is the onion cooked before the garlic is added?",
+        "options": [
+          "About five minutes",
+          "About one minute",
+          "Twenty minutes",
+          "Fifteen minutes"
+        ],
+        "answer": 0,
+        "why": "\"cook one chopped onion for about five minutes\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "How long should the soup simmer?",
+        "options": [
+          "Twenty minutes",
+          "Five minutes",
+          "Thirty minutes",
+          "One hour"
+        ],
+        "answer": 0,
+        "why": "\"simmer for twenty minutes\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What is indicated about the soup?",
+        "options": [
+          "It can be stored for a few days.",
+          "It must be eaten immediately.",
+          "No blender is needed.",
+          "The recipe serves one person."
+        ],
+        "answer": 0,
+        "why": "\"can be kept in the refrigerator for up to three days\".",
+        "skill": "suy-luan"
+      }
+    ]
+  },
+  {
+    "id": "p7-entertainment-2",
+    "group": "entertainment",
+    "stage": 2,
+    "format": "don",
+    "title": "Đánh giá vở kịch Moonlight",
+    "passages": [
+      {
+        "kind": "Bài đánh giá",
+        "text": "REVIEW: MOONLIGHT AT THE CITY THEATER\n\nThe new play Moonlight, which opened last night, is a warm and funny story about three generations of a family living above a small bakery. The cast is excellent, especially Ellen Cruz as the grandmother, who steals every scene she is in. The set is simple but clever, and the music, performed live by a small band, adds a great deal to the mood. My only complaint is that the second act feels a little long. Overall, this is a charming evening that audiences of all ages will enjoy. The play runs until March 30."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is the play about?",
+        "options": [
+          "A family living above a bakery",
+          "A mysterious crime",
+          "A young music group",
+          "A famous artist"
+        ],
+        "answer": 0,
+        "why": "\"three generations of a family living above a small bakery\".",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What does the reviewer criticize?",
+        "options": [
+          "The length of the second act",
+          "The music",
+          "The cast",
+          "The set"
+        ],
+        "answer": 0,
+        "why": "\"My only complaint is that the second act feels a little long.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "The word \"charming\" in the review is closest in meaning to",
+        "options": [
+          "delightful",
+          "expensive",
+          "serious",
+          "crowded"
+        ],
+        "answer": 0,
+        "why": "\"charming\" = dễ thương, cuốn hút, gần nghĩa \"delightful\".",
+        "skill": "tu-dong-nghia"
+      }
+    ]
+  },
+  {
+    "id": "p7-entertainment-3",
+    "group": "entertainment",
+    "stage": 2,
+    "format": "don",
+    "title": "Bảo tàng kéo dài giờ mở cửa",
+    "passages": [
+      {
+        "kind": "Thông báo",
+        "text": "CITY HISTORY MUSEUM\n\nBeginning next month, the museum will stay open until 8 p.m. on Thursdays. Admission after 5 p.m. will be half price, and guided tours in English will be offered at 6 p.m. and 7 p.m. The late hours are part of a program to make the museum more accessible to people who work during the day. The museum café will also stay open. Visitors can buy tickets at the entrance or online. Members of the museum may attend the Thursday evening tours free of charge."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What change is the museum making?",
+        "options": [
+          "It will stay open later on Thursdays.",
+          "It will raise ticket prices.",
+          "It will close earlier.",
+          "It will open a new gift shop."
+        ],
+        "answer": 0,
+        "why": "\"stay open until 8 p.m. on Thursdays\".",
+        "skill": "chu-de"
+      },
+      {
+        "q": "How much does admission cost after 5 p.m.?",
+        "options": [
+          "Half price",
+          "Nothing",
+          "The regular price",
+          "Double the price"
+        ],
+        "answer": 0,
+        "why": "\"Admission after 5 p.m. will be half price\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Why is the museum offering the late hours?",
+        "options": [
+          "To help people who work during the day",
+          "To increase café sales",
+          "To attract foreign tourists",
+          "To promote memberships"
+        ],
+        "answer": 0,
+        "why": "\"to make the museum more accessible to people who work during the day\".",
+        "skill": "suy-luan"
+      }
+    ]
+  },
+  {
+    "id": "p7-health-2",
+    "group": "health",
+    "stage": 1,
+    "format": "don",
+    "title": "Giờ khám của phòng khám",
+    "passages": [
+      {
+        "kind": "Thông báo",
+        "text": "RIVERSIDE FAMILY CLINIC\n\nOpening hours: Monday to Friday, 8 a.m. to 6 p.m.; Saturday, 9 a.m. to 1 p.m. The clinic is closed on Sundays and public holidays. To make an appointment, please call 555-0123 or book online. New patients should arrive fifteen minutes early to complete a registration form. Please bring your insurance card and a list of the medications you are currently taking. Appointments that are not cancelled at least 24 hours in advance may be charged a fee of twenty dollars."
+      }
+    ],
+    "questions": [
+      {
+        "q": "When is the clinic closed?",
+        "options": [
+          "On Sundays and public holidays",
+          "On Saturdays",
+          "On Fridays",
+          "Every evening"
+        ],
+        "answer": 0,
+        "why": "\"closed on Sundays and public holidays\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What should new patients do?",
+        "options": [
+          "Arrive early to fill out a form",
+          "Call a week in advance",
+          "Pay a registration fee",
+          "Bring their test results"
+        ],
+        "answer": 0,
+        "why": "\"arrive fifteen minutes early to complete a registration form\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "When might patients be charged $20?",
+        "options": [
+          "If they cancel less than 24 hours ahead",
+          "If they arrive late",
+          "If they book online",
+          "If they forget their insurance card"
+        ],
+        "answer": 0,
+        "why": "\"not cancelled at least 24 hours in advance may be charged a fee of twenty dollars\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p7-health-3",
+    "group": "health",
+    "stage": 2,
+    "format": "don",
+    "title": "Kết quả xét nghiệm",
+    "passages": [
+      {
+        "kind": "Email",
+        "text": "To: Mr. Ahmed\nFrom: Dr. Lee's Office\nSubject: Your test results\n\nDear Mr. Ahmed,\n\nYour recent blood test results are now available. Most of the results are within the normal range. However, your cholesterol level is slightly higher than recommended. Dr. Lee suggests that you reduce the amount of fried food in your diet and exercise at least three times a week. She would like to see you for a short follow-up visit in about two months to repeat the test. Please call our office to arrange a convenient time. There is no need to fast before the next visit."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is the problem with Mr. Ahmed's results?",
+        "options": [
+          "His cholesterol is a little high.",
+          "His blood sugar is low.",
+          "His blood pressure is high.",
+          "He lacks vitamins."
+        ],
+        "answer": 0,
+        "why": "\"your cholesterol level is slightly higher than recommended\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What does Dr. Lee recommend?",
+        "options": [
+          "Eating less fried food and exercising",
+          "Taking medicine every day",
+          "Staying in the hospital",
+          "Not eating for two days"
+        ],
+        "answer": 0,
+        "why": "\"reduce the amount of fried food ... and exercise at least three times a week\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What should Mr. Ahmed do next?",
+        "options": [
+          "Call to schedule a follow-up visit",
+          "Go to the laboratory immediately",
+          "Send back his results",
+          "Stop eating before his visit"
+        ],
+        "answer": 0,
+        "why": "\"Please call our office to arrange a convenient time.\" Không cần nhịn ăn.",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p7-property-2",
+    "group": "property",
+    "stage": 2,
+    "format": "don",
+    "title": "Văn phòng cho thuê",
+    "passages": [
+      {
+        "kind": "Quảng cáo",
+        "text": "OFFICE SPACE FOR LEASE\n\nModern office space available in the heart of the business district. The suite on the fifth floor measures 120 square meters and includes a reception area, two meeting rooms, and a small kitchen. The building has a 24-hour security desk, underground parking, and is a five-minute walk from the central train station. The lease is for a minimum of two years at 3,200 dollars per month, including utilities. The suite can be viewed on weekdays between 10 a.m. and 4 p.m. by appointment. To arrange a visit, contact Ms. Patel at the leasing office."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is included in the office suite?",
+        "options": [
+          "Two meeting rooms and a kitchen",
+          "Three meeting rooms and a cafeteria",
+          "One large room only",
+          "A fitness room"
+        ],
+        "answer": 0,
+        "why": "\"a reception area, two meeting rooms, and a small kitchen\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What is the minimum length of the lease?",
+        "options": [
+          "Two years",
+          "One year",
+          "Six months",
+          "Five years"
+        ],
+        "answer": 0,
+        "why": "\"a minimum of two years\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "How can people see the suite?",
+        "options": [
+          "By making an appointment with Ms. Patel",
+          "By visiting on a weekend",
+          "By paying a deposit",
+          "By applying online"
+        ],
+        "answer": 0,
+        "why": "\"by appointment. To arrange a visit, contact Ms. Patel\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p7-property-3",
+    "group": "property",
+    "stage": 3,
+    "format": "don",
+    "title": "Biên bản cuộc họp ban quản lý",
+    "passages": [
+      {
+        "kind": "Biên bản",
+        "text": "BOARD MEETING MINUTES — June 12\n\nPresent: Mr. Cole (chair), Ms. Nair, Mr. Ito, Ms. Brandt.\n\n1. The board approved the budget for the new lobby renovation, set at 85,000 dollars. Work will begin in August and is expected to take six weeks.\n2. Ms. Brandt reported that the elevator inspection will take place on June 28. Residents will be notified one week in advance.\n3. The board discussed raising the monthly maintenance fee by three percent. A final decision was postponed until the next meeting in July, when residents will be invited to give their opinions."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What did the board approve?",
+        "options": [
+          "A budget for renovating the lobby",
+          "An increase in the maintenance fee",
+          "A new elevator",
+          "A new chairperson"
+        ],
+        "answer": 0,
+        "why": "\"The board approved the budget for the new lobby renovation\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "When will the elevator be inspected?",
+        "options": [
+          "On June 28",
+          "In August",
+          "In July",
+          "On June 12"
+        ],
+        "answer": 0,
+        "why": "\"the elevator inspection will take place on June 28\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Why was no decision made about the maintenance fee?",
+        "options": [
+          "The board wants to hear from residents first.",
+          "Not enough members attended.",
+          "The budget was too small.",
+          "The board members disagreed."
+        ],
+        "answer": 0,
+        "why": "Quyết định hoãn đến tháng Bảy, \"when residents will be invited to give their opinions\".",
+        "skill": "suy-luan"
+      }
+    ]
+  },
+  {
+    "id": "p7-office-4",
+    "group": "office",
+    "stage": 1,
+    "format": "chuoi",
+    "title": "Tin nhắn về phòng họp",
+    "passages": [
+      {
+        "kind": "Tin nhắn",
+        "text": "Kevin Lu [9:12 A.M.]\nHi Sara. Is the large meeting room free at two? The clients from Delmont are coming early.\n\nSara Okafor [9:14 A.M.]\nIt's booked until three, but the small room on the fourth floor is open.\n\nKevin Lu [9:15 A.M.]\nThere will be six of us. Will we fit?\n\nSara Okafor [9:16 A.M.]\nIt seats eight. I'll put your name on it now.\n\nKevin Lu [9:17 A.M.]\nPerfect. Thanks!"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why does Mr. Lu contact Ms. Okafor?",
+        "options": [
+          "He needs a room for a meeting.",
+          "He wants to cancel a meeting.",
+          "He is looking for a client's phone number.",
+          "He wants to move to the fourth floor."
+        ],
+        "answer": 0,
+        "why": "Anh hỏi phòng họp lớn có trống lúc 2 giờ không vì khách đến sớm.",
+        "skill": "chu-de"
+      },
+      {
+        "q": "At 9:17 A.M., what does Mr. Lu mean when he writes, \"Perfect\"?",
+        "options": [
+          "He is happy with the room Ms. Okafor offers.",
+          "He thinks the clients will arrive on time.",
+          "He prefers the large meeting room.",
+          "He has finished preparing a presentation."
+        ],
+        "answer": 0,
+        "why": "Phòng nhỏ chứa được 8 người, đủ cho 6 người nên anh hài lòng với phòng được đề nghị.",
+        "skill": "y-dinh"
+      }
+    ]
+  },
+  {
+    "id": "p7-commerce-4",
+    "group": "commerce",
+    "stage": 1,
+    "format": "chuoi",
+    "title": "Tin nhắn về đơn hàng giao chậm",
+    "passages": [
+      {
+        "kind": "Tin nhắn",
+        "text": "Lena Park [2:03 P.M.]\nThe paper order still hasn't arrived. We need it for the brochures tomorrow.\n\nOmar Diaz [2:05 P.M.]\nI just checked the tracking number. The truck broke down outside the city.\n\nLena Park [2:06 P.M.]\nOh no. Is there another option?\n\nOmar Diaz [2:08 P.M.]\nThe supplier has a store on Fifth Avenue. I can pick up five boxes on my way back from lunch.\n\nLena Park [2:09 P.M.]\nThat would save us."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What problem does Ms. Park mention?",
+        "options": [
+          "An order has not been delivered.",
+          "Some brochures contain errors.",
+          "A printer is not working.",
+          "A supplier raised its prices."
+        ],
+        "answer": 0,
+        "why": "\"The paper order still hasn't arrived.\"",
+        "skill": "chu-de"
+      },
+      {
+        "q": "At 2:09 P.M., what does Ms. Park most likely mean when she writes, \"That would save us\"?",
+        "options": [
+          "Mr. Diaz's plan solves the problem.",
+          "The company will save money.",
+          "She wants to cancel the order.",
+          "The brochures can be printed later."
+        ],
+        "answer": 0,
+        "why": "Anh Diaz đi lấy giấy ở cửa hàng nên kịp in brochure: \"cứu\" tình huống.",
+        "skill": "y-dinh"
+      }
+    ]
+  },
+  {
+    "id": "p7-travel-4",
+    "group": "travel",
+    "stage": 2,
+    "format": "chuoi",
+    "title": "Tin nhắn về chuyến bay bị hoãn",
+    "passages": [
+      {
+        "kind": "Tin nhắn",
+        "text": "Mia Chen [6:40 A.M.]\nMy flight to Denver has been delayed by three hours. I won't make the ten o'clock meeting.\n\nRaj Patel [6:44 A.M.]\nCan you join by video from the airport?\n\nMia Chen [6:45 A.M.]\nThe Wi-Fi here is terrible. I could call in, though.\n\nRaj Patel [6:47 A.M.]\nFine. I'll send you the slides so you can follow along on your phone."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why will Ms. Chen miss the meeting?",
+        "options": [
+          "Her flight has been delayed.",
+          "She has another appointment.",
+          "She is feeling ill.",
+          "The meeting time has changed."
+        ],
+        "answer": 0,
+        "why": "\"My flight to Denver has been delayed by three hours.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What will Mr. Patel do?",
+        "options": [
+          "Send Ms. Chen some presentation slides",
+          "Reschedule the meeting",
+          "Pick Ms. Chen up at the airport",
+          "Book a different flight"
+        ],
+        "answer": 0,
+        "why": "\"I'll send you the slides so you can follow along on your phone.\"",
+        "skill": "tiep-theo"
+      }
+    ]
+  },
+  {
+    "id": "p7-hr-4",
+    "group": "hr",
+    "stage": 2,
+    "format": "chuoi",
+    "title": "Tin nhắn về lịch phỏng vấn",
+    "passages": [
+      {
+        "kind": "Tin nhắn",
+        "text": "Grace Holt [11:20 A.M.]\nThe candidate for the designer position just called. She's stuck in traffic.\n\nBen Ruiz [11:21 A.M.]\nHow late will she be?\n\nGrace Holt [11:22 A.M.]\nAbout twenty minutes. Should I move her interview to after lunch?\n\nBen Ruiz [11:24 A.M.]\nNo need. I have a gap before my one o'clock call."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is the problem?",
+        "options": [
+          "A job candidate will arrive late.",
+          "An interview room is not available.",
+          "A designer has quit.",
+          "A call was disconnected."
+        ],
+        "answer": 0,
+        "why": "Ứng viên bị kẹt xe và sẽ đến muộn khoảng 20 phút.",
+        "skill": "chu-de"
+      },
+      {
+        "q": "At 11:24 A.M., what does Mr. Ruiz mean when he writes, \"No need\"?",
+        "options": [
+          "He can still do the interview this morning.",
+          "He does not want to hire the candidate.",
+          "He does not need lunch today.",
+          "He has canceled his one o'clock call."
+        ],
+        "answer": 0,
+        "why": "Anh còn trống trước cuộc gọi 1 giờ nên không cần dời phỏng vấn sang chiều.",
+        "skill": "y-dinh"
+      }
+    ]
+  },
+  {
+    "id": "p7-business-4",
+    "group": "business",
+    "stage": 3,
+    "format": "don",
+    "title": "Bài báo về quán cà phê mở rộng",
+    "passages": [
+      {
+        "kind": "Bài báo",
+        "text": "GREENFORD (May 3) — Bean Street Coffee, the café that opened in a small kiosk near Greenford Station four years ago, will open its third location next month. [1] The new café, on Market Road, will have seating for sixty customers and a room that can be reserved for meetings.\n\nOwner Talia Moss said the expansion became possible after the café won a contract to supply coffee to two local office buildings. [2] \"Those orders gave us a steady income,\" she explained. \"That made the bank more willing to lend us money.\"\n\nThe Market Road café will also roast its own beans. [3] Ms. Moss plans to sell the beans in bags to customers and to other businesses. The café will hire about fifteen new employees. [4]"
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is the article mainly about?",
+        "options": [
+          "A business opening a new location",
+          "A café closing its kiosk",
+          "A new train station",
+          "A bank offering loans to small businesses"
+        ],
+        "answer": 0,
+        "why": "Bài báo nói Bean Street Coffee sắp mở cửa hàng thứ ba.",
+        "skill": "chu-de"
+      },
+      {
+        "q": "According to the article, what helped Bean Street Coffee expand?",
+        "options": [
+          "A contract with office buildings",
+          "A grant from the city",
+          "Money from new partners",
+          "Sales of coffee machines"
+        ],
+        "answer": 0,
+        "why": "Hợp đồng cung cấp cà phê cho hai tòa văn phòng tạo thu nhập ổn định, giúp vay được tiền.",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What is indicated about the Market Road café?",
+        "options": [
+          "It will have a room for meetings.",
+          "It will be the café's first location.",
+          "It will open next year.",
+          "It will be smaller than the kiosk."
+        ],
+        "answer": 0,
+        "why": "\"a room that can be reserved for meetings\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"Interviews will be held at the Market Road site later this month.\"",
+        "options": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]"
+        ],
+        "answer": 3,
+        "why": "Câu nói về phỏng vấn tuyển người, nên đứng ngay sau câu \"will hire about fifteen new employees\" ở vị trí [4].",
+        "skill": "chen-cau",
+        "ordered": true
+      }
+    ]
+  },
+  {
+    "id": "p7-office-5",
+    "group": "office",
+    "stage": 3,
+    "format": "kep",
+    "title": "Thông báo khóa học và email đăng ký",
+    "passages": [
+      {
+        "kind": "Thông báo",
+        "text": "COMPUTER SKILLS COURSES — FALL SESSION\n\nAll courses take place in Training Room 2 from 5:30 to 7:00 p.m.\n\nSpreadsheets for Beginners — Mondays, September 8-29\nAdvanced Spreadsheets — Tuesdays, September 9-30\nPresentation Design — Wednesdays, October 1-22\nSecure E-mail Practices — Thursday, October 2 (one session only)\n\nCourses are free for employees. To register, e-mail Jorge Ruiz in Human Resources at least one week before the first class. Each course is limited to fifteen participants."
+      },
+      {
+        "kind": "Email",
+        "text": "To: Jorge Ruiz\nFrom: Nadia Fleming\nDate: September 4\nSubject: Registration\n\nHello Jorge,\n\nI would like to register for the course on presentation design. I also hoped to take the beginners' spreadsheet course, but I see that I am too late to sign up for it. Will it be offered again in the winter session? My manager has asked me to learn both skills before our department's planning meeting in December.\n\nThank you,\nNadia Fleming"
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is the purpose of the notice?",
+        "options": [
+          "To list training courses for employees",
+          "To announce a new training room",
+          "To recruit computer instructors",
+          "To change a meeting time"
+        ],
+        "answer": 0,
+        "why": "Thông báo liệt kê các khóa kỹ năng máy tính mùa thu.",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What is true about the courses?",
+        "options": [
+          "Employees do not have to pay for them.",
+          "They are held in the morning.",
+          "They are open to the public.",
+          "They have no limit on participants."
+        ],
+        "answer": 0,
+        "why": "\"Courses are free for employees.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "On what day of the week will Ms. Fleming attend classes?",
+        "options": [
+          "Wednesday",
+          "Monday",
+          "Tuesday",
+          "Thursday"
+        ],
+        "answer": 0,
+        "why": "Cô đăng ký Presentation Design, học vào thứ Tư. Phải nối email với thông báo.",
+        "skill": "lien-ket"
+      },
+      {
+        "q": "Why is Ms. Fleming unable to register for the beginners' spreadsheet course?",
+        "options": [
+          "The registration deadline has passed.",
+          "The course is full.",
+          "She has a meeting on Mondays.",
+          "Her manager did not approve it."
+        ],
+        "answer": 0,
+        "why": "Email ngày 4/9, khóa bắt đầu 8/9; phải đăng ký trước ít nhất một tuần nên đã quá hạn.",
+        "skill": "lien-ket"
+      },
+      {
+        "q": "What does Ms. Fleming say about her manager?",
+        "options": [
+          "He wants her to learn new skills by December.",
+          "He will teach one of the courses.",
+          "He registered for the same course.",
+          "He is planning to leave the company."
+        ],
+        "answer": 0,
+        "why": "\"My manager has asked me to learn both skills before our department's planning meeting in December.\"",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p7-travel-5",
+    "group": "travel",
+    "stage": 3,
+    "format": "kep",
+    "title": "Lịch trình chuyến công tác và email đổi lịch",
+    "passages": [
+      {
+        "kind": "Lịch trình",
+        "text": "ITINERARY FOR: Mr. Daniel Osei\nPrepared by Westpoint Travel\n\nMonday, March 10 — Flight 418 departs Accra 8:15 a.m., arrives Lagos 9:20 a.m.\nHotel: Harbor Suites, 3 nights (breakfast included)\nTuesday, March 11 — Factory visit, Ikeja, 10:00 a.m.\nWednesday, March 12 — Meeting with Lagos sales team, 2:00 p.m.\nThursday, March 13 — Flight 421 departs Lagos 6:40 p.m., arrives Accra 7:45 p.m."
+      },
+      {
+        "kind": "Email",
+        "text": "To: bookings@westpointtravel.example\nFrom: Daniel Osei\nDate: March 5\nSubject: Change to my itinerary\n\nHello,\n\nThe Lagos sales team has asked to move our meeting to Thursday morning, so I will need to stay one more night. Could you please change my return to the same flight on Friday and extend my hotel booking? If Harbor Suites is full, any hotel near the sales office would be fine. Please send the updated itinerary to my assistant as well.\n\nBest regards,\nDaniel Osei"
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is the purpose of Mr. Osei's trip?",
+        "options": [
+          "To do business in Lagos",
+          "To attend a conference in Accra",
+          "To take a vacation",
+          "To open a travel agency"
+        ],
+        "answer": 0,
+        "why": "Lịch có thăm nhà máy và họp với nhóm bán hàng ở Lagos.",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What is indicated about Harbor Suites?",
+        "options": [
+          "Breakfast is included in the stay.",
+          "It is next to the factory.",
+          "It is fully booked.",
+          "It is in Accra."
+        ],
+        "answer": 0,
+        "why": "\"Hotel: Harbor Suites, 3 nights (breakfast included)\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Why is Mr. Osei changing his plans?",
+        "options": [
+          "A meeting has been rescheduled.",
+          "His flight was canceled.",
+          "The factory visit was postponed.",
+          "His hotel was too expensive."
+        ],
+        "answer": 0,
+        "why": "Nhóm bán hàng muốn dời buổi họp sang sáng thứ Năm.",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What time will Mr. Osei's new return flight most likely depart?",
+        "options": [
+          "6:40 p.m.",
+          "8:15 a.m.",
+          "9:20 a.m.",
+          "7:45 p.m."
+        ],
+        "answer": 0,
+        "why": "Anh xin đổi sang \"the same flight on Friday\", tức chuyến 421 cất cánh 6:40 tối. Phải nối hai bài.",
+        "skill": "lien-ket"
+      },
+      {
+        "q": "What does Mr. Osei ask the travel agency to do?",
+        "options": [
+          "Send the new itinerary to his assistant",
+          "Book a car for his factory visit",
+          "Find a hotel near the airport",
+          "Cancel his meeting"
+        ],
+        "answer": 0,
+        "why": "\"Please send the updated itinerary to my assistant as well.\"",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p7-dining-4",
+    "group": "dining",
+    "stage": 3,
+    "format": "kep",
+    "title": "Thực đơn tiệc và email đặt món",
+    "passages": [
+      {
+        "kind": "Thực đơn",
+        "text": "OLIVE TREE CATERING — LUNCH PACKAGES\n\nPackage A ($12 per person): sandwiches, green salad, fruit\nPackage B ($16 per person): pasta, green salad, bread, cookies\nPackage C ($21 per person): grilled chicken or fish, rice, vegetables, cake\n\nAll packages include coffee, tea, and bottled water. Orders of more than 40 people receive a 10% discount. Please order at least three business days in advance. Delivery within the city center is free."
+      },
+      {
+        "kind": "Email",
+        "text": "To: orders@olivetreecatering.example\nFrom: Hye-jin Song\nSubject: Lunch order for April 22\n\nHello,\n\nWe are holding a training day on Tuesday, April 22, and would like to order lunch for 45 people. Most of our staff enjoyed the pasta you provided last time, so we would like the same package again. However, about ten of our participants do not eat wheat, so could you suggest something suitable for them? Lunch should be delivered to our office on Bridge Street, in the city center, by 12:15.\n\nThank you,\nHye-jin Song"
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is included in every package?",
+        "options": [
+          "Drinks",
+          "Dessert",
+          "Salad",
+          "Bread"
+        ],
+        "answer": 0,
+        "why": "\"All packages include coffee, tea, and bottled water.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Which package does Ms. Song want to order?",
+        "options": [
+          "Package B",
+          "Package A",
+          "Package C",
+          "A new package"
+        ],
+        "answer": 0,
+        "why": "Cô muốn món mì Ý như lần trước; mì Ý nằm ở Package B.",
+        "skill": "lien-ket"
+      },
+      {
+        "q": "What will Ms. Song's company most likely receive?",
+        "options": [
+          "A discount",
+          "A free cake",
+          "Free coffee machines",
+          "A second delivery"
+        ],
+        "answer": 0,
+        "why": "Đặt cho 45 người, hơn 40 người nên được giảm 10%.",
+        "skill": "lien-ket"
+      },
+      {
+        "q": "What does Ms. Song ask the caterer to do?",
+        "options": [
+          "Recommend food for some participants",
+          "Deliver the lunch early in the morning",
+          "Send a staff member to serve the food",
+          "Change the date of the order"
+        ],
+        "answer": 0,
+        "why": "Mười người không ăn lúa mì, cô nhờ gợi ý món phù hợp.",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What is suggested about the delivery?",
+        "options": [
+          "It will be free.",
+          "It will cost extra.",
+          "It must be picked up.",
+          "It will arrive after lunch."
+        ],
+        "answer": 0,
+        "why": "Văn phòng ở Bridge Street, trung tâm thành phố; giao trong trung tâm miễn phí.",
+        "skill": "lien-ket"
+      }
+    ]
+  },
+  {
+    "id": "p7-property-4",
+    "group": "property",
+    "stage": 4,
+    "format": "ba",
+    "title": "Quảng cáo văn phòng, email và lịch xem nhà",
+    "passages": [
+      {
+        "kind": "Quảng cáo",
+        "text": "BRIGHTON BUSINESS CENTER — OFFICES AVAILABLE\n\nUnit 2A: 40 m², window facing the park, $900/month\nUnit 3C: 65 m², private meeting room, $1,350/month\nUnit 5B: 90 m², kitchen and two meeting rooms, $1,900/month\n\nAll units include Internet access and cleaning twice a week. Tenants who sign a lease of two years or more receive the first month free. Contact Ana Lima, leasing manager, to arrange a viewing."
+      },
+      {
+        "kind": "Email",
+        "text": "To: Ana Lima\nFrom: Victor Hale\nDate: May 14\nSubject: Office space\n\nDear Ms. Lima,\n\nMy accounting firm is growing, and we are looking for a new office for six employees. We meet clients regularly, so a private meeting room is essential, but our budget is no more than $1,500 per month. We would like to sign a two-year lease. Could I see the space next week? I am free on Tuesday or Thursday afternoon.\n\nSincerely,\nVictor Hale"
+      },
+      {
+        "kind": "Lịch",
+        "text": "VIEWING SCHEDULE — Week of May 19\n\nTuesday, May 20 — 10:00 a.m. — Unit 5B — Lumen Design\nTuesday, May 20 — 3:00 p.m. — Unit 2A — K. Obi\nThursday, May 22 — 2:30 p.m. — Unit 3C — V. Hale\nFriday, May 23 — 11:00 a.m. — Unit 5B — Fairway Travel"
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is included with all the units?",
+        "options": [
+          "Cleaning service",
+          "A kitchen",
+          "A park view",
+          "Free parking"
+        ],
+        "answer": 0,
+        "why": "\"All units include Internet access and cleaning twice a week.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What kind of business does Mr. Hale run?",
+        "options": [
+          "An accounting firm",
+          "A design company",
+          "A travel agency",
+          "A cleaning service"
+        ],
+        "answer": 0,
+        "why": "\"My accounting firm is growing\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Which unit is most suitable for Mr. Hale?",
+        "options": [
+          "Unit 3C",
+          "Unit 2A",
+          "Unit 5B",
+          "None of them"
+        ],
+        "answer": 0,
+        "why": "Cần phòng họp riêng và không quá 1.500 đô la: chỉ Unit 3C (1.350) thỏa mãn.",
+        "skill": "lien-ket"
+      },
+      {
+        "q": "What will Mr. Hale most likely receive if he signs the lease he wants?",
+        "options": [
+          "One month without rent",
+          "A lower monthly price",
+          "A free meeting room",
+          "Extra cleaning"
+        ],
+        "answer": 0,
+        "why": "Anh muốn thuê hai năm; hợp đồng từ hai năm được miễn tháng đầu.",
+        "skill": "lien-ket"
+      },
+      {
+        "q": "When will Mr. Hale view an office?",
+        "options": [
+          "On Thursday afternoon",
+          "On Tuesday morning",
+          "On Tuesday afternoon",
+          "On Friday morning"
+        ],
+        "answer": 0,
+        "why": "Lịch: thứ Năm 22/5 lúc 2:30 chiều, Unit 3C, V. Hale.",
+        "skill": "lien-ket"
+      }
+    ]
+  },
+  {
+    "id": "p7-entertainment-4",
+    "group": "entertainment",
+    "stage": 4,
+    "format": "ba",
+    "title": "Lễ hội âm nhạc: thông báo, đánh giá và email",
+    "passages": [
+      {
+        "kind": "Thông báo",
+        "text": "RIVERSIDE MUSIC FESTIVAL — JULY 18-20\n\nFriday: Jazz on the Lawn, 6-10 p.m.\nSaturday: Folk and Country, 2-10 p.m.\nSunday: Family Day with children's choirs, 11 a.m.-5 p.m.\n\nDay passes: $25 (Sunday: $10). Weekend pass: $50. Parking at the festival is limited, so visitors are encouraged to use the free shuttle from Elm Street Station, which runs every 20 minutes."
+      },
+      {
+        "kind": "Bài đánh giá",
+        "text": "A WEEKEND TO REMEMBER\nby Carla Mendes\n\nThis year's Riverside Music Festival was the best yet. Saturday's performers kept the crowd dancing until the very end, and the food stands offered far more choices than last year. My only disappointment was that the shuttle buses were so crowded that many people waited nearly an hour. The organizers should add more buses next year."
+      },
+      {
+        "kind": "Email",
+        "text": "To: Carla Mendes\nFrom: Paul Grant, Festival Director\nDate: July 24\nSubject: Your review\n\nDear Ms. Mendes,\n\nThank you for your kind review. You were right about the transportation. We have already arranged for twice as many buses next year, and they will also stop at Pine Avenue. As a thank-you, I would like to offer you two weekend passes for next year's festival.\n\nBest wishes,\nPaul Grant"
+      }
+    ],
+    "questions": [
+      {
+        "q": "What will happen on Sunday of the festival?",
+        "options": [
+          "Children's choirs will perform.",
+          "Jazz bands will play.",
+          "The festival will start at 6 p.m.",
+          "Tickets will cost $25."
+        ],
+        "answer": 0,
+        "why": "\"Sunday: Family Day with children's choirs\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What type of music did Ms. Mendes most likely see the crowd dancing to?",
+        "options": [
+          "Folk and country",
+          "Jazz",
+          "Children's songs",
+          "Classical"
+        ],
+        "answer": 0,
+        "why": "Cô khen nghệ sĩ ngày thứ Bảy; thứ Bảy là Folk and Country.",
+        "skill": "lien-ket"
+      },
+      {
+        "q": "What problem does Ms. Mendes mention?",
+        "options": [
+          "Long waits for transportation",
+          "Expensive tickets",
+          "Poor food choices",
+          "Bad weather"
+        ],
+        "answer": 0,
+        "why": "Xe đưa đón quá đông, nhiều người chờ gần một tiếng.",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "In the e-mail, what does Mr. Grant say will change next year?",
+        "options": [
+          "There will be more shuttle buses.",
+          "The festival will move to Pine Avenue.",
+          "Parking will be free.",
+          "Tickets will be cheaper."
+        ],
+        "answer": 0,
+        "why": "\"twice as many buses next year\", có thêm điểm dừng Pine Avenue.",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What is the value of the gift Mr. Grant offers Ms. Mendes?",
+        "options": [
+          "$100",
+          "$50",
+          "$20",
+          "$25"
+        ],
+        "answer": 0,
+        "why": "Hai vé cả cuối tuần, mỗi vé 50 đô la (thông báo): tổng 100 đô la. Phải nối email với thông báo.",
+        "skill": "lien-ket"
+      }
+    ]
+  },
+  {
+    "id": "p7-hr-5",
+    "group": "hr",
+    "stage": 4,
+    "format": "ba",
+    "title": "Tuyển dụng: quảng cáo, đơn ứng tuyển và tin nhắn",
+    "passages": [
+      {
+        "kind": "Quảng cáo tuyển dụng",
+        "text": "NORTHGATE HOTEL is hiring!\n\nFront Desk Agent — full-time, evening shift. At least one year of hotel experience required.\nRestaurant Server — part-time, weekends. No experience necessary; training provided.\nEvent Coordinator — full-time. Must speak at least two languages.\n\nApply online at northgatehotel.example/careers by June 15. Interviews will take place during the week of June 23."
+      },
+      {
+        "kind": "Email",
+        "text": "To: careers@northgatehotel.example\nFrom: Lucas Ferreira\nDate: June 10\nSubject: Application\n\nTo whom it may concern,\n\nI am applying for the full-time position that requires language skills. I speak Portuguese, Spanish, and English, and I have organized conferences for my university's business club for the past two years. I am currently completing my degree, and my final exams end on June 20, so I would be available for an interview any time after that.\n\nSincerely,\nLucas Ferreira"
+      },
+      {
+        "kind": "Tin nhắn",
+        "text": "Irene Cho [4:10 P.M.]\nI'd like to interview Lucas Ferreira. Is Wednesday the 25th at 10 a.m. OK for the meeting room?\n\nTom Becker [4:12 P.M.]\nThe room is free. Do you want me to join you?\n\nIrene Cho [4:13 P.M.]\nYes, please. You run most of our events, so your opinion matters."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Which job requires no experience?",
+        "options": [
+          "Restaurant server",
+          "Front desk agent",
+          "Event coordinator",
+          "Hotel manager"
+        ],
+        "answer": 0,
+        "why": "\"Restaurant Server ... No experience necessary\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Which position is Mr. Ferreira applying for?",
+        "options": [
+          "Event coordinator",
+          "Front desk agent",
+          "Restaurant server",
+          "Language teacher"
+        ],
+        "answer": 0,
+        "why": "Vị trí toàn thời gian cần ngoại ngữ là Event Coordinator.",
+        "skill": "lien-ket"
+      },
+      {
+        "q": "What is indicated about Mr. Ferreira?",
+        "options": [
+          "He is a university student.",
+          "He has worked in a hotel.",
+          "He speaks two languages.",
+          "He applied after the deadline."
+        ],
+        "answer": 0,
+        "why": "\"I am currently completing my degree\"; anh nói ba thứ tiếng và nộp ngày 10/6, trước hạn.",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Why is the interview date suitable for Mr. Ferreira?",
+        "options": [
+          "His exams will be finished.",
+          "He lives near the hotel.",
+          "He works on Wednesdays.",
+          "He asked for a morning interview."
+        ],
+        "answer": 0,
+        "why": "Phỏng vấn ngày 25, sau khi thi xong ngày 20.",
+        "skill": "lien-ket"
+      },
+      {
+        "q": "Who most likely is Mr. Becker?",
+        "options": [
+          "A person who organizes events at the hotel",
+          "A university professor",
+          "A front desk agent",
+          "A job applicant"
+        ],
+        "answer": 0,
+        "why": "\"You run most of our events\": anh phụ trách sự kiện nên được mời phỏng vấn cùng.",
+        "skill": "suy-luan"
+      }
+    ]
+  }
+]

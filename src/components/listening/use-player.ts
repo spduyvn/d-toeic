@@ -18,9 +18,10 @@ export type PlayerState = "idle" | "playing" | "blocked";
  * Phát lần lượt các câu: ưu tiên tệp dựng sẵn, chưa có tệp (offline mà chưa tải gói) thì đọc bằng giọng
  * của thiết bị. Chế độ chậm dùng playbackRate 0,75 trên cùng tệp nên không cần dựng tệp riêng.
  */
-export function usePlayer() {
+export function usePlayer(o: { normal?: boolean } = {}) {
   const { settings, update } = useSettings();
-  const slow = settings.slowAudio;
+  // Đề thi thử luôn phát tốc độ thường như đề thật.
+  const slow = o.normal ? false : settings.slowAudio;
   const slowRef = useRef(slow);
   const audio = useRef<HTMLAudioElement | null>(null);
   const token = useRef(0);
@@ -72,7 +73,8 @@ export function usePlayer() {
   }, []);
 
   const play = useCallback(
-    async (clips: Clip[], o: PlayOptions = {}) => {
+    /** Trả về true khi phát hết (kể cả khi phải dùng giọng thiết bị), false khi bị dừng hoặc bị chặn tự phát. */
+    async (clips: Clip[], o: PlayOptions = {}): Promise<boolean> => {
       stop();
       const my = ++token.current;
       for (const c of clips) loadClip(c.key).catch(() => {});
@@ -81,25 +83,25 @@ export function usePlayer() {
         for (let i = 0; i < clips.length; i += 1) {
           const gap = o.gapBefore?.(i) ?? (i ? 400 : 0);
           if (gap) await new Promise((r) => setTimeout(r, gap));
-          if (my !== token.current) return;
+          if (my !== token.current) return false;
           setCurrent(clips[i].key);
           await playOne(clips[i], my);
-          if (my !== token.current) return;
+          if (my !== token.current) return false;
         }
       } catch (e) {
-        if (my !== token.current) return;
+        if (my !== token.current) return false;
         // Trình duyệt chặn tự phát khi chưa có thao tác của người dùng: hiện nút để bấm.
         if (e instanceof DOMException && e.name === "NotAllowedError") {
           setState("blocked");
           setCurrent(null);
-          return;
+          return false;
         }
         setFallback(true);
       }
-      if (my === token.current) {
-        setState("idle");
-        setCurrent(null);
-      }
+      if (my !== token.current) return false;
+      setState("idle");
+      setCurrent(null);
+      return true;
     },
     [playOne, stop],
   );

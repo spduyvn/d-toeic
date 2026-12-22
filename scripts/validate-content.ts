@@ -13,12 +13,14 @@ import {
   Part4ListSchema,
   Part5ListSchema,
   Part6ListSchema,
+  Part7ListSchema,
   StagesSchema,
   WordsSchema,
   type GrammarTopic,
   type Word,
 } from "../src/lib/content/schema";
 import { audioIssues, listeningIssues } from "../src/lib/content/listening-checks";
+import { part7Issues } from "../src/lib/content/reading-checks";
 import { allClips, DICTATION } from "../src/lib/listening/data";
 import { grammarIssues } from "../src/lib/content/grammar-checks";
 import { vocabIssues } from "../src/lib/content/vocab-checks";
@@ -105,6 +107,18 @@ const CHECKS: { name: string; run: () => ContentIssue[] }[] = [
     },
   },
 ];
+
+CHECKS.push({
+  name: "Đọc Part 7 (reading/part7.json)",
+  run: () => {
+    const groups = GroupsSchema.parse(readJson("vocab/groups.json"));
+    const r = schemaIssues("reading/part7.json", Part7ListSchema, readJson("reading/part7.json"));
+    const items = r.value ?? [];
+    const count = (f: string) => items.filter((p) => p.format === f).length;
+    console.log(`   ${items.length} bộ (${count("don")} bài đơn, ${count("chuoi")} chuỗi tin nhắn, ${count("kep")} ghép đôi, ${count("ba")} ghép ba), ${items.reduce((n, p) => n + p.questions.length, 0)} câu hỏi`);
+    return [...r.issues, ...part7Issues(items, groups)];
+  },
+});
 
 let total = 0;
 for (const c of CHECKS) {

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/coming-soon";
+import { ExamHome } from "@/components/exam/exam-home";
 
 export const metadata: Metadata = { title: "Thi thử" };
 
 export default function Page() {
-  return <ComingSoon href="/thi-thu/" />;
+  return <ExamHome />;
 }

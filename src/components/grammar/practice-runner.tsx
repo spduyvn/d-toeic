@@ -8,7 +8,9 @@ import type { Part6Item } from "@/lib/content/schema";
 import { getTopic } from "@/lib/grammar/data";
 import { passageQuestions, pickPart5, pickPassage, reviewSuggestions, topicDrill, weakReview, type PracticeQuestion } from "@/lib/grammar/practice";
 import { itemHistory, topicStats, weakTopics } from "@/lib/grammar/stats";
+import { formatClock, timeLimitMs } from "@/lib/reading/timing";
 import { ChoiceView } from "../choice-view";
+import { Clock, useRemaining } from "../reading/countdown";
 import { Passage } from "./passage";
 
 export type PracticeMode = "bai-tap" | "part5" | "part6" | "yeu";
@@ -38,12 +40,15 @@ function TopicLinks({ topics, strong }: { topics: string[]; strong: boolean }) {
 }
 
 /** Lập lượt luyện một lần khi mở (theo lịch sử lúc đó), rồi hỏi từng câu và ghi mỗi câu trả lời. */
-export function PracticeRunner({ mode, topic }: { mode: PracticeMode; topic?: string }) {
+export function PracticeRunner({ mode, topic, timed = false }: { mode: PracticeMode; topic?: string; timed?: boolean }) {
   const [queue, setQueue] = useState<PracticeQuestion[] | null>(null);
   const [passage, setPassage] = useState<Part6Item | null>(null);
   const [results, setResults] = useState<Result[]>([]);
   const [round, setRound] = useState(0);
   const topicInfo = topic ? getTopic(topic) : undefined;
+  // Đếm giờ theo chuẩn (chỉ Part 5/6): đặt mốc khi lượt luyện sẵn sàng.
+  const [clock, setClock] = useState<{ start: number; limit: number; end: number | null } | null>(null);
+  const remaining = useRemaining(clock && clock.end === null ? clock.start + clock.limit : null);
 
   useEffect(() => {
     void (async () => {
@@ -62,8 +67,9 @@ export function PracticeRunner({ mode, topic }: { mode: PracticeMode; topic?: st
       setPassage(p);
       setResults([]);
       setQueue(qs);
+      setClock(timed && (mode === "part5" || mode === "part6") ? { start: Date.now(), limit: timeLimitMs(mode, qs.length), end: null } : null);
     })();
-  }, [mode, topic, round]);
+  }, [mode, topic, round, timed]);
 
   const step = results.length;
   const q = queue?.[step];
@@ -73,6 +79,7 @@ export function PracticeRunner({ mode, topic }: { mode: PracticeMode; topic?: st
     if (!q) return;
     await recordPracticeAnswer(getDb(), { source: q.source, itemId: q.id, correct, ms });
     setResults((r) => [...r, { q, correct }]);
+    if (clock && step + 1 === queue?.length) setClock({ ...clock, end: Date.now() });
   }
 
   const title = `${LABELS[mode]}${topicInfo ? `: ${topicInfo.title}` : ""}`;
@@ -80,7 +87,10 @@ export function PracticeRunner({ mode, topic }: { mode: PracticeMode; topic?: st
   const header = (
     <div className="mb-4 flex items-center justify-between gap-3">
       <h1 className="text-lg font-bold">{title}</h1>
-      <Link href={back} className="text-sm text-slate-500 underline dark:text-slate-400">Thoát</Link>
+      <div className="flex items-center gap-3">
+        {remaining !== null && <Clock remaining={remaining} />}
+        <Link href={back} className="text-sm text-slate-500 underline dark:text-slate-400">Thoát</Link>
+      </div>
     </div>
   );
 
@@ -111,6 +121,12 @@ export function PracticeRunner({ mode, topic }: { mode: PracticeMode; topic?: st
           <p>
             Đúng {right}/{results.length} câu ({pct}%).
           </p>
+          {clock?.end && (
+            <p className="text-sm text-slate-600 dark:text-slate-300">
+              Thời gian: {formatClock(clock.end - clock.start)} · chuẩn khoảng {formatClock(clock.limit)}
+              {clock.end - clock.start > clock.limit ? ". Chậm hơn chuẩn: tập chọn nhanh câu từ loại để dành giờ cho Part 7." : ". Kịp giờ!"}
+            </p>
+          )}
           {review.length > 0 ? (
             <div>
               <h3 className="font-semibold">Nên học lại</h3>

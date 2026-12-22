@@ -10,5 +10,6 @@ export function PracticePage() {
   const raw = params?.get("che-do") ?? "part5";
   const mode = (MODES as string[]).includes(raw) ? (raw as PracticeMode) : "part5";
   const topic = params?.get("id") ?? undefined;
-  return <PracticeRunner key={`${mode}:${topic}`} mode={mode} topic={topic} />;
+  const timed = params?.get("gio") === "1";
+  return <PracticeRunner key={`${mode}:${topic}:${timed}`} mode={mode} topic={topic} timed={timed} />;
 }

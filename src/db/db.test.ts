@@ -6,6 +6,9 @@ import { WORDS } from "@/lib/vocab/data";
 import { DB_SCHEMA_VERSION, DB_VERSIONS, ToeicDB, type DbVersion } from "./schema";
 import { answersByDay, recordVocabAnswer } from "./vocab-repo";
 import { listeningAnswers, practiceAnswers, recordPracticeAnswer } from "./practice-repo";
+import { currentExam, finishExam, finishedExams, markPlayed, saveExamAnswer, startExam } from "./exam-repo";
+import { buildExamUnits, paperFromUnits } from "@/lib/exam/paper";
+import { scoreExam } from "@/lib/exam/score";
 import { partStats } from "@/lib/listening/stats";
 import { topicStats } from "@/lib/grammar/stats";
 
@@ -123,7 +126,7 @@ describe("phiên bản 2 (từ vựng)", () => {
     await saveSettings(v1, { theme: "dark" });
     await logActivity(v1, "checkin", 1, new Date(2026, 11, 20));
     v1.close();
-    const v2 = freshDb(DB_VERSIONS, name);
+    const v2 = freshDb(DB_VERSIONS.slice(0, 2), name);
     expect(v2.verno).toBe(2);
     expect((await loadSettings(v2)).theme).toBe("dark");
     expect((await loadSettings(v2)).newPerDay).toBe(10);
@@ -190,5 +193,66 @@ describe("ngữ pháp và Part 5/6 (không đổi phiên bản CSDL)", () => {
     expect(st.part3.done).toBe(1);
     expect(st.part2.accuracy).toBe(1);
     expect((await answersByDay(db, "2026-12-01"))["2026-12-22"]).toBe(4);
+  });
+});
+
+describe("phiên bản 3 (thi thử)", () => {
+  it("CSDL v2 có dữ liệu mở bằng v3 vẫn giữ dữ liệu và có bảng exams", async () => {
+    const name = `v2to3-${++n}`;
+    const v2 = freshDb(DB_VERSIONS.slice(0, 2), name);
+    await recordPracticeAnswer(v2, { source: "part5", itemId: "p5-office-05", correct: true, now: new Date(2026, 11, 21, 9).getTime() });
+    v2.close();
+    const v3 = freshDb(DB_VERSIONS, name);
+    expect(v3.verno).toBe(3);
+    expect(await v3.answers.count()).toBe(1);
+    expect(await v3.exams.count()).toBe(0);
+  });
+
+  it("bản sao lưu v2 nhập vào app v3", async () => {
+    const v2Backup = { app: "d-toeic", schemaVersion: 2, exportedAt: "2026-12-01T00:00:00Z", tables: { kv: [], activity: [], cards: [], answers: [], snapshots: [] } };
+    const b = migrateBackup(v2Backup);
+    expect(b.schemaVersion).toBe(3);
+    expect(b.tables.exams).toEqual([]);
+    const db = freshDb();
+    await importBackup(db, b);
+    expect(await db.exams.count()).toBe(0);
+  });
+
+  it("làm, nộp đề và sao lưu lượt thi", async () => {
+    const db = freshDb();
+    const now = new Date(2026, 11, 22, 9).getTime();
+    const units = buildExamUnits(7);
+    const id = await startExam(db, { seed: 7, units, now });
+    const paper = paperFromUnits(units, 7);
+    await saveExamAnswer(db, id, 1, paper.questions[0].correctIndex);
+    await saveExamAnswer(db, id, 2, (paper.questions[1].correctIndex + 1) % 3);
+    await markPlayed(db, id, units[0]);
+    await markPlayed(db, id, units[0]);
+    const row = (await currentExam(db))!;
+    expect(row.played).toEqual([units[0]]);
+    expect(Object.keys(row.answers)).toHaveLength(2);
+    const result = scoreExam(paper, row.answers);
+    await finishExam(db, id, paper, result, now + 60_000);
+    await finishExam(db, id, paper, result, now + 120_000);
+    expect(await currentExam(db)).toBeUndefined();
+    const done = await finishedExams(db);
+    expect(done).toHaveLength(1);
+    expect(done[0].finishedAt).toBe(now + 60_000);
+    expect(await db.answers.where("source").equals("exam").count()).toBe(200);
+    expect((await answersByDay(db, "2026-12-01"))["2026-12-22"]).toBe(200);
+
+    const other = freshDb();
+    await importBackup(other, await exportBackup(db));
+    expect((await finishedExams(other))[0].units).toEqual(units);
+  });
+
+  it("đã nộp thì không ghi thêm câu trả lời", async () => {
+    const db = freshDb();
+    const units = buildExamUnits(3);
+    const id = await startExam(db, { seed: 3, units });
+    const paper = paperFromUnits(units, 3);
+    await finishExam(db, id, paper, scoreExam(paper, {}));
+    await saveExamAnswer(db, id, 5, 0);
+    expect((await db.exams.get(id))!.answers).toEqual({});
   });
 });
