@@ -55,7 +55,7 @@ export function WordCard({ word, card, compact = false }: { word: Word; card?: S
         <div>
           <h3 className="text-2xl font-bold" lang="en">{word.word}</h3>
           <p className="mt-1 flex flex-wrap items-center gap-2 text-sm">
-            <Ipa ipa={word.ipa} />
+            {word.ipa && <Ipa ipa={word.ipa} />}
             <span className="text-slate-500 dark:text-slate-400">{POS_VI[word.pos] ?? word.pos}</span>
           </p>
         </div>

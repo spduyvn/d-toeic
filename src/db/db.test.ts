@@ -10,6 +10,8 @@ import { currentExam, finishExam, finishedExams, markPlayed, saveExamAnswer, sta
 import { buildExamUnits, paperFromUnits } from "@/lib/exam/paper";
 import { scoreExam } from "@/lib/exam/score";
 import { allTests, lastPlacement, saveTest } from "./test-repo";
+import { addCustomWords, deleteCustomWords, listCustomWords } from "./custom-words-repo";
+import { parseWordCsv } from "@/lib/vocab/import";
 import { partStats } from "@/lib/listening/stats";
 import { topicStats } from "@/lib/grammar/stats";
 
@@ -264,7 +266,7 @@ describe("phiên bản 4 (xếp lớp, kiểm tra chặng)", () => {
     const v3 = freshDb(DB_VERSIONS.slice(0, 3), name);
     await v3.exams.add({ startedAt: 1, deadline: 2, status: "done", seed: 1, units: [], answers: {}, played: [] });
     v3.close();
-    const v4 = freshDb(DB_VERSIONS, name);
+    const v4 = freshDb(DB_VERSIONS.slice(0, 4), name);
     expect(v4.verno).toBe(4);
     expect(await v4.exams.count()).toBe(1);
     expect(await v4.tests.count()).toBe(0);
@@ -273,7 +275,7 @@ describe("phiên bản 4 (xếp lớp, kiểm tra chặng)", () => {
   it("bản sao lưu v3 nhập vào app v4", () => {
     const v3Backup = { app: "d-toeic", schemaVersion: 3, exportedAt: "2026-12-01T00:00:00Z", tables: { kv: [], activity: [], cards: [], answers: [], snapshots: [], exams: [] } };
     const b = migrateBackup(v3Backup);
-    expect(b.schemaVersion).toBe(4);
+    expect(b.schemaVersion).toBe(DB_SCHEMA_VERSION);
     expect(b.tables.tests).toEqual([]);
   });
 
@@ -288,5 +290,50 @@ describe("phiên bản 4 (xếp lớp, kiểm tra chặng)", () => {
     const other = freshDb();
     await importBackup(other, await exportBackup(db));
     expect((await allTests(other)).map((t) => t.stage)).toEqual([2, 3]);
+  });
+});
+
+describe("phiên bản 5 (từ riêng)", () => {
+  it("CSDL v4 có bài xếp lớp mở bằng v5 vẫn giữ dữ liệu và có bảng customWords", async () => {
+    const name = `v4to5-${++n}`;
+    const v4 = freshDb(DB_VERSIONS.slice(0, 4), name);
+    await saveTest(v4, { kind: "placement", stage: 2, at: 1, items: ["w:x"], correct: [true], result: {} });
+    v4.close();
+    const v5 = freshDb(DB_VERSIONS, name);
+    expect(v5.verno).toBe(5);
+    expect(await v5.tests.count()).toBe(1);
+    expect(await v5.customWords.count()).toBe(0);
+  });
+
+  it("bản sao lưu v4 nhập vào app v5", () => {
+    const v4Backup = { app: "d-toeic", schemaVersion: 4, exportedAt: "2026-12-01T00:00:00Z", tables: { kv: [], activity: [], cards: [], answers: [], snapshots: [], exams: [], tests: [] } };
+    const b = migrateBackup(v4Backup);
+    expect(b.schemaVersion).toBe(5);
+    expect(b.tables.customWords).toEqual([]);
+  });
+
+  it("thêm từ riêng, nhập lại thì cập nhật, học được như từ có sẵn, xóa kèm thẻ ôn, sao lưu đủ", async () => {
+    const db = freshDb();
+    const ctx = { topics: new Set<string>(), builtin: new Set<string>() };
+    const first = parseWordCsv("word,vi\nlanyard,dây đeo\ngizmo,đồ nghề", ctx).words;
+    expect(await addCustomWords(db, first, 100)).toEqual({ added: 2, updated: 0 });
+    const again = parseWordCsv("word,vi\nlanyard,dây đeo thẻ", ctx).words;
+    expect(await addCustomWords(db, again, 200)).toEqual({ added: 0, updated: 1 });
+    const list = await listCustomWords(db);
+    // Cùng thời điểm thêm thì xếp theo mã
+    expect(list.map((w) => [w.id, w.vi])).toEqual([["u-gizmo", "đồ nghề"], ["u-lanyard", "dây đeo thẻ"]]);
+    expect(list[0]).not.toHaveProperty("addedAt");
+
+    const pool = [...WORDS, ...list];
+    await recordVocabAnswer(db, pool, { wordId: "u-gizmo", kind: "meaning", correct: true, ms: 900, retention: 0.9 });
+    expect(await db.cards.get("u-gizmo")).toBeDefined();
+
+    const other = freshDb();
+    await importBackup(other, await exportBackup(db));
+    expect(await other.customWords.count()).toBe(2);
+
+    await deleteCustomWords(db, ["u-gizmo"]);
+    expect(await db.cards.get("u-gizmo")).toBeUndefined();
+    expect((await listCustomWords(db)).map((w) => w.id)).toEqual(["u-lanyard"]);
   });
 });

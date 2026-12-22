@@ -14,6 +14,7 @@ import {
   Part5ListSchema,
   Part6ListSchema,
   Part7ListSchema,
+  PairGroupsSchema,
   StagesSchema,
   WordsSchema,
   type GrammarTopic,
@@ -21,6 +22,8 @@ import {
 } from "../src/lib/content/schema";
 import { audioIssues, listeningIssues } from "../src/lib/content/listening-checks";
 import { part7Issues } from "../src/lib/content/reading-checks";
+import { pairIssues } from "../src/lib/content/pronunciation-checks";
+import { qualityIssues, type QualityItem } from "../src/lib/content/quality";
 import { allClips, DICTATION } from "../src/lib/listening/data";
 import { grammarIssues } from "../src/lib/content/grammar-checks";
 import { vocabIssues } from "../src/lib/content/vocab-checks";
@@ -120,7 +123,41 @@ CHECKS.push({
   },
 });
 
+CHECKS.push({
+  name: "Cặp âm luyện phát âm (pronunciation/pairs.json)",
+  run: () => {
+    const r = schemaIssues("pronunciation/pairs.json", PairGroupsSchema, readJson("pronunciation/pairs.json"));
+    const groups = r.value ?? [];
+    console.log(`   ${groups.length} nhóm, ${groups.reduce((n, g) => n + g.pairs.length, 0)} cặp (âm thanh kiểm tra ở bước Nghe)`);
+    return [...r.issues, ...pairIssues(groups)];
+  },
+});
+
+CHECKS.push({
+  name: "Chất lượng câu trắc nghiệm (lời giải, đáp án dài nhất, câu trùng)",
+  run: () => {
+    const items: QualityItem[] = [];
+    for (const f of readdirSync(join(root, "grammar")).filter((x) => x.endsWith(".json")).sort()) {
+      const t = GrammarTopicSchema.parse(readJson(`grammar/${f}`));
+      for (const e of t.exercises) items.push({ set: "grammar", file: `grammar/${f}`, where: e.id, ...e });
+    }
+    for (const p of Part5ListSchema.parse(readJson("reading/part5.json"))) items.push({ set: "part5", file: "reading/part5.json", where: p.id, ...p });
+    for (const p of Part6ListSchema.parse(readJson("reading/part6.json"))) p.blanks.forEach((b, i) => items.push({ set: "part6", file: "reading/part6.json", where: `${p.id} [${i + 1}]`, options: b.options, answer: b.answer, why: b.why }));
+    for (const p of Part7ListSchema.parse(readJson("reading/part7.json"))) p.questions.forEach((q, i) => items.push({ set: "part7", file: "reading/part7.json", where: `${p.id}-${i + 1}`, ...q }));
+    for (const [n, schema] of [[3, Part3ListSchema], [4, Part4ListSchema]] as const) {
+      const file = `listening/part${n}.json`;
+      for (const p of schema.parse(readJson(file))) p.questions.forEach((q, i) => items.push({ set: `part${n}`, file, where: `${p.id}-${i + 1}`, ...q }));
+    }
+    // Đã biết, sửa ở Mốc 7d khi mở rộng Nghe/Đọc: lời giải Part 3/4/7 mới chỉ trích câu tiếng Anh
+    // và đáp án đúng hay dài nhất. Bỏ bộ khỏi danh sách này khi đã sửa xong để kiểm tra chặn CI.
+    const lenient = new Set(["part3", "part4", "part7"]);
+    console.log(`   ${items.length} câu`);
+    return qualityIssues(items, { lenient });
+  },
+});
+
 let total = 0;
+let warnings = 0;
 for (const c of CHECKS) {
   let issues: ContentIssue[];
   try {
@@ -128,12 +165,15 @@ for (const c of CHECKS) {
   } catch (e) {
     issues = [{ file: c.name, where: "(đọc tệp)", message: String(e) }];
   }
-  total += issues.length;
-  console.log(`${issues.length ? "✗" : "✓"} ${c.name}${issues.length ? `: ${issues.length} lỗi` : ""}`);
-  for (const i of issues) console.log(`   ${i.file} › ${i.where}: ${i.message}`);
+  const errors = issues.filter((i) => i.level !== "warning");
+  total += errors.length;
+  warnings += issues.length - errors.length;
+  const tail = [errors.length && `${errors.length} lỗi`, issues.length - errors.length && `${issues.length - errors.length} cảnh báo`].filter(Boolean).join(", ");
+  console.log(`${errors.length ? "✗" : issues.length ? "!" : "✓"} ${c.name}${tail ? `: ${tail}` : ""}`);
+  for (const i of issues) console.log(`   ${i.level === "warning" ? "(cảnh báo) " : ""}${i.file} › ${i.where}: ${i.message}`);
 }
 if (total) {
   console.error(`\nNội dung có ${total} lỗi.`);
   process.exit(1);
 }
-console.log("\nNội dung hợp lệ.");
+console.log(`\nNội dung hợp lệ.${warnings ? ` Còn ${warnings} cảnh báo.` : ""}`);

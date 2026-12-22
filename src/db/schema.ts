@@ -1,4 +1,5 @@
 import Dexie, { type Table, type Transaction } from "dexie";
+import type { Word } from "@/lib/content/schema";
 import type { StoredCard } from "@/lib/srs/card";
 
 /** Một dòng cài đặt hoặc giá trị lẻ (khóa → giá trị JSON). */
@@ -80,6 +81,9 @@ export interface TestRow {
  * (stores + upgrade) ở cuối, tăng DB_SCHEMA_VERSION, cập nhật BACKUP_MIGRATIONS trong
  * backup.ts nếu hình dạng dữ liệu đổi, và thêm test trong db.test.ts.
  */
+/** Từ riêng người học nhập từ CSV/JSON (mã có tiền tố "u-", không trùng kho có sẵn). */
+export type CustomWordRow = Word & { addedAt: number };
+
 export interface DbVersion {
   version: number;
   stores: Record<string, string | null>;
@@ -117,12 +121,19 @@ export const DB_VERSIONS: DbVersion[] = [
       tests: "++id, kind, at",
     },
   },
+  {
+    // Mốc 7: từ riêng của người học
+    version: 5,
+    stores: {
+      customWords: "id, addedAt",
+    },
+  },
 ];
 
 export const DB_SCHEMA_VERSION = DB_VERSIONS[DB_VERSIONS.length - 1].version;
 
 /** Các bảng được sao lưu. Thêm bảng mới thì thêm vào đây. */
-export const BACKUP_TABLES = ["kv", "activity", "cards", "answers", "snapshots", "exams", "tests"] as const;
+export const BACKUP_TABLES = ["kv", "activity", "cards", "answers", "snapshots", "exams", "tests", "customWords"] as const;
 export type BackupTable = (typeof BACKUP_TABLES)[number];
 
 export class ToeicDB extends Dexie {
@@ -133,6 +144,7 @@ export class ToeicDB extends Dexie {
   snapshots!: Table<SnapshotRow, string>;
   exams!: Table<ExamRow, number>;
   tests!: Table<TestRow, number>;
+  customWords!: Table<CustomWordRow, string>;
 
   constructor(name = "d-toeic", versions: DbVersion[] = DB_VERSIONS) {
     super(name);

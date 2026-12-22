@@ -10,10 +10,11 @@ import type { StoredCard } from "@/lib/srs/card";
 import { chooseKind } from "@/lib/srs/kinds";
 import { hardWords, planDay } from "@/lib/srs/plan";
 import { advance, startSession, type SessionStep } from "@/lib/srs/session";
-import { getWord, WORDS, wordsOfTopic } from "@/lib/vocab/data";
+import { wordsOfTopic } from "@/lib/vocab/data";
 import { availableKinds, buildQuestion, type VocabQuestion } from "@/lib/vocab/questions";
 import { useSettings } from "../settings-provider";
 import { QuestionView } from "./question-view";
+import { useWordPool } from "./use-word-pool";
 import { WordCard } from "./word-card";
 
 export type SessionMode = "on" | "moi" | "kho" | "chu-de";
@@ -24,13 +25,15 @@ const TITLES: Record<SessionMode, string> = { on: "Ôn tập hôm nay", moi: "H�
 export function SessionRunner({ mode, topic }: { mode: SessionMode; topic?: string }) {
   const { settings, loaded } = useSettings();
   const { available: canSpeak, say } = useSpeech();
+  const pool = useWordPool();
+  const WORDS = pool.words;
   const [queue, setQueue] = useState<SessionStep[] | null>(null);
   const [cards, setCards] = useState<Map<string, StoredCard>>(new Map());
   const [stats, setStats] = useState({ right: 0, wrong: 0, words: new Set<string>() });
   const total = useRef(0);
 
   useEffect(() => {
-    if (!loaded || queue) return;
+    if (!loaded || !pool.ready || queue) return;
     void (async () => {
       const all = await getDb().cards.toArray();
       setCards(new Map(all.map((c) => [c.wordId, c])));
@@ -39,7 +42,7 @@ export function SessionRunner({ mode, topic }: { mode: SessionMode; topic?: stri
       if (mode === "kho") {
         steps = startSession(hardWords(all, 10).map((c) => c.wordId), []);
       } else if (mode === "chu-de" && topic) {
-        const ids = new Set(wordsOfTopic(topic).map((w) => w.id));
+        const ids = new Set(wordsOfTopic(topic, WORDS).map((w) => w.id));
         const p = planDay({ cards: all, words: WORDS, now, newPerDay: 99, only: ids, maxReviews: 30 });
         // Theo chủ đề: ôn các từ đến hạn, học từ chưa học, rồi luyện thêm các từ còn lại của chủ đề
         const rest = [...ids].filter((id) => !p.review.includes(id) && !p.fresh.includes(id));
@@ -51,10 +54,11 @@ export function SessionRunner({ mode, topic }: { mode: SessionMode; topic?: stri
       total.current = steps.filter((s) => s.type === "ask").length;
       setQueue(steps);
     })();
-  }, [loaded, queue, mode, topic, settings.newPerDay, settings.stage]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loaded, pool.ready, queue, mode, topic, settings.newPerDay, settings.stage]);
 
   const step = queue?.[0];
-  const word: Word | undefined = step ? getWord(step.wordId) : undefined;
+  const word: Word | undefined = step ? pool.getWord(step.wordId) : undefined;
 
   // Sinh câu hỏi một lần cho mỗi bước (không sinh lại khi giao diện vẽ lại)
   const question: VocabQuestion | null = useMemo(() => {

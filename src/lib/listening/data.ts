@@ -4,6 +4,7 @@ import part2Json from "@content/listening/part2.json";
 import part3Json from "@content/listening/part3.json";
 import part4Json from "@content/listening/part4.json";
 import type { Part1Item, Part2Item, Part3Item, Part4Item, TalkQuestion } from "@/lib/content/schema";
+import { pairClips } from "@/lib/pronunciation/pairs";
 import { clip, splitSentences, type Clip } from "./clip";
 
 // Dữ liệu đã được validate-content kiểm tra trong CI, nên ở đây chỉ ép kiểu.
@@ -75,6 +76,8 @@ export function allClips(): Clip[] {
     c.responses.forEach(add);
   }
   for (const t of TALKS) t.turns.forEach((turn) => turn.clips.forEach(add));
+  // Từ đọc riêng của bài luyện cặp âm (trang Phát âm) dùng chung gói âm thanh
+  pairClips().forEach(add);
   return [...map.values()];
 }
 

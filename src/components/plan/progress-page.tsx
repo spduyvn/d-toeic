@@ -247,7 +247,7 @@ function HardWords({ p }: { p: Progress }) {
           <ul className="mt-2 flex flex-wrap gap-2 text-sm" lang="en">
             {hard.map((c) => (
               <li key={c.wordId} className="rounded-lg bg-slate-100 px-2 py-1 dark:bg-slate-800">
-                {getWord(c.wordId)?.word ?? c.wordId} <span className="text-xs text-red-700 dark:text-red-300">sai {c.wrong}</span>
+                {getWord(c.wordId)?.word ?? c.wordId.replace(/^u-/, "")} <span className="text-xs text-red-700 dark:text-red-300">sai {c.wrong}</span>
               </li>
             ))}
           </ul>

@@ -41,6 +41,10 @@ Chi tiết ở `docs/doc-thi-thu.md`. Mã bộ Part 7 (`p7-<chủ đề>-<n>`) v
 
 Chi tiết ở `docs/lo-trinh.md`. Xếp lớp và kiểm tra cuối chặng dùng ngân hàng `src/lib/placement/bank.ts` (mã `w:`, `p5:`, `p1:`, `p2:`, `t:<bài>:<n>`, `p7:<bộ>:<n>`), lưu ở bảng `tests` (DB v4). Mục tiêu chặng, điểm dự đoán, kế hoạch ngày, cảnh báo bỏ bê và huy hiệu là hàm thuần trong `src/lib/plan/progress.ts`; trang Hôm nay và Tiến độ lấy dữ liệu qua `components/plan/use-progress.ts`.
 
+## Phát âm và từ riêng
+
+Chi tiết ở `docs/phat-am-tu-rieng.md`. Cặp âm ở `content/pronunciation/pairs.json`, âm thanh nằm trong gói chung (`npm run audio` khi sửa). Câu trả lời phát âm ghi nguồn `pronunciation`. Từ riêng lưu ở bảng `customWords` (DB v5), mã `u-<slug>`; màn ôn từ lấy kho qua `useWordPool()` chứ không dùng thẳng `WORDS`. Bộ câu còn lỗi chất lượng đã biết nằm trong danh sách `lenient` của bước "Chất lượng" trong `validate-content` (chỉ cảnh báo); sửa xong thì bỏ ra.
+
 ## Quyết định đã chốt
 
 Host GitHub Pages; SRS dùng FSRS (`ts-fsrs`); âm thanh dựng sẵn bằng Piper/Kokoro offline, Web Speech chỉ là dự phòng; ảnh Part 1 là SVG vẽ bằng code; v1 chỉ PWA (chưa Tauri/Capacitor).

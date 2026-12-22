@@ -6,15 +6,18 @@ import { getDb } from "@/db/schema";
 import { useLive } from "@/hooks/use-live";
 import { masteryOf, MASTERY_LABELS } from "@/lib/srs/card";
 import { hardWords, masteryCounts, planDay } from "@/lib/srs/plan";
-import { GROUPS, WORDS } from "@/lib/vocab/data";
+import { GROUPS } from "@/lib/vocab/data";
 import { useSettings } from "../settings-provider";
 import { DailyPanel } from "./daily-panel";
+import { useWordPool } from "./use-word-pool";
 import { WordCard } from "./word-card";
 
 export function VocabHome() {
   const { settings } = useSettings();
   const cards = useLive(() => getDb().cards.toArray());
   const [query, setQuery] = useState("");
+  const pool = useWordPool();
+  const WORDS = pool.words;
   const byId = useMemo(() => new Map((cards ?? []).map((c) => [c.wordId, c])), [cards]);
 
   const plan = cards ? planDay({ cards, words: WORDS, now: Date.now(), newPerDay: settings.newPerDay, stage: settings.stage }) : null;
@@ -28,7 +31,7 @@ export function VocabHome() {
     <section aria-labelledby="tieu-de" className="space-y-6">
       <div>
         <h1 id="tieu-de" className="text-2xl font-bold">Từ vựng</h1>
-        <p className="mt-1 text-slate-600 dark:text-slate-300">{WORDS.length} từ TOEIC theo {GROUPS.length} nhóm chủ đề. Ôn ngắt quãng theo FSRS, mục tiêu nhớ {Math.round(settings.retention * 100)}%.</p>
+        <p className="mt-1 text-slate-600 dark:text-slate-300">{WORDS.length - pool.custom.length} từ TOEIC theo {GROUPS.length} nhóm chủ đề{pool.custom.length ? `, cộng ${pool.custom.length} từ của bạn` : ""}. Ôn ngắt quãng theo FSRS, mục tiêu nhớ {Math.round(settings.retention * 100)}%.</p>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-3">
@@ -73,6 +76,19 @@ export function VocabHome() {
             {results.length === 0 ? <p className="text-sm text-slate-500">Không tìm thấy.</p> : results.map((w) => <WordCard key={w.id} word={w} card={byId.get(w.id)} />)}
           </div>
         )}
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Link href="/tu-vung/tu-rieng/" className="card block hover:border-brand-500">
+          <p className="font-semibold"><span aria-hidden>📝</span> Từ của tôi</p>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+            {pool.custom.length ? `${pool.custom.length} từ bạn đã nhập, ôn chung với kho từ.` : "Nhập danh sách từ riêng từ tệp CSV hoặc JSON (vd xuất từ Excel) để ôn cùng FSRS."}
+          </p>
+        </Link>
+        <Link href="/phat-am/" className="card block hover:border-brand-500">
+          <p className="font-semibold"><span aria-hidden>🗣️</span> Phát âm</p>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Cặp âm dễ nhầm (ship/sheep, light/right), trọng âm, đọc to câu ví dụ có chấm.</p>
+        </Link>
       </div>
 
       <div>

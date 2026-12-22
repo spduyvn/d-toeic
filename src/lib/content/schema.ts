@@ -236,3 +236,11 @@ export const Part7Schema = z.object({
 });
 export type Part7Item = z.infer<typeof Part7Schema>;
 export const Part7ListSchema = z.array(Part7Schema).min(1);
+
+// ===== Phát âm =====
+
+export const PairWordSchema = z.object({ word: Text, ipa: z.string().regex(/^\/.+\/$/), vi: Text });
+export const PairGroupSchema = z.object({ id: Id, contrast: Text, tip: Text, pairs: z.array(z.tuple([PairWordSchema, PairWordSchema])).min(1) });
+export type PairWord = z.infer<typeof PairWordSchema>;
+export type PairGroup = z.infer<typeof PairGroupSchema>;
+export const PairGroupsSchema = z.array(PairGroupSchema).min(1);

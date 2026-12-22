@@ -7,7 +7,7 @@ import type { AnswerRow, ToeicDB } from "./schema";
 export const PRACTICE_SOURCES: PracticeSource[] = ["grammar", "part5", "part6"];
 
 export interface PracticeAnswer {
-  source: PracticeSource | ListeningSource | "part7";
+  source: PracticeSource | ListeningSource | "part7" | "pronunciation";
   itemId: string;
   correct: boolean;
   ms?: number;

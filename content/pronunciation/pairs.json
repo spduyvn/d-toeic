@@ -1,0 +1,635 @@
+[
+  {
+    "id": "i-long",
+    "contrast": "/ɪ/ và /iː/",
+    "tip": "/ɪ/ ngắn, môi thả lỏng như \"i\" rất nhanh; /iː/ kéo dài, môi kéo sang hai bên như đang cười.",
+    "pairs": [
+      [
+        {
+          "word": "ship",
+          "ipa": "/ʃɪp/",
+          "vi": "tàu thủy"
+        },
+        {
+          "word": "sheep",
+          "ipa": "/ʃiːp/",
+          "vi": "con cừu"
+        }
+      ],
+      [
+        {
+          "word": "live",
+          "ipa": "/lɪv/",
+          "vi": "sống"
+        },
+        {
+          "word": "leave",
+          "ipa": "/liːv/",
+          "vi": "rời đi"
+        }
+      ],
+      [
+        {
+          "word": "bit",
+          "ipa": "/bɪt/",
+          "vi": "một chút"
+        },
+        {
+          "word": "beat",
+          "ipa": "/biːt/",
+          "vi": "đánh bại"
+        }
+      ],
+      [
+        {
+          "word": "fill",
+          "ipa": "/fɪl/",
+          "vi": "đổ đầy"
+        },
+        {
+          "word": "feel",
+          "ipa": "/fiːl/",
+          "vi": "cảm thấy"
+        }
+      ],
+      [
+        {
+          "word": "sit",
+          "ipa": "/sɪt/",
+          "vi": "ngồi"
+        },
+        {
+          "word": "seat",
+          "ipa": "/siːt/",
+          "vi": "chỗ ngồi"
+        }
+      ],
+      [
+        {
+          "word": "fit",
+          "ipa": "/fɪt/",
+          "vi": "vừa vặn"
+        },
+        {
+          "word": "feet",
+          "ipa": "/fiːt/",
+          "vi": "bàn chân"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "u-long",
+    "contrast": "/ʊ/ và /uː/",
+    "tip": "/ʊ/ ngắn, môi tròn nhẹ; /uː/ kéo dài, môi chu tròn và đẩy ra trước.",
+    "pairs": [
+      [
+        {
+          "word": "full",
+          "ipa": "/fʊl/",
+          "vi": "đầy"
+        },
+        {
+          "word": "fool",
+          "ipa": "/fuːl/",
+          "vi": "kẻ ngốc"
+        }
+      ],
+      [
+        {
+          "word": "pull",
+          "ipa": "/pʊl/",
+          "vi": "kéo"
+        },
+        {
+          "word": "pool",
+          "ipa": "/puːl/",
+          "vi": "hồ bơi"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "ae-uh",
+    "contrast": "/æ/ và /ʌ/",
+    "tip": "/æ/ mở miệng rộng, hàm dưới hạ thấp; /ʌ/ miệng mở vừa, đọc ngắn và dứt khoát như \"ơ\" ngắn.",
+    "pairs": [
+      [
+        {
+          "word": "cat",
+          "ipa": "/kæt/",
+          "vi": "con mèo"
+        },
+        {
+          "word": "cut",
+          "ipa": "/kʌt/",
+          "vi": "cắt"
+        }
+      ],
+      [
+        {
+          "word": "bat",
+          "ipa": "/bæt/",
+          "vi": "con dơi"
+        },
+        {
+          "word": "but",
+          "ipa": "/bʌt/",
+          "vi": "nhưng"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "ae-e",
+    "contrast": "/æ/ và /e/",
+    "tip": "/æ/ mở miệng rộng hơn nhiều; /e/ miệng mở vừa như \"e\" trong tiếng Việt.",
+    "pairs": [
+      [
+        {
+          "word": "bad",
+          "ipa": "/bæd/",
+          "vi": "xấu"
+        },
+        {
+          "word": "bed",
+          "ipa": "/bed/",
+          "vi": "giường"
+        }
+      ],
+      [
+        {
+          "word": "man",
+          "ipa": "/mæn/",
+          "vi": "đàn ông"
+        },
+        {
+          "word": "men",
+          "ipa": "/men/",
+          "vi": "những người đàn ông"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "l-r",
+    "contrast": "/l/ và /r/",
+    "tip": "/l/: đầu lưỡi chạm lợi trên. /r/: cong đầu lưỡi lên nhưng không chạm đâu, môi hơi chu.",
+    "pairs": [
+      [
+        {
+          "word": "light",
+          "ipa": "/laɪt/",
+          "vi": "ánh sáng"
+        },
+        {
+          "word": "right",
+          "ipa": "/raɪt/",
+          "vi": "đúng"
+        }
+      ],
+      [
+        {
+          "word": "lock",
+          "ipa": "/lɑːk/",
+          "vi": "khóa"
+        },
+        {
+          "word": "rock",
+          "ipa": "/rɑːk/",
+          "vi": "tảng đá"
+        }
+      ],
+      [
+        {
+          "word": "glass",
+          "ipa": "/ɡlæs/",
+          "vi": "cái ly"
+        },
+        {
+          "word": "grass",
+          "ipa": "/ɡræs/",
+          "vi": "cỏ"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "th-s",
+    "contrast": "/θ/ và /s/, /f/",
+    "tip": "/θ/: đầu lưỡi đặt giữa hai hàm răng rồi thổi hơi. /s/: lưỡi sau răng, không thò ra. /f/: răng trên chạm môi dưới.",
+    "pairs": [
+      [
+        {
+          "word": "think",
+          "ipa": "/θɪŋk/",
+          "vi": "nghĩ"
+        },
+        {
+          "word": "sink",
+          "ipa": "/sɪŋk/",
+          "vi": "bồn rửa"
+        }
+      ],
+      [
+        {
+          "word": "thank",
+          "ipa": "/θæŋk/",
+          "vi": "cảm ơn"
+        },
+        {
+          "word": "sank",
+          "ipa": "/sæŋk/",
+          "vi": "đã chìm"
+        }
+      ],
+      [
+        {
+          "word": "three",
+          "ipa": "/θriː/",
+          "vi": "ba"
+        },
+        {
+          "word": "free",
+          "ipa": "/friː/",
+          "vi": "miễn phí"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "dh-d",
+    "contrast": "/ð/ và /d/",
+    "tip": "/ð/: đầu lưỡi giữa hai hàm răng, dây thanh rung. /d/: đầu lưỡi chạm lợi trên rồi bật ra.",
+    "pairs": [
+      [
+        {
+          "word": "then",
+          "ipa": "/ðen/",
+          "vi": "sau đó"
+        },
+        {
+          "word": "den",
+          "ipa": "/den/",
+          "vi": "hang ổ"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "sh-ch",
+    "contrast": "/ʃ/ và /tʃ/",
+    "tip": "/ʃ/ (sh): hơi thổi liên tục. /tʃ/ (ch): chặn hơi một nhịp rồi bật ra, mạnh hơn \"ch\" tiếng Việt.",
+    "pairs": [
+      [
+        {
+          "word": "sheet",
+          "ipa": "/ʃiːt/",
+          "vi": "tờ giấy"
+        },
+        {
+          "word": "cheat",
+          "ipa": "/tʃiːt/",
+          "vi": "gian lận"
+        }
+      ],
+      [
+        {
+          "word": "shoes",
+          "ipa": "/ʃuːz/",
+          "vi": "đôi giày"
+        },
+        {
+          "word": "choose",
+          "ipa": "/tʃuːz/",
+          "vi": "chọn"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "v-b-w",
+    "contrast": "/v/, /b/ và /w/",
+    "tip": "/v/: răng trên chạm môi dưới và rung. /b/: hai môi khép rồi bật. /w/: hai môi chu tròn, không chạm răng.",
+    "pairs": [
+      [
+        {
+          "word": "very",
+          "ipa": "/ˈveri/",
+          "vi": "rất"
+        },
+        {
+          "word": "berry",
+          "ipa": "/ˈberi/",
+          "vi": "quả mọng"
+        }
+      ],
+      [
+        {
+          "word": "vest",
+          "ipa": "/vest/",
+          "vi": "áo gi lê"
+        },
+        {
+          "word": "best",
+          "ipa": "/best/",
+          "vi": "tốt nhất"
+        }
+      ],
+      [
+        {
+          "word": "wine",
+          "ipa": "/waɪn/",
+          "vi": "rượu vang"
+        },
+        {
+          "word": "vine",
+          "ipa": "/vaɪn/",
+          "vi": "cây nho"
+        }
+      ],
+      [
+        {
+          "word": "wet",
+          "ipa": "/wet/",
+          "vi": "ướt"
+        },
+        {
+          "word": "vet",
+          "ipa": "/vet/",
+          "vi": "bác sĩ thú y"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "ng-n",
+    "contrast": "/ŋ/ và /n/",
+    "tip": "/ŋ/: phần sau lưỡi chạm vòm mềm, âm thoát qua mũi, không thêm /g/. /n/: đầu lưỡi chạm lợi trên.",
+    "pairs": [
+      [
+        {
+          "word": "thing",
+          "ipa": "/θɪŋ/",
+          "vi": "đồ vật"
+        },
+        {
+          "word": "thin",
+          "ipa": "/θɪn/",
+          "vi": "mỏng"
+        }
+      ],
+      [
+        {
+          "word": "sing",
+          "ipa": "/sɪŋ/",
+          "vi": "hát"
+        },
+        {
+          "word": "sin",
+          "ipa": "/sɪn/",
+          "vi": "tội lỗi"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "final-stop",
+    "contrast": "Phụ âm cuối /g/ và /k/, /d/ và /t/",
+    "tip": "Âm cuối hữu thanh (/g/ /d/) làm nguyên âm đứng trước kéo dài hơn; âm cuối vô thanh (/k/ /t/) cắt ngắn và dứt khoát. Đừng bỏ âm cuối.",
+    "pairs": [
+      [
+        {
+          "word": "bag",
+          "ipa": "/bæɡ/",
+          "vi": "cái túi"
+        },
+        {
+          "word": "back",
+          "ipa": "/bæk/",
+          "vi": "phía sau"
+        }
+      ],
+      [
+        {
+          "word": "pig",
+          "ipa": "/pɪɡ/",
+          "vi": "con lợn"
+        },
+        {
+          "word": "pick",
+          "ipa": "/pɪk/",
+          "vi": "chọn, nhặt"
+        }
+      ],
+      [
+        {
+          "word": "bed",
+          "ipa": "/bed/",
+          "vi": "giường"
+        },
+        {
+          "word": "bet",
+          "ipa": "/bet/",
+          "vi": "cá cược"
+        }
+      ],
+      [
+        {
+          "word": "code",
+          "ipa": "/koʊd/",
+          "vi": "mã"
+        },
+        {
+          "word": "coat",
+          "ipa": "/koʊt/",
+          "vi": "áo khoác"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "s-z",
+    "contrast": "/s/ và /z/ ở cuối từ",
+    "tip": "/z/ có rung dây thanh (đặt tay lên cổ họng sẽ thấy rung), /s/ chỉ có hơi gió. Đừng bỏ âm cuối.",
+    "pairs": [
+      [
+        {
+          "word": "rice",
+          "ipa": "/raɪs/",
+          "vi": "gạo"
+        },
+        {
+          "word": "rise",
+          "ipa": "/raɪz/",
+          "vi": "tăng lên"
+        }
+      ],
+      [
+        {
+          "word": "price",
+          "ipa": "/praɪs/",
+          "vi": "giá"
+        },
+        {
+          "word": "prize",
+          "ipa": "/praɪz/",
+          "vi": "giải thưởng"
+        }
+      ],
+      [
+        {
+          "word": "bus",
+          "ipa": "/bʌs/",
+          "vi": "xe buýt"
+        },
+        {
+          "word": "buzz",
+          "ipa": "/bʌz/",
+          "vi": "tiếng vo ve"
+        }
+      ],
+      [
+        {
+          "word": "ice",
+          "ipa": "/aɪs/",
+          "vi": "đá lạnh"
+        },
+        {
+          "word": "eyes",
+          "ipa": "/aɪz/",
+          "vi": "đôi mắt"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "e-ei",
+    "contrast": "/e/ và /eɪ/",
+    "tip": "/e/ là một âm đơn, giữ nguyên khẩu hình. /eɪ/ là nguyên âm đôi: bắt đầu ở /e/ rồi trượt lên /ɪ/, giống \"ây\".",
+    "pairs": [
+      [
+        {
+          "word": "pen",
+          "ipa": "/pen/",
+          "vi": "cây bút"
+        },
+        {
+          "word": "pain",
+          "ipa": "/peɪn/",
+          "vi": "cơn đau"
+        }
+      ],
+      [
+        {
+          "word": "sell",
+          "ipa": "/sel/",
+          "vi": "bán"
+        },
+        {
+          "word": "sale",
+          "ipa": "/seɪl/",
+          "vi": "đợt giảm giá"
+        }
+      ],
+      [
+        {
+          "word": "let",
+          "ipa": "/let/",
+          "vi": "để cho"
+        },
+        {
+          "word": "late",
+          "ipa": "/leɪt/",
+          "vi": "muộn"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "a-ou",
+    "contrast": "/ɑː/ và /oʊ/",
+    "tip": "/ɑː/ mở miệng rộng, giữ yên như \"a\" dài. /oʊ/ là nguyên âm đôi: bắt đầu ở \"ô\" rồi tròn môi trượt về \"u\".",
+    "pairs": [
+      [
+        {
+          "word": "not",
+          "ipa": "/nɑːt/",
+          "vi": "không"
+        },
+        {
+          "word": "note",
+          "ipa": "/noʊt/",
+          "vi": "ghi chú"
+        }
+      ],
+      [
+        {
+          "word": "cost",
+          "ipa": "/kɑːst/",
+          "vi": "chi phí"
+        },
+        {
+          "word": "coast",
+          "ipa": "/koʊst/",
+          "vi": "bờ biển"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "final-drop",
+    "contrast": "Có và không có phụ âm cuối",
+    "tip": "Người Việt hay nuốt phụ âm cuối. Hãy đọc trọn âm cuối (/k/, /d/, /m/, /l/) dù nhẹ, vì thiếu nó là thành từ khác.",
+    "pairs": [
+      [
+        {
+          "word": "bike",
+          "ipa": "/baɪk/",
+          "vi": "xe đạp"
+        },
+        {
+          "word": "buy",
+          "ipa": "/baɪ/",
+          "vi": "mua"
+        }
+      ],
+      [
+        {
+          "word": "card",
+          "ipa": "/kɑːrd/",
+          "vi": "thẻ"
+        },
+        {
+          "word": "car",
+          "ipa": "/kɑːr/",
+          "vi": "xe hơi"
+        }
+      ],
+      [
+        {
+          "word": "time",
+          "ipa": "/taɪm/",
+          "vi": "thời gian"
+        },
+        {
+          "word": "tie",
+          "ipa": "/taɪ/",
+          "vi": "cà vạt"
+        }
+      ],
+      [
+        {
+          "word": "cold",
+          "ipa": "/koʊld/",
+          "vi": "lạnh"
+        },
+        {
+          "word": "coal",
+          "ipa": "/koʊl/",
+          "vi": "than đá"
+        }
+      ]
+    ]
+  }
+]

@@ -95,7 +95,7 @@
         "rising"
       ],
       "answer": 0,
-      "why": "over the past six months: has risen."
+      "why": "\"over the past six months\" (trong sáu tháng qua) nói việc kéo dài tới nay, dùng hiện tại hoàn thành: has risen."
     },
     {
       "id": "ht-hoan-thanh-03",
@@ -119,7 +119,7 @@
         "signs"
       ],
       "answer": 0,
-      "why": "has not + V3 ... yet: signed."
+      "why": "Sau \"has not\" cần V3 (hiện tại hoàn thành phủ định, có \"yet\" ở cuối): signed."
     },
     {
       "id": "ht-hoan-thanh-05",
@@ -179,7 +179,7 @@
         "is opened"
       ],
       "answer": 0,
-      "why": "since January: has opened."
+      "why": "\"since January\" (từ tháng Một đến nay) đi với hiện tại hoàn thành: has opened. \"is opened\" là bị động, sai nghĩa."
     },
     {
       "id": "ht-hoan-thanh-10",

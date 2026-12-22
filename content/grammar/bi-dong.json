@@ -107,7 +107,7 @@
         "receipt"
       ],
       "answer": 0,
-      "why": "has been + V3: received."
+      "why": "Bị động hoàn thành \"has been + V3\": hồ sơ được nhận, nên chọn received. \"receipt\" là danh từ (biên nhận)."
     },
     {
       "id": "bi-dong-04",
@@ -155,7 +155,7 @@
         "approval"
       ],
       "answer": 0,
-      "why": "must be + V3: approved."
+      "why": "Sau động từ khuyết thiếu ở bị động là \"must be + V3\": báo cáo được duyệt, nên chọn approved."
     },
     {
       "id": "bi-dong-08",

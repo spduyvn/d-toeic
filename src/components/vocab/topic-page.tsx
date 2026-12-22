@@ -5,12 +5,14 @@ import { useSearchParams } from "next/navigation";
 import { getDb } from "@/db/schema";
 import { useLive } from "@/hooks/use-live";
 import { topicOf, wordsOfTopic } from "@/lib/vocab/data";
+import { useWordPool } from "./use-word-pool";
 import { WordCard } from "./word-card";
 
 export function TopicPage() {
   const id = useSearchParams()?.get("id") ?? "";
   const t = topicOf(id);
   const cards = useLive(() => getDb().cards.toArray());
+  const pool = useWordPool();
   if (!t) {
     return (
       <div className="card">
@@ -19,7 +21,7 @@ export function TopicPage() {
       </div>
     );
   }
-  const words = wordsOfTopic(id);
+  const words = wordsOfTopic(id, pool.words);
   const byId = new Map((cards ?? []).map((c) => [c.wordId, c]));
   return (
     <section aria-labelledby="tieu-de" className="space-y-4">

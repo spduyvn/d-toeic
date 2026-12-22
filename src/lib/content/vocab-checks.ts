@@ -4,7 +4,7 @@ import type { Group, Word } from "./schema";
 
 export const slug = (w: string) => w.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-const IPA = /^\/[ˈˌa-zæɑɒɔəɚɛɪʊʌɝɜðθʃʒŋɡ ːˈˌ().\-]+\/$/;
+export const IPA = /^\/[ˈˌa-zæɑɒɔəɚɛɪʊʌɝɜðθʃʒŋɡ ːˈˌ().\-]+\/$/;
 /** Từ một âm tiết được phép có dấu trọng âm (đã duyệt tay). */
 const MONO_WITH_STRESS = new Set(["choir"]);
 export const MIN_WORDS_PER_TOPIC = 6;

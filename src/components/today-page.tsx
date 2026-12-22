@@ -10,12 +10,12 @@ import { SKILL_NAMES, type Skill } from "@/lib/placement/bank";
 import { dailyTasks, DONE_ANSWERS, SKILL_OF_SOURCE } from "@/lib/plan/progress";
 import { stageInfo } from "@/lib/plan/stages";
 import { hardWords, planDay } from "@/lib/srs/plan";
-import { getWord, WORDS } from "@/lib/vocab/data";
 import { MODE_OF } from "./listening/listening-home";
 import { ScoreCard } from "./plan/score-card";
 import { useProgress } from "./plan/use-progress";
 import { useSettings } from "./settings-provider";
 import { DailyPanel } from "./vocab/daily-panel";
+import { useWordPool } from "./vocab/use-word-pool";
 
 const ICONS: Record<Skill, string> = { vocab: "📚", grammar: "🧩", listening: "🎧", reading: "📖" };
 const NEGLECT_LINK: Record<Skill, string> = { vocab: "/tu-vung/", grammar: "/ngu-phap/", listening: "/nghe/", reading: "/doc/" };
@@ -24,10 +24,11 @@ const NEGLECT_LINK: Record<Skill, string> = { vocab: "/tu-vung/", grammar: "/ngu
 export function TodayPage() {
   const { settings } = useSettings();
   const p = useProgress();
+  const pool = useWordPool();
 
   const view = useMemo(() => {
     if (!p) return null;
-    const plan = planDay({ cards: p.cards, words: WORDS, now: p.now, newPerDay: settings.newPerDay, stage: settings.stage });
+    const plan = planDay({ cards: p.cards, words: pool.words, now: p.now, newPerDay: settings.newPerDay, stage: settings.stage });
     const tasks = dailyTasks({ minutes: settings.dailyMinutes, vocabReview: plan.review.length, vocabNew: plan.fresh.length, answers: p.answers, now: p.now });
     const lesson = nextTopic(TOPICS, topicStats(p.answers), settings.stage);
     const listen = nextListening(partStats(p.answers.filter((a) => a.source in MODE_OF)), settings.stage);
@@ -41,7 +42,7 @@ export function TodayPage() {
       reading: { text: "Một bài đọc Part 7", href: "/doc/luyen/?loai=don", cta: "Đọc" },
     };
     return { plan, tasks, detail, todayCount };
-  }, [p, settings.dailyMinutes, settings.newPerDay, settings.stage]);
+  }, [p, pool.words, settings.dailyMinutes, settings.newPerDay, settings.stage]);
 
   if (!p || !view) return <p role="status">Đang tải…</p>;
   const total = view.tasks.reduce((s, t) => s + (t.done ? 0 : t.minutes), 0);
@@ -130,7 +131,7 @@ export function TodayPage() {
         <div className="card">
           <h2 className="font-semibold">Từ khó</h2>
           <p className="mt-1 text-sm" lang="en">
-            {hard.map((c) => getWord(c.wordId)?.word ?? c.wordId).join(", ")}
+            {hard.map((c) => pool.getWord(c.wordId)?.word ?? c.wordId).join(", ")}
           </p>
           <Link href="/tu-vung/hoc/?che-do=kho" className="btn-ghost mt-3">Luyện từ khó</Link>
         </div>

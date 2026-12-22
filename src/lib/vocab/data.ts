@@ -11,6 +11,7 @@ import office from "@content/vocab/words/office.json";
 import property from "@content/vocab/words/property.json";
 import travel from "@content/vocab/words/travel.json";
 import type { Group, Topic, Word } from "@/lib/content/schema";
+import { CUSTOM_TOPIC } from "./import";
 
 /** Tệp nội dung theo nhóm; thêm nhóm mới thì thêm vào đây và vào scripts/validate-content.ts. */
 export const WORD_FILES: Record<string, unknown> = { office, hr, business, finance, commerce, travel, dining, entertainment, health, property };
@@ -22,6 +23,16 @@ export const WORDS: Word[] = GROUPS.flatMap((g) => (WORD_FILES[g.id] ?? []) as W
 const byId = new Map(WORDS.map((w) => [w.id, w]));
 const topicIndex = new Map<string, { group: Group; topic: Topic }>();
 for (const group of GROUPS) for (const topic of group.topics) topicIndex.set(topic.id, { group, topic });
+
+/** Nhóm ảo chứa từ người học tự nhập (không nằm trong groups.json, không tính vào mục tiêu chặng). */
+export const CUSTOM_GROUP: Group = {
+  id: CUSTOM_TOPIC,
+  name: "Từ của tôi",
+  icon: "📝",
+  blurb: "Từ bạn tự nhập từ tệp CSV hoặc JSON.",
+  topics: [{ id: CUSTOM_TOPIC, name: "Từ của tôi", en: "My words" }],
+};
+topicIndex.set(CUSTOM_TOPIC, { group: CUSTOM_GROUP, topic: CUSTOM_GROUP.topics[0] });
 
 export const getWord = (id: string): Word | undefined => byId.get(id);
 export const topicOf = (topicId: string) => topicIndex.get(topicId);

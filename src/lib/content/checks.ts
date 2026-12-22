@@ -6,6 +6,8 @@ export interface ContentIssue {
   file: string;
   where: string;
   message: string;
+  /** "warning": in ra nhưng không chặn CI (dùng khi đã biết và có kế hoạch sửa). Mặc định là lỗi. */
+  level?: "warning";
 }
 
 /** Kiểm tra dữ liệu bằng schema Zod, đổi lỗi thành danh sách dễ đọc. */

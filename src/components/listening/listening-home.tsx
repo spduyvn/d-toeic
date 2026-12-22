@@ -78,6 +78,11 @@ export function ListeningHome() {
         </div>
       )}
 
+      <Link href="/phat-am/" className="card block hover:border-brand-500">
+        <p className="font-semibold"><span aria-hidden>🗣️</span> Phát âm</p>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Nghe phân biệt cặp âm dễ nhầm (ship/sheep, rice/rise), trọng âm, đọc to có chấm. Giúp bắt bẫy âm gần giống ở Part 1-2.</p>
+      </Link>
+
       <AudioPackPanel />
     </section>
   );

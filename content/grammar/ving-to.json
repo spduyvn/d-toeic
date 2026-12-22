@@ -95,7 +95,7 @@
         "works"
       ],
       "answer": 0,
-      "why": "look forward to + V-ing: working."
+      "why": "\"look forward to\" có \"to\" là giới từ, nên theo sau là V-ing: working."
     },
     {
       "id": "ving-to-03",
@@ -107,7 +107,7 @@
         "moved"
       ],
       "answer": 0,
-      "why": "decide + to V: to move."
+      "why": "\"decide\" đi với to V: quyết định chuyển trụ sở, chọn to move."
     },
     {
       "id": "ving-to-04",
@@ -131,7 +131,7 @@
         "booked"
       ],
       "answer": 0,
-      "why": "recommend + V-ing: booking."
+      "why": "\"recommend\" đi với V-ing khi không có tân ngữ chỉ người: recommended booking."
     },
     {
       "id": "ving-to-06",
@@ -143,7 +143,7 @@
         "completed"
       ],
       "answer": 0,
-      "why": "be encouraged + to V: to complete."
+      "why": "Bị động \"be encouraged + to V\" (được khuyến khích làm gì): to complete."
     },
     {
       "id": "ving-to-07",
@@ -167,7 +167,7 @@
         "offered"
       ],
       "answer": 0,
-      "why": "agree + to V: to offer."
+      "why": "\"agree\" đi với to V: đồng ý giảm giá, chọn to offer."
     },
     {
       "id": "ving-to-09",
@@ -179,7 +179,7 @@
         "provides"
       ],
       "answer": 0,
-      "why": "be committed to + V-ing: providing."
+      "why": "\"be committed to\" có \"to\" là giới từ, nên theo sau là V-ing: providing."
     },
     {
       "id": "ving-to-10",
@@ -203,7 +203,7 @@
         "parked"
       ],
       "answer": 0,
-      "why": "avoid + V-ing: parking."
+      "why": "\"avoid\" đi với V-ing: tránh đỗ xe, chọn parking."
     }
   ]
 }
