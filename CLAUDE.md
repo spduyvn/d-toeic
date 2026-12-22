@@ -23,7 +23,7 @@ Làm theo mốc (xem README). Mỗi mốc là một commit; không làm vượt 
 
 ## Giao diện
 
-Chi tiết ở `docs/giao-dien.md`. Màu theo vai trò (`canvas`, `surface`, `track`, `line`, `ink`, `soft`, `muted`, bốn màu kỹ năng) khai báo ở `globals.css`, không viết cặp `slate-* dark:slate-*` mới. Icon lấy từ `src/lib/icons.ts` qua `<Icon>`, không dùng emoji. Thanh tiến độ, nhãn, khung chờ, phương án trắc nghiệm dùng `components/ui.tsx`. Phông đóng gói ở `src/app/fonts/`, dựng bằng `tools/fonts/`.
+Chi tiết ở `docs/giao-dien.md`. Màu theo vai trò (`canvas`, `surface`, `track`, `line`, `ink`, `soft`, `muted`, bốn màu kỹ năng) khai báo ở `globals.css`, không viết cặp `slate-* dark:slate-*` mới. Icon lấy từ `src/lib/icons.ts` qua `<Icon>`, không dùng emoji. Thanh tiến độ, nhãn, khung chờ, phương án trắc nghiệm dùng `components/ui.tsx`; trang chính dùng `components/page-layout.tsx`, mỗi trang đúng một `HeroCard`. Phông đóng gói ở `src/app/fonts/`, dựng bằng `tools/fonts/`.
 
 ## Từ vựng
 

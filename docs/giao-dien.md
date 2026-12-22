@@ -5,7 +5,7 @@ Hướng thiết kế: gọn, tập trung, dễ đọc lâu. Không phông trẻ
 ## Các bước nâng cấp
 
 1. Nền tảng: màu, phông, icon, thành phần dùng chung, điều hướng. ✅
-2. Trang Hôm nay và các trang chính (một việc nổi bật, chủ đề lên trên, hai cột ở máy tính).
+2. Trang Hôm nay và các trang chính (một việc nổi bật, chủ đề lên trên, hai cột ở máy tính). ✅
 3. Màn học và làm bài (chế độ tập trung, nút chính cố định, tổng kết cuối lượt).
 4. Tiến độ và hoàn thiện (lộ trình, biểu đồ, huy hiệu, trạng thái trống, rà truy cập).
 
@@ -31,3 +31,13 @@ Be Vietnam Pro (400, 600, 700; nét 500 dùng tệp 600) và Noto Sans cắt cò
 - `components/ui.tsx`: `ProgressBar`, `Loading`, `Tag`, `SkillIcon`, `choiceClass` / `gradedState` cho phương án trắc nghiệm.
 - Lớp CSS dùng chung: `card`, `btn-primary`, `btn-ghost`, `btn-danger`, `field`.
 - Chữ nhỏ nhất 12px (riêng chữ trong biểu đồ sẽ sửa ở bước 4); vùng bấm chính tối thiểu 44px.
+
+## Bố cục trang chính
+
+Hôm nay, Từ vựng, Ngữ pháp, Nghe, Đọc dùng `components/page-layout.tsx`:
+
+- `PageLayout`: tiêu đề, cột chính và cột phụ (`aside`). Từ 1280px là hai cột, hẹp hơn thì cột phụ xuống dưới. Trang có lớp `page-wide` được `<main>` nới rộng; các trang còn lại giữ 768px cho dễ đọc.
+- `HeroCard`: mỗi trang đúng một thẻ nền thương hiệu, chứa việc nên bấm trước. Không thêm nút xanh khác cạnh nó.
+- `LinkCard`, `SectionTitle`: thẻ dẫn và tiêu đề phần. Danh sách dài (chủ đề, bài học) là hàng trong một khung, thu gọn bằng `<details>` với `summary.plain`.
+
+Việc nổi bật do hàm thuần chọn: `todayFocus` (`lib/plan/progress.ts`), `nextTopic`, `nextListening`, `nextReading` (`lib/reading/stats.ts`).

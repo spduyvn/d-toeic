@@ -145,6 +145,14 @@
   --reading: #f0ae67;
 }
 
+/* Bỏ dấu tam giác mặc định của mục thu gọn đã có mũi tên riêng. */
+summary.plain {
+  list-style: none;
+}
+summary.plain::-webkit-details-marker {
+  display: none;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
 }
@@ -188,6 +196,10 @@ body {
 }
 @utility btn-primary {
   @apply btn bg-brand-600 text-white hover:bg-brand-700;
+}
+/* Nút trên thẻ nổi bật (nền thương hiệu). */
+@utility btn-hero {
+  @apply btn bg-white text-brand-700 hover:bg-brand-50;
 }
 @utility btn-ghost {
   @apply btn border border-slate-300 bg-surface text-ink hover:bg-track dark:border-slate-600;

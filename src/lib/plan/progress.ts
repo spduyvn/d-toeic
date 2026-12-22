@@ -265,3 +265,18 @@ export function badges(i: BadgeInput): Badge[] {
     ...[300, 450, 550, 650].map((m) => n(`diem-${m}`, "target", `Mốc ${m}`, `Đạt ${m} điểm (ước lượng) ở một đề thi thử`, bestExam, m)),
   ];
 }
+
+// ===== Việc nổi bật của trang Hôm nay =====
+
+export type Focus = { kind: "placement" } | { kind: "task"; task: Task } | { kind: "stage-test" } | { kind: "done" };
+
+/**
+ * Một việc duy nhất nên bấm trước: người mới toanh thì xếp lớp; còn lại là việc đầu tiên chưa xong trong ngày;
+ * xong hết thì kiểm tra cuối chặng nếu đã đủ mục tiêu.
+ */
+export function todayFocus(i: { placed: boolean; hasAnswers: boolean; tasks: readonly Task[]; ready: boolean }): Focus {
+  if (!i.placed && !i.hasAnswers) return { kind: "placement" };
+  const task = i.tasks.find((t) => !t.done);
+  if (task) return { kind: "task", task };
+  return i.ready ? { kind: "stage-test" } : { kind: "done" };
+}

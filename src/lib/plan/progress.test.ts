@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { dayKey } from "@/lib/date";
 import { TOPICS } from "@/lib/grammar/data";
 import { WORDS } from "@/lib/vocab/data";
-import { badges, dailyTasks, neglectedSkills, predictScore, readyForStageTest, stageGoals, type AnswerLike } from "./progress";
+import { badges, dailyTasks, neglectedSkills, predictScore, readyForStageTest, stageGoals, todayFocus, type AnswerLike } from "./progress";
 
 const NOW = new Date(2026, 11, 22, 20).getTime();
 const DAY = 86_400_000;
@@ -94,5 +94,18 @@ describe("huy hiệu", () => {
     expect(get("chang-2").earned).toBe(false);
     expect(get("diem-450").earned).toBe(true);
     expect(get("diem-550").earned).toBe(false);
+  });
+});
+
+describe("việc nổi bật hôm nay", () => {
+  const open = { skill: "grammar", minutes: 10, done: false } as const;
+  const done = { skill: "vocab", minutes: 0, done: true } as const;
+  it("người mới xếp lớp trước; đã học rồi thì đi thẳng vào việc chưa xong", () => {
+    expect(todayFocus({ placed: false, hasAnswers: false, tasks: [open], ready: false })).toEqual({ kind: "placement" });
+    expect(todayFocus({ placed: false, hasAnswers: true, tasks: [done, open], ready: true })).toEqual({ kind: "task", task: open });
+  });
+  it("xong hết việc: kiểm tra cuối chặng khi đủ mục tiêu", () => {
+    expect(todayFocus({ placed: true, hasAnswers: true, tasks: [done], ready: true })).toEqual({ kind: "stage-test" });
+    expect(todayFocus({ placed: true, hasAnswers: true, tasks: [done], ready: false })).toEqual({ kind: "done" });
   });
 });

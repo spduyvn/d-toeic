@@ -1,16 +1,19 @@
 "use client";
 
-import Link from "next/link";
 import { listeningAnswers } from "@/db/practice-repo";
 import { getDb } from "@/db/schema";
 import { useLive } from "@/hooks/use-live";
 import { SKILL_LABELS, type ListeningSource } from "@/lib/listening/data";
 import { nextListening, PART_LABELS, partStats, skillStats } from "@/lib/listening/stats";
+import type { IconName } from "@/lib/icons";
+import { HeroCard, LinkCard, PageLayout, SectionTitle } from "../page-layout";
 import { useSettings } from "../settings-provider";
+import { Loading } from "../ui";
 import { AudioPackPanel } from "./audio-pack-panel";
-import { Icon } from "../icon";
 
 export const MODE_OF: Record<ListeningSource, string> = { part1: "part1", part2: "part2", part3: "part3", part4: "part4", dictation: "chinh-ta" };
+
+const ICONS: Record<ListeningSource, IconName> = { part1: "image", part2: "speech", part3: "users", part4: "megaphone", dictation: "note" };
 
 const BLURBS: Record<ListeningSource, string> = {
   part1: "Nhìn ảnh, nghe bốn câu mô tả, chọn câu đúng. Mỗi lượt 6 ảnh.",
@@ -29,62 +32,58 @@ export function ListeningHome() {
   const next = stats ? nextListening(stats, settings.stage) : null;
   const weak = answers ? skillStats(answers).filter((s) => s.accuracy < 0.7).slice(0, 3) : [];
 
-  return (
-    <section aria-labelledby="tieu-de" className="space-y-6">
-      <div>
-        <h1 id="tieu-de" className="text-2xl font-bold">Nghe</h1>
-        <p className="mt-1 text-soft">
-          Part 1-4 với giọng Mỹ và Anh dựng sẵn. Lời thoại hiện sau khi trả lời, bấm vào câu nào để nghe lại câu đó. Nút &quot;Nghe chậm&quot; phát 0,75 lần tốc độ.
-        </p>
-      </div>
-
-      {next && stats && (
-        <div className="card">
-          <p className="text-sm text-muted">Nên luyện tiếp</p>
-          <h2 className="mt-1 text-lg font-semibold">{PART_LABELS[next]}</h2>
-          <p className="mt-1 text-sm text-soft">
-            {stats[next].answered >= 5 && (stats[next].accuracy ?? 1) < 0.6 ? "Phần này đang đúng dưới 60%, nên luyện thêm." : `Còn ${stats[next].total - stats[next].done} bài chưa làm.`}
-          </p>
-          <Link href={`/nghe/luyen/?che-do=${MODE_OF[next]}`} className="btn-primary mt-3">Bắt đầu</Link>
-        </div>
-      )}
-
-      <ul className="grid gap-3 sm:grid-cols-2">
-        {(Object.keys(MODE_OF) as ListeningSource[]).map((s) => (
-          <li key={s}>
-            <Link href={`/nghe/luyen/?che-do=${MODE_OF[s]}`} className="card flex h-full flex-col gap-1 hover:border-brand-500">
-              <span className="font-semibold">{PART_LABELS[s]}</span>
-              <span className="text-sm text-muted">{BLURBS[s]}</span>
-              {stats && (
-                <span className="mt-auto pt-1 text-xs text-muted">
-                  Đã làm {stats[s].done}/{stats[s].total} · {pct(stats[s].accuracy)}
-                </span>
-              )}
-            </Link>
-          </li>
-        ))}
-      </ul>
-
+  const aside = (
+    <>
       {weak.length > 0 && (
         <div className="card">
           <h2 className="font-semibold">Dạng câu hỏi còn yếu</h2>
-          <ul className="mt-2 space-y-1 text-sm">
+          <ul className="mt-2 space-y-1.5 text-sm">
             {weak.map((w) => (
-              <li key={w.skill}>
+              <li key={w.skill} className="flex justify-between gap-3">
                 {SKILL_LABELS[w.skill] ?? w.skill}
-                <span className="text-muted"> · đúng {Math.round(w.accuracy * 100)}% trong {w.total} câu gần nhất</span>
+                <span className="shrink-0 tabular-nums text-muted">đúng {Math.round(w.accuracy * 100)}%</span>
               </li>
             ))}
           </ul>
         </div>
       )}
-
-      <Link href="/phat-am/" className="card block hover:border-brand-500">
-        <p className="flex items-center gap-2 font-semibold"><Icon name="speech" className="size-5 text-brand-600 dark:text-brand-300" /> Phát âm</p>
-        <p className="mt-1 text-sm text-soft">Nghe phân biệt cặp âm dễ nhầm (ship/sheep, rice/rise), trọng âm, đọc to có chấm. Giúp bắt bẫy âm gần giống ở Part 1-2.</p>
-      </Link>
-
+      <LinkCard href="/phat-am/" icon="speech" skill="listening" title="Phát âm">Phân biệt cặp âm dễ nhầm (ship/sheep, rice/rise) để tránh bẫy âm gần giống ở Part 1-2.</LinkCard>
       <AudioPackPanel />
-    </section>
+    </>
+  );
+
+  return (
+    <PageLayout title="Nghe" intro="Giọng Mỹ và Anh. Trả lời xong mới hiện lời thoại; bấm vào câu nào để nghe lại câu đó." aside={aside}>
+      {next && stats ? (
+        <HeroCard
+          eyebrow="Nên luyện tiếp"
+          title={PART_LABELS[next]}
+          text={stats[next].answered >= 5 && (stats[next].accuracy ?? 1) < 0.6 ? "Phần này đang đúng dưới 60%, nên luyện thêm." : BLURBS[next]}
+          action={{ href: `/nghe/luyen/?che-do=${MODE_OF[next]}`, label: "Bắt đầu nghe" }}
+        />
+      ) : (
+        <Loading rows={1} />
+      )}
+
+      <div>
+        <SectionTitle>Chọn phần luyện</SectionTitle>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {(Object.keys(MODE_OF) as ListeningSource[]).map((s) => (
+            <li key={s}>
+              <LinkCard
+                href={`/nghe/luyen/?che-do=${MODE_OF[s]}`}
+                icon={ICONS[s]}
+                skill="listening"
+                title={PART_LABELS[s]}
+                progress={stats ? { value: stats[s].done, max: stats[s].total } : undefined}
+                meta={stats && `Đã làm ${stats[s].done}/${stats[s].total} · ${pct(stats[s].accuracy)}`}
+              >
+                {BLURBS[s]}
+              </LinkCard>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </PageLayout>
   );
 }

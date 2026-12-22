@@ -9,9 +9,9 @@ export function ProgressBar({ value, max = 100, label, tone = "brand", className
   const pct = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
   const a11y = label ? { role: "progressbar", "aria-label": label, "aria-valuemin": 0, "aria-valuemax": max, "aria-valuenow": value } : { "aria-hidden": true };
   return (
-    <div className={`h-2 overflow-hidden rounded-full bg-track ${className}`} {...a11y}>
-      <div className={`h-full rounded-full transition-[width] duration-300 ${BAR_TONES[tone]}`} style={{ width: `${pct}%` }} />
-    </div>
+    <span className={`block h-2 overflow-hidden rounded-full bg-track ${className}`} {...a11y}>
+      <span className={`block h-full rounded-full transition-[width] duration-300 ${BAR_TONES[tone]}`} style={{ width: `${pct}%` }} />
+    </span>
   );
 }
 
@@ -41,7 +41,7 @@ export function Tag({ tone = "neutral", children }: { tone?: TagTone; children: 
   return <span className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${TAG_TONES[tone]}`}>{children}</span>;
 }
 
-const SKILL_TILE: Record<Skill, string> = {
+export const SKILL_TILE: Record<Skill, string> = {
   vocab: "bg-vocab/12 text-vocab",
   grammar: "bg-grammar/12 text-grammar",
   listening: "bg-listening/12 text-listening",

@@ -38,5 +38,5 @@ Push lên `main` thì GitHub Actions chạy kiểm tra, build và triển khai l
    - 7a: luyện phát âm (cặp âm, trọng âm, đọc to có chấm), nhập từ riêng CSV/JSON, kiểm tra chất lượng nội dung. ✅ (xem docs/phat-am-tu-rieng.md)
    - 7b: mở rộng từ vựng lên 1.491 từ (thêm nhóm Từ chung cho Part 5-7, cân lại chặng). ✅ (xem docs/tu-vung.md)
    - 7c: mở rộng ngữ pháp lên 43 chủ điểm (433 bài tập), Part 5 lên 286 câu, Part 6 lên 40 đoạn. ✅ (xem docs/ngu-phap.md)
-   - Giao diện (4 bước, xem docs/giao-dien.md): bước 1 nền tảng ✅; còn trang chính, màn làm bài, tiến độ.
+   - Giao diện (4 bước, xem docs/giao-dien.md): bước 1 nền tảng ✅, bước 2 các trang chính ✅; còn màn làm bài, tiến độ.
    - 7d: thêm bài nghe/đọc, sửa lời giải Part 3/4/7, rà truy cập và hiệu năng.
