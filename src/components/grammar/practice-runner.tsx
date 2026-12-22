@@ -12,6 +12,7 @@ import { formatClock, timeLimitMs } from "@/lib/reading/timing";
 import { ChoiceView } from "../choice-view";
 import { Clock, useRemaining } from "../reading/countdown";
 import { Passage } from "./passage";
+import { ProgressBar } from "../ui";
 
 export type PracticeMode = "bai-tap" | "part5" | "part6" | "yeu";
 
@@ -89,7 +90,7 @@ export function PracticeRunner({ mode, topic, timed = false }: { mode: PracticeM
       <h1 className="text-lg font-bold">{title}</h1>
       <div className="flex items-center gap-3">
         {remaining !== null && <Clock remaining={remaining} />}
-        <Link href={back} className="text-sm text-slate-500 underline dark:text-slate-400">Thoát</Link>
+        <Link href={back} className="text-sm text-muted underline">Thoát</Link>
       </div>
     </div>
   );
@@ -122,7 +123,7 @@ export function PracticeRunner({ mode, topic, timed = false }: { mode: PracticeM
             Đúng {right}/{results.length} câu ({pct}%).
           </p>
           {clock?.end && (
-            <p className="text-sm text-slate-600 dark:text-slate-300">
+            <p className="text-sm text-soft">
               Thời gian: {formatClock(clock.end - clock.start)} · chuẩn khoảng {formatClock(clock.limit)}
               {clock.end - clock.start > clock.limit ? ". Chậm hơn chuẩn: tập chọn nhanh câu từ loại để dành giờ cho Part 7." : ". Kịp giờ!"}
             </p>
@@ -134,7 +135,7 @@ export function PracticeRunner({ mode, topic, timed = false }: { mode: PracticeM
                 {review.map((r) => (
                   <li key={r.topic}>
                     <Link href={`/ngu-phap/bai/?id=${r.topic}`} className="font-medium underline">{getTopic(r.topic)?.title ?? r.topic}</Link>
-                    <span className="text-slate-500 dark:text-slate-400"> · sai {r.wrong}/{r.total} câu</span>
+                    <span className="text-muted"> · sai {r.wrong}/{r.total} câu</span>
                   </li>
                 ))}
               </ul>
@@ -157,9 +158,7 @@ export function PracticeRunner({ mode, topic, timed = false }: { mode: PracticeM
   return (
     <section className="space-y-4">
       {header}
-      <div className="h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" role="progressbar" aria-label="Tiến độ lượt luyện" aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={step}>
-        <div className="h-full bg-brand-600 transition-[width]" style={{ width: `${(step / queue.length) * 100}%` }} />
-      </div>
+      <ProgressBar label="Tiến độ lượt luyện" value={step} max={queue.length} />
       {passage && <Passage p={passage} current={q.blank} filled={filled} />}
       <ChoiceView
         key={`${round}:${q.id}`}

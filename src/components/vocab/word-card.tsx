@@ -5,24 +5,20 @@ import { pronunciationTips, splitStress } from "@/lib/pronunciation/ipa";
 import { MASTERY_LABELS, masteryOf, type StoredCard } from "@/lib/srs/card";
 import { topicOf } from "@/lib/vocab/data";
 import { SpeakButton } from "./speak-button";
+import { Icon } from "../icon";
+import { Tag } from "../ui";
 
 const POS_VI: Record<string, string> = { n: "danh từ", v: "động từ", adj: "tính từ", adv: "trạng từ", prep: "giới từ", conj: "liên từ", pron: "đại từ", phr: "cụm từ" };
 
 export function MasteryBadge({ card }: { card?: StoredCard }) {
   const m = masteryOf(card);
-  const cls = {
-    new: "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300",
-    learning: "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200",
-    known: "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-200",
-    mastered: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200",
-  }[m];
-  return <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${cls}`}>{MASTERY_LABELS[m]}</span>;
+  return <Tag tone={({ new: "neutral", learning: "warn", known: "info", mastered: "ok" } as const)[m]}>{MASTERY_LABELS[m]}</Tag>;
 }
 
 export function Ipa({ ipa }: { ipa: string }) {
   const { before, stressed, after } = splitStress(ipa);
   return (
-    <span className="font-mono text-slate-600 dark:text-slate-300" aria-label={`phiên âm ${ipa}`}>
+    <span className="font-ipa text-soft" aria-label={`phiên âm ${ipa}`}>
       /{before}
       {before || after ? <strong className="text-brand-700 underline decoration-2 underline-offset-4 dark:text-brand-100">{stressed}</strong> : stressed}
       {after}/
@@ -34,7 +30,7 @@ function Row({ label, items }: { label: string; items?: string[] }) {
   if (!items?.length) return null;
   return (
     <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
-      <span className="w-24 shrink-0 text-slate-500 dark:text-slate-400">{label}</span>
+      <span className="w-24 shrink-0 text-muted">{label}</span>
       {items.map((t) => (
         <span key={t} className="inline-flex items-center gap-1">
           {t}
@@ -56,7 +52,7 @@ export function WordCard({ word, card, compact = false }: { word: Word; card?: S
           <h3 className="text-2xl font-bold" lang="en">{word.word}</h3>
           <p className="mt-1 flex flex-wrap items-center gap-2 text-sm">
             {word.ipa && <Ipa ipa={word.ipa} />}
-            <span className="text-slate-500 dark:text-slate-400">{POS_VI[word.pos] ?? word.pos}</span>
+            <span className="text-muted">{POS_VI[word.pos] ?? word.pos}</span>
           </p>
         </div>
         <div className="flex items-center gap-1">
@@ -67,7 +63,7 @@ export function WordCard({ word, card, compact = false }: { word: Word; card?: S
       <p className="text-lg">{word.vi}</p>
       {word.confusable && (
         <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-100">
-          <span aria-hidden>⚠️ </span>
+          <Icon name="warning" className="mr-1 inline size-4" />
           <strong>Dễ nhầm:</strong> {word.confusable}
         </p>
       )}
@@ -91,14 +87,14 @@ export function WordCard({ word, card, compact = false }: { word: Word; card?: S
           {tips.length > 0 && (
             <details className="text-sm">
               <summary className="cursor-pointer font-medium">Mẹo phát âm</summary>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-slate-600 dark:text-slate-300">
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-soft">
                 {tips.map((tip) => <li key={tip}>{tip}</li>)}
               </ul>
             </details>
           )}
         </>
       )}
-      <footer className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <footer className="flex flex-wrap items-center gap-2 text-xs text-muted">
         <MasteryBadge card={card} />
         <span>Chặng {word.stage}</span>
         {t && <span>· {t.group.name} › {t.topic.name}</span>}

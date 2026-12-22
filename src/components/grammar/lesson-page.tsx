@@ -6,6 +6,7 @@ import { blankId, getTopic, linkedItems, PART5, PART6 } from "@/lib/grammar/data
 import { Rich } from "./rich";
 import { StatusBadge } from "./status-badge";
 import { useGrammarStats } from "./use-grammar-stats";
+import { Icon } from "../icon";
 
 /** Câu Part 5/6 thuộc chủ điểm mà lần gần nhất làm sai (chiều "đề → bài học" thấy được ngay trong bài). */
 function missedOfTopic(topicId: string, missed: Set<string>) {
@@ -39,11 +40,11 @@ export function LessonPage() {
   return (
     <article aria-labelledby="tieu-de" className="space-y-6">
       <div>
-        <nav className="text-sm text-slate-500 dark:text-slate-400">
+        <nav className="text-sm text-muted">
           <Link href="/ngu-phap/" className="underline">Ngữ pháp</Link> › Chặng {t.stage}
         </nav>
         <h1 id="tieu-de" className="mt-1 text-2xl font-bold">{t.title}</h1>
-        <p className="mt-1 text-slate-600 dark:text-slate-300">{t.summary}</p>
+        <p className="mt-1 text-soft">{t.summary}</p>
         <div className="mt-2"><StatusBadge stat={data?.stats.get(t.id)} /></div>
       </div>
 
@@ -53,9 +54,9 @@ export function LessonPage() {
 
       <div>
         <h2 className="mb-2 font-semibold">Công thức</h2>
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+        <div className="overflow-x-auto rounded-2xl border border-line">
           <table className="w-full text-left text-sm">
-            <thead className="bg-slate-50 dark:bg-slate-900">
+            <thead className="bg-track/60">
               <tr>
                 <th scope="col" className="px-3 py-2">Dạng</th>
                 <th scope="col" className="px-3 py-2">Dùng</th>
@@ -64,7 +65,7 @@ export function LessonPage() {
             </thead>
             <tbody>
               {t.patterns.map((p) => (
-                <tr key={p.form} className="border-t border-slate-200 dark:border-slate-800">
+                <tr key={p.form} className="border-t border-line">
                   <td className="px-3 py-2 font-mono text-xs" lang="en">{p.form}</td>
                   <td className="px-3 py-2">{p.use}</td>
                   <td className="px-3 py-2 italic" lang="en">{p.example}</td>
@@ -81,7 +82,7 @@ export function LessonPage() {
           {t.examples.map((e) => (
             <li key={e.en} className="card py-3">
               <p lang="en">{e.en}</p>
-              <p className="text-sm text-slate-500 dark:text-slate-400">{e.vi}</p>
+              <p className="text-sm text-muted">{e.vi}</p>
             </li>
           ))}
         </ul>
@@ -92,15 +93,15 @@ export function LessonPage() {
         <ul className="space-y-2">
           {t.mistakes.map((m) => (
             <li key={m.wrong} className="card space-y-1 py-3 text-sm">
-              <p><span className="font-semibold text-red-700 dark:text-red-300">✗ Sai:</span> <span lang="en" className="line-through decoration-red-400">{m.wrong}</span></p>
-              <p><span className="font-semibold text-emerald-700 dark:text-emerald-300">✓ Đúng:</span> <span lang="en">{m.right}</span></p>
-              <p className="text-slate-600 dark:text-slate-300">{m.why}</p>
+              <p><span className="font-semibold text-red-700 dark:text-red-300"><Icon name="x" className="inline size-4" /> Sai:</span> <span lang="en" className="line-through decoration-red-400">{m.wrong}</span></p>
+              <p><span className="font-semibold text-emerald-700 dark:text-emerald-300"><Icon name="check" className="inline size-4" /> Đúng:</span> <span lang="en">{m.right}</span></p>
+              <p className="text-soft">{m.why}</p>
             </li>
           ))}
         </ul>
       </div>
 
-      <div className="card bg-brand-50 dark:bg-slate-900">
+      <div className="card bg-brand-50 dark:bg-brand-900/30">
         <h2 className="mb-2 font-semibold">Mẹo làm Part 5/6</h2>
         <ul className="list-disc space-y-1 pl-5 text-sm">
           {t.tips.map((tip) => <li key={tip}>{tip}</li>)}
@@ -114,7 +115,7 @@ export function LessonPage() {
           {linked.part5.length > 0 && <Link href={`/ngu-phap/luyen/?che-do=part5&id=${t.id}`} className="btn-ghost">Câu Part 5 của chủ điểm ({linked.part5.length})</Link>}
           {blanks > 0 && <Link href={`/ngu-phap/luyen/?che-do=part6&id=${t.id}`} className="btn-ghost">Đoạn Part 6 có chủ điểm này</Link>}
         </div>
-        <p className="text-xs text-slate-500 dark:text-slate-400">Chủ điểm này có trong {linked.part5.length} câu Part 5 và {blanks} chỗ trống Part 6.</p>
+        <p className="text-xs text-muted">Chủ điểm này có trong {linked.part5.length} câu Part 5 và {blanks} chỗ trống Part 6.</p>
       </div>
 
       {missed.length > 0 && (

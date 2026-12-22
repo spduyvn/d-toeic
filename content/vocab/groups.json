@@ -2,7 +2,7 @@
   {
     "id": "office",
     "name": "Văn phòng",
-    "icon": "🏢",
+    "icon": "office",
     "blurb": "Máy móc, quy trình, thư từ và những cuộc họp của một ngày làm việc.",
     "topics": [
       {
@@ -35,7 +35,7 @@
   {
     "id": "hr",
     "name": "Nhân sự",
-    "icon": "🧑‍💼",
+    "icon": "briefcase",
     "blurb": "Từ tin tuyển dụng đến ngày nghỉ hưu.",
     "topics": [
       {
@@ -68,7 +68,7 @@
   {
     "id": "business",
     "name": "Kinh doanh",
-    "icon": "📈",
+    "icon": "trend",
     "blurb": "Hợp đồng, tiếp thị, kế hoạch và chất lượng sản phẩm.",
     "topics": [
       {
@@ -101,7 +101,7 @@
   {
     "id": "finance",
     "name": "Tài chính",
-    "icon": "🏦",
+    "icon": "coins",
     "blurb": "Tiền gửi, sổ sách, đầu tư, thuế và báo cáo.",
     "topics": [
       {
@@ -134,7 +134,7 @@
   {
     "id": "commerce",
     "name": "Thương mại",
-    "icon": "🛒",
+    "icon": "cart",
     "blurb": "Mua sắm, đặt hàng, vận chuyển, hóa đơn và kho bãi.",
     "topics": [
       {
@@ -167,7 +167,7 @@
   {
     "id": "travel",
     "name": "Du lịch",
-    "icon": "✈️",
+    "icon": "plane",
     "blurb": "Sân bay, ga tàu, khách sạn và những chuyến đi.",
     "topics": [
       {
@@ -200,7 +200,7 @@
   {
     "id": "dining",
     "name": "Ăn uống",
-    "icon": "🍽️",
+    "icon": "dining",
     "blurb": "Chọn quán, gọi món, vào bếp và tổ chức tiệc.",
     "topics": [
       {
@@ -233,7 +233,7 @@
   {
     "id": "entertainment",
     "name": "Giải trí và truyền thông",
-    "icon": "🎭",
+    "icon": "ticket",
     "blurb": "Phim, sân khấu, âm nhạc, bảo tàng và báo chí.",
     "topics": [
       {
@@ -266,7 +266,7 @@
   {
     "id": "health",
     "name": "Sức khỏe",
-    "icon": "🏥",
+    "icon": "health",
     "blurb": "Phòng khám, nha khoa, bảo hiểm, bệnh viện và hiệu thuốc.",
     "topics": [
       {
@@ -299,7 +299,7 @@
   {
     "id": "property",
     "name": "Nhà đất và quản trị",
-    "icon": "🏛️",
+    "icon": "landmark",
     "blurb": "Thuê nhà, mua nhà, hội đồng quản trị, dự án và an toàn.",
     "topics": [
       {
@@ -332,7 +332,7 @@
   {
     "id": "general",
     "name": "Từ chung cho Part 5-7",
-    "icon": "🔤",
+    "icon": "letters",
     "blurb": "Động từ, tính từ, trạng từ và từ nối gặp ở mọi chủ đề, nhất là trong câu Part 5 và bài đọc Part 7.",
     "topics": [
       {

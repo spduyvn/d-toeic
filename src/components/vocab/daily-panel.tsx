@@ -11,6 +11,7 @@ import { WORDS } from "@/lib/vocab/data";
 import { useSettings } from "../settings-provider";
 import { HistoryChart } from "./history-chart";
 import { WordCard } from "./word-card";
+import { Loading, ProgressBar } from "../ui";
 
 /** Bảng "Học hôm nay": mục tiêu câu, chuỗi ngày, biểu đồ 14 ngày, từ của ngày. */
 export function DailyPanel() {
@@ -21,7 +22,7 @@ export function DailyPanel() {
     const [days, answers, snapshots, cards] = await Promise.all([activeDays(db), answersByDay(db, daysAgo(now, 13)), db.snapshots.toArray(), db.cards.toArray()]);
     return { days, answers, snapshots, cards, now };
   });
-  if (!data) return <p role="status" className="text-sm text-slate-500">Đang tải…</p>;
+  if (!data) return <Loading />;
   const today = data.answers[dayKey(new Date(data.now))] ?? 0;
   const pct = Math.min(100, Math.round((today / settings.dailyGoal) * 100));
   const wod = wordOfDay(WORDS, data.cards, data.now, settings.stage);
@@ -31,15 +32,13 @@ export function DailyPanel() {
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3">
         <div className="card">
-          <p className="text-sm text-slate-500 dark:text-slate-400">Chuỗi ngày học</p>
+          <p className="text-sm text-muted">Chuỗi ngày học</p>
           <p className="mt-1 text-3xl font-bold tabular-nums">{s} <span className="text-base font-medium">ngày</span></p>
         </div>
         <div className="card">
-          <p className="text-sm text-slate-500 dark:text-slate-400">Mục tiêu hôm nay</p>
+          <p className="text-sm text-muted">Mục tiêu hôm nay</p>
           <p className="mt-1 text-3xl font-bold tabular-nums">{today}<span className="text-base font-medium">/{settings.dailyGoal} câu</span></p>
-          <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" role="progressbar" aria-label="Tiến độ mục tiêu ngày" aria-valuemin={0} aria-valuemax={settings.dailyGoal} aria-valuenow={today}>
-            <div className={`h-full ${pct >= 100 ? "bg-emerald-500" : "bg-brand-600"}`} style={{ width: `${pct}%` }} />
-          </div>
+          <ProgressBar className="mt-2" label="Tiến độ mục tiêu ngày" value={today} max={settings.dailyGoal} tone={pct >= 100 ? "ok" : "brand"} />
         </div>
       </div>
       <div className="card">

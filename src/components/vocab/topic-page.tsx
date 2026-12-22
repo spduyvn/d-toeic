@@ -25,8 +25,8 @@ export function TopicPage() {
   const byId = new Map((cards ?? []).map((c) => [c.wordId, c]));
   return (
     <section aria-labelledby="tieu-de" className="space-y-4">
-      <nav className="text-sm text-slate-500 dark:text-slate-400"><Link href="/tu-vung/" className="underline">Từ vựng</Link> › {t.group.name}</nav>
-      <h1 id="tieu-de" className="text-2xl font-bold">{t.topic.name} <span className="text-base font-normal text-slate-500" lang="en">{t.topic.en}</span></h1>
+      <nav className="text-sm text-muted"><Link href="/tu-vung/" className="underline">Từ vựng</Link> › {t.group.name}</nav>
+      <h1 id="tieu-de" className="text-2xl font-bold">{t.topic.name} <span className="text-base font-normal text-muted" lang="en">{t.topic.en}</span></h1>
       <Link href={`/tu-vung/hoc/?che-do=chu-de&chu-de=${id}`} className="btn-primary">Học chủ đề này ({words.length} từ)</Link>
       <div className="space-y-3">
         {words.map((w) => <WordCard key={w.id} word={w} card={byId.get(w.id)} />)}

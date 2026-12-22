@@ -49,7 +49,7 @@ export function ReadingHome() {
     <section aria-labelledby="tieu-de" className="space-y-6">
       <div>
         <h1 id="tieu-de" className="text-2xl font-bold">Đọc</h1>
-        <p className="mt-1 text-slate-600 dark:text-slate-300">
+        <p className="mt-1 text-soft">
           Phần Đọc của đề thật có 100 câu trong 75 phút: Part 5 (30 câu), Part 6 (16 câu), Part 7 (54 câu). Luyện từng part, khi đã quen thì bật đếm giờ.
         </p>
       </div>
@@ -58,7 +58,7 @@ export function ReadingHome() {
         <input type="checkbox" className="h-5 w-5" checked={timed} onChange={(e) => setTimed(e.target.checked)} />
         <span>
           <span className="font-semibold">Đếm giờ theo chuẩn</span>
-          <span className="block text-sm text-slate-500 dark:text-slate-400">Hiện đồng hồ đếm ngược. Hết giờ app chỉ nhắc, không khóa bài.</span>
+          <span className="block text-sm text-muted">Hiện đồng hồ đếm ngược. Hết giờ app chỉ nhắc, không khóa bài.</span>
         </span>
       </label>
 
@@ -67,8 +67,8 @@ export function ReadingHome() {
           <li key={c.title}>
             <Link href={c.href} className="card flex h-full flex-col gap-1 hover:border-brand-500">
               <span className="font-semibold">{c.title}</span>
-              <span className="text-sm text-slate-500 dark:text-slate-400">{c.blurb}</span>
-              <span className="mt-auto pt-1 text-xs text-slate-500 dark:text-slate-400">{c.stat}</span>
+              <span className="text-sm text-muted">{c.blurb}</span>
+              <span className="mt-auto pt-1 text-xs text-muted">{c.stat}</span>
             </Link>
           </li>
         ))}
@@ -81,7 +81,7 @@ export function ReadingHome() {
             {weak.slice(0, 4).map(([s, v]) => (
               <li key={s}>
                 {P7_SKILL_LABELS[s] ?? s}
-                <span className="text-slate-500 dark:text-slate-400"> · đúng {v.right}/{v.total} câu</span>
+                <span className="text-muted"> · đúng {v.right}/{v.total} câu</span>
               </li>
             ))}
           </ul>
@@ -106,7 +106,7 @@ export function ReadingHome() {
             </ul>
           </details>
         ))}
-        <p className="text-sm text-slate-500 dark:text-slate-400">
+        <p className="text-sm text-muted">
           Muốn làm cả 100 câu Đọc liền một lượt: vào <Link href="/thi-thu/" className="underline">Thi thử</Link>.
         </p>
       </div>

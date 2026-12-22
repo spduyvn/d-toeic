@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { choiceClass, gradedState } from "../ui";
+import { Icon } from "../icon";
 
 const LETTERS = ["A", "B", "C", "D"];
 
@@ -28,7 +30,7 @@ export function SetQuestions({ questions, picked, onPick, reveal, numberFrom = 1
             </p>
             <ul className="grid gap-2" role="list">
               {s.options.map((opt, oi) => {
-                const state = locked ? (oi === s.correctIndex ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-950" : oi === a ? "border-red-500 bg-red-50 dark:bg-red-950" : "opacity-60") : a === oi ? "border-brand-600 bg-brand-50 ring-2 ring-brand-500 dark:bg-slate-800" : "";
+                const state = locked ? gradedState(oi, s.correctIndex, a) : a === oi ? "selected" : "idle";
                 return (
                   <li key={opt}>
                     <button
@@ -36,12 +38,12 @@ export function SetQuestions({ questions, picked, onPick, reveal, numberFrom = 1
                       disabled={locked}
                       aria-pressed={a === oi}
                       onClick={() => onPick(qi, oi)}
-                      className={`flex min-h-11 w-full items-center gap-3 rounded-xl border border-slate-300 bg-white px-4 text-left hover:border-brand-500 disabled:cursor-default dark:border-slate-700 dark:bg-slate-900 ${state}`}
+                      className={choiceClass(state)}
                     >
                       <span className="font-semibold">({LETTERS[oi]})</span>
                       <span lang="en">{opt}</span>
-                      {locked && oi === s.correctIndex && <span className="ml-auto" aria-label="đáp án đúng">✓</span>}
-                      {locked && oi === a && oi !== s.correctIndex && <span className="ml-auto" aria-label="bạn chọn, sai">✗</span>}
+                      {locked && oi === s.correctIndex && <Icon name="check" label="đáp án đúng" className="ml-auto size-5 text-emerald-700 dark:text-emerald-300" />}
+                      {locked && oi === a && oi !== s.correctIndex && <Icon name="x" label="bạn chọn, sai" className="ml-auto size-5 text-red-700 dark:text-red-300" />}
                     </button>
                   </li>
                 );

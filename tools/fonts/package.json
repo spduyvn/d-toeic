@@ -1,0 +1,14 @@
+{
+  "name": "d-toeic-fonts",
+  "private": true,
+  "type": "module",
+  "description": "Cắt phông chữ cho app. Chỉ chạy khi đổi phông hoặc thêm ký hiệu IPA; kết quả nằm ở src/app/fonts/.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "@fontsource/noto-sans": "^5.3.1",
+    "subset-font": "^2.10.0"
+  }
+}

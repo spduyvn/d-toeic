@@ -16,6 +16,7 @@ import { usePlayer } from "../listening/use-player";
 import { PlayerBar } from "../listening/player-ui";
 import { useSettings } from "../settings-provider";
 import { Ipa } from "../vocab/word-card";
+import { Icon } from "../icon";
 
 type Mode = "nghe" | "doc" | "trong-am" | "cau";
 const TITLES: Record<Mode, string> = { nghe: "Nghe phân biệt cặp âm", doc: "Đọc cặp âm", "trong-am": "Trọng âm", cau: "Đọc to câu ví dụ" };
@@ -40,7 +41,7 @@ export function PronunciationRunner() {
 
   return (
     <section aria-labelledby="tieu-de" className="mx-auto max-w-xl space-y-4">
-      <nav className="text-sm text-slate-500 dark:text-slate-400"><Link href="/phat-am/" className="underline">Phát âm</Link> › {TITLES[mode]}</nav>
+      <nav className="text-sm text-muted"><Link href="/phat-am/" className="underline">Phát âm</Link> › {TITLES[mode]}</nav>
       <h1 id="tieu-de" className="text-2xl font-bold">{TITLES[mode]}{groupName && (mode === "nghe" || mode === "doc") ? `: ${groupName}` : ""}</h1>
       {score ? (
         <div className="card space-y-3" role="status">
@@ -77,7 +78,7 @@ function useClientValue<T>(make: () => T): T | null {
 }
 
 function Progress({ i, n, right }: { i: number; n: number; right: number }) {
-  return <p className="text-sm text-slate-500 dark:text-slate-400">Câu {i + 1}/{n} · đúng {right}</p>;
+  return <p className="text-sm text-muted">Câu {i + 1}/{n} · đúng {right}</p>;
 }
 
 function PairListen({ group, onDone }: { group: string; onDone: Done }) {
@@ -114,7 +115,7 @@ function PairListen({ group, onDone }: { group: string; onDone: Done }) {
             <div className="flex flex-wrap gap-2">
               {q.options.map((w) => (
                 <button key={w.word} type="button" className="btn-ghost" onClick={() => void player.play([pairClip(w, q.voice)])}>
-                  🔊 {w.word}
+                  <Icon name="volume" /> {w.word}
                 </button>
               ))}
             </div>
@@ -189,17 +190,17 @@ function PairSpeak({ group, onDone }: { group: string; onDone: Done }) {
   return (
     <div className="card space-y-4">
       <Progress i={i} n={items.length} right={right} />
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">{it.group.contrast}</p>
+      <p className="text-xs font-medium uppercase tracking-wide text-muted">{it.group.contrast}</p>
       <div>
         <p className="text-3xl font-bold" lang="en">{it.target.word}</p>
         <p className="mt-1 text-sm"><Ipa ipa={it.target.ipa} /> · {it.target.vi}</p>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Đừng đọc thành <span lang="en">{it.other.word}</span> {it.other.ipa}</p>
+        <p className="mt-1 text-sm text-muted">Đừng đọc thành <span lang="en">{it.other.word}</span> {it.other.ipa}</p>
       </div>
       <p className="text-sm">{it.group.tip}</p>
       <div className="flex flex-wrap gap-2">
-        <button type="button" className="btn-ghost" onClick={() => void player.play([pairClip(it.target, PAIR_VOICES[0])])}>🔊 Nghe mẫu</button>
+        <button type="button" className="btn-ghost" onClick={() => void player.play([pairClip(it.target, PAIR_VOICES[0])])}><Icon name="volume" /> Nghe mẫu</button>
         <button type="button" className="btn-primary" onClick={() => (rec.listening ? rec.stop() : void speak())} aria-live="polite">
-          {rec.listening ? "⏹ Đang nghe… bấm để dừng" : result ? "🎤 Đọc lại" : "🎤 Bấm rồi đọc"}
+          <Icon name={rec.listening ? "stop" : "mic"} /> {rec.listening ? "Đang nghe… bấm để dừng" : result ? "Đọc lại" : "Bấm rồi đọc"}
         </button>
       </div>
       {rec.error && <p role="alert" className="text-sm text-red-700 dark:text-red-300">{rec.error}</p>}
@@ -229,13 +230,13 @@ function StressQuiz({ onDone }: { onDone: Done }) {
       <ChoiceView
         key={q.id}
         label={`${q.syllables} âm tiết · ${q.vi}`}
-        prompt={<span lang="en">{q.word} <span className="font-mono text-base font-normal text-slate-500">/{q.plainIpa.replace(/^\/|\/$/g, "")}/</span></span>}
+        prompt={<span lang="en">{q.word} <span className="font-ipa text-base font-normal text-muted">/{q.plainIpa.replace(/^\/|\/$/g, "")}/</span></span>}
         options={options}
         correctIndex={q.answer - 1}
         explanation={
           <p className="flex flex-wrap items-center gap-2">
             Trọng âm: <Ipa ipa={q.ipa} />
-            {available && <button type="button" className="btn-ghost" onClick={() => say(q.word)}>🔊 Nghe</button>}
+            {available && <button type="button" className="btn-ghost" onClick={() => say(q.word)}><Icon name="volume" /> Nghe</button>}
           </p>
         }
         onDone={(correct, ms) => {
@@ -246,7 +247,7 @@ function StressQuiz({ onDone }: { onDone: Done }) {
           else setI(i + 1);
         }}
       >
-        {available && <button type="button" className="btn-ghost" onClick={() => say(q.word)}>🔊 Nghe từ (giọng của thiết bị)</button>}
+        {available && <button type="button" className="btn-ghost" onClick={() => say(q.word)}><Icon name="volume" /> Nghe từ (giọng của thiết bị)</button>}
       </ChoiceView>
     </div>
   );
@@ -282,24 +283,24 @@ function ReadAloud({ onDone }: { onDone: Done }) {
 
   return (
     <div className="card space-y-4">
-      <p className="text-sm text-slate-500 dark:text-slate-400">Câu {i + 1}/{list.length} · đọc tốt {right}</p>
+      <p className="text-sm text-muted">Câu {i + 1}/{list.length} · đọc tốt {right}</p>
       <p className="text-xl font-semibold" lang="en">{s.text}</p>
       <div className="flex flex-wrap gap-2">
-        {available && <button type="button" className="btn-ghost" onClick={() => say(s.text)}>🔊 Nghe mẫu</button>}
+        {available && <button type="button" className="btn-ghost" onClick={() => say(s.text)}><Icon name="volume" /> Nghe mẫu</button>}
         <button type="button" className="btn-primary" onClick={() => (rec.listening ? rec.stop() : void speak())}>
-          {rec.listening ? "⏹ Đang nghe… bấm để dừng" : result ? "🎤 Đọc lại" : "🎤 Bấm rồi đọc"}
+          <Icon name={rec.listening ? "stop" : "mic"} /> {rec.listening ? "Đang nghe… bấm để dừng" : result ? "Đọc lại" : "Bấm rồi đọc"}
         </button>
       </div>
       {rec.error && <p role="alert" className="text-sm text-red-700 dark:text-red-300">{rec.error}</p>}
       {result && (
-        <div role="status" className="space-y-2 rounded-xl bg-slate-50 px-4 py-3 text-sm dark:bg-slate-800">
+        <div role="status" className="space-y-2 rounded-xl bg-track/60 px-4 py-3 text-sm">
           <p className="font-semibold">{result.grade === "good" ? "Đọc tốt!" : result.grade === "close" ? "Khá rồi, chú ý các từ được đánh dấu." : "Thử lại, đọc chậm và rõ từng từ."} ({Math.round(result.score * 100)}%)</p>
           <p className="text-base" lang="en">
             {result.tokens.map((t, k) => (
               <span key={k} className={`${TOKEN_CLS[t.grade]} mr-1`} title={t.heard ? `nghe được: ${t.heard}` : "không nghe thấy"}>{t.word}</span>
             ))}
           </p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">Xanh: đúng · vàng gạch sóng: gần đúng · đỏ gạch ngang: thiếu hoặc sai. Máy nghe được: <span lang="en">&quot;{result.heard}&quot;</span></p>
+          <p className="text-xs text-muted">Xanh: đúng · vàng gạch sóng: gần đúng · đỏ gạch ngang: thiếu hoặc sai. Máy nghe được: <span lang="en">&quot;{result.heard}&quot;</span></p>
         </div>
       )}
       <button type="button" className="btn-ghost w-full" onClick={next}>{result ? "Tiếp" : "Bỏ qua"}</button>

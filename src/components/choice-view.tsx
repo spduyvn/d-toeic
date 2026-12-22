@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { choiceClass, gradedState } from "./ui";
+import { Icon } from "./icon";
 
 export interface ChoiceViewProps {
   label: string;
@@ -51,12 +53,12 @@ export function ChoiceView({ label, prompt, promptLang, optionsLang, options, co
 
   return (
     <div className="space-y-4">
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">{label}</p>
+      <p className="text-xs font-medium uppercase tracking-wide text-muted">{label}</p>
       <h2 className="text-xl font-semibold" lang={promptLang}>{prompt}</h2>
       {children}
       <ul className="grid gap-2" role="list">
         {options.map((opt, i) => {
-          const state = !answered ? "" : i === correctIndex ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-950" : i === picked ? "border-red-500 bg-red-50 dark:bg-red-950" : "opacity-60";
+          const state = answered ? gradedState(i, correctIndex, picked) : "idle";
           return (
             <li key={opt}>
               <button
@@ -64,12 +66,12 @@ export function ChoiceView({ label, prompt, promptLang, optionsLang, options, co
                 onClick={() => choose(i)}
                 disabled={answered}
                 aria-pressed={picked === i}
-                className={`flex min-h-12 w-full items-center gap-3 rounded-xl border border-slate-300 bg-white px-4 text-left hover:border-brand-500 disabled:cursor-default dark:border-slate-700 dark:bg-slate-900 ${state}`}
+                className={choiceClass(state)}
               >
-                <kbd className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-slate-100 text-xs dark:bg-slate-800">{i + 1}</kbd>
+                <kbd className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-track text-xs">{i + 1}</kbd>
                 <span lang={optionsLang}>{opt}</span>
-                {answered && i === correctIndex && <span className="ml-auto" aria-label="đáp án đúng">✓</span>}
-                {answered && i === picked && i !== correctIndex && <span className="ml-auto" aria-label="bạn chọn, sai">✗</span>}
+                {answered && i === correctIndex && <Icon name="check" label="đáp án đúng" className="ml-auto size-5 text-emerald-700 dark:text-emerald-300" />}
+                {answered && i === picked && i !== correctIndex && <Icon name="x" label="bạn chọn, sai" className="ml-auto size-5 text-red-700 dark:text-red-300" />}
               </button>
             </li>
           );

@@ -29,7 +29,7 @@ for (const group of GROUPS) for (const topic of group.topics) topicIndex.set(top
 export const CUSTOM_GROUP: Group = {
   id: CUSTOM_TOPIC,
   name: "Từ của tôi",
-  icon: "📝",
+  icon: "note",
   blurb: "Từ bạn tự nhập từ tệp CSV hoặc JSON.",
   topics: [{ id: CUSTOM_TOPIC, name: "Từ của tôi", en: "My words" }],
 };

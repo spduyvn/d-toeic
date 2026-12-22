@@ -5,7 +5,7 @@ export function Passage({ p, current, filled }: { p: Part6Item; current?: number
   const parts = p.text.split(/(\[\d+\])/g);
   return (
     <div className="card">
-      <p className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">{p.kind} · {p.title}</p>
+      <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted">{p.kind} · {p.title}</p>
       <p lang="en" className="whitespace-pre-line leading-relaxed">
         {parts.map((part, i) => {
           const m = /^\[(\d+)\]$/.exec(part);
@@ -21,7 +21,7 @@ export function Passage({ p, current, filled }: { p: Part6Item; current?: number
             );
           }
           return (
-            <span key={i} className={`rounded px-1 font-mono ${n === current ? "bg-brand-100 font-bold text-brand-900 ring-2 ring-brand-500 dark:bg-slate-800 dark:text-brand-100" : "bg-slate-100 dark:bg-slate-800"}`}>
+            <span key={i} className={`rounded px-1 font-mono ${n === current ? "bg-brand-100 font-bold text-brand-900 ring-2 ring-brand-500 dark:bg-brand-900 dark:text-brand-100" : "bg-track"}`}>
               [{n}] _____
             </span>
           );

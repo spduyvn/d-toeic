@@ -16,6 +16,8 @@ import { useSettings } from "../settings-provider";
 import { QuestionView } from "./question-view";
 import { useWordPool } from "./use-word-pool";
 import { WordCard } from "./word-card";
+import { Icon } from "../icon";
+import { ProgressBar } from "../ui";
 
 export type SessionMode = "on" | "moi" | "kho" | "chu-de";
 
@@ -90,7 +92,7 @@ export function SessionRunner({ mode, topic }: { mode: SessionMode; topic?: stri
   const header = (
     <div className="mb-4 flex items-center justify-between gap-3">
       <h1 className="text-lg font-bold">{TITLES[mode]}</h1>
-      <Link href="/tu-vung/" className="text-sm text-slate-500 underline dark:text-slate-400">Thoát</Link>
+      <Link href="/tu-vung/" className="text-sm text-muted underline">Thoát</Link>
     </div>
   );
 
@@ -111,7 +113,7 @@ export function SessionRunner({ mode, topic }: { mode: SessionMode; topic?: stri
       <section>
         {header}
         <div className="card space-y-3" role="status">
-          <h2 className="text-xl font-semibold">Xong phiên học 🎉</h2>
+          <h2 className="flex items-center gap-2 text-xl font-semibold"><Icon name="trophy" className="size-6 text-amber-600 dark:text-amber-300" /> Xong phiên học</h2>
           <p>
             {stats.words.size} từ · {done} câu · đúng {stats.right} ({pct}%)
           </p>
@@ -130,12 +132,10 @@ export function SessionRunner({ mode, topic }: { mode: SessionMode; topic?: stri
   return (
     <section>
       {header}
-      <div className="mb-4 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" role="progressbar" aria-label="Tiến độ phiên" aria-valuemin={0} aria-valuemax={done + remaining} aria-valuenow={done}>
-        <div className="h-full bg-brand-600 transition-[width]" style={{ width: `${(done / Math.max(1, done + remaining)) * 100}%` }} />
-      </div>
+      <ProgressBar className="mb-4" label="Tiến độ phiên" value={done} max={done + remaining} />
       {step.type === "intro" && word ? (
         <div className="space-y-3">
-          <p className="text-sm text-slate-500 dark:text-slate-400">Từ mới: đọc kỹ thẻ, nghe phát âm rồi bấm Tiếp để làm câu hỏi.</p>
+          <p className="text-sm text-muted">Từ mới: đọc kỹ thẻ, nghe phát âm rồi bấm Tiếp để làm câu hỏi.</p>
           <WordCard word={word} card={cards.get(word.id)} />
           <button type="button" className="btn-primary w-full" autoFocus onClick={() => setQueue((q) => (q ? advance(q) : q))}>
             Tiếp <kbd className="text-xs opacity-70">Enter</kbd>

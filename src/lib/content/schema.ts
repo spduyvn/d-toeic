@@ -1,3 +1,4 @@
+import { ICON_NAMES } from "../icons";
 import { z } from "zod";
 import { SCENE_IDS } from "@/lib/listening/scenes";
 import { VOICE_IDS } from "@/lib/listening/voices";
@@ -58,7 +59,7 @@ export type Word = z.infer<typeof WordSchema>;
 export type Pos = (typeof POS)[number];
 
 export const TopicSchema = z.object({ id: Id, name: Text, en: Text });
-export const GroupSchema = z.object({ id: Id, name: Text, icon: z.string().min(1), blurb: Text, topics: z.array(TopicSchema).min(1) });
+export const GroupSchema = z.object({ id: Id, name: Text, icon: z.enum(ICON_NAMES), blurb: Text, topics: z.array(TopicSchema).min(1) });
 export type Topic = z.infer<typeof TopicSchema>;
 export type Group = z.infer<typeof GroupSchema>;
 export const GroupsSchema = z.array(GroupSchema).min(1);

@@ -5,7 +5,6 @@ import { useMemo } from "react";
 import { TOPICS } from "@/lib/grammar/data";
 import { nextTopic, topicStats } from "@/lib/grammar/stats";
 import { nextListening, PART_LABELS, partStats } from "@/lib/listening/stats";
-import { NAV } from "@/lib/nav";
 import { SKILL_NAMES, type Skill } from "@/lib/placement/bank";
 import { dailyTasks, DONE_ANSWERS, SKILL_OF_SOURCE } from "@/lib/plan/progress";
 import { stageInfo } from "@/lib/plan/stages";
@@ -16,8 +15,9 @@ import { useProgress } from "./plan/use-progress";
 import { useSettings } from "./settings-provider";
 import { DailyPanel } from "./vocab/daily-panel";
 import { useWordPool } from "./vocab/use-word-pool";
+import { Icon } from "./icon";
+import { Loading, SkillIcon } from "./ui";
 
-const ICONS: Record<Skill, string> = { vocab: "📚", grammar: "🧩", listening: "🎧", reading: "📖" };
 const NEGLECT_LINK: Record<Skill, string> = { vocab: "/tu-vung/", grammar: "/ngu-phap/", listening: "/nghe/", reading: "/doc/" };
 
 /** Bảng điều khiển: việc hôm nay theo thời gian có, điểm dự đoán, chuỗi ngày, cảnh báo bỏ bê, từ khó. */
@@ -44,7 +44,7 @@ export function TodayPage() {
     return { plan, tasks, detail, todayCount };
   }, [p, pool.words, settings.dailyMinutes, settings.newPerDay, settings.stage]);
 
-  if (!p || !view) return <p role="status">Đang tải…</p>;
+  if (!p || !view) return <Loading />;
   const total = view.tasks.reduce((s, t) => s + (t.done ? 0 : t.minutes), 0);
   const hard = hardWords(p.cards, 5);
   const stage = stageInfo(settings.stage);
@@ -53,7 +53,7 @@ export function TodayPage() {
     <section aria-labelledby="tieu-de" className="space-y-5">
       <div>
         <h1 id="tieu-de" className="text-2xl font-bold">Hôm nay</h1>
-        <p className="mt-1 text-slate-600 dark:text-slate-300">
+        <p className="mt-1 text-soft">
           {stage?.name} · mục tiêu {settings.targetScore} điểm · {settings.dailyMinutes} phút mỗi ngày
         </p>
       </div>
@@ -80,22 +80,22 @@ export function TodayPage() {
       <div className="card">
         <div className="flex items-baseline justify-between gap-2">
           <h2 className="font-semibold">Việc hôm nay</h2>
-          <span className="text-sm text-slate-500 dark:text-slate-400">{total ? `còn khoảng ${total} phút` : "xong hết!"}</span>
+          <span className="text-sm text-muted">{total ? `còn khoảng ${total} phút` : "xong hết!"}</span>
         </div>
-        <ul className="mt-3 divide-y divide-slate-200 dark:divide-slate-800">
+        <ul className="mt-3 divide-y divide-line">
           {view.tasks.map((t) => {
             const d = view.detail[t.skill];
             const count = view.todayCount(t.skill);
             return (
               <li key={t.skill} className="flex items-center gap-3 py-3">
-                <span aria-hidden className="text-2xl">{t.done ? "✅" : ICONS[t.skill]}</span>
+                <SkillIcon skill={t.skill} done={t.done} />
                 <span className="min-w-0 flex-1">
                   <span className="block font-medium">
                     {SKILL_NAMES[t.skill]}
-                    {t.minutes > 0 && !t.done && <span className="text-sm font-normal text-slate-500 dark:text-slate-400"> · {t.minutes} phút</span>}
+                    {t.minutes > 0 && !t.done && <span className="text-sm font-normal text-muted"> · {t.minutes} phút</span>}
                     {t.done && <span className="sr-only"> (đã xong)</span>}
                   </span>
-                  <span className="block text-sm text-slate-600 dark:text-slate-300">
+                  <span className="block text-sm text-soft">
                     {d.text}
                     {t.skill !== "vocab" && !t.done && count > 0 && ` · đã làm ${count}/${DONE_ANSWERS[t.skill]} câu`}
                   </span>
@@ -105,7 +105,7 @@ export function TodayPage() {
             );
           })}
         </ul>
-        {view.tasks.length < 4 && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">Thời gian học mỗi ngày còn ít nên app chọn kỹ năng lâu chưa luyện. Đổi số phút ở Cài đặt.</p>}
+        {view.tasks.length < 4 && <p className="mt-2 text-xs text-muted">Thời gian học mỗi ngày còn ít nên app chọn kỹ năng lâu chưa luyện. Đổi số phút ở Cài đặt.</p>}
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
@@ -116,7 +116,7 @@ export function TodayPage() {
             {p.goals.map((g) => (
               <li key={g.skill} className="flex items-center gap-2">
                 <span className="w-20 shrink-0">{SKILL_NAMES[g.skill]}</span>
-                <span className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" aria-hidden>
+                <span className="h-2 flex-1 overflow-hidden rounded-full bg-track" aria-hidden>
                   <span className="block h-full bg-brand-600" style={{ width: `${Math.round(g.value * 100)}%` }} />
                 </span>
                 <span className="w-10 text-right tabular-nums">{Math.round(g.value * 100)}%</span>
@@ -140,10 +140,7 @@ export function TodayPage() {
       <DailyPanel />
 
       <div className="flex flex-wrap gap-2 text-sm">
-        <Link href="/thi-thu/" className="btn-ghost">⏱️ Thi thử 200 câu</Link>
-        {NAV.filter((n) => n.milestone > 6).map((n) => (
-          <span key={n.href} className="text-slate-500">{n.label} (mốc {n.milestone})</span>
-        ))}
+        <Link href="/thi-thu/" className="btn-ghost"><Icon name="timer" /> Thi thử 200 câu</Link>
       </div>
     </section>
   );

@@ -8,6 +8,7 @@ import { SKILL_LABELS, type ListeningSource } from "@/lib/listening/data";
 import { nextListening, PART_LABELS, partStats, skillStats } from "@/lib/listening/stats";
 import { useSettings } from "../settings-provider";
 import { AudioPackPanel } from "./audio-pack-panel";
+import { Icon } from "../icon";
 
 export const MODE_OF: Record<ListeningSource, string> = { part1: "part1", part2: "part2", part3: "part3", part4: "part4", dictation: "chinh-ta" };
 
@@ -32,16 +33,16 @@ export function ListeningHome() {
     <section aria-labelledby="tieu-de" className="space-y-6">
       <div>
         <h1 id="tieu-de" className="text-2xl font-bold">Nghe</h1>
-        <p className="mt-1 text-slate-600 dark:text-slate-300">
+        <p className="mt-1 text-soft">
           Part 1-4 với giọng Mỹ và Anh dựng sẵn. Lời thoại hiện sau khi trả lời, bấm vào câu nào để nghe lại câu đó. Nút &quot;Nghe chậm&quot; phát 0,75 lần tốc độ.
         </p>
       </div>
 
       {next && stats && (
         <div className="card">
-          <p className="text-sm text-slate-500 dark:text-slate-400">Nên luyện tiếp</p>
+          <p className="text-sm text-muted">Nên luyện tiếp</p>
           <h2 className="mt-1 text-lg font-semibold">{PART_LABELS[next]}</h2>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+          <p className="mt-1 text-sm text-soft">
             {stats[next].answered >= 5 && (stats[next].accuracy ?? 1) < 0.6 ? "Phần này đang đúng dưới 60%, nên luyện thêm." : `Còn ${stats[next].total - stats[next].done} bài chưa làm.`}
           </p>
           <Link href={`/nghe/luyen/?che-do=${MODE_OF[next]}`} className="btn-primary mt-3">Bắt đầu</Link>
@@ -53,9 +54,9 @@ export function ListeningHome() {
           <li key={s}>
             <Link href={`/nghe/luyen/?che-do=${MODE_OF[s]}`} className="card flex h-full flex-col gap-1 hover:border-brand-500">
               <span className="font-semibold">{PART_LABELS[s]}</span>
-              <span className="text-sm text-slate-500 dark:text-slate-400">{BLURBS[s]}</span>
+              <span className="text-sm text-muted">{BLURBS[s]}</span>
               {stats && (
-                <span className="mt-auto pt-1 text-xs text-slate-500 dark:text-slate-400">
+                <span className="mt-auto pt-1 text-xs text-muted">
                   Đã làm {stats[s].done}/{stats[s].total} · {pct(stats[s].accuracy)}
                 </span>
               )}
@@ -71,7 +72,7 @@ export function ListeningHome() {
             {weak.map((w) => (
               <li key={w.skill}>
                 {SKILL_LABELS[w.skill] ?? w.skill}
-                <span className="text-slate-500 dark:text-slate-400"> · đúng {Math.round(w.accuracy * 100)}% trong {w.total} câu gần nhất</span>
+                <span className="text-muted"> · đúng {Math.round(w.accuracy * 100)}% trong {w.total} câu gần nhất</span>
               </li>
             ))}
           </ul>
@@ -79,8 +80,8 @@ export function ListeningHome() {
       )}
 
       <Link href="/phat-am/" className="card block hover:border-brand-500">
-        <p className="font-semibold"><span aria-hidden>🗣️</span> Phát âm</p>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Nghe phân biệt cặp âm dễ nhầm (ship/sheep, rice/rise), trọng âm, đọc to có chấm. Giúp bắt bẫy âm gần giống ở Part 1-2.</p>
+        <p className="flex items-center gap-2 font-semibold"><Icon name="speech" className="size-5 text-brand-600 dark:text-brand-300" /> Phát âm</p>
+        <p className="mt-1 text-sm text-soft">Nghe phân biệt cặp âm dễ nhầm (ship/sheep, rice/rise), trọng âm, đọc to có chấm. Giúp bắt bẫy âm gần giống ở Part 1-2.</p>
       </Link>
 
       <AudioPackPanel />

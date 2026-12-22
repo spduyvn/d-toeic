@@ -2,6 +2,7 @@
  * Tiến độ theo lộ trình: mục tiêu từng chặng, điểm dự đoán, cảnh báo bỏ bê kỹ năng, kế hoạch học theo ngày
  * và huy hiệu. Tất cả là hàm thuần trên nhật ký câu trả lời, thẻ từ và kết quả thi.
  */
+import type { IconName } from "@/lib/icons";
 import type { GrammarTopic, Word } from "@/lib/content/schema";
 import { dayKey } from "@/lib/date";
 import { LISTENING_TABLE, READING_TABLE, scaled } from "@/lib/exam/score";
@@ -230,7 +231,7 @@ export function dailyTasks(p: PlanInput): Task[] {
 
 export interface Badge {
   id: string;
-  icon: string;
+  icon: IconName;
   name: string;
   desc: string;
   earned: boolean;
@@ -249,18 +250,18 @@ export interface BadgeInput {
 
 export function badges(i: BadgeInput): Badge[] {
   const bestExam = Math.max(0, ...i.examTotals);
-  const n = (id: string, icon: string, name: string, desc: string, value: number, goal: number): Badge => ({ id, icon, name, desc, earned: value >= goal, progress: Math.min(1, value / goal) });
+  const n = (id: string, icon: IconName, name: string, desc: string, value: number, goal: number): Badge => ({ id, icon, name, desc, earned: value >= goal, progress: Math.min(1, value / goal) });
   return [
-    n("xep-lop", "🧭", "Bắt đầu", "Làm bài xếp lớp", i.placementDone ? 1 : 0, 1),
-    n("chuoi-3", "🔥", "Ba ngày", "Học 3 ngày liên tiếp", i.streak, 3),
-    n("chuoi-7", "🔥", "Một tuần", "Học 7 ngày liên tiếp", i.streak, 7),
-    n("chuoi-30", "🏅", "Một tháng", "Học 30 ngày liên tiếp", i.streak, 30),
-    n("tu-100", "📚", "100 từ", "Biết 100 từ", i.knownWords, 100),
-    n("tu-300", "📚", "300 từ", "Biết 300 từ", i.knownWords, 300),
-    n("tu-600", "📚", "600 từ", "Biết 600 từ", i.knownWords, 600),
-    n("ngu-phap-5", "🧩", "Năm chủ điểm", "Vững 5 chủ điểm ngữ pháp", i.solidTopics, 5),
-    n("thi-thu", "⏱️", "Thi thử", "Làm xong một đề thi thử", i.examTotals.length, 1),
-    ...[1, 2, 3, 4].map((s) => n(`chang-${s}`, "🎓", `Qua chặng ${s}`, `Đạt bài kiểm tra cuối chặng ${s}`, i.stagesPassed.includes(s) ? 1 : 0, 1)),
-    ...[300, 450, 550, 650].map((m) => n(`diem-${m}`, "🎯", `Mốc ${m}`, `Đạt ${m} điểm (ước lượng) ở một đề thi thử`, bestExam, m)),
+    n("xep-lop", "compass", "Bắt đầu", "Làm bài xếp lớp", i.placementDone ? 1 : 0, 1),
+    n("chuoi-3", "flame", "Ba ngày", "Học 3 ngày liên tiếp", i.streak, 3),
+    n("chuoi-7", "flame", "Một tuần", "Học 7 ngày liên tiếp", i.streak, 7),
+    n("chuoi-30", "medal", "Một tháng", "Học 30 ngày liên tiếp", i.streak, 30),
+    n("tu-100", "vocab", "100 từ", "Biết 100 từ", i.knownWords, 100),
+    n("tu-300", "vocab", "300 từ", "Biết 300 từ", i.knownWords, 300),
+    n("tu-600", "vocab", "600 từ", "Biết 600 từ", i.knownWords, 600),
+    n("ngu-phap-5", "grammar", "Năm chủ điểm", "Vững 5 chủ điểm ngữ pháp", i.solidTopics, 5),
+    n("thi-thu", "timer", "Thi thử", "Làm xong một đề thi thử", i.examTotals.length, 1),
+    ...[1, 2, 3, 4].map((s) => n(`chang-${s}`, "graduation", `Qua chặng ${s}`, `Đạt bài kiểm tra cuối chặng ${s}`, i.stagesPassed.includes(s) ? 1 : 0, 1)),
+    ...[300, 450, 550, 650].map((m) => n(`diem-${m}`, "target", `Mốc ${m}`, `Đạt ${m} điểm (ước lượng) ở một đề thi thử`, bestExam, m)),
   ];
 }

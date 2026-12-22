@@ -34,7 +34,7 @@ export function DictationView({ item, label, player, onDone }: { item: Dictation
 
   return (
     <div className="space-y-4">
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">{label}</p>
+      <p className="text-xs font-medium uppercase tracking-wide text-muted">{label}</p>
       <h2 className="text-xl font-semibold">Nghe và gõ lại câu tiếng Anh.</h2>
       <PlayerBar player={player} onPlay={play} label="Nghe câu" keyboard={false} />
       <form
@@ -44,8 +44,8 @@ export function DictationView({ item, label, player, onDone }: { item: Dictation
         }}
         className="space-y-2"
       >
-        <label htmlFor="chep" className="text-sm text-slate-600 dark:text-slate-300">
-          Câu bạn nghe được <span className="text-xs text-slate-400">({item.words} từ · Enter để chấm, Shift+Enter nghe lại)</span>
+        <label htmlFor="chep" className="text-sm text-soft">
+          Câu bạn nghe được <span className="text-xs text-muted">({item.words} từ · Enter để chấm, Shift+Enter nghe lại)</span>
         </label>
         <input
           id="chep"

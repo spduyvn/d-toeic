@@ -9,6 +9,7 @@ import { GROUPS, WORDS } from "@/lib/vocab/data";
 import { CSV_TEMPLATE, CUSTOM_TOPIC, MAX_IMPORT, parseWordFile, type ImportResult } from "@/lib/vocab/import";
 import { MasteryBadge } from "./word-card";
 import { useWordPool } from "./use-word-pool";
+import { Loading } from "../ui";
 
 const CTX = { topics: new Set(GROUPS.flatMap((g) => g.topics.map((t) => t.id))), builtin: new Set(WORDS.map((w) => w.word.toLowerCase())) };
 
@@ -22,7 +23,7 @@ function downloadTemplate() {
 
 function Messages({ title, list, tone }: { title: string; list: string[]; tone: "red" | "amber" | "slate" }) {
   if (!list.length) return null;
-  const cls = { red: "text-red-800 dark:text-red-200", amber: "text-amber-800 dark:text-amber-200", slate: "text-slate-600 dark:text-slate-300" }[tone];
+  const cls = { red: "text-red-800 dark:text-red-200", amber: "text-amber-800 dark:text-amber-200", slate: "text-soft" }[tone];
   return (
     <details className={`text-sm ${cls}`} open={list.length <= 5}>
       <summary className="cursor-pointer font-medium">{title} ({list.length})</summary>
@@ -80,10 +81,10 @@ export function CustomWordsPage() {
 
   return (
     <section aria-labelledby="tieu-de" className="space-y-6">
-      <nav className="text-sm text-slate-500 dark:text-slate-400"><Link href="/tu-vung/" className="underline">Từ vựng</Link> › Từ của tôi</nav>
+      <nav className="text-sm text-muted"><Link href="/tu-vung/" className="underline">Từ vựng</Link> › Từ của tôi</nav>
       <div>
         <h1 id="tieu-de" className="text-2xl font-bold">Từ của tôi</h1>
-        <p className="mt-1 text-slate-600 dark:text-slate-300">
+        <p className="mt-1 text-soft">
           Nhập danh sách từ riêng (từ sổ tay, từ trong đề bạn làm) để ôn chung với kho từ theo FSRS. Từ lưu trên máy này và có trong bản sao lưu.
         </p>
       </div>
@@ -94,7 +95,7 @@ export function CustomWordsPage() {
           Tệp <strong>CSV</strong> (Excel: Lưu thành › CSV UTF-8) có dòng tiêu đề, bắt buộc cột <code>word</code> và <code>vi</code>. Cột tùy chọn: <code>pos</code> (n, v, adj, adv…), <code>ipa</code>, <code>example</code>,{" "}
           <code>example2</code>, <code>stage</code> (1-4), <code>topic</code> (mã chủ đề có sẵn), <code>syn</code>, <code>ant</code>, <code>coll</code> (nhiều giá trị cách nhau bằng dấu |). Hoặc tệp <strong>JSON</strong> là mảng các đối tượng cùng tên trường. Tối đa {MAX_IMPORT} từ mỗi lần.
         </p>
-        <p className="text-sm text-slate-600 dark:text-slate-300">Có câu ví dụ chứa từ thì app tạo được câu điền từ; có phiên âm thì hiện phiên âm. Từ đã có trong kho sẵn sẽ được bỏ qua.</p>
+        <p className="text-sm text-soft">Có câu ví dụ chứa từ thì app tạo được câu điền từ; có phiên âm thì hiện phiên âm. Từ đã có trong kho sẵn sẽ được bỏ qua.</p>
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" className="btn-ghost" onClick={downloadTemplate}>⬇ Tải tệp mẫu</button>
           <label className="btn-primary cursor-pointer">
@@ -103,7 +104,7 @@ export function CustomWordsPage() {
           </label>
         </div>
         {file && (
-          <div className="space-y-2 rounded-xl border border-slate-200 p-3 dark:border-slate-700">
+          <div className="space-y-2 rounded-xl border border-line p-3">
             <p className="font-medium">{file.name}: {file.result.words.length} từ hợp lệ</p>
             <Messages title="Lỗi, dòng bị bỏ" list={file.result.errors} tone="red" />
             <Messages title="Đã có trong kho, bỏ qua" list={file.result.skipped} tone="slate" />
@@ -132,12 +133,12 @@ export function CustomWordsPage() {
           {pool.custom.length > 0 && <Link href={`/tu-vung/hoc/?che-do=chu-de&chu-de=${CUSTOM_TOPIC}`} className="btn-primary ml-auto">Học từ của tôi</Link>}
         </div>
         {!pool.ready ? (
-          <p role="status">Đang tải…</p>
+          <Loading />
         ) : pool.custom.length === 0 ? (
-          <p className="text-sm text-slate-500 dark:text-slate-400">Chưa có từ nào.</p>
+          <p className="text-sm text-muted">Chưa có từ nào.</p>
         ) : (
           <>
-            <ul className="divide-y divide-slate-200 dark:divide-slate-800">
+            <ul className="divide-y divide-line">
               {pool.custom.map((w) => (
                 <li key={w.id} className="flex items-center gap-3 py-2">
                   <input id={`chon-${w.id}`} type="checkbox" className="h-5 w-5" checked={picked.has(w.id)} onChange={() => toggle(w.id)} />

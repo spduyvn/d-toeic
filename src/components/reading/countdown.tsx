@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { formatClock } from "@/lib/reading/timing";
+import { Icon } from "../icon";
 
 /** Thời gian còn lại (ms) tới `deadline`, cập nhật mỗi giây; `null` khi không đếm giờ. */
 export function useRemaining(deadline: number | null): number | null {
@@ -18,8 +19,8 @@ export function useRemaining(deadline: number | null): number | null {
 export function Clock({ remaining, label = "Thời gian còn lại" }: { remaining: number; label?: string }) {
   const tone = remaining < 0 ? "text-red-700 dark:text-red-300" : remaining < 300_000 ? "text-amber-700 dark:text-amber-300" : "";
   return (
-    <span className={`font-mono text-sm font-semibold tabular-nums ${tone}`} role="timer" aria-label={`${label}: ${formatClock(remaining)}`}>
-      ⏱ {formatClock(remaining)}
+    <span className={`inline-flex items-center gap-1 text-sm font-semibold tabular-nums ${tone}`} role="timer" aria-label={`${label}: ${formatClock(remaining)}`}>
+      <Icon name="timer" className="size-4" /> {formatClock(remaining)}
     </span>
   );
 }

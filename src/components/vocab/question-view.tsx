@@ -5,6 +5,7 @@ import { useSpeech } from "@/hooks/use-speech";
 import { KIND_LABELS, type VocabQuestion } from "@/lib/vocab/questions";
 import { ChoiceView } from "../choice-view";
 import { useSettings } from "../settings-provider";
+import { Icon } from "../icon";
 
 /** Câu hỏi từ vựng: trắc nghiệm chung cộng phát âm (câu nghe tự đọc khi hiện). */
 export function QuestionView({ q, onDone }: { q: VocabQuestion; onDone: (correct: boolean, ms: number) => void }) {
@@ -21,7 +22,7 @@ export function QuestionView({ q, onDone }: { q: VocabQuestion; onDone: (correct
     <ChoiceView label={KIND_LABELS[q.kind]} prompt={q.prompt} promptLang={english ? "en" : undefined} options={q.options} correctIndex={q.correctIndex} explanation={q.explanation} onDone={onDone}>
       {q.speak && (
         <button type="button" className="btn-ghost" onClick={() => say(q.speak!)} disabled={!available}>
-          <span aria-hidden>🔊</span> Nghe lại
+          <Icon name="volume" /> Nghe lại
         </button>
       )}
     </ChoiceView>

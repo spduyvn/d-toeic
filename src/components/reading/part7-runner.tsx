@@ -76,7 +76,7 @@ function SetRun({ item, title, timed, onNext }: { item: Part7Item; title: string
         <h1 className="text-lg font-bold">{title}</h1>
         <div className="flex items-center gap-3">
           {remaining !== null && <Clock remaining={remaining} />}
-          <Link href="/doc/" className="text-sm text-slate-500 underline dark:text-slate-400">Thoát</Link>
+          <Link href="/doc/" className="text-sm text-muted underline">Thoát</Link>
         </div>
       </div>
       {remaining !== null && remaining < 0 && !done && (
@@ -95,7 +95,7 @@ function SetRun({ item, title, timed, onNext }: { item: Part7Item; title: string
               <h2 className="font-semibold">
                 Đúng {right}/{qs.length} câu
               </h2>
-              <p className="text-sm text-slate-600 dark:text-slate-300">
+              <p className="text-sm text-soft">
                 Thời gian: {formatClock(used)} · chuẩn khoảng {formatClock(limit)} ({isMulti(item) ? "70" : "60"} giây mỗi câu).
               </p>
               {wrongSkills.length > 0 && <p className="text-sm">Dạng câu sai: {wrongSkills.map((s) => P7_SKILL_LABELS[s] ?? s).join(", ")}.</p>}

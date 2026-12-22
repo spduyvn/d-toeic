@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { audioPackStatus, clearAudioPack, downloadAudioPack, type PackStatus } from "@/lib/audio-pack";
+import { ProgressBar } from "../ui";
 
 const mb = (b: number) => `${(b / 1024 / 1024).toFixed(1).replace(".", ",")} MB`;
 
@@ -44,20 +45,18 @@ export function AudioPackPanel({ compact = false }: { compact?: boolean }) {
     <div className={compact ? "space-y-2" : "card space-y-3"}>
       {!compact && <h2 className="font-semibold">Gói âm thanh</h2>}
       {status === undefined ? (
-        <p className="text-sm text-slate-500">Đang kiểm tra…</p>
+        <p className="text-sm text-muted">Đang kiểm tra…</p>
       ) : status === null ? (
-        <p className="text-sm text-slate-600 dark:text-slate-300">Chưa đọc được danh sách âm thanh (cần mở app khi có mạng một lần).</p>
+        <p className="text-sm text-soft">Chưa đọc được danh sách âm thanh (cần mở app khi có mạng một lần).</p>
       ) : (
-        <p className="text-sm text-slate-600 dark:text-slate-300">
+        <p className="text-sm text-soft">
           {complete
             ? `Đã lưu đủ ${status.total} câu (${mb(status.bytes)}): nghe được khi không có mạng.`
             : `Đã lưu ${status.cached}/${status.total} câu trên máy. Câu đã nghe tự được lưu; tải cả gói (${mb(status.bytes - status.cachedBytes)}) để nghe offline mọi bài.`}
         </p>
       )}
       {progress && (
-        <div className="h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" role="progressbar" aria-label="Đang tải gói âm thanh" aria-valuemin={0} aria-valuemax={progress[1]} aria-valuenow={progress[0]}>
-          <div className="h-full bg-brand-600 transition-[width]" style={{ width: `${(progress[0] / progress[1]) * 100}%` }} />
-        </div>
+        <ProgressBar label="Đang tải gói âm thanh" value={progress[0]} max={progress[1]} />
       )}
       {status && (
         <div className="flex flex-wrap gap-2">
@@ -69,8 +68,8 @@ export function AudioPackPanel({ compact = false }: { compact?: boolean }) {
           {!progress && status.cached > 0 && <button type="button" className="btn-ghost" onClick={() => void clear()}>Xóa gói âm thanh</button>}
         </div>
       )}
-      {msg && <p role="status" className="text-sm text-slate-600 dark:text-slate-300">{msg}</p>}
-      <p className="text-xs text-slate-500 dark:text-slate-400">Giọng đọc Mỹ và Anh dựng sẵn bằng Kokoro (mô hình mở, chạy offline). Khi thiếu tệp, app dùng giọng đọc của thiết bị.</p>
+      {msg && <p role="status" className="text-sm text-soft">{msg}</p>}
+      <p className="text-xs text-muted">Giọng đọc Mỹ và Anh dựng sẵn bằng Kokoro (mô hình mở, chạy offline). Khi thiếu tệp, app dùng giọng đọc của thiết bị.</p>
     </div>
   );
 }

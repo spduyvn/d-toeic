@@ -39,21 +39,21 @@ export function ScoreChart({ points }: { points: ScorePoint[] }) {
             {s.name}
           </span>
         ))}
-        <span className="ml-auto tabular-nums text-slate-600 dark:text-slate-300" aria-live="polite">
+        <span className="ml-auto tabular-nums text-soft" aria-live="polite">
           Lượt {h + 1} · {new Date(p.at).toLocaleDateString("vi-VN")} · Nghe ~{p.listening} · Đọc ~{p.reading} · Tổng ~{p.listening + p.reading}
         </span>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} className="max-h-72 w-full" role="img" aria-label={`Điểm ước lượng qua ${n} lượt thi`} onMouseLeave={() => setHover(null)}>
         {[0, 100, 200, 300, 400, 495].map((v) => (
           <g key={v}>
-            <line x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)} className="stroke-slate-200 dark:stroke-slate-800" strokeWidth="1" />
-            <text x={PAD.l - 6} y={y(v) + 3} textAnchor="end" className="fill-slate-500 text-[9px] dark:fill-slate-400">
+            <line x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)} className="stroke-line" strokeWidth="1" />
+            <text x={PAD.l - 6} y={y(v) + 3} textAnchor="end" className="fill-muted text-[9px]">
               {v}
             </text>
           </g>
         ))}
         {points.map((pt, i) => (
-          <text key={pt.at} x={x(i)} y={H - 8} textAnchor="middle" className="fill-slate-500 text-[9px] dark:fill-slate-400">
+          <text key={pt.at} x={x(i)} y={H - 8} textAnchor="middle" className="fill-muted text-[9px]">
             {i + 1}
           </text>
         ))}
@@ -62,9 +62,9 @@ export function ScoreChart({ points }: { points: ScorePoint[] }) {
           <g key={s.key}>
             {n > 1 && <polyline points={points.map((pt, i) => `${x(i)},${y(pt[s.key])}`).join(" ")} className={s.stroke} fill="none" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />}
             {points.map((pt, i) => (
-              <circle key={pt.at} cx={x(i)} cy={y(pt[s.key])} r={i === h ? 4.5 : 3.5} className={`${s.fill} stroke-white dark:stroke-slate-900`} strokeWidth="2" />
+              <circle key={pt.at} cx={x(i)} cy={y(pt[s.key])} r={i === h ? 4.5 : 3.5} className={`${s.fill} stroke-surface`} strokeWidth="2" />
             ))}
-            {endLabels && <text x={x(n - 1) + 8} y={y(points[n - 1][s.key]) + 3} className="fill-slate-700 text-[10px] font-semibold dark:fill-slate-200">
+            {endLabels && <text x={x(n - 1) + 8} y={y(points[n - 1][s.key]) + 3} className="fill-ink text-[10px] font-semibold">
               {s.name}
             </text>}
           </g>

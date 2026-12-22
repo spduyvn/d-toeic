@@ -1,23 +1,148 @@
 @import "tailwindcss";
 
+/* Phông đóng gói sẵn (dùng được offline), dựng bằng tools/fonts. Nét 500 dùng chung tệp 600. */
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/be-vietnam-pro-vietnamese-400.woff2") format("woff2");
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-weight: 500 600;
+  font-display: swap;
+  src: url("./fonts/be-vietnam-pro-vietnamese-600.woff2") format("woff2");
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/be-vietnam-pro-vietnamese-700.woff2") format("woff2");
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/be-vietnam-pro-latin-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-weight: 500 600;
+  font-display: swap;
+  src: url("./fonts/be-vietnam-pro-latin-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/be-vietnam-pro-latin-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Noto IPA";
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/noto-ipa-latin-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF;
+}
+@font-face {
+  font-family: "Noto IPA";
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("./fonts/noto-ipa-latin-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF;
+}
+@font-face {
+  font-family: "Noto IPA";
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/noto-ipa-latin-ext-400.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02FF;
+}
+@font-face {
+  font-family: "Noto IPA";
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("./fonts/noto-ipa-latin-ext-600.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02FF;
+}
+@font-face {
+  font-family: "Noto IPA";
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/noto-ipa-greek-400.woff2") format("woff2");
+  unicode-range: U+0370-03FF;
+}
+@font-face {
+  font-family: "Noto IPA";
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("./fonts/noto-ipa-greek-600.woff2") format("woff2");
+  unicode-range: U+0370-03FF;
+}
+
 /* Chế độ tối theo lớp .dark trên <html> (đặt bởi script đầu trang và cài đặt). */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-sans: "Be Vietnam Pro", "Noto IPA", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-ipa: "Noto IPA", "Segoe UI", "Noto Sans", sans-serif;
   --color-brand-50: #eef4ff;
   --color-brand-100: #dbe6fe;
+  --color-brand-300: #9db8fc;
   --color-brand-500: #3b6cf6;
   --color-brand-600: #2752e0;
   --color-brand-700: #1f40b3;
   --color-brand-900: #172a6b;
 }
 
+/* Màu theo vai trò: giao diện dùng canvas/surface/track/line/ink/soft/muted và bốn màu kỹ năng,
+   không ghi cặp sáng/tối ở từng nơi. Test src/app/theme.test.ts kiểm tra độ tương phản. */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-track: var(--track);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-muted: var(--muted);
+  --color-vocab: var(--vocab);
+  --color-grammar: var(--grammar);
+  --color-listening: var(--listening);
+  --color-reading: var(--reading);
+}
 :root {
   color-scheme: light;
+  --canvas: #f6f7fb;
+  --surface: #ffffff;
+  --track: #e6e9f1;
+  --line: #dde1ea;
+  --ink: #141a2a;
+  --soft: #434d63;
+  --muted: #5b657a;
+  --vocab: #6b46d6;
+  --grammar: #0b6e8a;
+  --listening: #a92f8f;
+  --reading: #9a520c;
 }
 :root.dark {
   color-scheme: dark;
+  --canvas: #0d1220;
+  --surface: #161d2e;
+  --track: #29324a;
+  --line: #2a334a;
+  --ink: #eef1f8;
+  --soft: #c5cddd;
+  --muted: #9ba6bc;
+  --vocab: #b39dfa;
+  --grammar: #62c6de;
+  --listening: #ec8fd6;
+  --reading: #f0ae67;
 }
 
 html {
@@ -25,7 +150,7 @@ html {
 }
 
 body {
-  @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+  @apply bg-canvas text-ink antialiased;
 }
 
 /* Vòng focus rõ khi điều khiển bằng bàn phím. */
@@ -56,22 +181,22 @@ body {
 }
 
 @utility card {
-  @apply rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900;
+  @apply rounded-2xl border border-line bg-surface p-4 shadow-sm shadow-slate-900/4 sm:p-5 dark:shadow-none;
 }
 @utility btn {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-colors disabled:opacity-50;
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-[color,background-color,border-color,scale] duration-150 active:scale-[0.98] disabled:opacity-50;
 }
 @utility btn-primary {
   @apply btn bg-brand-600 text-white hover:bg-brand-700;
 }
 @utility btn-ghost {
-  @apply btn border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800;
+  @apply btn border border-slate-300 bg-surface text-ink hover:bg-track dark:border-slate-600;
 }
 @utility btn-danger {
-  @apply btn border border-red-300 bg-white text-red-700 hover:bg-red-50 dark:border-red-800 dark:bg-slate-900 dark:text-red-300 dark:hover:bg-red-950;
+  @apply btn border border-red-300 bg-surface text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-300 dark:hover:bg-red-950;
 }
 @utility field {
-  @apply min-h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-900;
+  @apply min-h-11 rounded-xl border border-slate-300 bg-surface px-3 text-base dark:border-slate-600;
 }
 
 /* Màu chuỗi dữ liệu cho biểu đồ (bảng màu đã kiểm tra mù màu; tối là các bước riêng, không đảo tự động). */

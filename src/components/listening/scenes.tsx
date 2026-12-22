@@ -388,7 +388,7 @@ const SCENES: Record<SceneId, () => ReactNode> = {
 /** Ảnh một cảnh Part 1. `label` là nhãn cho trình đọc màn hình (để chung chung khi chưa trả lời). */
 export function Scene({ id, label }: { id: SceneId; label: string }) {
   return (
-    <svg viewBox="0 0 320 200" role="img" aria-label={label} className="mx-auto block w-full max-w-md overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700">
+    <svg viewBox="0 0 320 200" role="img" aria-label={label} className="mx-auto block w-full max-w-md overflow-hidden rounded-xl border border-line">
       {SCENES[id]()}
     </svg>
   );

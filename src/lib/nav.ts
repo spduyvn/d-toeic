@@ -1,8 +1,10 @@
+import type { IconName } from "./icons";
+
 /** Các trang chính của app, theo thứ tự hiển thị. `mobile` là có trên thanh dưới ở màn hình hẹp. */
 export interface NavItem {
   href: string;
   label: string;
-  icon: string;
+  icon: IconName;
   mobile: boolean;
   /** Mốc làm việc sẽ có nội dung thật (để trang tạm ghi rõ). */
   milestone: number;
@@ -10,14 +12,14 @@ export interface NavItem {
 }
 
 export const NAV: NavItem[] = [
-  { href: "/", label: "Hôm nay", icon: "☀️", mobile: true, milestone: 6, blurb: "Việc cần học hôm nay: từ mới, ôn tập, một bài ngữ pháp, một bài nghe, một bài đọc." },
-  { href: "/tu-vung/", label: "Từ vựng", icon: "📚", mobile: true, milestone: 2, blurb: "Kho từ theo chặng, ôn ngắt quãng FSRS và bảy kiểu câu hỏi." },
-  { href: "/ngu-phap/", label: "Ngữ pháp", icon: "🧩", mobile: true, milestone: 3, blurb: "Bài học từng chủ điểm, bài tập và liên kết với Part 5/6." },
-  { href: "/nghe/", label: "Nghe", icon: "🎧", mobile: true, milestone: 4, blurb: "Part 1-4 với âm thanh dựng sẵn, chép chính tả, nghe lại từng câu." },
-  { href: "/doc/", label: "Đọc", icon: "📖", mobile: true, milestone: 5, blurb: "Part 5-7, đếm giờ theo chuẩn từng part, mẹo làm bài." },
-  { href: "/thi-thu/", label: "Thi thử", icon: "⏱️", mobile: false, milestone: 5, blurb: "Đề 200 câu, 2 tiếng, ước lượng điểm Nghe và Đọc." },
-  { href: "/tien-do/", label: "Tiến độ", icon: "📈", mobile: false, milestone: 6, blurb: "Chuỗi ngày, điểm dự đoán, điểm yếu theo part và chủ điểm." },
-  { href: "/cai-dat/", label: "Cài đặt", icon: "⚙️", mobile: false, milestone: 1, blurb: "Giao diện, thời gian học, sao lưu và dữ liệu offline." },
+  { href: "/", label: "Hôm nay", icon: "today", mobile: true, milestone: 6, blurb: "Việc cần học hôm nay: từ mới, ôn tập, một bài ngữ pháp, một bài nghe, một bài đọc." },
+  { href: "/tu-vung/", label: "Từ vựng", icon: "vocab", mobile: true, milestone: 2, blurb: "Kho từ theo chặng, ôn ngắt quãng FSRS và bảy kiểu câu hỏi." },
+  { href: "/ngu-phap/", label: "Ngữ pháp", icon: "grammar", mobile: true, milestone: 3, blurb: "Bài học từng chủ điểm, bài tập và liên kết với Part 5/6." },
+  { href: "/nghe/", label: "Nghe", icon: "listening", mobile: true, milestone: 4, blurb: "Part 1-4 với âm thanh dựng sẵn, chép chính tả, nghe lại từng câu." },
+  { href: "/doc/", label: "Đọc", icon: "reading", mobile: true, milestone: 5, blurb: "Part 5-7, đếm giờ theo chuẩn từng part, mẹo làm bài." },
+  { href: "/thi-thu/", label: "Thi thử", icon: "timer", mobile: false, milestone: 5, blurb: "Đề 200 câu, 2 tiếng, ước lượng điểm Nghe và Đọc." },
+  { href: "/tien-do/", label: "Tiến độ", icon: "progress", mobile: false, milestone: 6, blurb: "Chuỗi ngày, điểm dự đoán, điểm yếu theo part và chủ điểm." },
+  { href: "/cai-dat/", label: "Cài đặt", icon: "settings", mobile: false, milestone: 1, blurb: "Giao diện, thời gian học, sao lưu và dữ liệu offline." },
 ];
 
 export function isActive(pathname: string, href: string): boolean {

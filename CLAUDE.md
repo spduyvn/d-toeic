@@ -21,6 +21,10 @@ Làm theo mốc (xem README). Mỗi mốc là một commit; không làm vượt 
 - **Đường dẫn**: Pages phục vụ ở `/d-toeic` (`NEXT_PUBLIC_BASE_PATH`), `trailingSlash: true`. `<Link>` tự gắn base; tài nguyên tĩnh khác dùng `withBase()`. Danh sách trang ở `src/lib/nav.ts`.
 - Service worker không chạy ở `npm run dev` và không chạy trong trình duyệt tích hợp của Claude desktop; thử offline bằng Chrome với `npm run serve`.
 
+## Giao diện
+
+Chi tiết ở `docs/giao-dien.md`. Màu theo vai trò (`canvas`, `surface`, `track`, `line`, `ink`, `soft`, `muted`, bốn màu kỹ năng) khai báo ở `globals.css`, không viết cặp `slate-* dark:slate-*` mới. Icon lấy từ `src/lib/icons.ts` qua `<Icon>`, không dùng emoji. Thanh tiến độ, nhãn, khung chờ, phương án trắc nghiệm dùng `components/ui.tsx`. Phông đóng gói ở `src/app/fonts/`, dựng bằng `tools/fonts/`.
+
 ## Từ vựng
 
 Chi tiết ở `docs/tu-vung.md`. Mã từ (`id` = slug) là khóa lưu tiến độ: không đổi mã khi sửa từ. Mọi câu trả lời đi qua `recordVocabAnswer` (`src/db/vocab-repo.ts`) để thẻ FSRS, nhật ký và ảnh chụp ngày luôn khớp nhau. Dùng `ts-fsrs` 5.x (bản 6 đòi Node 24).

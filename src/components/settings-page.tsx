@@ -14,7 +14,7 @@ function Row({ label, htmlFor, children, hint }: { label: string; htmlFor: strin
     <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
       <label htmlFor={htmlFor} className="text-sm font-medium">
         {label}
-        {hint && <span className="block text-xs font-normal text-slate-500 dark:text-slate-400">{hint}</span>}
+        {hint && <span className="block text-xs font-normal text-muted">{hint}</span>}
       </label>
       {children}
     </div>
@@ -155,17 +155,17 @@ export function SettingsPage() {
       <div className="card space-y-3">
         <h2 className="font-semibold">Dùng offline</h2>
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-          <dt className="text-slate-500 dark:text-slate-400">Trạng thái</dt>
+          <dt className="text-muted">Trạng thái</dt>
           <dd>
             {{ dev: "Chế độ phát triển, không có offline", unsupported: "Trình duyệt không hỗ trợ", installing: "Đang tải…", ready: "Đã sẵn sàng offline", error: "Lỗi, chưa dùng offline được" }[pwa.state]}
           </dd>
-          <dt className="text-slate-500 dark:text-slate-400">Mạng</dt>
+          <dt className="text-muted">Mạng</dt>
           <dd>{pwa.online ? "Đang có mạng" : "Không có mạng"}</dd>
           {pwa.total !== undefined && (
             <>
-              <dt className="text-slate-500 dark:text-slate-400">Tệp đã lưu</dt>
+              <dt className="text-muted">Tệp đã lưu</dt>
               <dd>{pwa.cached}/{pwa.total}</dd>
-              <dt className="text-slate-500 dark:text-slate-400">Phiên bản</dt>
+              <dt className="text-muted">Phiên bản</dt>
               <dd className="font-mono">{pwa.version}</dd>
             </>
           )}
@@ -190,7 +190,7 @@ export function SettingsPage() {
 
       <div className="card space-y-3">
         <h2 className="font-semibold">Dữ liệu học</h2>
-        <p className="text-sm text-slate-600 dark:text-slate-300">
+        <p className="text-sm text-soft">
           Dữ liệu chỉ nằm trên máy này. Sao lưu thường xuyên để chuyển sang máy khác hoặc phòng khi xóa dữ liệu trình duyệt.
         </p>
         <div className="flex flex-wrap gap-2">

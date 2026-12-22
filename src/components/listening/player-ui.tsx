@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import type { Clip } from "@/lib/listening/clip";
 import type { Turn } from "@/lib/listening/data";
 import type { Player } from "./use-player";
+import { Icon } from "../icon";
 
 const isTyping = (t: EventTarget | null) => t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || t instanceof HTMLSelectElement;
 
@@ -27,14 +28,14 @@ export function PlayerBar({ player, onPlay, label = "Nghe", keyboard = true }: {
     <div className="space-y-2">
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" className="btn-primary" onClick={() => (player.playing ? player.stop() : onPlay())} aria-keyshortcuts={keyboard ? "r" : undefined}>
-          {player.playing ? "⏹ Dừng" : `▶ ${label}`}
+          <Icon name={player.playing ? "stop" : "play"} /> {player.playing ? "Dừng" : label}
           {keyboard && <kbd className="ml-1 text-xs opacity-70">R</kbd>}
         </button>
         <button type="button" className="btn-ghost" aria-pressed={player.slow} onClick={player.toggleSlow}>
-          {player.slow ? "🐢 Đang nghe chậm" : "Nghe chậm"}
+          <Icon name="slow" /> {player.slow ? "Đang nghe chậm" : "Nghe chậm"}
         </button>
         {player.state === "blocked" && (
-          <span role="status" className="text-sm text-slate-600 dark:text-slate-300">
+          <span role="status" className="text-sm text-soft">
             Bấm Nghe để bắt đầu.
           </span>
         )}
@@ -49,18 +50,19 @@ export function PlayerBar({ player, onPlay, label = "Nghe", keyboard = true }: {
 }
 
 /** Một câu bấm vào để nghe lại; đang phát thì tô nổi. */
-export function ClipLine({ clip, player, prefix }: { clip: Clip; player: Player; prefix?: string }) {
+export function ClipLine({ clip, player, prefix, correct = false }: { clip: Clip; player: Player; prefix?: string; correct?: boolean }) {
   const on = player.current === clip.key;
   return (
     <button
       type="button"
       onClick={() => player.play([clip])}
-      aria-label={`Nghe lại: ${clip.text}`}
-      className={`group inline rounded px-0.5 text-left hover:bg-brand-50 dark:hover:bg-slate-800 ${on ? "bg-amber-100 dark:bg-amber-900" : ""}`}
+      aria-label={`Nghe lại: ${clip.text}${correct ? " (đáp án đúng)" : ""}`}
+      className={`group inline rounded px-0.5 text-left hover:bg-brand-50 dark:hover:bg-track ${on ? "bg-amber-100 dark:bg-amber-900" : ""}`}
     >
       {prefix && <span className="mr-1 font-semibold">{prefix}</span>}
+      {correct && <Icon name="check" className="mr-1 inline size-4 text-emerald-700 dark:text-emerald-300" />}
       <span lang="en">{clip.text}</span>
-      <span aria-hidden className="ml-1 text-xs text-slate-400 group-hover:text-brand-600">🔁</span>
+      <Icon name="repeat" className="ml-1 inline size-3.5 text-muted group-hover:text-brand-600" />
     </button>
   );
 }

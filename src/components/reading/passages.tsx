@@ -5,12 +5,12 @@ import { FORMAT_LABELS } from "@/lib/reading/data";
 export function Passages({ item }: { item: Part7Item }) {
   return (
     <div className="space-y-3">
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+      <p className="text-xs font-medium uppercase tracking-wide text-muted">
         {FORMAT_LABELS[item.format]} · {item.title}
       </p>
       {item.passages.map((p, i) => (
         <article key={i} className="card" aria-label={`Bài ${i + 1}: ${p.kind}`}>
-          <p className="mb-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+          <p className="mb-2 text-xs font-medium text-muted">
             {item.passages.length > 1 ? `Bài ${i + 1} · ` : ""}
             {p.kind}
           </p>
@@ -27,7 +27,7 @@ function Body({ text }: { text: string }) {
     <p lang="en" className="whitespace-pre-line leading-relaxed">
       {parts.map((s, i) =>
         /^\[[1-4]\]$/.test(s) ? (
-          <span key={i} className="rounded bg-slate-100 px-1 font-mono text-sm font-semibold dark:bg-slate-800">{s}</span>
+          <span key={i} className="rounded bg-track px-1 font-mono text-sm font-semibold">{s}</span>
         ) : (
           <span key={i}>{s}</span>
         ),
@@ -47,10 +47,10 @@ function Chat({ text }: { text: string }) {
   return (
     <ol className="space-y-2" lang="en">
       {msgs.map((m, i) => (
-        <li key={i} className={`max-w-[85%] rounded-2xl px-3 py-2 ${m.who === first ? "bg-slate-100 dark:bg-slate-800" : "ml-auto bg-brand-50 dark:bg-slate-700"}`}>
+        <li key={i} className={`max-w-[85%] rounded-2xl px-3 py-2 ${m.who === first ? "bg-track" : "ml-auto bg-brand-50 dark:bg-brand-900/50"}`}>
           {m.who && (
             <p className="text-xs font-semibold">
-              {m.who} <span className="font-normal text-slate-500 dark:text-slate-400">{m.time}</span>
+              {m.who} <span className="font-normal text-muted">{m.time}</span>
             </p>
           )}
           <p className="whitespace-pre-line">{m.body}</p>

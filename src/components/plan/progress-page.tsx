@@ -11,6 +11,8 @@ import { getWord } from "@/lib/vocab/data";
 import { useSettings } from "../settings-provider";
 import { ScoreCard } from "./score-card";
 import { useProgress, type Progress } from "./use-progress";
+import { Icon } from "../icon";
+import { Loading, ProgressBar } from "../ui";
 
 const PARTS = [
   ["part1", "Part 1"],
@@ -24,23 +26,19 @@ const PARTS = [
 
 function Bar({ value, label }: { value: number; label: string }) {
   const pct = Math.round(value * 100);
-  return (
-    <div className="h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
-      <div className={`h-full ${pct >= 100 ? "bg-emerald-500" : "bg-brand-600"}`} style={{ width: `${pct}%` }} />
-    </div>
-  );
+  return <ProgressBar value={pct} label={label} tone={pct >= 100 ? "ok" : "brand"} />;
 }
 
 /** /tien-do/ : lộ trình 4 chặng, mục tiêu chặng, điểm dự đoán, độ chính xác theo part, chủ điểm, từ khó, huy hiệu. */
 export function ProgressPage() {
   const { settings } = useSettings();
   const p = useProgress();
-  if (!p) return <p role="status">Đang tải…</p>;
+  if (!p) return <Loading />;
   return (
     <section aria-labelledby="tieu-de" className="space-y-6">
       <div>
         <h1 id="tieu-de" className="text-2xl font-bold">Tiến độ</h1>
-        <p className="mt-1 text-slate-600 dark:text-slate-300">
+        <p className="mt-1 text-soft">
           Chuỗi {p.streak} ngày · biết {p.knownWords} từ · đang học chặng {settings.stage}
         </p>
       </div>
@@ -68,13 +66,13 @@ export function ProgressPage() {
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {p.badges.map((b) => (
             <li key={b.id} className={`card flex items-start gap-2 p-3 ${b.earned ? "" : "opacity-60"}`}>
-              <span aria-hidden className={`text-2xl ${b.earned ? "" : "grayscale"}`}>{b.icon}</span>
+              <Icon name={b.icon} className={`size-6 ${b.earned ? "text-amber-600 dark:text-amber-300" : "text-muted"}`} />
               <span className="min-w-0 text-sm">
                 <span className="block font-semibold">
                   {b.name}
                   <span className="sr-only">{b.earned ? " (đã đạt)" : " (chưa đạt)"}</span>
                 </span>
-                <span className="block text-xs text-slate-500 dark:text-slate-400">{b.desc}</span>
+                <span className="block text-xs text-muted">{b.desc}</span>
                 {!b.earned && b.progress > 0 && <span className="mt-1 block"><Bar value={b.progress} label={`Tiến độ huy hiệu ${b.name}`} /></span>}
               </span>
             </li>
@@ -98,7 +96,7 @@ export function ProgressPage() {
               const r = t.result as StageTestResult;
               return (
                 <li key={t.id}>
-                  {new Date(t.at).toLocaleDateString("vi-VN")} · chặng {t.stage}: {r.right}/{r.total} {r.passed ? "✓ đạt" : "chưa đạt"}
+                  {new Date(t.at).toLocaleDateString("vi-VN")} · chặng {t.stage}: {r.right}/{r.total} {r.passed ? "đạt" : "chưa đạt"}
                   {r.passed && (
                     <>
                       {" · "}
@@ -130,11 +128,11 @@ function Roadmap({ p, stage }: { p: Progress; stage: number }) {
             <li key={s.id} className={`card space-y-2 ${current ? "border-brand-500 ring-1 ring-brand-500" : ""}`} aria-current={current ? "step" : undefined}>
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-semibold">{s.name}</h3>
-                <span className="text-xs text-slate-500 dark:text-slate-400">
-                  {s.scoreFrom}-{s.scoreTo} điểm{passed ? " · ✓ đã qua" : current ? " · đang học" : ""}
+                <span className="text-xs text-muted">
+                  {s.scoreFrom}-{s.scoreTo} điểm{passed ? " · đã qua" : current ? " · đang học" : ""}
                 </span>
               </div>
-              <p className="text-sm text-slate-600 dark:text-slate-300">{s.summary}</p>
+              <p className="text-sm text-soft">{s.summary}</p>
               {current ? (
                 <>
                   <ul className="space-y-2 text-sm">
@@ -142,14 +140,14 @@ function Roadmap({ p, stage }: { p: Progress; stage: number }) {
                       <li key={g.skill}>
                         <div className="flex justify-between gap-2">
                           <span className="font-medium">{SKILL_NAMES[g.skill]}</span>
-                          <span className="text-xs text-slate-500 dark:text-slate-400">{g.detail}</span>
+                          <span className="text-xs text-muted">{g.detail}</span>
                         </div>
                         <Bar value={g.value} label={`Mục tiêu ${SKILL_NAMES[g.skill]}`} />
                       </li>
                     ))}
                   </ul>
                   <details className="text-sm">
-                    <summary className="cursor-pointer text-slate-600 dark:text-slate-300">Nội dung của chặng</summary>
+                    <summary className="cursor-pointer text-soft">Nội dung của chặng</summary>
                     <dl className="mt-2 space-y-1">
                       {(Object.keys(s.goals) as (keyof typeof s.goals)[]).map((k) => (
                         <div key={k}>
@@ -161,7 +159,7 @@ function Roadmap({ p, stage }: { p: Progress; stage: number }) {
                   </details>
                   <div className="flex flex-wrap items-center gap-2">
                     <Link href={`/tien-do/kiem-tra/?chang=${s.order}`} className={p.ready ? "btn-primary" : "btn-ghost"}>Kiểm tra cuối chặng</Link>
-                    <span className="text-xs text-slate-500 dark:text-slate-400">{p.ready ? "Bạn đã sẵn sàng." : "Nên làm khi các mục tiêu đạt khoảng 70%."}</span>
+                    <span className="text-xs text-muted">{p.ready ? "Bạn đã sẵn sàng." : "Nên làm khi các mục tiêu đạt khoảng 70%."}</span>
                   </div>
                 </>
               ) : (
@@ -186,13 +184,13 @@ function PartAccuracy({ p }: { p: Progress }) {
   return (
     <div className="card">
       <h2 className="font-semibold">Độ chính xác theo part</h2>
-      <p className="text-xs text-slate-500 dark:text-slate-400">30 câu luyện gần nhất mỗi part (không tính đề thi thử).</p>
+      <p className="text-xs text-muted">30 câu luyện gần nhất mỗi part (không tính đề thi thử).</p>
       <ul className="mt-2 space-y-2 text-sm">
         {rows.map((r) => (
           <li key={r.label}>
             <div className="flex justify-between gap-2">
               <span>{r.label}</span>
-              <span className="tabular-nums text-slate-500 dark:text-slate-400">{r.acc === null ? "chưa làm" : `${Math.round(r.acc * 100)}% · ${r.n} câu`}</span>
+              <span className="tabular-nums text-muted">{r.acc === null ? "chưa làm" : `${Math.round(r.acc * 100)}% · ${r.n} câu`}</span>
             </div>
             <Bar value={r.acc ?? 0} label={`Độ chính xác ${r.label}`} />
           </li>
@@ -246,7 +244,7 @@ function HardWords({ p }: { p: Progress }) {
         <>
           <ul className="mt-2 flex flex-wrap gap-2 text-sm" lang="en">
             {hard.map((c) => (
-              <li key={c.wordId} className="rounded-lg bg-slate-100 px-2 py-1 dark:bg-slate-800">
+              <li key={c.wordId} className="rounded-lg bg-track px-2 py-1">
                 {getWord(c.wordId)?.word ?? c.wordId.replace(/^u-/, "")} <span className="text-xs text-red-700 dark:text-red-300">sai {c.wrong}</span>
               </li>
             ))}
@@ -254,7 +252,7 @@ function HardWords({ p }: { p: Progress }) {
           <Link href="/tu-vung/hoc/?che-do=kho" className="btn-ghost mt-3">Luyện từ khó</Link>
         </>
       ) : (
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Chưa có từ nào sai nhiều.</p>
+        <p className="mt-1 text-sm text-soft">Chưa có từ nào sai nhiều.</p>
       )}
     </div>
   );

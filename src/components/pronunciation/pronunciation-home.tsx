@@ -5,6 +5,7 @@ import { useState } from "react";
 import { getDb } from "@/db/schema";
 import { useLive } from "@/hooks/use-live";
 import { PAIR_GROUPS } from "@/lib/pronunciation/pairs";
+import { Icon } from "../icon";
 
 const MODES = [
   { loai: "nghe", title: "Nghe phân biệt cặp âm", blurb: "Nghe một từ, chọn đúng từ trong cặp dễ nhầm (ship hay sheep). Âm thanh dựng sẵn, dùng được offline.", group: true },
@@ -27,7 +28,7 @@ export function PronunciationHome() {
     <section aria-labelledby="tieu-de" className="space-y-6">
       <div>
         <h1 id="tieu-de" className="text-2xl font-bold">Phát âm</h1>
-        <p className="mt-1 text-slate-600 dark:text-slate-300">
+        <p className="mt-1 text-soft">
           Luyện các cặp âm người Việt hay nhầm, trọng âm và đọc to cả câu. Nghe đúng âm thì Part 1-2 dễ hơn nhiều: nhiều phương án nhiễu cố ý dùng từ có âm gần giống.
         </p>
       </div>
@@ -43,7 +44,7 @@ export function PronunciationHome() {
         {g && (
           <div className="space-y-1 text-sm">
             <p>{g.tip}</p>
-            <p className="text-slate-500 dark:text-slate-400" lang="en">{g.pairs.map(([a, b]) => `${a.word} / ${b.word}`).join(" · ")}</p>
+            <p className="text-muted" lang="en">{g.pairs.map(([a, b]) => `${a.word} / ${b.word}`).join(" · ")}</p>
           </div>
         )}
       </div>
@@ -52,16 +53,16 @@ export function PronunciationHome() {
         {MODES.map((m) => (
           <li key={m.loai}>
             <Link href={`/phat-am/luyen/?loai=${m.loai}${"group" in m && group !== "all" ? `&nhom=${group}` : ""}`} className="card block h-full hover:border-brand-500">
-              <p className="font-semibold">{m.title}{"mic" in m && <span className="ml-1" aria-label="cần micro">🎤</span>}</p>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{m.blurb}</p>
-              <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{tally(PREFIX[m.loai])}</p>
+              <p className="font-semibold">{m.title}{"mic" in m && <Icon name="mic" label="cần micro" className="ml-1.5 inline size-4 text-muted" />}</p>
+              <p className="mt-1 text-sm text-soft">{m.blurb}</p>
+              <p className="mt-2 text-xs text-muted">{tally(PREFIX[m.loai])}</p>
             </Link>
           </li>
         ))}
       </ul>
 
-      <p className="text-sm text-slate-500 dark:text-slate-400">
-        🎤 Phần chấm giọng nói dùng nhận dạng giọng của trình duyệt (Chrome, Edge, Safari). Chrome gửi âm thanh lên máy chủ của Google để nhận dạng nên cần mạng; app không lưu âm thanh, chỉ lưu đúng/sai.
+      <p className="text-sm text-muted">
+        <Icon name="mic" className="mr-1 inline size-4" />Phần chấm giọng nói dùng nhận dạng giọng của trình duyệt (Chrome, Edge, Safari). Chrome gửi âm thanh lên máy chủ của Google để nhận dạng nên cần mạng; app không lưu âm thanh, chỉ lưu đúng/sai.
         Máy nhận dạng đôi khi đoán theo ngữ cảnh, nên kết quả chỉ để tham khảo.
       </p>
     </section>

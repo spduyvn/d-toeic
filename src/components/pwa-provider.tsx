@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { withBase } from "@/lib/base-path";
+import { Icon } from "./icon";
 
 export type OfflineState = "dev" | "unsupported" | "installing" | "ready" | "error";
 
@@ -170,19 +171,15 @@ const LABELS: Record<OfflineState, string> = {
   error: "Chưa dùng offline được",
 };
 
-export function OfflineBadge() {
+/** Trạng thái offline. `compact` chỉ hiện icon (thanh trên của điện thoại), chữ vẫn có cho trình đọc màn hình. */
+export function OfflineBadge({ compact = false }: { compact?: boolean }) {
   const { state, online } = usePwa();
-  const dot = state === "ready" ? "bg-emerald-500" : state === "installing" ? "bg-amber-400 animate-pulse" : "bg-slate-400";
+  const tone = state === "ready" ? "text-emerald-700 dark:text-emerald-300" : state === "installing" ? "text-amber-700 dark:text-amber-300" : "text-muted";
   return (
-    <span
-      className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-2.5 py-1 text-xs text-slate-600 dark:border-slate-700 dark:text-slate-300"
-      role="status"
-      title={LABELS[state]}
-    >
-      <span className={`h-2 w-2 rounded-full ${dot}`} aria-hidden />
-      <span className="hidden sm:inline">{LABELS[state]}</span>
-      <span className="sm:hidden">{state === "ready" ? "Offline ✓" : "…"}</span>
-      {!online && <span className="font-semibold text-amber-700 dark:text-amber-300">· Mất mạng</span>}
+    <span className="inline-flex items-center gap-2 text-xs text-muted" role="status" title={LABELS[state]}>
+      <Icon name={state === "ready" || state === "installing" ? "cloudCheck" : "cloudOff"} className={`size-5 ${tone} ${state === "installing" ? "animate-pulse" : ""}`} />
+      <span className={compact ? "sr-only" : ""}>{LABELS[state]}</span>
+      {!online && <span className="font-semibold text-amber-700 dark:text-amber-300">Mất mạng</span>}
     </span>
   );
 }
@@ -193,7 +190,7 @@ export function UpdateBanner() {
   return (
     <div
       role="alert"
-      className="fixed inset-x-3 bottom-20 z-50 mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl bg-slate-900 px-4 py-3 text-sm text-white shadow-lg md:bottom-6 dark:bg-slate-100 dark:text-slate-900"
+      className="fixed inset-x-3 bottom-24 z-50 mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl bg-slate-900 px-4 py-3 text-sm text-white shadow-lg md:bottom-6 dark:bg-slate-100 dark:text-slate-900"
     >
       <span>Có phiên bản mới của app.</span>
       <button type="button" className="btn-primary min-h-9 px-3" onClick={applyUpdate}>

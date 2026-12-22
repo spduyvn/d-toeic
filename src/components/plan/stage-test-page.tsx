@@ -10,6 +10,7 @@ import { buildStageTest, gradeStageTest, PASS_RATE, STAGE_TEST_LENGTH, STAGE_TES
 import { stageInfo } from "@/lib/plan/stages";
 import { useSettings } from "../settings-provider";
 import { BankQuestion } from "./bank-question";
+import { ProgressBar } from "../ui";
 
 /** /tien-do/kiem-tra/?chang=N : bài kiểm tra cuối chặng, 30 câu, đạt 70% thì lên chặng sau. */
 export function StageTestPage() {
@@ -76,11 +77,9 @@ function StageTest({ stage }: { stage: number }) {
       <section className="space-y-4">
         <div className="flex items-center justify-between gap-3">
           <h1 className="text-lg font-bold">Kiểm tra chặng {stage}</h1>
-          <Link href="/tien-do/" className="text-sm text-slate-500 underline dark:text-slate-400">Thoát</Link>
+          <Link href="/tien-do/" className="text-sm text-muted underline">Thoát</Link>
         </div>
-        <div className="h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" role="progressbar" aria-label="Tiến độ bài kiểm tra" aria-valuemin={0} aria-valuemax={items.length} aria-valuenow={i}>
-          <div className="h-full bg-brand-600 transition-[width]" style={{ width: `${(i / items.length) * 100}%` }} />
-        </div>
+        <ProgressBar label="Tiến độ bài kiểm tra" value={i} max={items.length} />
         <BankQuestion key={it.id} id={it.id} label={`${SKILL_NAMES[it.skill]} · câu ${i + 1}/${items.length}`} onDone={(c) => void done(c)} />
       </section>
     );
@@ -93,7 +92,7 @@ function StageTest({ stage }: { stage: number }) {
         <p>
           {STAGE_TEST_LENGTH} câu: {SKILLS.map((k) => `${STAGE_TEST_MIX[k]} ${SKILL_NAMES[k].toLowerCase()}`).join(", ")}, nội dung đến mức của chặng {stage}. Đúng từ {Math.round(PASS_RATE * 100)}% là đạt và nhận giấy chứng nhận.
         </p>
-        <p className="text-slate-500 dark:text-slate-400">Khoảng 20 phút. Thoát giữa chừng thì bài không được lưu.</p>
+        <p className="text-muted">Khoảng 20 phút. Thoát giữa chừng thì bài không được lưu.</p>
       </div>
       <button type="button" className="btn-primary" onClick={() => setItems(buildStageTest(stage, Math.floor(Math.random() * 2 ** 31)))}>Bắt đầu</button>
     </section>

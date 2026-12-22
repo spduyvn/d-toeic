@@ -11,6 +11,8 @@ import { useSettings } from "../settings-provider";
 import { ClipLine, PlayerBar, Transcript } from "./player-ui";
 import { Scene } from "./scenes";
 import type { Player } from "./use-player";
+import { choiceClass, gradedState } from "../ui";
+import { Icon } from "../icon";
 
 const LETTERS = ["A", "B", "C", "D"];
 
@@ -60,7 +62,7 @@ export function Part1Question({ item, label, rng, player, onDone }: QuestionProp
           <ul className="space-y-1">
             {clips.map((c, i) => (
               <li key={c.key}>
-                <ClipLine clip={c} player={player} prefix={`(${LETTERS[i]})${i === order.correctIndex ? " ✓" : ""}`} />
+                <ClipLine clip={c} player={player} prefix={`(${LETTERS[i]})`} correct={i === order.correctIndex} />
               </li>
             ))}
           </ul>
@@ -72,7 +74,7 @@ export function Part1Question({ item, label, rng, player, onDone }: QuestionProp
     >
       <Scene id={item.scene} label="Ảnh của câu Part 1. Nghe bốn câu mô tả rồi chọn câu đúng." />
       <PlayerBar player={player} onPlay={playAll} />
-      <p className="h-5 text-sm text-slate-500 dark:text-slate-400" aria-live="polite">
+      <p className="h-5 text-sm text-muted" aria-live="polite">
         {reading >= 0 ? `Đang đọc câu (${LETTERS[reading]})` : ""}
       </p>
     </ChoiceView>
@@ -102,7 +104,7 @@ export function Part2Question({ item, label, rng, player, onDone }: QuestionProp
           <ul className="space-y-1">
             {rs.map((c, i) => (
               <li key={c.key}>
-                <ClipLine clip={c} player={player} prefix={`(${LETTERS[i]})${i === order.correctIndex ? " ✓" : ""}`} />
+                <ClipLine clip={c} player={player} prefix={`(${LETTERS[i]})`} correct={i === order.correctIndex} />
               </li>
             ))}
           </ul>
@@ -112,7 +114,7 @@ export function Part2Question({ item, label, rng, player, onDone }: QuestionProp
       onDone={onDone}
     >
       <PlayerBar player={player} onPlay={playAll} />
-      <p className="h-5 text-sm text-slate-500 dark:text-slate-400" aria-live="polite">
+      <p className="h-5 text-sm text-muted" aria-live="polite">
         {reading ? `Đang đọc ${reading}` : ""}
       </p>
     </ChoiceView>
@@ -160,7 +162,7 @@ export function TalkView({ talk, rng, player, onAnswer, footer }: { talk: Talk; 
               </p>
               <ul className="grid gap-2" role="list">
                 {s.options.map((opt, oi) => {
-                  const state = !a ? "" : oi === s.correctIndex ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-950" : oi === a.picked ? "border-red-500 bg-red-50 dark:bg-red-950" : "opacity-60";
+                  const state = a ? gradedState(oi, s.correctIndex, a.picked) : "idle";
                   return (
                     <li key={opt}>
                       <button
@@ -168,12 +170,12 @@ export function TalkView({ talk, rng, player, onAnswer, footer }: { talk: Talk; 
                         disabled={!!a}
                         aria-pressed={a?.picked === oi}
                         onClick={() => pick(qi, oi)}
-                        className={`flex min-h-11 w-full items-center gap-3 rounded-xl border border-slate-300 bg-white px-4 text-left hover:border-brand-500 disabled:cursor-default dark:border-slate-700 dark:bg-slate-900 ${state}`}
+                        className={choiceClass(state)}
                       >
                         <span className="font-semibold">({LETTERS[oi]})</span>
                         <span lang="en">{opt}</span>
-                        {a && oi === s.correctIndex && <span className="ml-auto" aria-label="đáp án đúng">✓</span>}
-                        {a && oi === a.picked && oi !== s.correctIndex && <span className="ml-auto" aria-label="bạn chọn, sai">✗</span>}
+                        {a && oi === s.correctIndex && <Icon name="check" label="đáp án đúng" className="ml-auto size-5 text-emerald-700 dark:text-emerald-300" />}
+                        {a && oi === a.picked && oi !== s.correctIndex && <Icon name="x" label="bạn chọn, sai" className="ml-auto size-5 text-red-700 dark:text-red-300" />}
                       </button>
                     </li>
                   );
@@ -194,7 +196,7 @@ export function TalkView({ talk, rng, player, onAnswer, footer }: { talk: Talk; 
           <h3 className="font-semibold">
             Đúng {right}/3 câu · {talk.title}
           </h3>
-          <p className="text-sm text-slate-500 dark:text-slate-400">Lời thoại: bấm vào câu bất kỳ để nghe lại câu đó.</p>
+          <p className="text-sm text-muted">Lời thoại: bấm vào câu bất kỳ để nghe lại câu đó.</p>
           <Transcript turns={talk.turns} player={player} />
           {footer}
         </div>

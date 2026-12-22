@@ -15,6 +15,7 @@ import { useSettings } from "../settings-provider";
 import { DictationView } from "./dictation-view";
 import { Part1Question, Part2Question, TalkView } from "./questions";
 import { usePlayer } from "./use-player";
+import { Loading, ProgressBar } from "../ui";
 
 const MODES: Record<string, ListeningSource> = { part1: "part1", part2: "part2", part3: "part3", part4: "part4", "chinh-ta": "dictation" };
 const COUNT: Partial<Record<ListeningSource, number>> = { part1: 6, part2: 10, dictation: 10 };
@@ -25,7 +26,7 @@ export function ListeningPage() {
   const source = MODES[raw] ?? "part1";
   const answers = useLive(() => listeningAnswers(getDb()));
   const [round, setRound] = useState(0);
-  if (!answers) return <p className="text-slate-500">Đang tải…</p>;
+  if (!answers) return <Loading />;
   return <Round key={`${source}:${round}`} source={source} answers={answers} onAgain={() => setRound((n) => n + 1)} />;
 }
 
@@ -61,7 +62,7 @@ function Round({ source, answers, onAgain }: { source: ListeningSource; answers:
     return (
       <section className="space-y-4">
         {header}
-        <p className="text-sm text-slate-600 dark:text-slate-300">
+        <p className="text-sm text-soft">
           Đọc trước ba câu hỏi, rồi nghe {source === "part3" ? "hội thoại" : "bài nói"} và chọn đáp án. Như đề thật, bài chỉ phát một lần, nhưng bạn có thể bấm nghe lại.
         </p>
         <TalkView
@@ -83,9 +84,7 @@ function Round({ source, answers, onAgain }: { source: ListeningSource; answers:
   if (step >= queue.length) return <Summary source={source} results={results} onAgain={onAgain} header={header} />;
 
   const progress = (
-    <div className="h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" role="progressbar" aria-label="Tiến độ lượt luyện" aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={step}>
-      <div className="h-full bg-brand-600 transition-[width]" style={{ width: `${(step / queue.length) * 100}%` }} />
-    </div>
+    <ProgressBar label="Tiến độ lượt luyện" value={step} max={queue.length} />
   );
   const label = `Câu ${step + 1}/${queue.length}`;
 
@@ -147,7 +146,7 @@ function Summary({ source, results, onAgain, header }: { source: ListeningSource
               {weak.map((w) => (
                 <li key={w.skill}>
                   {SKILL_LABELS[w.skill] ?? w.skill}
-                  <span className="text-slate-500 dark:text-slate-400"> · sai {w.wrong}/{w.total}</span>
+                  <span className="text-muted"> · sai {w.wrong}/{w.total}</span>
                 </li>
               ))}
             </ul>
@@ -159,11 +158,11 @@ function Summary({ source, results, onAgain, header }: { source: ListeningSource
             <ul className="mt-1 space-y-1 text-sm" lang="en">
               {results.filter((r) => !r.correct).map((r) => (
                 <li key={r.text}>
-                  {r.text} <span className="text-slate-500 dark:text-slate-400" lang="vi">({Math.round((r.score ?? 0) * 100)}%)</span>
+                  {r.text} <span className="text-muted" lang="vi">({Math.round((r.score ?? 0) * 100)}%)</span>
                 </li>
               ))}
             </ul>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Lượt sau sẽ ưu tiên những câu này.</p>
+            <p className="mt-1 text-xs text-muted">Lượt sau sẽ ưu tiên những câu này.</p>
           </div>
         )}
         {right === results.length && <p className="text-sm">Không sai câu nào. Tuyệt!</p>}

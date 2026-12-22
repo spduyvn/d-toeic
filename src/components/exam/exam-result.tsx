@@ -12,6 +12,8 @@ import { SKILL_LABELS } from "@/lib/listening/data";
 import { P7_SKILL_LABELS } from "@/lib/reading/data";
 import { formatClock } from "@/lib/reading/timing";
 import { GROUPS } from "@/lib/vocab/data";
+import { Icon } from "../icon";
+import { Loading, ProgressBar } from "../ui";
 
 export const PART_NAMES: Record<ExamPart, string> = {
   1: "Part 1 · Mô tả ảnh",
@@ -32,9 +34,7 @@ export const ESTIMATE_NOTE =
 
 function Bar({ value }: { value: number }) {
   return (
-    <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" aria-hidden>
-      <div className={`h-full ${value < 50 ? "bg-red-500" : value < 70 ? "bg-amber-500" : "bg-emerald-500"}`} style={{ width: `${value}%` }} />
-    </div>
+    <ProgressBar className="w-full" value={value} tone={value < 50 ? "bad" : value < 70 ? "warn" : "ok"} />
   );
 }
 
@@ -45,7 +45,7 @@ function TallyList({ items, name, href, limit = 5 }: { items: Tally[]; name: (k:
         <li key={t.key}>
           <div className="flex justify-between gap-2">
             {href ? <Link href={href(t.key)} className="font-medium underline">{name(t.key)}</Link> : <span className="font-medium">{name(t.key)}</span>}
-            <span className="tabular-nums text-slate-500 dark:text-slate-400">
+            <span className="tabular-nums text-muted">
               {t.correct}/{t.total}
             </span>
           </div>
@@ -66,9 +66,9 @@ export function ScoreTiles({ r }: { r: ExamResult }) {
         ["Tổng", r.total, "ước lượng"],
       ].map(([k, v, sub]) => (
         <div key={k} className="card px-2">
-          <dt className="text-xs text-slate-500 dark:text-slate-400">{k}</dt>
+          <dt className="text-xs text-muted">{k}</dt>
           <dd className="text-2xl font-bold tabular-nums">~{v}</dd>
-          <dd className="text-xs text-slate-500 dark:text-slate-400">{sub}</dd>
+          <dd className="text-xs text-muted">{sub}</dd>
         </div>
       ))}
     </dl>
@@ -90,7 +90,7 @@ export function ExamResultPage() {
   const [only, setOnly] = useState<"sai" | "tat-ca">("sai");
   const [part, setPart] = useState<ExamPart>(1);
 
-  if (row === undefined) return <p role="status">Đang tải…</p>;
+  if (row === undefined) return <Loading />;
   if (!row || row.status !== "done") {
     return (
       <section className="card space-y-3">
@@ -108,9 +108,9 @@ export function ExamResultPage() {
     <section className="space-y-5">
       <div className="flex items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">Kết quả thi thử</h1>
-        <Link href="/thi-thu/" className="text-sm text-slate-500 underline dark:text-slate-400">Về Thi thử</Link>
+        <Link href="/thi-thu/" className="text-sm text-muted underline">Về Thi thử</Link>
       </div>
-      <p className="text-sm text-slate-600 dark:text-slate-300">
+      <p className="text-sm text-soft">
         {new Date(row.startedAt).toLocaleString("vi-VN")} · làm trong {formatClock(used)} · trả lời {r.answered}/200 câu
       </p>
       <ScoreTiles r={r} />
@@ -123,7 +123,7 @@ export function ExamResultPage() {
             <li key={p.part}>
               <div className="flex justify-between gap-2">
                 <span>{PART_NAMES[p.part]}</span>
-                <span className="tabular-nums text-slate-500 dark:text-slate-400">
+                <span className="tabular-nums text-muted">
                   {p.correct}/{p.total} · {pct(p)}%
                 </span>
               </div>
@@ -180,12 +180,12 @@ export function ExamResultPage() {
                     {q.options.map((o, i) => (
                       <li key={i} className={i === q.correctIndex ? "font-semibold text-emerald-700 dark:text-emerald-300" : i === a ? "text-red-700 line-through dark:text-red-300" : ""}>
                         ({LETTERS[i]}) {o}
-                        {i === q.correctIndex ? " ✓" : ""}
+                        {i === q.correctIndex && <Icon name="check" label="đáp án đúng" className="ml-1 inline size-4" />}
                       </li>
                     ))}
                   </ul>
                   {a === undefined && <p className="text-red-700 dark:text-red-300">Bỏ trống.</p>}
-                  <p className="text-slate-600 dark:text-slate-300">{q.why}</p>
+                  <p className="text-soft">{q.why}</p>
                 </li>
               );
             })}

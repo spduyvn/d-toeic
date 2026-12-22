@@ -15,6 +15,7 @@ import { usePlayer } from "../listening/use-player";
 import { Clock, useRemaining } from "../reading/countdown";
 import { Passages } from "../reading/passages";
 import { SetQuestions } from "../reading/set-questions";
+import { Icon } from "../icon";
 
 const LETTERS = ["A", "B", "C", "D"];
 /** Thời gian trả lời sau khi nghe xong, như đề thật: Part 1-2 khoảng 5 giây, Part 3-4 khoảng 8 giây mỗi câu. */
@@ -150,7 +151,7 @@ function ExamBody({ paper, listenUnits, readUnits, played, answers, remaining, o
   };
 
   const header = (
-    <div className="sticky top-0 z-10 -mx-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-4 py-2 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
+    <div className="sticky top-0 z-10 -mx-4 flex flex-wrap items-center justify-between gap-2 border-b border-line bg-canvas/95 px-4 py-2 backdrop-blur">
       <p className="text-sm font-semibold">
         Thi thử · {inListening ? "Nghe" : "Đọc"} · đã làm {answered}/200
       </p>
@@ -173,7 +174,7 @@ function ExamBody({ paper, listenUnits, readUnits, played, answers, remaining, o
           autoStart={li > 0 || played.length > 0}
           onNext={() => setLi((i) => i + 1)}
         />
-        <div className="border-t border-slate-200 pt-3 text-sm dark:border-slate-800">
+        <div className="border-t border-line pt-3 text-sm">
           {confirmSkip ? (
             <div className="space-y-2" role="alertdialog" aria-label="Xác nhận bỏ qua phần Nghe">
               <p>Bỏ qua {listenUnits.length - li} bài nghe còn lại và sang phần Đọc? Các câu chưa làm tính là sai, không quay lại được.</p>
@@ -183,7 +184,7 @@ function ExamBody({ paper, listenUnits, readUnits, played, answers, remaining, o
               </div>
             </div>
           ) : (
-            <button type="button" className="text-slate-500 underline dark:text-slate-400" onClick={() => setConfirmSkip(true)}>
+            <button type="button" className="text-muted underline" onClick={() => setConfirmSkip(true)}>
               Bỏ qua phần Nghe còn lại
             </button>
           )}
@@ -203,12 +204,12 @@ function ExamBody({ paper, listenUnits, readUnits, played, answers, remaining, o
       {header}
       <ReadUnit key={u.id} unit={u} qs={qs} answers={answers} onPick={onPick} />
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <button type="button" className="btn-ghost" disabled={ri === 0} onClick={() => setRi(ri - 1)}>← Trước</button>
-        <span className="text-sm text-slate-500 dark:text-slate-400">
+        <button type="button" className="btn-ghost" disabled={ri === 0} onClick={() => setRi(ri - 1)}><Icon name="arrowLeft" /> Trước</button>
+        <span className="text-sm text-muted">
           Câu {qs[0].n}{qs.length > 1 ? `-${qs[qs.length - 1].n}` : ""} · Part {u.part}
         </span>
         {ri < readUnits.length - 1 ? (
-          <button type="button" className="btn-primary" onClick={() => setRi(ri + 1)}>Tiếp →</button>
+          <button type="button" className="btn-primary" onClick={() => setRi(ri + 1)}>Tiếp <Icon name="arrowRight" /></button>
         ) : (
           <button type="button" className="btn-primary" onClick={() => setConfirmSubmit(true)}>Nộp bài</button>
         )}
@@ -223,7 +224,7 @@ function ExamBody({ paper, listenUnits, readUnits, played, answers, remaining, o
                 type="button"
                 onClick={() => setRi(unitOfQ(q.n))}
                 aria-label={`Câu ${q.n}${answers[q.n] === undefined ? ", chưa làm" : ", đã làm"}`}
-                className={`h-9 w-full rounded-md border text-xs tabular-nums ${q.unitId === u.id ? "border-brand-600 ring-2 ring-brand-500" : "border-slate-300 dark:border-slate-700"} ${answers[q.n] === undefined ? "" : "bg-brand-600 text-white"}`}
+                className={`h-9 w-full rounded-md border text-xs tabular-nums ${q.unitId === u.id ? "border-brand-600 ring-2 ring-brand-500" : "border-slate-300 dark:border-slate-600"} ${answers[q.n] === undefined ? "" : "bg-brand-600 text-white"}`}
               >
                 {q.n}
               </button>
@@ -232,7 +233,7 @@ function ExamBody({ paper, listenUnits, readUnits, played, answers, remaining, o
         </ol>
       </details>
 
-      <div className="border-t border-slate-200 pt-3 dark:border-slate-800">
+      <div className="border-t border-line pt-3">
         {confirmSubmit ? (
           <div className="space-y-2" role="alertdialog" aria-label="Xác nhận nộp bài">
             <p>{blank ? `Còn ${blank} câu Đọc chưa làm (tính là sai). ` : ""}Nộp bài và xem điểm? Còn {formatClock(Math.max(0, remaining))}.</p>
@@ -303,7 +304,7 @@ function ListenUnit({ unit, qs, answers, onPick, onPlayed, autoStart, onNext }: 
 
   return (
     <div className="space-y-4">
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+      <p className="text-xs font-medium uppercase tracking-wide text-muted">
         Part {unit.part} · câu {qs[0].n}
         {qs.length > 1 ? `-${qs[qs.length - 1].n}` : ""}
       </p>
@@ -311,12 +312,12 @@ function ListenUnit({ unit, qs, answers, onPick, onPlayed, autoStart, onNext }: 
       {unit.kind === "p2" && <p className="font-medium">Nghe câu hỏi và ba lời đáp, chọn lời đáp phù hợp nhất.</p>}
       <div className="flex flex-wrap items-center gap-3">
         {(phase === "ready" || phase === "blocked") && (
-          <button type="button" className="btn-primary" onClick={() => void start()}>▶ Nghe</button>
+          <button type="button" className="btn-primary" onClick={() => void start()}><Icon name="play" /> Nghe</button>
         )}
         {phase === "answering" && (
-          <button type="button" className="btn-primary" onClick={onNext}>Bài tiếp →</button>
+          <button type="button" className="btn-primary" onClick={onNext}>Bài tiếp <Icon name="arrowRight" /></button>
         )}
-        <p className="text-sm text-slate-600 dark:text-slate-300" aria-live="polite">{status}</p>
+        <p className="text-sm text-soft" aria-live="polite">{status}</p>
       </div>
       {player.fallback && <p className="text-xs text-amber-700 dark:text-amber-300">Chưa có tệp âm thanh (chưa tải gói nghe), đang đọc bằng giọng của thiết bị.</p>}
       {single ? (
@@ -327,7 +328,7 @@ function ListenUnit({ unit, qs, answers, onPick, onPlayed, autoStart, onNext }: 
                 type="button"
                 aria-pressed={answers[qs[0].n] === oi}
                 onClick={() => onPick(qs[0].n, oi)}
-                className={`min-h-12 w-full rounded-xl border px-4 font-semibold ${answers[qs[0].n] === oi ? "border-brand-600 bg-brand-600 text-white" : "border-slate-300 bg-white hover:border-brand-500 dark:border-slate-700 dark:bg-slate-900"}`}
+                className={`min-h-12 w-full rounded-xl border px-4 font-semibold ${answers[qs[0].n] === oi ? "border-brand-600 bg-brand-600 text-white" : "border-slate-300 bg-surface hover:border-brand-500 dark:border-slate-600"}`}
               >
                 ({LETTERS[oi]}) <kbd className="ml-1 text-xs opacity-70">{oi + 1}</kbd>
               </button>

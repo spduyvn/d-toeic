@@ -11,6 +11,7 @@ import type { ExamResult } from "@/lib/exam/score";
 import { formatClock } from "@/lib/reading/timing";
 import { ESTIMATE_NOTE, PART_NAMES } from "./exam-result";
 import { ScoreChart } from "./score-chart";
+import { Loading } from "../ui";
 
 /** Trang Thi thử: bắt đầu hoặc làm tiếp đề, lịch sử, biểu đồ tiến bộ, part yếu qua các lượt. */
 export function ExamHome() {
@@ -51,20 +52,20 @@ export function ExamHome() {
     <section aria-labelledby="tieu-de" className="space-y-6">
       <div>
         <h1 id="tieu-de" className="text-2xl font-bold">Thi thử</h1>
-        <p className="mt-1 text-slate-600 dark:text-slate-300">
+        <p className="mt-1 text-soft">
           Đề 200 câu theo cấu trúc chuẩn, {EXAM_MINUTES} phút: Nghe khoảng {LISTENING_MINUTES} phút (Part 1-4, mỗi bài phát một lần), Đọc làm trong thời gian còn lại. Đề lấy từ ngân hàng câu của app, ưu tiên câu bạn chưa gặp.
         </p>
       </div>
 
       {doing === undefined ? (
-        <p role="status">Đang tải…</p>
+        <Loading />
       ) : current ? (
         <div className="card space-y-3">
           <h2 className="font-semibold">Lượt đang làm dở</h2>
-          <p className="text-sm text-slate-600 dark:text-slate-300">
+          <p className="text-sm text-soft">
             Bắt đầu {new Date(current.startedAt).toLocaleString("vi-VN")} · đã trả lời {Object.keys(current.answers).length}/200 · còn {formatClock(Math.max(0, current.deadline - Date.now()))}
           </p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">Đồng hồ vẫn chạy khi bạn rời trang, như đề thật. Hết giờ thì bài tự nộp khi mở lại.</p>
+          <p className="text-xs text-muted">Đồng hồ vẫn chạy khi bạn rời trang, như đề thật. Hết giờ thì bài tự nộp khi mở lại.</p>
           <div className="flex flex-wrap gap-2">
             <Link href="/thi-thu/lam/" className="btn-primary">Làm tiếp</Link>
             {confirmDrop ? (
@@ -89,7 +90,7 @@ export function ExamHome() {
               </li>
             ))}
           </ul>
-          <p className="text-sm text-slate-600 dark:text-slate-300">Cần khoảng 2 tiếng liền, tai nghe, và nên tải gói âm thanh (Cài đặt → Dùng offline) để nghe bằng giọng dựng sẵn.</p>
+          <p className="text-sm text-soft">Cần khoảng 2 tiếng liền, tai nghe, và nên tải gói âm thanh (Cài đặt → Dùng offline) để nghe bằng giọng dựng sẵn.</p>
           <button type="button" className="btn-primary" disabled={busy} onClick={() => void start()}>
             {busy ? "Đang tạo đề…" : "Bắt đầu thi (120 phút)"}
           </button>
@@ -100,7 +101,7 @@ export function ExamHome() {
         <div className="card space-y-3">
           <h2 className="font-semibold">Tiến bộ</h2>
           <ScoreChart points={results.map(({ row, r }) => ({ at: row.startedAt, listening: r.listening, reading: r.reading }))} />
-          <p className="text-xs text-slate-500 dark:text-slate-400">{ESTIMATE_NOTE}</p>
+          <p className="text-xs text-muted">{ESTIMATE_NOTE}</p>
           {weakest.length > 0 && (
             <p className="text-sm">
               Part yếu nhất ({recent.length} lượt gần nhất):{" "}
@@ -120,7 +121,7 @@ export function ExamHome() {
         <div className="card">
           <h2 className="font-semibold">Lịch sử</h2>
           <table className="mt-2 w-full text-sm">
-            <thead className="text-left text-xs text-slate-500 dark:text-slate-400">
+            <thead className="text-left text-xs text-muted">
               <tr>
                 <th className="py-1 font-medium">Lượt</th>
                 <th className="py-1 font-medium">Ngày</th>
@@ -131,7 +132,7 @@ export function ExamHome() {
             </thead>
             <tbody className="tabular-nums">
               {[...results].reverse().map(({ row, r }) => (
-                <tr key={row.id} className="border-t border-slate-200 dark:border-slate-800">
+                <tr key={row.id} className="border-t border-line">
                   <td className="py-2">
                     <Link href={`/thi-thu/ket-qua/?id=${row.id}`} className="underline">Lượt {results.findIndex((x) => x.row.id === row.id) + 1}</Link>
                   </td>

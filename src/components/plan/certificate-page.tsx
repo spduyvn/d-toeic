@@ -7,13 +7,14 @@ import { useLive } from "@/hooks/use-live";
 import type { StageTestResult } from "@/lib/placement/stage-test";
 import { stageInfo } from "@/lib/plan/stages";
 import { useSettings } from "../settings-provider";
+import { Loading } from "../ui";
 
 /** /tien-do/chung-nhan/?id= : giấy chứng nhận qua chặng, in được (thanh điều hướng ẩn khi in). */
 export function CertificatePage() {
   const id = Number(useSearchParams()?.get("id"));
   const row = useLive(() => getDb().tests.get(id), [id]);
   const { settings, update } = useSettings();
-  if (row === undefined) return <p role="status">Đang tải…</p>;
+  if (row === undefined) return <Loading />;
   const r = row?.result as StageTestResult | undefined;
   if (!row || row.kind !== "stage" || !r?.passed) {
     return (
