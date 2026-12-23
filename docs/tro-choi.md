@@ -38,6 +38,8 @@ Plan ba bước: 1 phần dùng chung và đường đua Đúng hay sai ✅; 2 S
 - Bốn nhân vật và ba map vẽ bằng SVG trong code (`racer-art.tsx`, `map-art.tsx`), dữ liệu và câu thoại ở `lib/games/racers.ts`. Nhân vật hư cấu: mã `ti` là Mini School, `thay` là Rose Teacher (mã đã lưu trong cài đặt, không đổi). Chỉ mượn trang phục, không vẽ giống mặt hay ghi tên, biển số của người thật.
 - Mỗi lớp nền là ô 400×130 lặp lại; vật không được tràn mép phải. Vị trí xe do `racePositions` tính từ chênh lệch điểm, luật chơi không đổi.
 - Chuyển động dùng các lớp `race-*` trong `globals.css`, tự tắt khi giảm chuyển động; hiệu ứng bằng JS phải hỏi `calmMotion()`.
+- Hạt hiệu ứng (tia lửa, khói, pháo hoa, giấy màu) tính ở `lib/games/particles.ts`, vẽ bằng `fx/fx-canvas.tsx`: một canvas, tối đa 260 hạt, chỉ chạy khi còn hạt. Chữ lớn, điểm bay, viền đỏ dùng lớp `fx-*`. Game sau dùng lại bộ này.
+- Nháy đỏ và rung khi sai giữ nhẹ, rung không quá hai lần mỗi giây, để an toàn cho người nhạy với ánh sáng nháy.
 - Âm thanh tạo bằng Web Audio (`lib/games/game-sound.ts`), tắt bằng cài đặt `gameSound`. Đếm ngược 3 giây chạy trước khi tính giờ, cho cả hai game đấu.
 
 ## Thử thách ba mạng (`endless` trong `GAMES`)

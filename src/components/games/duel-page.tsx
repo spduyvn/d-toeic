@@ -227,12 +227,13 @@ function Fight({ title, game, match, onEnd }: { title: string; game: DuelGame; m
     const at = clock.read();
     if (at >= DUEL_MS) return;
     const run = live.current;
+    const before = run.tally.score;
     run.tally = tally(run.tally, ok);
     run.marks.push({ t: at, score: run.tally.score });
     if (!ok && !run.missed.includes(word)) run.missed.push(word);
     setT(run.tally);
     const nitro = ok && run.tally.streak >= POINTS.streak;
-    setEvent({ n: run.marks.length, ok, nitro });
+    setEvent({ n: run.marks.length, ok, nitro, delta: run.tally.score - before, streak: run.tally.streak });
     play(ok ? (nitro ? "nitro" : "right") : "wrong");
   };
 
@@ -249,7 +250,7 @@ function Fight({ title, game, match, onEnd }: { title: string; game: DuelGame; m
       if (run.marks.length) await logActivity(db, "game", run.marks.length);
       if (sound) playGameSound(run.tally.score < theirs ? "lose" : "win");
       // Xem xe về đích một nhịp rồi mới sang kết quả
-      if (game === "dung-sai") await new Promise((r) => setTimeout(r, 1600));
+      if (game === "dung-sai") await new Promise((r) => setTimeout(r, 2600));
       onEnd({ tally: run.tally, rivalScore: rival && ghostScore(rival), missed: run.missed, outcome });
     })();
   }, [timeUp, game, versus, rival, onEnd, sound]);
@@ -276,7 +277,7 @@ function Fight({ title, game, match, onEnd }: { title: string; game: DuelGame; m
             left={left}
             event={event}
             end={over}
-            count={count || undefined}
+            count={count}
           />
         </div>
       ) : (
