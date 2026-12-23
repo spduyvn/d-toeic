@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { DictationItem } from "@/lib/listening/data";
 import { gradeDictation, type DictationResult } from "@/lib/listening/dictation";
+import { useTranslations } from "../english/english-text";
 import { ActionBar, KeyHint, useScrollTop } from "../focus";
 import { useAutoPlay } from "./questions";
 import { ClipLine, PlayerBar } from "./player-ui";
@@ -20,6 +21,7 @@ export function DictationView({ item, label, player, onDone }: { item: Dictation
   const inputRef = useRef<HTMLInputElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
+  const vi = useTranslations();
   const play = useMemo(() => () => void player.play([item.clip]), [player, item.clip]);
 
   useEffect(() => {
@@ -102,9 +104,7 @@ export function DictationView({ item, label, player, onDone }: { item: Dictation
           </p>
           {result.extra.length > 0 && <p>Từ thừa: <span lang="en" className="line-through">{result.extra.join(" ")}</span></p>}
           <p className="text-xs opacity-80">Xanh: đúng. Nền vàng: gõ nhầm một chữ (vẫn tính đúng). Nền đỏ: thiếu hoặc sai từ.</p>
-          <p>
-            Câu đúng: <ClipLine clip={item.clip} player={player} />
-          </p>
+          <ClipLine clip={item.clip} player={player} prefix="Câu đúng:" vi={vi(item.clip.text)} />
         </div>
       )}
       {result && (

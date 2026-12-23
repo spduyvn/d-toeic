@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { loadClip } from "@/lib/audio-pack";
 import type { Clip } from "@/lib/listening/clip";
+import { registerPlayback } from "@/lib/playback";
 import { VOICES } from "@/lib/listening/voices";
 import { speakAsync, stopSpeaking } from "@/lib/speech";
 import { useSettings } from "../settings-provider";
@@ -45,7 +46,13 @@ export function usePlayer(o: { normal?: boolean } = {}) {
     setCurrent(null);
   }, []);
 
-  useEffect(() => stop, [stop]);
+  useEffect(() => {
+    const off = registerPlayback(stop);
+    return () => {
+      off();
+      stop();
+    };
+  }, [stop]);
 
   const playOne = useCallback(async (c: Clip, my: number) => {
     let url: string | null = null;

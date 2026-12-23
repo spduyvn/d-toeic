@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { WordLookupProvider } from "@/components/english/word-lookup";
 import { AppShell } from "@/components/app-shell";
 import { DataGuardProvider } from "@/components/data-guard";
 import { PwaProvider } from "@/components/pwa-provider";
@@ -39,7 +40,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <PwaProvider>
           <SettingsProvider>
             <DataGuardProvider>
-              <AppShell>{children}</AppShell>
+              <WordLookupProvider>
+                <AppShell>{children}</AppShell>
+              </WordLookupProvider>
             </DataGuardProvider>
           </SettingsProvider>
         </PwaProvider>

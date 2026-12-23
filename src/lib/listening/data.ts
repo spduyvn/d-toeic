@@ -80,6 +80,15 @@ export function allClips(): Clip[] {
   return [...map.values()];
 }
 
+/** Mọi câu tiếng Anh của phần Nghe hiện cho người học (lời nói, câu hỏi, phương án): bản dịch phải phủ hết. */
+export function listeningTexts(): string[] {
+  return [
+    ...PART1.flatMap((p) => p.statements),
+    ...PART2.flatMap((p) => [p.question, ...p.responses]),
+    ...TALKS.flatMap((t) => [...t.turns.flatMap((x) => x.clips.map((c) => c.text)), ...t.questions.flatMap((q) => [q.q, ...q.options])]),
+  ];
+}
+
 /** Câu chép chính tả: lấy câu đúng của Part 1/2 và từng câu Part 3/4. */
 export interface DictationItem {
   id: string;

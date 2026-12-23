@@ -5,14 +5,18 @@ import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { getDb } from "@/db/schema";
 import { useLive } from "@/hooks/use-live";
-import { paperFromUnits, PART_QUESTIONS, type ExamPart } from "@/lib/exam/paper";
+import { isListening, paperFromUnits, PART_QUESTIONS, type ExamPart, type ExamQuestion, type ExamUnit } from "@/lib/exam/paper";
 import { scoreExam, type ExamResult, type Tally } from "@/lib/exam/score";
 import { getTopic } from "@/lib/grammar/data";
+import { clip } from "@/lib/listening/clip";
 import { SKILL_LABELS } from "@/lib/listening/data";
 import { P7_SKILL_LABELS } from "@/lib/reading/data";
 import { formatClock } from "@/lib/reading/timing";
 import { GROUPS } from "@/lib/vocab/data";
+import { EnglishLine, useTranslations } from "../english/english-text";
 import { Icon } from "../icon";
+import { ClipLine, Transcript } from "../listening/player-ui";
+import { usePlayer, type Player } from "../listening/use-player";
 import { Loading, ProgressBar } from "../ui";
 
 export const PART_NAMES: Record<ExamPart, string> = {
@@ -75,6 +79,42 @@ export function ScoreTiles({ r }: { r: ExamResult }) {
   );
 }
 
+/** Xem lại một câu Nghe: nghe lại, dịch và tra từ từng câu. Đã nộp bài nên không còn gì phải giấu. */
+function ListeningReview({ q, picked, unit, player }: { q: ExamQuestion; picked?: number; unit: ExamUnit; player: Player }) {
+  const vi = useTranslations();
+  const voice = unit.kind === "p1" ? unit.item.voice : unit.kind === "p2" ? unit.item.voiceA : null;
+  return (
+    <>
+      {unit.kind === "p2" ? (
+        <ClipLine clip={clip(unit.item.voiceQ, unit.item.question)} player={player} prefix={`${q.n}.`} vi={vi(unit.item.question)} />
+      ) : q.prompt ? (
+        <EnglishLine text={q.prompt} vi={vi(q.prompt)} prefix={<span className="mr-1 font-semibold">{q.n}.</span>} />
+      ) : (
+        <p className="font-medium">{q.n}. Mô tả ảnh</p>
+      )}
+      <ul>
+        {q.options.map((o, i) => {
+          const right = i === q.correctIndex;
+          const line = { prefix: `(${LETTERS[i]})`, vi: vi(o) };
+          return (
+            <li key={i} className={right ? "font-semibold text-emerald-700 dark:text-emerald-300" : i === picked ? "text-red-700 dark:text-red-300" : ""}>
+              {voice ? <ClipLine clip={clip(voice, o)} player={player} correct={right} {...line} /> : (
+                <EnglishLine text={o} vi={line.vi} prefix={<span className="mr-1 font-semibold">{line.prefix}{right && <Icon name="check" label="đáp án đúng" className="ml-1 inline size-4" />}</span>} />
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      {unit.kind === "talk" && (
+        <details>
+          <summary className="min-h-9 cursor-pointer py-1.5 font-medium">Lời thoại của bài</summary>
+          <Transcript turns={unit.talk.turns} player={player} />
+        </details>
+      )}
+    </>
+  );
+}
+
 /** /thi-thu/ket-qua/?id= : điểm ước lượng, phân tích điểm yếu, xem lại câu sai. */
 export function ExamResultPage() {
   const id = Number(useSearchParams()?.get("id"));
@@ -87,6 +127,7 @@ export function ExamResultPage() {
       return null;
     }
   }, [row]);
+  const player = usePlayer();
   const [only, setOnly] = useState<"sai" | "tat-ca">("sai");
   const [part, setPart] = useState<ExamPart>(1);
 
@@ -174,8 +215,9 @@ export function ExamResultPage() {
               const ok = a === q.correctIndex;
               return (
                 <li key={q.n} className={`card space-y-1 text-sm ${ok ? "" : "border-red-300 dark:border-red-900"}`}>
+                  {isListening(q.part) ? <ListeningReview q={q} picked={a} unit={paper!.units.find((u) => u.id === q.unitId)!} player={player} /> : <>
                   <p className="font-medium" lang="en">
-                    {q.n}. {q.prompt ?? q.script ?? "Mô tả ảnh"}
+                    {q.n}. {q.prompt}
                   </p>
                   <ul className="space-y-0.5" lang="en">
                     {q.options.map((o, i) => (
@@ -185,6 +227,7 @@ export function ExamResultPage() {
                       </li>
                     ))}
                   </ul>
+                  </>}
                   {a === undefined && <p className="text-red-700 dark:text-red-300">Bỏ trống.</p>}
                   <p className="text-soft">{q.why}</p>
                 </li>

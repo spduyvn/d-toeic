@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ActionBar, KeyHint, useScrollTop } from "./focus";
-import { choiceClass, gradedState } from "./ui";
+import { useSpeech } from "@/hooks/use-speech";
+import { ChoiceOption, TapText, useShowVi, ViButton } from "./english/english-text";
+import { gradedState } from "./ui";
 import { Icon } from "./icon";
 
 export interface ChoiceViewProps {
@@ -15,6 +17,11 @@ export interface ChoiceViewProps {
   options: string[];
   correctIndex: number;
   explanation: ReactNode;
+  /**
+   * Câu hỏi và phương án tiếng Anh có công cụ dịch, nghe và tra từ. `locked`: chỉ mở sau khi trả lời (bài kiểm tra).
+   * Chỉ truyền khi bản dịch không phải là đáp án.
+   */
+  english?: { prompt?: string; options: (string | undefined)[]; locked?: boolean };
   /** Nội dung chèn giữa câu hỏi và phương án (vd nút nghe lại). */
   children?: ReactNode;
   /** Nội dung hiện sau lời giải (vd liên kết bài học). Nhận kết quả đúng/sai. */
@@ -24,7 +31,7 @@ export interface ChoiceViewProps {
 }
 
 /** Một câu trắc nghiệm: chọn bằng chuột hoặc phím 1-4; trả lời xong hiện lời giải và nút Tiếp (Enter). Đổi `key` để sang câu mới. */
-export function ChoiceView({ label, prompt, promptLang, optionsLang, options, correctIndex, explanation, children, after, onDone }: ChoiceViewProps) {
+export function ChoiceView({ label, prompt, promptLang, optionsLang, options, correctIndex, explanation, english, children, after, onDone }: ChoiceViewProps) {
   const [picked, setPicked] = useState<number | null>(null);
   const started = useRef(Date.now());
   const elapsed = useRef(0);
@@ -64,6 +71,10 @@ export function ChoiceView({ label, prompt, promptLang, optionsLang, options, co
 
   const answered = picked !== null;
   const correct = picked === correctIndex;
+  const vi = useShowVi();
+  const { available: canSpeak, say } = useSpeech();
+  const tools = english && (answered || !english.locked) ? english : undefined;
+  const showVi = !!tools && vi.shown;
 
   // Bấm Tiếp hai lần liền nhau chỉ tính một: nếu không, câu này bị ghi hai lần và câu sau bị nhảy qua.
   const next = async () => {
@@ -80,25 +91,31 @@ export function ChoiceView({ label, prompt, promptLang, optionsLang, options, co
   return (
     <div className="space-y-4">
       <p className="text-xs font-medium uppercase tracking-wide text-muted">{label}</p>
-      <h2 ref={promptRef} tabIndex={-1} className="text-xl font-semibold outline-none!" lang={promptLang}>{prompt}</h2>
+      <h2 ref={promptRef} tabIndex={-1} className="text-xl font-semibold outline-none!" lang={promptLang}>{tools && typeof prompt === "string" ? <TapText text={prompt} /> : prompt}</h2>
+      {showVi && tools.prompt && <p className="italic text-soft">{tools.prompt}</p>}
+      {tools && typeof prompt === "string" && (
+        <div className="flex flex-wrap gap-2">
+          {canSpeak && <button type="button" className="btn-ghost min-h-10 px-3 text-sm" onClick={() => say([prompt, ...options].join(" \n "))}><Icon name="volume" /> Nghe câu hỏi</button>}
+          {vi.allowed && <ViButton shown={vi.shown} onClick={vi.toggle} label="Dịch câu hỏi" />}
+        </div>
+      )}
       {children}
       <ul className="grid gap-2" role="list">
         {options.map((opt, i) => {
           const state = answered ? gradedState(i, correctIndex, picked) : "idle";
           return (
             <li key={opt}>
-              <button
-                type="button"
-                onClick={() => choose(i)}
-                disabled={answered}
-                aria-pressed={picked === i}
-                className={choiceClass(state)}
-              >
-                <kbd className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-track text-xs">{i + 1}</kbd>
-                <span lang={optionsLang}>{opt}</span>
-                {answered && i === correctIndex && <Icon name="check" label="đáp án đúng" className="ml-auto size-5 text-emerald-700 dark:text-emerald-300" />}
-                {answered && i === picked && i !== correctIndex && <Icon name="x" label="bạn chọn, sai" className="ml-auto size-5 text-red-700 dark:text-red-300" />}
-              </button>
+              <ChoiceOption
+                text={opt}
+                lang={optionsLang}
+                vi={showVi ? tools.options[i] : undefined}
+                mark={<kbd className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-track text-xs">{i + 1}</kbd>}
+                state={state}
+                answered={answered}
+                chosen={picked === i}
+                onPick={() => choose(i)}
+                tap={!!tools}
+              />
             </li>
           );
         })}

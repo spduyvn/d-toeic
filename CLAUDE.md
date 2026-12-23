@@ -42,6 +42,10 @@ Chi tiết ở `docs/ngu-phap.md`. Mã chủ điểm, mã bài tập, mã câu P
 
 Chi tiết ở `docs/nghe.md`. Mã câu Part 1-4 là khóa câu trả lời: không đổi mã. Mỗi câu nói là một tệp `public/audio/<băm giọng+chữ>.mp3`; sửa chữ hay giọng thì chạy `npm run audio` (validate-content chặn khi thiếu tệp). Công cụ dựng ở `tools/audio/` có package riêng, không thêm `kokoro-js` vào dependencies của app. Bài Part 3/4 mới đặt mã dạng `p3-<chủ đề>-b`, không dùng đuôi số (đuôi số trùng với mã câu). Tệp mp3 không precache; gói âm thanh dùng cache `d-toeic-audio-v1` (`lib/audio-pack.ts`).
 
+## Dịch và tra từ
+
+Chi tiết ở `docs/dich-tra-tu.md`. Chữ tiếng Anh hiện cho người học dùng `TapText` / `EnglishLine` / `ChoiceOption` (`src/components/english/`), không viết `<span lang="en">` trần ở phần Nghe. Câu mới phải có bản dịch trong `content/translations/` và mọi từ tra được trong `content/dictionary.json` hoặc kho từ (CI chặn). `lib/dictionary/data.ts` chỉ nhập động. Giấu bản dịch khi nó làm lộ đáp án.
+
 ## Đọc và Thi thử
 
 Chi tiết ở `docs/doc-thi-thu.md`. Mã bộ Part 7 (`p7-<chủ đề>-<n>`) và mã câu `<mã bộ>-<n>` là khóa câu trả lời: không đổi mã. Lượt thi lưu ở bảng `exams` (DB v3) bằng danh sách mã bài + hạt giống, dựng lại bằng `paperFromUnits`; xóa hay đổi mã một bài làm lượt cũ không dựng lại được (app báo và dùng kết quả đã lưu). Ngân hàng phải luôn đủ một đề (test `exam.test.ts` bắt). Bảng quy đổi điểm trong `lib/exam/score.ts` là ước lượng tự lập; giao diện luôn ghi rõ.

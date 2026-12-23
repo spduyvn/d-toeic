@@ -126,6 +126,13 @@ export function SettingsPage() {
         <Row label="Tự đọc to" htmlFor="tu-doc" hint="Đọc từ khi hiện thẻ mới, tự phát bài nghe khi mở câu">
           <input id="tu-doc" type="checkbox" className="h-5 w-5" checked={settings.autoSpeak} onChange={(e) => set("autoSpeak", e.target.checked)} />
         </Row>
+        <Row label="Bản dịch câu" htmlFor="ban-dich" hint="Chạm vào một từ tiếng Anh để tra nghĩa thì luôn dùng được">
+          <select id="ban-dich" className="field" value={settings.translation} onChange={(e) => set("translation", e.target.value as Settings["translation"])}>
+            <option value="tap">Bấm mới hiện</option>
+            <option value="always">Luôn hiện</option>
+            <option value="off">Ẩn</option>
+          </select>
+        </Row>
         <Row label="Nghe chậm" htmlFor="nghe-cham" hint="Phát bài nghe 0,75 lần tốc độ (đổi được ngay trong bài)">
           <input id="nghe-cham" type="checkbox" className="h-5 w-5" checked={settings.slowAudio} onChange={(e) => set("slowAudio", e.target.checked)} />
         </Row>

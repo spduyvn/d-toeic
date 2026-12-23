@@ -11,8 +11,8 @@ import { useSettings } from "../settings-provider";
 import { ClipLine, PlayerBar, Transcript } from "./player-ui";
 import { Scene } from "./scenes";
 import type { Player } from "./use-player";
-import { choiceClass, gradedState } from "../ui";
-import { Icon } from "../icon";
+import { ChoiceOption, QuestionHead, useTranslations } from "../english/english-text";
+import { gradedState } from "../ui";
 
 const LETTERS = ["A", "B", "C", "D"];
 
@@ -50,6 +50,7 @@ export function Part1Question({ item, label, rng, player, after, onDone }: Quest
   const [order] = useState(() => shuffleOptions(item.statements, item.answer, rng));
   const clips = useMemo(() => order.options.map((s) => clip(item.voice, s)), [order, item.voice]);
   const playAll = useMemo(() => () => void player.play(clips, { gapBefore: (i) => (i ? 900 : 200) }), [player, clips]);
+  const vi = useTranslations();
   useAutoPlay(playAll);
   const reading = clips.findIndex((c) => c.key === player.current);
 
@@ -61,10 +62,10 @@ export function Part1Question({ item, label, rng, player, after, onDone }: Quest
       correctIndex={order.correctIndex}
       explanation={
         <div className="space-y-2">
-          <ul className="space-y-1">
+          <ul>
             {clips.map((c, i) => (
               <li key={c.key}>
-                <ClipLine clip={c} player={player} prefix={`(${LETTERS[i]})`} correct={i === order.correctIndex} />
+                <ClipLine clip={c} player={player} prefix={`(${LETTERS[i]})`} correct={i === order.correctIndex} vi={vi(c.text)} />
               </li>
             ))}
           </ul>
@@ -91,6 +92,7 @@ export function Part2Question({ item, label, rng, player, after, onDone }: Quest
   const rs = useMemo(() => order.options.map((s) => clip(item.voiceA, s)), [order, item.voiceA]);
   const playAll = useMemo(() => () => void player.play([q, ...rs], { gapBefore: (i) => (i === 0 ? 200 : i === 1 ? 1100 : 900) }), [player, q, rs]);
   useAutoPlay(playAll);
+  const vi = useTranslations();
   const reading = player.current === q.key ? "câu hỏi" : rs.findIndex((c) => c.key === player.current) >= 0 ? `lời đáp (${LETTERS[rs.findIndex((c) => c.key === player.current)]})` : "";
 
   return (
@@ -101,13 +103,11 @@ export function Part2Question({ item, label, rng, player, after, onDone }: Quest
       correctIndex={order.correctIndex}
       explanation={
         <div className="space-y-2">
-          <p>
-            <ClipLine clip={q} player={player} prefix="Hỏi:" />
-          </p>
-          <ul className="space-y-1">
+          <ClipLine clip={q} player={player} prefix="Hỏi:" vi={vi(q.text)} />
+          <ul>
             {rs.map((c, i) => (
               <li key={c.key}>
-                <ClipLine clip={c} player={player} prefix={`(${LETTERS[i]})`} correct={i === order.correctIndex} />
+                <ClipLine clip={c} player={player} prefix={`(${LETTERS[i]})`} correct={i === order.correctIndex} vi={vi(c.text)} />
               </li>
             ))}
           </ul>
@@ -142,6 +142,7 @@ export function TalkView({ talk, rng, player, after, onAnswer }: { talk: Talk; r
   const firsts = useMemo(() => new Set(talk.turns.map((t) => t.clips[0].key)), [talk]);
   const playAll = useMemo(() => () => void player.play(clips, { gapBefore: (i) => (i === 0 ? 200 : firsts.has(clips[i].key) ? 650 : 300) }), [player, clips, firsts]);
   useAutoPlay(playAll);
+  const vi = useTranslations();
   const finished = answers.every(Boolean);
   const right = answers.filter((a) => a?.correct).length;
 
@@ -164,30 +165,27 @@ export function TalkView({ talk, rng, player, after, onAnswer }: { talk: Talk; r
           const a = answers[qi];
           return (
             <li key={qi} className="card space-y-2">
-              <p className="font-medium" lang="en">
-                {qi + 1}. {s.q.q}
-              </p>
-              <ul className="grid gap-2" role="list">
-                {s.options.map((opt, oi) => {
-                  const state = a ? gradedState(oi, s.correctIndex, a.picked) : "idle";
-                  return (
-                    <li key={opt}>
-                      <button
-                        type="button"
-                        disabled={!!a}
-                        aria-pressed={a?.picked === oi}
-                        onClick={() => pick(qi, oi)}
-                        className={choiceClass(state)}
-                      >
-                        <span className="font-semibold">({LETTERS[oi]})</span>
-                        <span lang="en">{opt}</span>
-                        {a && oi === s.correctIndex && <Icon name="check" label="đáp án đúng" className="ml-auto size-5 text-emerald-700 dark:text-emerald-300" />}
-                        {a && oi === a.picked && oi !== s.correctIndex && <Icon name="x" label="bạn chọn, sai" className="ml-auto size-5 text-red-700 dark:text-red-300" />}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
+              <QuestionHead n={qi + 1} q={s.q.q} options={s.options} vi={vi}>
+                {(showVi) => (
+                  <ul className="grid gap-2" role="list">
+                    {s.options.map((opt, oi) => (
+                      <li key={opt}>
+                        <ChoiceOption
+                          text={opt}
+                          lang="en"
+                          vi={showVi ? vi(opt) : undefined}
+                          mark={<span className="font-semibold">({LETTERS[oi]})</span>}
+                          state={a ? gradedState(oi, s.correctIndex, a.picked) : "idle"}
+                          answered={!!a}
+                          chosen={a?.picked === oi}
+                          onPick={() => pick(qi, oi)}
+                          tap
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </QuestionHead>
               {a && (
                 <p role="status" className={`rounded-lg px-3 py-2 ${a.correct ? "bg-emerald-50 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100" : "bg-red-50 text-red-900 dark:bg-red-950 dark:text-red-100"}`}>
                   {a.correct ? "Đúng. " : `Chưa đúng, đáp án (${LETTERS[s.correctIndex]}). `}
@@ -204,7 +202,6 @@ export function TalkView({ talk, rng, player, after, onAnswer }: { talk: Talk; r
           <h3 className="font-semibold">
             Đúng {right}/3 câu · {talk.title}
           </h3>
-          <p className="text-sm text-muted">Lời thoại: bấm vào câu bất kỳ để nghe lại câu đó.</p>
           <Transcript turns={talk.turns} player={player} />
         </div>
       )}

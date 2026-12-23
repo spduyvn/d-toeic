@@ -65,6 +65,21 @@ export type Group = z.infer<typeof GroupSchema>;
 export const GroupsSchema = z.array(GroupSchema).min(1);
 export const WordsSchema = z.array(WordSchema);
 
+// ===== Từ điển nhỏ =====
+
+/** content/dictionary.json: từ ngoài kho, và từ trong kho cần thêm nghĩa thường gặp. Bỏ `ipa` khi kho đã có. */
+export const DictionaryFileSchema = z.object({
+  entries: z.record(z.string(), z.object({ pos: z.enum([...POS, "x"]), ipa: z.string().regex(/^\/.+\/$/).optional(), vi: Text })),
+  /** Dạng bất quy tắc → dạng gốc. */
+  forms: z.record(z.string(), z.string()),
+  /** Tên riêng viết thường. */
+  names: z.array(z.string().regex(/^[a-zà-ÿ]+$/)),
+});
+export type DictionaryFile = z.infer<typeof DictionaryFileSchema>;
+
+/** content/translations/<bộ>.json: câu tiếng Anh → bản dịch. */
+export const TranslationsSchema = z.record(z.string(), z.string());
+
 // ===== Ngữ pháp và Part 5/6 =====
 
 /** Câu trắc nghiệm một chỗ trống: câu có đúng một "_____", bốn phương án, chỉ số đáp án, lời giải tiếng Việt. */

@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { schemaIssues, stageIssues, type ContentIssue } from "../src/lib/content/checks";
 import {
   AudioIndexSchema,
+  DictionaryFileSchema,
   GrammarTopicSchema,
   GroupsSchema,
   Part1ListSchema,
@@ -16,6 +17,7 @@ import {
   Part7ListSchema,
   PairGroupsSchema,
   StagesSchema,
+  TranslationsSchema,
   WordsSchema,
   type GrammarTopic,
   type Word,
@@ -24,7 +26,10 @@ import { audioIssues, listeningIssues } from "../src/lib/content/listening-check
 import { part7Issues } from "../src/lib/content/reading-checks";
 import { pairIssues } from "../src/lib/content/pronunciation-checks";
 import { qualityIssues, type QualityItem } from "../src/lib/content/quality";
-import { allClips, DICTATION } from "../src/lib/listening/data";
+import { dictionaryIssues, translationIssues } from "../src/lib/content/translation-checks";
+import { buildDictionary } from "../src/lib/dictionary/lookup";
+import { WORDS } from "../src/lib/vocab/data";
+import { allClips, DICTATION, listeningTexts, TALKS } from "../src/lib/listening/data";
 import { grammarIssues } from "../src/lib/content/grammar-checks";
 import { vocabIssues } from "../src/lib/content/vocab-checks";
 import { readdirSync } from "node:fs";
@@ -150,6 +155,20 @@ CHECKS.push({
     }
     console.log(`   ${items.length} câu`);
     return qualityIssues(items);
+  },
+});
+
+CHECKS.push({
+  name: "Bản dịch và từ điển (translations/, dictionary.json)",
+  run: () => {
+    const dict = schemaIssues("dictionary.json", DictionaryFileSchema, readJson("dictionary.json"));
+    const vi = schemaIssues("translations/listening.json", TranslationsSchema, readJson("translations/listening.json"));
+    const issues = [...dict.issues, ...vi.issues];
+    const texts = listeningTexts();
+    if (vi.value) issues.push(...translationIssues("translations/listening.json", texts, vi.value));
+    if (dict.value) issues.push(...dictionaryIssues([...texts, ...TALKS.flatMap((t) => t.turns.flatMap((x) => x.speaker ?? []))], buildDictionary(dict.value, WORDS)));
+    console.log(`   ${Object.keys(vi.value ?? {}).length} câu đã dịch, ${Object.keys(dict.value?.entries ?? {}).length} mục từ điển`);
+    return issues;
   },
 });
 

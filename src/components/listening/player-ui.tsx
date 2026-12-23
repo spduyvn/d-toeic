@@ -5,6 +5,7 @@ import type { Clip } from "@/lib/listening/clip";
 import type { Turn } from "@/lib/listening/data";
 import type { Player } from "./use-player";
 import { KeyHint } from "../focus";
+import { EnglishLine, TapText, useShowVi, useTranslations, ViButton } from "../english/english-text";
 import { Icon } from "../icon";
 
 const isTyping = (t: EventTarget | null) => t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || t instanceof HTMLSelectElement;
@@ -50,38 +51,46 @@ export function PlayerBar({ player, onPlay, label = "Nghe", keyboard = true }: {
   );
 }
 
-/** Một câu bấm vào để nghe lại; đang phát thì tô nổi. */
-export function ClipLine({ clip, player, prefix, correct = false }: { clip: Clip; player: Player; prefix?: string; correct?: boolean }) {
-  const on = player.current === clip.key;
+/** Một câu trong bài nghe: nghe lại bằng âm thanh dựng sẵn, xem bản dịch, chạm từ để tra. Đang phát thì tô nổi. */
+export function ClipLine({ clip, player, prefix, correct = false, vi, showVi }: { clip: Clip; player: Player; prefix?: string; correct?: boolean; vi?: string; showVi?: boolean }) {
   return (
-    <button
-      type="button"
-      onClick={() => player.play([clip])}
-      aria-label={`Nghe lại: ${clip.text}${correct ? " (đáp án đúng)" : ""}`}
-      className={`group inline rounded px-0.5 text-left hover:bg-brand-50 dark:hover:bg-track ${on ? "bg-amber-100 dark:bg-amber-900" : ""}`}
-    >
-      {prefix && <span className="mr-1 font-semibold">{prefix}</span>}
-      {correct && <Icon name="check" className="mr-1 inline size-4 text-emerald-700 dark:text-emerald-300" />}
-      <span lang="en">{clip.text}</span>
-      <Icon name="repeat" className="ml-1 inline size-3.5 text-muted group-hover:text-brand-600" />
-    </button>
+    <EnglishLine
+      text={clip.text}
+      vi={vi}
+      showVi={showVi}
+      playing={player.current === clip.key}
+      onPlay={() => void player.play([clip])}
+      prefix={
+        <>
+          {prefix && <span className="mr-1 font-semibold">{prefix}</span>}
+          {correct && <Icon name="check" label="đáp án đúng" className="mr-1 inline size-4 text-emerald-700 dark:text-emerald-300" />}
+        </>
+      }
+    />
   );
 }
 
-/** Lời thoại Part 3/4: mỗi lượt một dòng, mỗi câu nghe lại được. */
+/** Lời thoại Part 3/4: mỗi câu một dòng có nút nghe và dịch, cùng nút dịch cả bài. */
 export function Transcript({ turns, player }: { turns: Turn[]; player: Player }) {
+  const vi = useTranslations();
+  const all = useShowVi();
   return (
-    <ol className="space-y-2">
-      {turns.map((t, i) => (
-        <li key={i} className="leading-relaxed">
-          {t.speaker && <span className="mr-1 font-semibold">{t.speaker}:</span>}
-          {t.clips.map((c) => (
-            <span key={c.key}>
-              <ClipLine clip={c} player={player} />{" "}
-            </span>
-          ))}
-        </li>
-      ))}
-    </ol>
+    <div className="space-y-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm text-muted">Chạm vào từ bất kỳ để tra nghĩa.</p>
+        {all.allowed && <ViButton shown={all.shown} onClick={all.toggle} label="Dịch cả bài" />}
+      </div>
+      <ol className="divide-y divide-line">
+        {turns.map((t, i) => (
+          <li key={i} className="py-1.5">
+            {t.speaker && <p className="pt-1 text-sm font-semibold"><TapText text={t.speaker} /></p>}
+            {t.clips.map((c) => (
+              // Đổi key khi bấm "Dịch cả bài" để mọi câu theo nút này, kể cả câu đã bấm riêng.
+              <ClipLine key={`${c.key}:${all.shown}`} clip={c} player={player} vi={vi(c.text)} showVi={all.shown} />
+            ))}
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }

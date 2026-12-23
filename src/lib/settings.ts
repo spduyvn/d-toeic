@@ -23,6 +23,8 @@ export const SettingsSchema = z.object({
   stage: z.number().int().min(1).max(4).default(1),
   /** Tự đọc từ khi hiện câu nghe và khi lật thẻ. */
   autoSpeak: z.boolean().default(true),
+  /** Bản dịch của câu tiếng Anh: bấm mới hiện, luôn hiện, hoặc ẩn cả nút dịch. Chạm từng từ để tra thì lúc nào cũng được. */
+  translation: z.enum(["tap", "always", "off"]).default("tap"),
   /** Phát bài nghe chậm lại (0,75 lần) để luyện. */
   slowAudio: z.boolean().default(false),
   /** Bấm giờ trong mini game (tắt thì kỷ lục chỉ tính số từ đúng). */

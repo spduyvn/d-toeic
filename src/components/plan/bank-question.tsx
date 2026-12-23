@@ -8,6 +8,7 @@ import { PART7, readingOptions } from "@/lib/reading/data";
 import { buildQuestion } from "@/lib/vocab/questions";
 import { getWord, WORDS } from "@/lib/vocab/data";
 import { ChoiceView } from "../choice-view";
+import { useTranslations } from "../english/english-text";
 import { Passage } from "../grammar/passage";
 import { PlayerBar, Transcript } from "../listening/player-ui";
 import { Part1Question, Part2Question, useAutoPlay } from "../listening/questions";
@@ -96,6 +97,7 @@ function TalkQuestionView({ talkId, n, label, player, review, after, onDone }: C
   const clips = useMemo(() => talk.turns.flatMap((t) => t.clips), [talk]);
   const playAll = useMemo(() => () => void player.play(clips, { gapBefore: (i) => (i ? 450 : 200) }), [player, clips]);
   useAutoPlay(playAll);
+  const vi = useTranslations();
   const explanation = review ? (
     <>
       <p>{q.why}</p>
@@ -110,7 +112,7 @@ function TalkQuestionView({ talkId, n, label, player, review, after, onDone }: C
     q.why
   );
   return (
-    <ChoiceView label={label} prompt={q.q} promptLang="en" optionsLang="en" options={order.options} correctIndex={order.correctIndex} explanation={explanation} after={after} onDone={onDone}>
+    <ChoiceView label={label} prompt={q.q} promptLang="en" optionsLang="en" options={order.options} correctIndex={order.correctIndex} explanation={explanation} english={{ prompt: vi(q.q), options: order.options.map(vi), locked: !review }} after={after} onDone={onDone}>
       <PlayerBar player={player} onPlay={playAll} label={talk.part === 3 ? "Nghe hội thoại" : "Nghe bài nói"} />
     </ChoiceView>
   );
