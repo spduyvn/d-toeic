@@ -36,12 +36,15 @@ export interface FallState extends Life {
   /** Số lần để từ chạm đáy. */
   lost: number;
   missed: Word[];
-  last: { word: Word; ok: boolean } | null;
+  /** Từ vừa xong hoặc vừa lỡ, và chỗ nó dừng (để vẽ hiệu ứng). */
+  last: { word: Word; ok: boolean; lane: number; y: number } | null;
+  /** Số lần gõ sai chữ. */
+  slips: number;
 }
 
-export const startFall = (words: readonly Word[]): FallState => ({ ...FULL_LIFE, drops: [], queue: [...words], wait: 0, active: null, seq: 0, cleared: 0, lost: 0, missed: [], last: null });
+export const startFall = (words: readonly Word[]): FallState => ({ ...FULL_LIFE, drops: [], queue: [...words], wait: 0, active: null, seq: 0, cleared: 0, lost: 0, missed: [], last: null, slips: 0 });
 
-const level = (cleared: number) => Math.floor(cleared / 5);
+export const level = (cleared: number) => Math.floor(cleared / 5);
 /** Rơi nhanh dần theo số từ đã gõ được; từ dài được thêm thời gian. */
 export const fallMs = (cleared: number, length: number) => Math.max(7000, 14_000 - 700 * level(cleared)) + 500 * Math.max(0, length - 4);
 export const spawnMs = (cleared: number) => Math.max(2800, 6000 - 400 * level(cleared));
@@ -70,7 +73,7 @@ export function stepFall(s: FallState, dt: number, words: readonly Word[], rng: 
   let next: FallState = { ...s, wait: s.wait - dt, drops: moved.filter((d) => d.y < 1) };
   for (const d of moved) {
     if (d.y < 1) continue;
-    next = { ...next, ...hit(next, false), lost: next.lost + 1, last: { word: d.word, ok: false }, missed: next.missed.some((w) => w.id === d.word.id) ? next.missed : [...next.missed, d.word], active: next.active === d.key ? null : next.active };
+    next = { ...next, ...hit(next, false), lost: next.lost + 1, last: { word: d.word, ok: false, lane: d.lane, y: 1 }, missed: next.missed.some((w) => w.id === d.word.id) ? next.missed : [...next.missed, d.word], active: next.active === d.key ? null : next.active };
   }
   if (next.lives > 0 && (next.drops.length === 0 || (next.wait <= 0 && next.drops.length < MAX_DROPS))) next = spawn(next, words, rng);
   return next;
@@ -81,9 +84,9 @@ const patch = (s: FallState, d: Drop): FallState => ({ ...s, drops: s.drops.map(
 function advance(s: FallState, d: Drop, tile: number): FallState {
   const used = [...d.used, tile];
   if (used.length < d.letters.length) return { ...patch(s, { ...d, used }), active: d.key };
-  return { ...s, ...hit(s, true), drops: s.drops.filter((x) => x.key !== d.key), cleared: s.cleared + 1, active: null, last: { word: d.word, ok: true } };
+  return { ...s, ...hit(s, true), drops: s.drops.filter((x) => x.key !== d.key), cleared: s.cleared + 1, active: null, last: { word: d.word, ok: true, lane: d.lane, y: d.y } };
 }
-const slip = (s: FallState, d: Drop | undefined): FallState => (d ? patch(s, { ...d, y: d.y + SLIP }) : s);
+const slip = (s: FallState, d: Drop | undefined): FallState => (d ? { ...patch(s, { ...d, y: d.y + SLIP }), slips: s.slips + 1 } : s);
 const freeTile = (d: Drop, ch: string) => d.tiles.findIndex((t, i) => t === ch && !d.used.includes(i));
 
 /** Bấm một chữ rời của từ đang chọn. */

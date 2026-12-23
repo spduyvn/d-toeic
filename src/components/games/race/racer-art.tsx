@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import type { RacerId } from "@/lib/games/racers";
 
-const INK = "#1f2433";
-const SKIN = "#f2b98a";
+export const INK = "#1f2433";
+export const SKIN = "#f2b98a";
 
 function Wheel({ x, y = 82, r = 12, hub = "#cbd5e1" }: { x: number; y?: number; r?: number; hub?: string }) {
   return (
@@ -17,7 +17,7 @@ function Wheel({ x, y = 82, r = 12, hub = "#cbd5e1" }: { x: number; y?: number; 
 }
 
 /** Mặt nhìn nghiêng ba phần tư về bên phải: mắt, miệng cười. */
-function Face({ x, y, children }: { x: number; y: number; children?: ReactNode }) {
+export function Face({ x, y, children }: { x: number; y: number; children?: ReactNode }) {
   return (
     <g transform={`translate(${x} ${y})`}>
       <circle cx="-12" cy="2" r="3.5" fill={SKIN} stroke={INK} strokeWidth="1.5" />
@@ -29,6 +29,39 @@ function Face({ x, y, children }: { x: number; y: number; children?: ReactNode }
     </g>
   );
 }
+
+/** Tóc, mũ, kính của từng nhân vật, vẽ quanh tâm khuôn mặt (0, 0). */
+export const HEADS: Record<RacerId, ReactNode> = {
+  ti: (
+    <>
+      <path d="M-13 0q-2 6 1 10l4-2-1-8z" fill={INK} />
+      <path d="M-13-2q-2-14 13-15 13 0 14 12l11 3q2 3-2 4-18-3-36-4z" fill="#fff" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <path d="M0-17q-2 7-1 13" fill="none" stroke="#cbd5e1" strokeWidth="1.5" />
+    </>
+  ),
+  thay: (
+    <>
+      <path d="M-13 1l-1-8q1-10 10-12 11-4 18 3l-1 6q-10-3-20 2l-3 9z" fill="#111827" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M-6-13q8-5 17-2" fill="none" stroke="#4b5563" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M-12-2h12" stroke="#eab308" strokeWidth="1.8" />
+      <path d="M-2-5h16v5q-1 3-4 3-2 0-3-3-2 3-5 3-4-1-4-4z" fill="#1c1917" stroke="#eab308" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M1 6h9q-1 5-5 5-3 0-4-5z" fill="#fff" stroke={INK} strokeWidth="1.5" strokeLinejoin="round" />
+    </>
+  ),
+  coba: (
+    <>
+      <path d="M-22-4L0-23 22-4q-22 7-44 0z" fill="#fde68a" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <path d="M-10-5L0-20 10-5M-17-5h34" stroke="#b45309" strokeWidth="1" fill="none" opacity=".7" />
+      <circle cx="0" cy="5" r="2" fill="#fb7185" opacity=".7" />
+    </>
+  ),
+  sep: (
+    <>
+      <path d="M-13-1q-2-12 9-14 13-3 17 7-12 0-17-1-4 3-4 9z" fill="#374151" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M-1-4h7v6h-7zM8-4h6v6H8zM6-1h2M-12-1h11" fill="#ffffff66" stroke={INK} strokeWidth="1.6" />
+    </>
+  ),
+};
 
 const ART: Record<RacerId, ReactNode> = {
   ti: (
@@ -57,11 +90,7 @@ const ART: Record<RacerId, ReactNode> = {
       <path d="M53 35l13 8 19-6" fill="none" stroke={INK} strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
       <path d="M53 35l13 8 19-6" fill="none" stroke="#27517f" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" />
       <circle cx="87" cy="36" r="4" fill={SKIN} stroke={INK} strokeWidth="1.5" />
-      <Face x={58} y={17}>
-        <path d="M-13 0q-2 6 1 10l4-2-1-8z" fill={INK} />
-        <path d="M-13-2q-2-14 13-15 13 0 14 12l11 3q2 3-2 4-18-3-36-4z" fill="#fff" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
-        <path d="M0-17q-2 7-1 13" fill="none" stroke="#cbd5e1" strokeWidth="1.5" />
-      </Face>
+      <Face x={58} y={17}>{HEADS.ti}</Face>
     </>
   ),
   thay: (
@@ -85,13 +114,7 @@ const ART: Record<RacerId, ReactNode> = {
       <circle cx="112" cy="66" r="4" fill="#fef9c3" stroke={INK} strokeWidth="1.5" />
       <Wheel x={26} y={84} r={11} />
       <Wheel x={96} y={84} r={11} />
-      <Face x={56} y={25}>
-        <path d="M-13 1l-1-8q1-10 10-12 11-4 18 3l-1 6q-10-3-20 2l-3 9z" fill="#111827" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
-        <path d="M-6-13q8-5 17-2" fill="none" stroke="#4b5563" strokeWidth="1.5" strokeLinecap="round" />
-        <path d="M-12-2h12" stroke="#eab308" strokeWidth="1.8" />
-        <path d="M-2-5h16v5q-1 3-4 3-2 0-3-3-2 3-5 3-4-1-4-4z" fill="#1c1917" stroke="#eab308" strokeWidth="1.6" strokeLinejoin="round" />
-        <path d="M1 6h9q-1 5-5 5-3 0-4-5z" fill="#fff" stroke={INK} strokeWidth="1.5" strokeLinejoin="round" />
-      </Face>
+      <Face x={56} y={25}>{HEADS.thay}</Face>
     </>
   ),
   coba: (
@@ -111,11 +134,7 @@ const ART: Record<RacerId, ReactNode> = {
       <Wheel x={28} y={83} r={12} hub="#fda4af" />
       <Wheel x={94} y={83} r={12} hub="#fda4af" />
       <path d="M27 30q-6 14 1 20l6-6z" fill={INK} />
-      <Face x={39} y={29}>
-        <path d="M-22-4L0-23 22-4q-22 7-44 0z" fill="#fde68a" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
-        <path d="M-10-5L0-20 10-5M-17-5h34" stroke="#b45309" strokeWidth="1" fill="none" opacity=".7" />
-        <circle cx="0" cy="5" r="2" fill="#fb7185" opacity=".7" />
-      </Face>
+      <Face x={39} y={29}>{HEADS.coba}</Face>
     </>
   ),
   sep: (
@@ -138,10 +157,7 @@ const ART: Record<RacerId, ReactNode> = {
       <path d="M83 42h13l-2 14h-9z" fill="#fef3c7" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
       <path d="M84 47h11" stroke="#92400e" strokeWidth="4" />
       <circle cx="84" cy="52" r="4" fill={SKIN} stroke={INK} strokeWidth="1.5" />
-      <Face x={58} y={25}>
-        <path d="M-13-1q-2-12 9-14 13-3 17 7-12 0-17-1-4 3-4 9z" fill="#374151" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
-        <path d="M-1-4h7v6h-7zM8-4h6v6H8zM6-1h2M-12-1h11" fill="#ffffff66" stroke={INK} strokeWidth="1.6" />
-      </Face>
+      <Face x={58} y={25}>{HEADS.sep}</Face>
     </>
   ),
 };

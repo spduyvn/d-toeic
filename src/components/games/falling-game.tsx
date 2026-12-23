@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { choose, release, startFall, stepFall, tapTile, targetOf, typedText, typeFall, type FallState } from "@/lib/games/falling";
+import { choose, release, startFall, stepFall, tapTile, targetOf, typeFall, type FallState } from "@/lib/games/falling";
 import { useScrollTop } from "../focus";
+import { useSettings } from "../settings-provider";
+import { DropScene } from "./arcade/drop-scene";
 import { calmMotion } from "./calm-motion";
+import { useCountdown } from "./fx/use-stage";
 import type { GameProps } from "./game-page";
-import { Lives } from "./lives";
 
 /** Máy có cảm ứng là chính thì hiện chữ rời để bấm; máy có bàn phím thì gõ. */
 const touchFirst = () => window.matchMedia("(pointer: coarse)").matches;
@@ -16,6 +18,9 @@ export function FallingGame({ words, onFinish }: GameProps) {
   const live = useRef(s);
   const [tiles, setTiles] = useState(touchFirst);
   const [calm] = useState(calmMotion);
+  const { settings } = useSettings();
+  const count = useCountdown();
+  const waiting = count > 0;
   const finish = useRef(onFinish);
   useEffect(() => {
     finish.current = onFinish;
@@ -29,11 +34,12 @@ export function FallingGame({ words, onFinish }: GameProps) {
 
   const over = s.lives <= 0;
   useEffect(() => {
+    if (waiting) return;
     if (over) {
       const t = setTimeout(() => {
         const { cleared, missed } = live.current;
         finish.current({ right: cleared, total: cleared + live.current.lost, missed });
-      }, 1200);
+      }, 1800);
       return () => clearTimeout(t);
     }
     // Ẩn ứng dụng thì requestAnimationFrame dừng; giới hạn dt để lúc quay lại từ không rơi vọt
@@ -45,7 +51,7 @@ export function FallingGame({ words, onFinish }: GameProps) {
       id = requestAnimationFrame(frame);
     });
     return () => cancelAnimationFrame(id);
-  }, [over, words]);
+  }, [over, waiting, words]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -62,24 +68,7 @@ export function FallingGame({ words, onFinish }: GameProps) {
   const target = targetOf(s);
   return (
     <div className="space-y-3">
-      <Lives lives={s.lives} score={s.cleared} />
-      <div className="relative h-[min(50dvh,26rem)] overflow-hidden rounded-2xl border border-line border-b-4 border-b-red-600 bg-surface dark:border-b-red-500" role="group" aria-label="Các từ đang rơi">
-        {s.drops.map((d) => {
-          const on = d.key === target?.key;
-          const y = calm ? Math.floor(d.y * 10) / 10 : d.y;
-          return (
-            // Lớp ngoài cao bằng khung nên dịch theo phần trăm chiều cao khung; trừ chiều cao thẻ để mép dưới chạm đáy khi y = 1
-            <div key={d.key} className="pointer-events-none absolute inset-y-0 w-1/2 px-1" style={{ left: `${d.lane * 50}%`, transform: `translateY(calc(${y} * (100% - 4.75rem)))`, zIndex: on ? 1 : 0 }}>
-              <button type="button" onClick={() => act((x) => choose(x, d.key))} aria-pressed={on} className={`pointer-events-auto flex h-19 w-full flex-col items-center justify-center overflow-hidden rounded-xl border-2 px-1 text-center ${on ? "border-brand-600 bg-brand-50 dark:border-brand-500 dark:bg-brand-900" : d.y > 0.7 ? "border-red-600 bg-surface dark:border-red-500" : "border-edge bg-surface"}`}>
-                <span className="line-clamp-2 text-sm leading-tight font-semibold">{d.word.vi}</span>
-                <span className="mt-1 font-mono text-sm tracking-wider" lang="en" aria-label={`${d.letters.length} chữ cái, đã gõ ${typedText(d) || "chưa có"}`}>
-                  {typedText(d)}<span className="text-muted">{"_".repeat(d.letters.length - d.used.length)}</span>
-                </span>
-              </button>
-            </div>
-          );
-        })}
-      </div>
+      <DropScene s={s} racer={settings.racer} calm={calm} count={count} onChoose={(key) => act((x) => choose(x, key))} />
       <p role="status" className="min-h-6 text-center text-sm">
         {s.last && (
           <span className={s.last.ok ? "text-emerald-700 dark:text-emerald-300" : "text-red-700 dark:text-red-300"}>

@@ -5,25 +5,37 @@ import type { Word } from "@/lib/content/schema";
 import { FULL_LIFE, HEAL_EVERY, hit, limitMs, survivalOptions } from "@/lib/games/survival";
 import { shuffle } from "@/lib/random";
 import { useScrollTop } from "../focus";
+import { useSettings } from "../settings-provider";
+import { ChaseScene, type ChaseEvent } from "./arcade/chase-scene";
+import { useCountdown, useGameSound } from "./fx/use-stage";
 import type { GameProps } from "./game-page";
-import { Lives } from "./lives";
 import { useStopwatch, useVisible } from "./use-stopwatch";
 
 /** Nghỉ sau mỗi câu: đúng thì qua nhanh, sai thì đủ lâu để đọc đáp án. */
 const PAUSE = { right: 450, wrong: 2000 };
 
-/** Sinh tồn: chọn nghĩa đúng trước khi hết giờ, ba mạng. */
+/** Sinh tồn: chọn nghĩa đúng trước khi hết giờ (chó đuổi kịp), ba mạng. */
 export function SurvivalGame({ words, onFinish }: GameProps) {
   const [life, setLife] = useState(FULL_LIFE);
   const [n, setN] = useState(0);
   const [deck, setDeck] = useState(words);
   const [right, setRight] = useState(0);
   const missed = useRef<Word[]>([]);
+  const { settings } = useSettings();
+  const count = useCountdown();
+  const play = useGameSound();
+  const [left, setLeft] = useState(1);
+  const [asking, setAsking] = useState(true);
+  const [event, setEvent] = useState<ChaseEvent | null>(null);
   useScrollTop();
   const word = deck[n % deck.length];
 
   const settle = (ok: boolean) => {
-    setLife(hit(life, ok));
+    const now = hit(life, ok);
+    setLife(now);
+    setAsking(false);
+    setEvent({ n, ok, streak: now.streak, healed: now.lives > life.lives });
+    play(ok ? (now.streak >= 5 ? "nitro" : "right") : now.lives > 0 ? "wrong" : "lose");
     if (ok) setRight(right + 1);
     else if (!missed.current.includes(word)) missed.current.push(word);
   };
@@ -34,18 +46,24 @@ export function SurvivalGame({ words, onFinish }: GameProps) {
       setDeck(again[0] === word ? [...again.slice(1), again[0]] : again);
     }
     setN(n + 1);
+    setLeft(1);
+    setAsking(true);
   };
 
   return (
-    <div className="space-y-4">
-      <Lives lives={life.lives} score={right} />
-      <Question key={n} word={word} words={words} limit={limitMs(n)} onSettle={settle} onNext={next} />
+    <div className="space-y-3">
+      <ChaseScene racer={settings.racer} lives={life.lives} score={right} left={left} asking={asking} event={event} count={count} />
+      {count > 0 ? (
+        <p role="status" className="py-6 text-center text-3xl font-black">Chuẩn bị chạy!</p>
+      ) : (
+        <Question key={n} word={word} words={words} limit={limitMs(n)} onLeft={setLeft} onSettle={settle} onNext={next} />
+      )}
       <p className="text-center text-sm text-muted">Đúng liền {HEAL_EVERY} câu được thêm một mạng. Chuỗi hiện tại: {life.streak}</p>
     </div>
   );
 }
 
-function Question({ word, words, limit, onSettle, onNext }: { word: Word; words: Word[]; limit: number; onSettle: (ok: boolean) => void; onNext: () => void }) {
+function Question({ word, words, limit, onLeft, onSettle, onNext }: { word: Word; words: Word[]; limit: number; onLeft: (left: number) => void; onSettle: (ok: boolean) => void; onNext: () => void }) {
   const [options] = useState(() => survivalOptions(word, words, Math.random));
   const [picked, setPicked] = useState<string | null>(null);
   const over = picked !== null;
@@ -83,6 +101,7 @@ function Question({ word, words, limit, onSettle, onNext }: { word: Word; words:
   }, [options]);
 
   const left = Math.max(0, 1 - clock.shown / limit);
+  useEffect(() => onLeft(left), [left, onLeft]);
   const tone = (id: string) => {
     if (!over) return "border-edge bg-surface hover:border-brand-500";
     if (id === word.id) return "border-emerald-600 bg-emerald-50 dark:border-emerald-500 dark:bg-emerald-950";
@@ -93,7 +112,7 @@ function Question({ word, words, limit, onSettle, onNext }: { word: Word; words:
       <div className="h-2.5 overflow-hidden rounded-full bg-track" role="timer" aria-label={`Mỗi câu ${(limit / 1000).toFixed(1).replace(".", ",")} giây`}>
         <div className={`h-full origin-left rounded-full ${left < 0.3 ? "bg-red-600 dark:bg-red-500" : "bg-brand-600 dark:bg-brand-500"}`} style={{ transform: `scaleX(${left})` }} />
       </div>
-      <h2 className="card grid min-h-28 place-items-center text-center text-2xl font-bold [overflow-wrap:anywhere]" lang="en">{word.word}</h2>
+      <h2 className="card grid min-h-20 place-items-center text-center text-2xl font-bold [overflow-wrap:anywhere]" lang="en">{word.word}</h2>
       <ul className="space-y-2" aria-label="Chọn nghĩa">
         {options.map((o, i) => (
           <li key={o.id}>

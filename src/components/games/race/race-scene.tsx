@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { confetti, exhaust, firework, ring, smoke } from "@/lib/games/particles";
 import { racePositions, RACERS, type MapId, type Mood, type RacerId } from "@/lib/games/racers";
 import { pickOne } from "@/lib/random";
 import { calmMotion } from "../calm-motion";
 import { FxCanvas, type Fx } from "../fx/fx-canvas";
+import { Banner, CountdownOverlay, useStage } from "../fx/use-stage";
 import { SCENES, ScrollLayer } from "./map-art";
 import { RacerArt } from "./racer-art";
 
@@ -30,9 +31,8 @@ interface Props {
   event: RaceEvent | null;
   end: RaceEnd | null;
   /** Số đếm ngược trước khi xuất phát. */
-  count?: number;
+  count: number;
 }
-type Tone = "gold" | "blue" | "red";
 
 const rnd = Math.random;
 /** Tâm xe tính từ mép trái xe (xe rộng 26% khung, tối đa 128px). */
@@ -49,37 +49,25 @@ export function RaceScene({ map, me, rival, running, left, event, end, count }: 
   const leader = !rival || me.score === rival.score ? 0 : me.score > rival.score ? 1 : -1;
   const rush = running && left <= 10;
   const [say, setSay] = useState<{ who: "me" | "rival"; text: string } | null>(null);
-  const [banner, setBanner] = useState<{ id: number; text: string; tone: Tone } | null>(null);
+  const { stage, fx, banner, shout, speed, shake, punch } = useStage();
   const last = useRef(0);
-  const fx = useRef<Fx>(null);
-  const stage = useRef<HTMLDivElement>(null);
-  const hurt = useRef(0);
   const rushRef = useRef(rush);
   const xMe = useRef(at.me);
   useEffect(() => {
     xMe.current = at.me;
   });
 
-  const shout = useCallback((text: string, tone: Tone) => setBanner((b) => ({ id: (b?.id ?? 0) + 1, text, tone })), []);
-  /** Tốc độ trôi của cảnh; không đặt lại hoạt ảnh nên cảnh không bị giật. */
-  const speed = useCallback((rate: number) => {
-    for (const a of stage.current?.getAnimations({ subtree: true }) ?? []) {
-      if (a instanceof CSSAnimation && /^race-(scroll|road|spin)$/.test(a.animationName)) a.updatePlaybackRate(rate);
-    }
-  }, []);
-
   // Hiệu ứng cho từng câu trả lời
   useEffect(() => {
     if (!event) return;
-    const calm = calmMotion();
     fx.current?.emit((w, h) => {
       const x = (xMe.current / 100) * w + 6;
       return event.ok ? exhaust(x, h - 24, event.nitro ? 2 : 1, rnd) : smoke(x + carWidth(w) * 0.6, h - 50, rnd);
     });
     if (event.ok && (event.streak === 3 || event.streak % 5 === 0)) shout(event.streak === 3 ? "NITRO!" : `COMBO x${event.streak}`, "blue");
-    if (calm) return;
     if (event.nitro) {
-      stage.current?.animate([{ transform: "none" }, { transform: "scale(1.07)" }, { transform: "none" }], { duration: 520, easing: "ease-out" });
+      if (calmMotion()) return;
+      punch();
       speed(3.2);
       const normal = () => speed(rushRef.current ? 1.7 : 1);
       const t = setTimeout(normal, 750);
@@ -88,12 +76,8 @@ export function RaceScene({ map, me, rival, running, left, event, end, count }: 
         normal(); // câu sau tới sớm thì cũng không kẹt ở tốc độ nitro
       };
     }
-    // Rung tối đa hai lần mỗi giây để không gây khó chịu khi sai liên tiếp
-    if (!event.ok && Date.now() - hurt.current > 500) {
-      hurt.current = Date.now();
-      stage.current?.animate(["none", "translate(-7px,3px)", "translate(6px,-3px)", "translate(-4px,2px)", "translate(2px,0)", "none"].map((transform) => ({ transform })), { duration: 380 });
-    }
-  }, [event, shout, speed]);
+    if (!event.ok) shake();
+  }, [event, fx, punch, shake, shout, speed]);
 
   useEffect(() => {
     rushRef.current = rush;
@@ -108,7 +92,7 @@ export function RaceScene({ map, me, rival, running, left, event, end, count }: 
     started.current = true;
     shout("XUẤT PHÁT!", "gold");
     fx.current?.emit((w, h) => [...smoke(w * 0.34, h - 22, rnd), ...exhaust(w * 0.34, h - 24, 2, rnd)]);
-  }, [running, shout]);
+  }, [running, fx, shout]);
 
   // Đổi người dẫn đầu: chữ lớn, vòng sáng, và một trong hai bên nói một câu
   const mine = me.racer;
@@ -125,7 +109,7 @@ export function RaceScene({ map, me, rival, running, left, event, end, count }: 
     setSay({ who, text: pickOne(RACERS[who === "me" ? mine : theirs].lines[mood]) });
     const t = setTimeout(() => setSay(null), 2200);
     return () => clearTimeout(t);
-  }, [leader, mine, theirs, shout]);
+  }, [leader, mine, theirs, fx, shout]);
 
   // Về đích: pháo hoa nổ liên tiếp
   useEffect(() => {
@@ -136,7 +120,7 @@ export function RaceScene({ map, me, rival, running, left, event, end, count }: 
     pop();
     const t = setInterval(pop, 420);
     return () => clearInterval(t);
-  }, [end, shout]);
+  }, [end, fx, shout]);
 
   const finish = end ? 62 : left <= 10 ? 90 + left : null;
   return (
@@ -163,21 +147,8 @@ export function RaceScene({ map, me, rival, running, left, event, end, count }: 
       {event && !event.ok && <div key={`h${event.n}`} aria-hidden className="fx-hurt pointer-events-none absolute inset-0" />}
       {rush && <div aria-hidden className="fx-rush pointer-events-none absolute inset-0 rounded-2xl" />}
       <FxCanvas ref={fx} />
-      {banner && (
-        <p key={`b${banner.id}`} aria-hidden className={`fx-slam fx-${banner.tone} pointer-events-none absolute inset-x-0 top-10 text-center text-4xl font-black italic`}>
-          {banner.text}
-        </p>
-      )}
-      {!!count && (
-        <div aria-hidden className="absolute inset-0 grid place-items-center bg-black/35">
-          <div className="text-center">
-            <div className="mx-auto mb-1 flex w-max gap-2 rounded-full bg-black p-2">
-              {[3, 2, 1].map((n) => <span key={n} className={`size-5 rounded-full ${count <= n ? "bg-red-500 shadow-[0_0_14px_#ef4444]" : "bg-neutral-700"}`} />)}
-            </div>
-            <span key={count} className="fx-count fx-gold block text-7xl leading-none font-black italic">{count}</span>
-          </div>
-        </div>
-      )}
+      <Banner banner={banner} />
+      <CountdownOverlay count={count} />
       <div className="absolute inset-x-2 top-2 flex justify-between text-sm font-bold text-white">
         <span className="rounded-full bg-brand-700/90 px-3 py-0.5 tabular-nums">Bạn <span key={me.score} className="fx-pop inline-block">{me.score}</span></span>
         {rival && <span className="rounded-full bg-black/65 px-3 py-0.5 tabular-nums">{rival.name} <span key={rival.score} className="fx-pop inline-block">{rival.score}</span></span>}

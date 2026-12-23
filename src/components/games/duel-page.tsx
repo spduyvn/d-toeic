@@ -11,7 +11,6 @@ import {
   DUEL_MIN_WORDS, DUEL_MS, DUEL_TITLES, DUEL_WORDS, ghostScore, isDuelGame, LOSSES, makeRival, NO_TALLY, POINTS, RANKS, scoreAt, STARS, tally, targetFor,
   type DuelGame, type DuelOutcome, type DuelState, type Mark, type Tally, type Versus,
 } from "@/lib/games/duel";
-import { playGameSound, type GameSound } from "@/lib/games/game-sound";
 import { RACERS, rivalRacer, type RacerId } from "@/lib/games/racers";
 import { pickGameWords } from "@/lib/games/games";
 import { formatClock } from "@/lib/reading/timing";
@@ -23,6 +22,7 @@ import { useWordPool } from "../vocab/use-word-pool";
 import { MatchPlay, TrueFalsePlay } from "./duel-play";
 import { Round } from "./game-page";
 import { MissedWords } from "./missed-words";
+import { useCountdown, useGameSound } from "./fx/use-stage";
 import { RaceFinish, RaceScene, type RaceEnd, type RaceEvent } from "./race/race-scene";
 import { RaceSetup } from "./race/race-setup";
 import { useStopwatch, useVisible } from "./use-stopwatch";
@@ -204,24 +204,13 @@ function Fight({ title, game, match, onEnd }: { title: string; game: DuelGame; m
   const live = useRef<{ tally: Tally; marks: Mark[]; missed: Word[] }>({ tally: NO_TALLY, marks: [], missed: [] });
   const [over, setOver] = useState<RaceEnd | null>(null);
   const { settings } = useSettings();
-  const [count, setCount] = useState(3);
+  const count = useCountdown();
   const [event, setEvent] = useState<RaceEvent | null>(null);
-  const sound = settings.gameSound;
-  const play = (s: GameSound) => {
-    if (sound) playGameSound(s);
-  };
+  const play = useGameSound();
   const saving = useRef(false);
   // Chuyển sang ứng dụng khác thì dừng đồng hồ của cả hai bên
   const clock = useStopwatch(visible && !over && count === 0, 200);
   useScrollTop();
-
-  useEffect(() => {
-    if (sound) playGameSound(count ? "tick" : "go");
-    if (!count) return;
-    const t = setTimeout(() => setCount(count - 1), 800);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [count]);
 
   const answer = (word: Word, ok: boolean) => {
     const at = clock.read();
@@ -248,12 +237,12 @@ function Fight({ title, game, match, onEnd }: { title: string; game: DuelGame; m
       const db = getDb();
       const outcome = await finishDuel(db, { game, versus, marks: run.marks, rival });
       if (run.marks.length) await logActivity(db, "game", run.marks.length);
-      if (sound) playGameSound(run.tally.score < theirs ? "lose" : "win");
+      play(run.tally.score < theirs ? "lose" : "win");
       // Xem xe về đích một nhịp rồi mới sang kết quả
       if (game === "dung-sai") await new Promise((r) => setTimeout(r, 2600));
       onEnd({ tally: run.tally, rivalScore: rival && ghostScore(rival), missed: run.missed, outcome });
     })();
-  }, [timeUp, game, versus, rival, onEnd, sound]);
+  }, [timeUp, game, versus, rival, onEnd, play]);
 
   const theirs = rival ? scoreAt(rival, clock.shown) : 0;
   const left = Math.ceil(Math.max(0, DUEL_MS - clock.shown) / 1000);

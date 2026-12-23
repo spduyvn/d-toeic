@@ -17,8 +17,8 @@ import { useWordPool } from "../vocab/use-word-pool";
 const CARDS: Record<GameId, { icon: IconName; blurb: string }> = {
   "xep-chu": { icon: "letters", blurb: "Xem nghĩa, xếp các chữ cái thành từ. Từ đến hạn được tính vào lịch ôn." },
   "ghep-cap": { icon: "repeat", blurb: "Nối 12 từ với nghĩa của chúng, hai bảng mỗi ván." },
-  "sinh-ton": { icon: "heart", blurb: "Chọn nghĩa đúng với 3 mạng, thời gian mỗi câu ngắn dần." },
-  "chu-roi": { icon: "letters", blurb: "Nghĩa rơi xuống, gõ đúng từ tiếng Anh trước khi chạm đáy." },
+  "sinh-ton": { icon: "heart", blurb: "Chạy trốn chó trong hẻm: chọn đúng nghĩa để nhảy qua vật cản, càng chạy càng gấp." },
+  "chu-roi": { icon: "letters", blurb: "Thùng hàng thả dù xuống kho: gõ đúng từ tiếng Anh để bắt trước khi vỡ." },
   "ghep-nghe": { icon: "volume", blurb: "Như Ghép cặp nhưng chỉ nghe, không thấy chữ." },
 };
 const DUELS: Record<DuelGame, { icon: IconName; blurb: string }> = {
@@ -98,6 +98,10 @@ export function GamesHome() {
         {list(games)}
       </div>
 
+      <label className="card flex cursor-pointer items-center gap-3">
+        <input type="checkbox" className="size-5 shrink-0 accent-brand-600" checked={settings.gameSound} onChange={(e) => void update({ gameSound: e.target.checked })} />
+        <span className="font-semibold">Âm thanh và rung trong game</span>
+      </label>
       <label className="card flex cursor-pointer items-center gap-3">
         <input type="checkbox" className="size-5 shrink-0 accent-brand-600" checked={settings.gameTimer} onChange={(e) => void update({ gameTimer: e.target.checked })} />
         <span>

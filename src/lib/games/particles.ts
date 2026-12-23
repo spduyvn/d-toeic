@@ -51,6 +51,22 @@ export function ring(x: number, y: number, rng: Rng): Particle[] {
   });
 }
 
+/** Mảnh gỗ văng ra khi thùng hàng vỡ. */
+export function splinters(x: number, y: number, rng: Rng): Particle[] {
+  return make(26, () => {
+    const max = between(rng, 0.5, 1);
+    return { x: x + between(rng, -40, 40), y, vx: between(rng, -160, 160), vy: -between(rng, 80, 260), gravity: 620, drag: 0.6, life: max, max, size: between(rng, 3, 7), grow: 0, color: pick(rng, ["#b45309", "#d97706", "#78350f", "#fcd34d"]), shape: "paper", spin: between(rng, -12, 12) };
+  });
+}
+
+/** Sao bật lên khi nhảy qua hoặc bắt trúng. */
+export function stars(x: number, y: number, rng: Rng): Particle[] {
+  return make(20, () => {
+    const max = between(rng, 0.4, 0.8);
+    return { x: x + between(rng, -14, 14), y, vx: between(rng, -130, 130), vy: -between(rng, 60, 200), gravity: 320, drag: 0.4, life: max, max, size: between(rng, 2, 4), grow: 0, color: pick(rng, ["#fde047", "#fff", "#34d399"]), shape: "streak", spin: 0 };
+  });
+}
+
 const FIRE = [["#f43f5e", "#fecdd3"], ["#fde047", "#fff7cc"], ["#34d399", "#d1fae5"], ["#60a5fa", "#dbeafe"], ["#e879f9", "#fae8ff"]] as const;
 export function firework(x: number, y: number, rng: Rng): Particle[] {
   const colors = pick(rng, FIRE);

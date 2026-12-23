@@ -33,9 +33,10 @@ Ván ngắn 1-3 phút ở `/tu-vung/tro-choi/`, màn chơi `/tu-vung/tro-choi/ch
 
 ## Hình ảnh game (`components/games/race/`)
 
-Plan ba bước: 1 phần dùng chung và đường đua Đúng hay sai ✅; 2 Sinh tồn (chạy trốn) và Chữ rơi (kho hàng); 3 Ghép cặp (kéo co, hành lý sân bay) và Xếp chữ (toa tàu).
+Plan ba bước: 1 phần dùng chung và đường đua Đúng hay sai ✅; 2 Sinh tồn (chạy trốn chó) và Chữ rơi (kho hàng) ✅; 3 Ghép cặp (kéo co, hành lý sân bay) và Xếp chữ (toa tàu).
 
 - Bốn nhân vật và ba map vẽ bằng SVG trong code (`racer-art.tsx`, `map-art.tsx`), dữ liệu và câu thoại ở `lib/games/racers.ts`. Nhân vật hư cấu: mã `ti` là Mini School, `thay` là Rose Teacher (mã đã lưu trong cài đặt, không đổi). Chỉ mượn trang phục, không vẽ giống mặt hay ghi tên, biển số của người thật.
+- Sinh tồn và Chữ rơi vẽ ở `components/games/arcade/`, nhân vật chạy bộ dùng lại `HEADS` của tay đua và theo tay đua đã chọn. `fx/use-stage.tsx` giữ phần chung của mọi cảnh: chữ lớn, rung, tốc độ trôi, đếm ngược, âm thanh.
 - Mỗi lớp nền là ô 400×130 lặp lại; vật không được tràn mép phải. Vị trí xe do `racePositions` tính từ chênh lệch điểm, luật chơi không đổi.
 - Chuyển động dùng các lớp `race-*` trong `globals.css`, tự tắt khi giảm chuyển động; hiệu ứng bằng JS phải hỏi `calmMotion()`.
 - Hạt hiệu ứng (tia lửa, khói, pháo hoa, giấy màu) tính ở `lib/games/particles.ts`, vẽ bằng `fx/fx-canvas.tsx`: một canvas, tối đa 260 hạt, chỉ chạy khi còn hạt. Chữ lớn, điểm bay, viền đỏ dùng lớp `fx-*`. Game sau dùng lại bộ này.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { seeded } from "@/lib/random";
-import { addParticles, confetti, exhaust, firework, MAX_PARTICLES, ring, smoke, stepParticles } from "./particles";
+import { addParticles, confetti, exhaust, firework, MAX_PARTICLES, ring, smoke, splinters, stars, stepParticles } from "./particles";
 
 describe("hạt hiệu ứng", () => {
   const rng = seeded(1);
@@ -10,7 +10,7 @@ describe("hạt hiệu ứng", () => {
     expect([...small, ...big].every((p) => p.vx < 0)).toBe(true);
   });
   it("mọi hiệu ứng tự tắt hết trong 4 giây", () => {
-    let all = [...exhaust(0, 0, 2, rng), ...smoke(0, 0, rng), ...ring(0, 0, rng), ...firework(0, 0, rng), ...confetti(300, rng)];
+    let all = [...exhaust(0, 0, 2, rng), ...smoke(0, 0, rng), ...ring(0, 0, rng), ...firework(0, 0, rng), ...confetti(300, rng), ...splinters(0, 0, rng), ...stars(0, 0, rng)];
     for (let i = 0; i < 80; i += 1) all = stepParticles(all, 0.05);
     expect(all).toEqual([]);
   });

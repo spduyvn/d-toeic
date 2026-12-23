@@ -14,6 +14,7 @@ import { Icon } from "../icon";
 import { useSettings } from "../settings-provider";
 import { EmptyState } from "../ui";
 import { useWordPool } from "../vocab/use-word-pool";
+import { ArcadeFinish } from "./arcade/arcade-finish";
 import { FallingGame } from "./falling-game";
 import { MatchGame } from "./match-game";
 import { MissedWords } from "./missed-words";
@@ -108,6 +109,7 @@ export function Round({ game, words, onAgain, onRetry }: { game: GameId; words: 
     return (
       <section>
         <FocusHeader title={info.title} exit={EXIT} value={info.endless ? undefined : progress.max} max={progress.max} progressLabel="Tiến độ ván" />
+        {(game === "sinh-ton" || game === "chu-roi") && <ArcadeFinish game={game} racer={settings.racer} record={end.record} />}
         <SessionSummary
           title={info.endless ? `Bạn vượt qua ${end.right} từ` : undefined}
           right={end.right}
