@@ -136,7 +136,7 @@ export function SettingsPage() {
         <Row label="Nghe chậm" htmlFor="nghe-cham" hint="Phát bài nghe 0,75 lần tốc độ (đổi được ngay trong bài)">
           <input id="nghe-cham" type="checkbox" className="h-5 w-5" checked={settings.slowAudio} onChange={(e) => set("slowAudio", e.target.checked)} />
         </Row>
-        <Row label="Giọng thiết bị ưu tiên" htmlFor="giong" hint="Cho từ vựng và khi thiếu tệp âm thanh. Bài nghe dựng sẵn trộn giọng Mỹ và Anh như đề thật">
+        <Row label="Giọng thiết bị ưu tiên" htmlFor="giong" hint="Chọn giọng Mỹ thì từ và câu ví dụ dùng âm thanh dựng sẵn; giọng khác thì máy của bạn đọc. Bài nghe luôn trộn giọng Mỹ và Anh như đề thật">
           <select id="giong" className="field" value={settings.accent} onChange={(e) => set("accent", e.target.value as Settings["accent"])}>
             <option value="us">Mỹ</option>
             <option value="uk">Anh</option>
@@ -198,7 +198,7 @@ export function SettingsPage() {
         </div>
         <h3 className="pt-2 text-sm font-semibold">Cài app</h3>
         <InstallPanel />
-        <h3 className="pt-2 text-sm font-semibold">Gói âm thanh bài nghe</h3>
+        <h3 className="pt-2 text-sm font-semibold">Gói âm thanh bài nghe và từ vựng</h3>
         <AudioPackPanel compact />
       </div>
 

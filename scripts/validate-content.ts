@@ -29,6 +29,10 @@ import { qualityIssues, type QualityItem } from "../src/lib/content/quality";
 import { dictionaryIssues, translationIssues } from "../src/lib/content/translation-checks";
 import { buildDictionary } from "../src/lib/dictionary/lookup";
 import { WORDS } from "../src/lib/vocab/data";
+import { vocabClips } from "../src/lib/vocab/audio";
+import { PART5, PART6, TOPICS } from "../src/lib/grammar/data";
+import { PART7 } from "../src/lib/reading/data";
+import { grammarTexts, optionTexts, readingTexts, vocabTexts } from "../src/lib/translate/texts";
 import { allClips, DICTATION, listeningTexts, TALKS } from "../src/lib/listening/data";
 import { grammarIssues } from "../src/lib/content/grammar-checks";
 import { vocabIssues } from "../src/lib/content/vocab-checks";
@@ -105,7 +109,7 @@ const CHECKS: { name: string; run: () => ContentIssue[] }[] = [
       const indexPath = join(audioDir, "index.json");
       const idx = existsSync(indexPath) ? schemaIssues("public/audio/index.json", AudioIndexSchema, JSON.parse(readFileSync(indexPath, "utf8"))) : { issues: [] as ContentIssue[] };
       issues.push(...idx.issues);
-      const clips = allClips();
+      const clips = [...allClips(), ...vocabClips(WORDS)];
       issues.push(...audioIssues(clips, idx.value, (key) => existsSync(join(audioDir, `${key}.mp3`))));
       const bytes = idx.value ? Object.values(idx.value.files).reduce((a, b) => a + b, 0) : 0;
       console.log(
@@ -162,12 +166,21 @@ CHECKS.push({
   name: "Bản dịch và từ điển (translations/, dictionary.json)",
   run: () => {
     const dict = schemaIssues("dictionary.json", DictionaryFileSchema, readJson("dictionary.json"));
-    const vi = schemaIssues("translations/listening.json", TranslationsSchema, readJson("translations/listening.json"));
-    const issues = [...dict.issues, ...vi.issues];
-    const texts = listeningTexts();
-    if (vi.value) issues.push(...translationIssues("translations/listening.json", texts, vi.value));
-    if (dict.value) issues.push(...dictionaryIssues([...texts, ...TALKS.flatMap((t) => t.turns.flatMap((x) => x.speaker ?? []))], buildDictionary(dict.value, WORDS)));
-    console.log(`   ${Object.keys(vi.value ?? {}).length} câu đã dịch, ${Object.keys(dict.value?.entries ?? {}).length} mục từ điển`);
+    const issues = [...dict.issues];
+    const names = new Set(dict.value?.names);
+    const all: string[] = [...TALKS.flatMap((t) => t.turns.flatMap((x) => x.speaker ?? [])), ...optionTexts(TOPICS, PART5, PART6)];
+    const bundles = { listening: listeningTexts(), vocab: vocabTexts(WORDS), grammar: grammarTexts(TOPICS), reading: readingTexts(PART5, PART6, PART7) };
+    let done = 0;
+    for (const [bundle, texts] of Object.entries(bundles)) {
+      const file = `translations/${bundle}.json`;
+      const vi = schemaIssues(file, TranslationsSchema, readJson(file));
+      issues.push(...vi.issues);
+      if (vi.value) issues.push(...translationIssues(file, texts, vi.value, names));
+      done += Object.keys(vi.value ?? {}).length;
+      all.push(...texts);
+    }
+    if (dict.value) issues.push(...dictionaryIssues(all, buildDictionary(dict.value, WORDS)));
+    console.log(`   ${done} câu đã dịch, ${Object.keys(dict.value?.entries ?? {}).length} mục từ điển`);
     return issues;
   },
 });

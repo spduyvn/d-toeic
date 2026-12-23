@@ -10,6 +10,7 @@ import { stageInfo, STAGES } from "@/lib/plan/stages";
 import { hardWords } from "@/lib/srs/plan";
 import { getWord } from "@/lib/vocab/data";
 import { HeroCard, PageLayout, SectionTitle } from "../page-layout";
+import { TapText } from "../english/english-text";
 import { useSettings } from "../settings-provider";
 import { ScoreCard } from "./score-card";
 import { useProgress, type Progress } from "./use-progress";
@@ -311,7 +312,7 @@ function HardWords({ p }: { p: Progress }) {
           <ul className="mt-2 flex flex-wrap gap-2 text-sm">
             {hard.map((c) => (
               <li key={c.wordId} className="rounded-lg bg-track px-2 py-1">
-                <span lang="en">{getWord(c.wordId)?.word ?? c.wordId.replace(/^u-/, "")}</span> <span className="text-xs text-soft">sai {c.wrong}</span>
+                <TapText text={getWord(c.wordId)?.word ?? c.wordId.replace(/^u-/, "")} /> <span className="text-xs text-soft">sai {c.wrong}</span>
               </li>
             ))}
           </ul>

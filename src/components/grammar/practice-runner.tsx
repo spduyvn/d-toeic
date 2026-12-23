@@ -13,6 +13,7 @@ import { formatClock, timeLimitMs } from "@/lib/reading/timing";
 import type { Reason } from "@/lib/mistakes/schedule";
 import { PendingReason } from "../mistakes/reason-picker";
 import { ChoiceView } from "../choice-view";
+import { useTranslations } from "../english/english-text";
 import { Clock, useRemaining } from "../reading/countdown";
 import { Passage } from "./passage";
 import { FocusHeader, FocusLoading, SessionSummary } from "../focus";
@@ -80,6 +81,7 @@ export function PracticeRunner({ mode, topic, timed = false }: { mode: PracticeM
 
   const reason = useRef<Reason | undefined>(undefined);
   const step = results.length;
+  const vi = useTranslations(mode === "bai-tap" ? "grammar" : "reading");
   const q = queue?.[step];
   const filled = useMemo(() => new Map(results.filter((r) => r.q.blank).map((r) => [r.q.blank!, r.correct])), [results]);
 
@@ -150,7 +152,7 @@ export function PracticeRunner({ mode, topic, timed = false }: { mode: PracticeM
             <p className="text-sm">Các câu sai là câu chọn từ theo nghĩa: ôn thêm ở trang Từ vựng.</p>
           ) : null}
         </SessionSummary>
-        {passage && <Passage p={passage} filled={filled} />}
+        {passage && <Passage p={passage} filled={filled} tools />}
       </section>
     );
   }
@@ -159,7 +161,7 @@ export function PracticeRunner({ mode, topic, timed = false }: { mode: PracticeM
   return (
     <section className="space-y-4">
       {header}
-      {passage && <Passage p={passage} current={q.blank} filled={filled} />}
+      {passage && <Passage p={passage} current={q.blank} filled={filled} tools />}
       <ChoiceView
         key={`${round}:${q.id}`}
         label={label}
@@ -169,6 +171,7 @@ export function PracticeRunner({ mode, topic, timed = false }: { mode: PracticeM
         options={q.options}
         correctIndex={q.correctIndex}
         explanation={q.why}
+        english={{ prompt: vi(q.prompt), options: q.source === "part6" ? q.options.map(vi) : undefined }}
         after={(correct) => (
           <>
             <TopicLinks topics={q.topics} strong={!correct} />

@@ -10,6 +10,7 @@ import { isMulti, p7QuestionId, P7_SKILL_LABELS, pickPart7, readingOptions } fro
 import { formatClock, timeLimitMs } from "@/lib/reading/timing";
 import { ActionBar, FocusHeader, FocusLoading } from "../focus";
 import { SavedReason } from "../mistakes/reason-picker";
+import { useTranslations } from "../english/english-text";
 import { FlowActions, useFlow } from "../plan/flow";
 import { useSettings } from "../settings-provider";
 import { Clock, useRemaining } from "./countdown";
@@ -53,6 +54,7 @@ function Part7Runner({ kind, timed }: { kind: Kind; timed: boolean }) {
 }
 
 function SetRun({ item, title, timed, onNext }: { item: Part7Item; title: string; timed: boolean; onNext: () => void }) {
+  const vi = useTranslations("reading");
   const flow = useFlow();
   const qs = useMemo(() => item.questions.map((q) => ({ q: q.q, why: q.why, skill: q.skill, ...readingOptions(q, Math.random) })), [item]);
   const [picked, setPicked] = useState<(number | undefined)[]>(() => qs.map(() => undefined));
@@ -85,10 +87,10 @@ function SetRun({ item, title, timed, onNext }: { item: Part7Item; title: string
       )}
       <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
         <div className="lg:sticky lg:top-18 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto">
-          <Passages item={item} />
+          <Passages item={item} tools />
         </div>
         <div className="space-y-4">
-          <SetQuestions questions={qs} picked={picked} onPick={pick} reveal after={(qi, ok) => !ok && <SavedReason kind="part7" itemId={p7QuestionId(item.id, qi + 1)} />} />
+          <SetQuestions questions={qs} picked={picked} onPick={pick} reveal vi={vi} after={(qi, ok) => !ok && <SavedReason kind="part7" itemId={p7QuestionId(item.id, qi + 1)} />} />
           {done && (
             <div className="card space-y-2" role="status">
               <h2 className="text-lg font-semibold">

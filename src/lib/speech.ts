@@ -2,6 +2,7 @@
  * Phát âm bằng Web Speech API của thiết bị. Đây là phương án dự phòng: bài nghe dùng âm thanh dựng sẵn
  * (lib/audio-pack.ts); giọng thiết bị chỉ dùng cho từ vựng và khi chưa tải được tệp âm thanh.
  */
+import { splitSentences } from "./listening/clip";
 import type { Settings } from "./settings";
 
 const LANG: Record<Settings["accent"], string> = { us: "en-US", uk: "en-GB", au: "en-AU", ca: "en-CA" };
@@ -31,7 +32,8 @@ function utterance(text: string, opts: { slow?: boolean; accent?: Settings["acce
 export function speak(text: string, opts: { slow?: boolean; accent?: Settings["accent"] } = {}): boolean {
   if (!canSpeak()) return false;
   window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(utterance(text, opts));
+  // Đọc từng câu: Chrome tự ngắt một lượt đọc dài quá chừng 15 giây.
+  for (const s of text.split("\n").flatMap(splitSentences)) if (s.trim()) window.speechSynthesis.speak(utterance(s, opts));
   return true;
 }
 

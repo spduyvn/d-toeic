@@ -32,7 +32,7 @@ const NO_STATS = { right: 0, wrong: 0, words: new Set<string>(), missed: new Set
 export function SessionRunner({ mode, topic }: { mode: SessionMode; topic?: string }) {
   const { settings, loaded } = useSettings();
   const flow = useFlow();
-  const { available: canSpeak, say } = useSpeech();
+  const { canSay, say } = useSpeech();
   const pool = useWordPool();
   const WORDS = pool.words;
   const [queue, setQueue] = useState<SessionStep[] | null>(null);
@@ -73,6 +73,7 @@ export function SessionRunner({ mode, topic }: { mode: SessionMode; topic?: stri
   // Sinh câu hỏi một lần cho mỗi bước (không sinh lại khi giao diện vẽ lại)
   const question: VocabQuestion | null = useMemo(() => {
     if (!step || step.type !== "ask" || !word) return null;
+    const canSpeak = canSay(word.word);
     const avail = availableKinds(word, { canSpeak });
     const card = cards.get(word.id);
     // Hỏi lại sau khi sai thì dùng kiểu dễ nhất có thể
@@ -161,8 +162,8 @@ export function SessionRunner({ mode, topic }: { mode: SessionMode; topic?: stri
             </button>
           </ActionBar>
         </div>
-      ) : question ? (
-        <QuestionView key={`${question.id}:${done}`} q={question} onDone={answered} />
+      ) : question && word ? (
+        <QuestionView key={`${question.id}:${done}`} q={question} word={word} onDone={answered} />
       ) : null}
     </section>
   );

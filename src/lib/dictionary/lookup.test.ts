@@ -21,6 +21,13 @@ describe("tách từ", () => {
     expect(t.map((x) => x.text).join("")).toBe(s);
     expect(t.filter((x) => x.word).map((x) => x.text)).toEqual(["I'll", "e-mail", "Dr", "Chen's", "office", "at", "a.m.", "Room"]);
   });
+
+  it("e-mail, trang web và số thứ tự không phải là từ để tra", () => {
+    const s = "Write to jobs@brightmart.example or see northgate.example/careers by the 25th.";
+    const t = tokenize(s);
+    expect(t.map((x) => x.text).join("")).toBe(s);
+    expect(t.filter((x) => x.word).map((x) => x.text)).toEqual(["Write", "to", "or", "see", "by", "the"]);
+  });
 });
 
 describe("tra từ", () => {

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { recordPracticeAnswer } from "@/db/practice-repo";
 import { getDb } from "@/db/schema";
 import { useRecognizer } from "@/hooks/use-recognizer";
+import { EnglishLine, useTranslations } from "../english/english-text";
 import { useSpeech } from "@/hooks/use-speech";
 import { allPairs, buildPairQuiz, buildStressQuiz, judgePair, practiceSentences, scoreSentence, type PairJudgement, type PairQuestion, type SentenceScore, type StressQuestion } from "@/lib/pronunciation/drills";
 import { PAIR_GROUPS, PAIR_VOICES, pairClip } from "@/lib/pronunciation/pairs";
@@ -207,7 +208,7 @@ function PairSpeak({ group, onPos, onDone }: { group: string; onPos: OnPos; onDo
       <div>
         <p className="text-3xl font-bold" lang="en">{it.target.word}</p>
         <p className="mt-1 text-sm"><Ipa ipa={it.target.ipa} /> · {it.target.vi}</p>
-        <p className="mt-1 text-sm text-muted">Đừng đọc thành <span lang="en">{it.other.word}</span> {it.other.ipa}</p>
+        <p className="mt-1 text-sm text-muted">Đừng đọc thành <span lang="en">{it.other.word}</span> {it.other.ipa} ({it.other.vi})</p>
       </div>
       <p className="text-sm">{it.group.tip}</p>
       <div className="flex flex-wrap gap-2">
@@ -232,7 +233,7 @@ function PairSpeak({ group, onPos, onDone }: { group: string; onPos: OnPos; onDo
 
 function StressQuiz({ onPos, onDone }: { onPos: OnPos; onDone: Done }) {
   const { settings } = useSettings();
-  const { say, available } = useSpeech();
+  const { say, canSay } = useSpeech();
   const qs = useClientValue<StressQuestion[]>(() => buildStressQuiz(WORDS, LENGTH["trong-am"], { stage: Math.max(2, settings.stage) }));
   const [i, setI] = useState(0);
   const [right, setRight] = useState(0);
@@ -251,7 +252,7 @@ function StressQuiz({ onPos, onDone }: { onPos: OnPos; onDone: Done }) {
         explanation={
           <p className="flex flex-wrap items-center gap-2">
             Trọng âm: <Ipa ipa={q.ipa} />
-            {available && <button type="button" className="btn-ghost" onClick={() => say(q.word)}><Icon name="volume" /> Nghe</button>}
+            {canSay(q.word) && <button type="button" className="btn-ghost" onClick={() => say(q.word)}><Icon name="volume" /> Nghe</button>}
           </p>
         }
         onDone={(correct, ms) => {
@@ -262,7 +263,7 @@ function StressQuiz({ onPos, onDone }: { onPos: OnPos; onDone: Done }) {
           else setI(i + 1);
         }}
       >
-        {available && <button type="button" className="btn-ghost" onClick={() => say(q.word)}><Icon name="volume" /> Nghe từ (giọng của thiết bị)</button>}
+        {canSay(q.word) && <button type="button" className="btn-ghost" onClick={() => say(q.word)}><Icon name="volume" /> Nghe từ</button>}
       </ChoiceView>
     </div>
   );
@@ -272,7 +273,7 @@ const TOKEN_CLS = { good: "text-emerald-700 dark:text-emerald-300", close: "text
 
 function ReadAloud({ onPos, onDone }: { onPos: OnPos; onDone: Done }) {
   const { settings } = useSettings();
-  const { say, available } = useSpeech();
+  const vi = useTranslations("vocab");
   const rec = useRecognizer();
   const list = useClientValue(() => shuffle(practiceSentences(WORDS, Math.max(1, settings.stage))).slice(0, LENGTH.cau));
   const [i, setI] = useState(0);
@@ -299,9 +300,8 @@ function ReadAloud({ onPos, onDone }: { onPos: OnPos; onDone: Done }) {
 
   return (
     <div className="card space-y-4">
-      <p className="text-xl font-semibold" lang="en">{s.text}</p>
+      <EnglishLine className="text-xl font-semibold" text={s.text} vi={vi(s.text)} />
       <div className="flex flex-wrap gap-2">
-        {available && <button type="button" className="btn-ghost" onClick={() => say(s.text)}><Icon name="volume" /> Nghe mẫu</button>}
         <button type="button" className="btn-primary" onClick={() => (rec.listening ? rec.stop() : void speak())}>
           <Icon name={rec.listening ? "stop" : "mic"} /> {rec.listening ? "Đang nghe… bấm để dừng" : result ? "Đọc lại" : "Bấm rồi đọc"}
         </button>

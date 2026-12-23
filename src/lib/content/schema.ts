@@ -73,7 +73,7 @@ export const DictionaryFileSchema = z.object({
   /** Dạng bất quy tắc → dạng gốc. */
   forms: z.record(z.string(), z.string()),
   /** Tên riêng viết thường. */
-  names: z.array(z.string().regex(/^[a-zà-ÿ]+$/)),
+  names: z.array(z.string().regex(/^[a-zà-ÿ-]+$/)),
 });
 export type DictionaryFile = z.infer<typeof DictionaryFileSchema>;
 

@@ -5,6 +5,7 @@ import { getDb } from "@/db/schema";
 import { useLive } from "@/hooks/use-live";
 import { KIND_LABELS, mistakeItem } from "@/lib/mistakes/items";
 import { dayStart, INTERVALS, MISTAKE_KINDS, mistakePlan, reasonCounts, REASON_LABELS, reviewMinutes, type MistakeKind, type MistakeRow, type Reason } from "@/lib/mistakes/schedule";
+import { EnglishLine, spoken, useTranslations } from "../english/english-text";
 import { Icon } from "../icon";
 import { HeroCard, PageLayout, SectionTitle } from "../page-layout";
 import { EmptyState, Loading, ProgressBar, Tag } from "../ui";
@@ -144,6 +145,7 @@ export function MistakesPage() {
 
 function Row({ r, now }: { r: MistakeRow; now: number }) {
   const it = mistakeItem(r.itemId);
+  const vi = useTranslations(r.kind === "grammar" ? "grammar" : ["part5", "part6", "part7"].includes(r.kind) ? "reading" : "listening");
   if (!it) return null;
   const due = r.due <= now;
   return (
@@ -162,9 +164,9 @@ function Row({ r, now }: { r: MistakeRow; now: number }) {
         </summary>
         <div className="space-y-1.5 px-4 pb-4 text-sm">
           <p className="text-muted">{it.context}</p>
-          <p>
-            Đáp án: <span lang="en" className="font-semibold">{it.answer}</span>
-          </p>
+          {it.titleLang && <EnglishLine text={it.title} vi={vi(it.title)} speech={spoken(it.title, it.answer)} />}
+          <p className="font-semibold">Đáp án:</p>
+          {it.answer.split(" → ").map((a) => <EnglishLine key={a} text={a} vi={vi(a)} />)}
           <p className="text-soft">{it.why}</p>
           <SavedReason kind={r.kind} itemId={r.itemId} value={r.reason} />
         </div>

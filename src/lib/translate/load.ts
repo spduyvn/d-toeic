@@ -8,6 +8,9 @@ const cache = new Map<string, Promise<Translations>>();
 
 const BUNDLES = {
   listening: () => import("@content/translations/listening.json"),
+  vocab: () => import("@content/translations/vocab.json"),
+  grammar: () => import("@content/translations/grammar.json"),
+  reading: () => import("@content/translations/reading.json"),
 } as const;
 export type Bundle = keyof typeof BUNDLES;
 

@@ -13,11 +13,12 @@ import { Passage } from "../grammar/passage";
 import { PlayerBar, Transcript } from "../listening/player-ui";
 import { Part1Question, Part2Question, useAutoPlay } from "../listening/questions";
 import { usePlayer } from "../listening/use-player";
+import { WordExample } from "../vocab/question-view";
 import { Passages } from "../reading/passages";
 
 interface CommonProps {
   label: string;
-  /** Ôn câu sai: trả lời xong thì hiện cả lời thoại của bài Part 3/4 để nghe lại. */
+  /** Ôn câu sai: dịch và tra từ mở sẵn, trả lời xong thì hiện cả lời thoại của bài Part 3/4 để nghe lại. */
   review?: boolean;
   /** Nội dung hiện sau lời giải. */
   after?: (correct: boolean) => ReactNode;
@@ -35,7 +36,7 @@ export function BankQuestion({ id, ...common }: CommonProps & { id: string }) {
   return kind === "p1" || kind === "p2" || kind === "t" ? <ListenQuestion {...props} /> : <TextQuestion {...props} />;
 }
 
-function TextQuestion({ kind, refId, n, label, after, onDone }: RefProps) {
+function TextQuestion({ kind, refId, n, label, review, after, onDone }: RefProps) {
   const q = useMemo(() => {
     if (kind === "w") {
       const w = getWord(refId);
@@ -61,13 +62,18 @@ function TextQuestion({ kind, refId, n, label, after, onDone }: RefProps) {
     if (!set || !item) return null;
     return { prompt: item.q, lang: "en", ...readingOptions(item, Math.random), why: item.why, set };
   }, [kind, refId, n]);
+  const vi = useTranslations(kind === "g" ? "grammar" : "reading");
+  // Bài kiểm tra: dịch và tra từ chỉ mở sau khi trả lời. Ôn câu sai thì mở ngay.
+  const [answered, setAnswered] = useState(false);
+  const tools = answered || !!review;
   if (!q) return <p role="alert">Không tìm thấy câu {refId}.</p>;
+  const word = kind === "w" ? getWord(refId) : undefined;
   const passage = kind === "p6" ? getPassage(refId) : undefined;
   return (
     <div className="space-y-4">
-      {passage && <Passage p={passage} current={Number(n)} filled={NONE_FILLED} />}
-      {q.set && <Passages item={q.set} />}
-      <ChoiceView label={label} prompt={q.prompt} promptLang={q.lang} optionsLang={kind === "w" ? undefined : "en"} options={q.options} correctIndex={q.correctIndex} explanation={q.why} after={after} onDone={onDone} />
+      {passage && <Passage p={passage} current={Number(n)} filled={answered ? new Map([[Number(n), true]]) : NONE_FILLED} tools={tools} />}
+      {q.set && <Passages item={q.set} tools={tools} />}
+      <ChoiceView label={label} prompt={q.prompt} promptLang={q.lang} optionsLang={kind === "w" ? undefined : "en"} options={q.options} correctIndex={q.correctIndex} explanation={word ? <><p>{q.why}</p><WordExample word={word} /></> : q.why} english={kind === "w" ? undefined : { prompt: vi(q.prompt), options: kind === "p6" || kind === "p7" ? q.options.map(vi) : undefined, locked: !review }} onAnswered={() => setAnswered(true)} after={after} onDone={onDone} />
     </div>
   );
 }

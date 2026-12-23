@@ -21,8 +21,9 @@ Câu chép chính tả không soạn riêng: lấy từ câu đúng của Part 1
 - Giọng trong nội dung là mã trung tính (`us-f1`, `uk-m2`...), nối với giọng Kokoro trong `src/lib/listening/voices.ts`.
 - Dựng: `npm run audio:setup` (một lần, cài `kokoro-js` vào `tools/audio`, tải mô hình Kokoro-82M ONNX khoảng 330 MB từ Hugging Face), rồi `npm run audio`. Chỉ câu chưa có tệp mới được dựng; tệp không còn dùng bị xóa; `public/audio/index.json` được ghi lại. Khoảng 1 giây CPU mỗi câu (fp32).
 - `validate-content` báo lỗi nếu có câu thiếu tệp, nên sửa nội dung mà quên dựng thì CI chặn.
+- Kho từ cũng nằm trong gói: mỗi từ và câu ví dụ đầu một tệp (`src/lib/vocab/audio.ts`). Mô hình đọc sai một số từ khi đứng riêng, nên từ trong kho được dựng theo phiên âm của kho (`fix` trong `plan.json`); chỗ nào không sửa được thì công cụ in "chưa sửa được".
 - Nhiều câu mới thì chia phần chạy song song: `SHARD=1/3 node tools/audio/render.mjs` (và 2/3, 3/3), rồi chạy `npm run audio` để dọn tệp thừa và ghi `index.json`.
-- Tệp âm thanh được commit (khoảng 10 MB cho 860 câu) để CI không phải chạy mô hình.
+- Tệp âm thanh được commit (khoảng 38 MB cho 3.842 câu, trong đó gần 3.000 là từ và câu ví dụ) để CI không phải chạy mô hình.
 
 ## Offline
 

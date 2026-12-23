@@ -10,6 +10,7 @@ import { Verdict } from "../choice-view";
 import { ActionBar, KeyHint, useScrollTop } from "../focus";
 import { Icon } from "../icon";
 import { useSettings } from "../settings-provider";
+import { WordExample } from "../vocab/question-view";
 import { SpeakButton } from "../vocab/speak-button";
 import { useWordPool } from "../vocab/use-word-pool";
 import { POS_VI } from "../vocab/word-card";
@@ -123,7 +124,7 @@ function SpellWord({ word, round, label, onRunning, onDone }: { word: Word; roun
           <p>
             <span className="text-lg font-bold" lang="en">{word.word}</span> <span className="font-ipa">{word.ipa}</span>
           </p>
-          <p lang="en">{word.example}</p>
+          <WordExample word={word} />
         </div>
       )}
 

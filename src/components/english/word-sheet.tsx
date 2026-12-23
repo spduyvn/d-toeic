@@ -87,6 +87,15 @@ export function WordSheet({ target, close }: { target: Target; close: () => void
             <SpeakButton text={text} />
           </div>
         )}
+        {target.vi && settings.translation !== "off" && (
+          <section className="flex items-start gap-2 border-t border-line pt-3">
+            <div className="min-w-0 flex-1">
+              <p className="text-xs text-muted">Cả câu</p>
+              <p>{target.vi}</p>
+            </div>
+            <SpeakButton text={target.speech ?? sentence} label="Nghe cả câu" />
+          </section>
+        )}
       </div>
     </div>
   );

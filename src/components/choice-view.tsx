@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ActionBar, KeyHint, useScrollTop } from "./focus";
 import { useSpeech } from "@/hooks/use-speech";
-import { ChoiceOption, TapText, useShowVi, ViButton } from "./english/english-text";
+import { ChoiceOption, spoken, TapText, useShowVi, ViButton, ViText } from "./english/english-text";
 import { gradedState } from "./ui";
 import { Icon } from "./icon";
 
@@ -19,9 +19,11 @@ export interface ChoiceViewProps {
   explanation: ReactNode;
   /**
    * Câu hỏi và phương án tiếng Anh có công cụ dịch, nghe và tra từ. `locked`: chỉ mở sau khi trả lời (bài kiểm tra).
-   * Chỉ truyền khi bản dịch không phải là đáp án.
+   * Nghĩa của đáp án nằm trong ngoặc vuông của bản dịch và chỉ hiện sau khi trả lời (`translate/mask.ts`).
    */
-  english?: { prompt?: string; options: (string | undefined)[]; locked?: boolean };
+  english?: { prompt?: string; options?: (string | undefined)[]; locked?: boolean };
+  /** Gọi ngay khi chọn xong, trước khi bấm Tiếp (vd để mở bản dịch của bài đọc bên trên). */
+  onAnswered?: () => void;
   /** Nội dung chèn giữa câu hỏi và phương án (vd nút nghe lại). */
   children?: ReactNode;
   /** Nội dung hiện sau lời giải (vd liên kết bài học). Nhận kết quả đúng/sai. */
@@ -31,7 +33,7 @@ export interface ChoiceViewProps {
 }
 
 /** Một câu trắc nghiệm: chọn bằng chuột hoặc phím 1-4; trả lời xong hiện lời giải và nút Tiếp (Enter). Đổi `key` để sang câu mới. */
-export function ChoiceView({ label, prompt, promptLang, optionsLang, options, correctIndex, explanation, english, children, after, onDone }: ChoiceViewProps) {
+export function ChoiceView({ label, prompt, promptLang, optionsLang, options, correctIndex, explanation, english, children, after, onAnswered, onDone }: ChoiceViewProps) {
   const [picked, setPicked] = useState<number | null>(null);
   const started = useRef(Date.now());
   const elapsed = useRef(0);
@@ -50,6 +52,7 @@ export function ChoiceView({ label, prompt, promptLang, optionsLang, options, co
     if (picked !== null) return;
     elapsed.current = Date.now() - started.current;
     setPicked(i);
+    onAnswered?.();
     setTimeout(() => {
       nextRef.current?.focus({ preventScroll: true });
       feedbackRef.current?.scrollIntoView({ block: "nearest" });
@@ -72,9 +75,13 @@ export function ChoiceView({ label, prompt, promptLang, optionsLang, options, co
   const answered = picked !== null;
   const correct = picked === correctIndex;
   const vi = useShowVi();
-  const { available: canSpeak, say } = useSpeech();
+  const { canSay, say } = useSpeech();
   const tools = english && (answered || !english.locked) ? english : undefined;
   const showVi = !!tools && vi.shown;
+  const text = promptLang === "en" && typeof prompt === "string" ? prompt : undefined;
+  // Câu điền chỗ trống: trả lời xong thì đọc trọn câu đã điền.
+  const speech = !text ? "" : answered && text.includes("___") ? spoken(text, options[correctIndex]) : [spoken(text), ...options].join(" \n ");
+  const hasVi = !!tools && (!!tools.prompt || !!tools.options?.some(Boolean));
 
   // Bấm Tiếp hai lần liền nhau chỉ tính một: nếu không, câu này bị ghi hai lần và câu sau bị nhảy qua.
   const next = async () => {
@@ -91,12 +98,12 @@ export function ChoiceView({ label, prompt, promptLang, optionsLang, options, co
   return (
     <div className="space-y-4">
       <p className="text-xs font-medium uppercase tracking-wide text-muted">{label}</p>
-      <h2 ref={promptRef} tabIndex={-1} className="text-xl font-semibold outline-none!" lang={promptLang}>{tools && typeof prompt === "string" ? <TapText text={prompt} /> : prompt}</h2>
-      {showVi && tools.prompt && <p className="italic text-soft">{tools.prompt}</p>}
-      {tools && typeof prompt === "string" && (
+      <h2 ref={promptRef} tabIndex={-1} className="text-xl font-semibold outline-none!" lang={promptLang}>{tools && text ? <TapText text={text} /> : prompt}</h2>
+      {showVi && tools.prompt && <p className="italic text-soft"><ViText vi={tools.prompt} open={() => answered} /></p>}
+      {tools && (text || hasVi) && (
         <div className="flex flex-wrap gap-2">
-          {canSpeak && <button type="button" className="btn-ghost min-h-10 px-3 text-sm" onClick={() => say([prompt, ...options].join(" \n "))}><Icon name="volume" /> Nghe câu hỏi</button>}
-          {vi.allowed && <ViButton shown={vi.shown} onClick={vi.toggle} label="Dịch câu hỏi" />}
+          {text && canSay(speech) && <button type="button" className="btn-ghost min-h-10 px-3 text-sm" onClick={() => say(speech)}><Icon name="volume" /> Nghe câu hỏi</button>}
+          {vi.allowed && hasVi && <ViButton shown={vi.shown} onClick={vi.toggle} label={tools.prompt ? "Dịch câu hỏi" : "Dịch phương án"} />}
         </div>
       )}
       {children}
@@ -108,7 +115,7 @@ export function ChoiceView({ label, prompt, promptLang, optionsLang, options, co
               <ChoiceOption
                 text={opt}
                 lang={optionsLang}
-                vi={showVi ? tools.options[i] : undefined}
+                vi={showVi ? tools.options?.[i] : undefined}
                 mark={<kbd className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-track text-xs">{i + 1}</kbd>}
                 state={state}
                 answered={answered}

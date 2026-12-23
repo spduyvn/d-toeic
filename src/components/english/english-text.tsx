@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { Fragment, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { useSpeech } from "@/hooks/use-speech";
 import { tokenize } from "@/lib/dictionary/lookup";
 import { loadTranslations, type Bundle, type Translations } from "@/lib/translate/load";
+import { viParts } from "@/lib/translate/mask";
 import { Icon } from "../icon";
 import { useSettings } from "../settings-provider";
 import { choiceClass, type ChoiceState } from "../ui";
@@ -22,11 +23,23 @@ export function useTranslations(bundle: Bundle = "listening"): (text: string) =>
   return (text) => (Object.hasOwn(all, text) ? all[text] : undefined);
 }
 
+const ALL_OPEN = () => true;
+
+/** Bản dịch có thể chứa nghĩa của đáp án trong ngoặc vuông: `open(n)` false thì hiện thành chỗ trống. */
+export function ViText({ vi, open = ALL_OPEN }: { vi: string; open?: (n: number) => boolean }) {
+  return viParts(vi, open).map((p, i) => (p.answer ? <strong key={i}>{p.text}</strong> : <Fragment key={i}>{p.text}</Fragment>));
+}
+
+/** Lời đọc của câu có chỗ trống: điền đáp án khi đã biết, chưa thì đọc "blank" như đề thật. */
+export const spoken = (text: string, answer?: string) => text.replace(/_{3,}/g, answer ?? "blank");
+
 /**
  * Câu tiếng Anh chạm được từng từ để tra. Cả câu là một điểm dừng Tab: mũi tên trái phải đi từng từ,
  * Enter mở bảng tra. Trình đọc màn hình nghe trọn câu khi vào nhóm.
+ * `vi`: bản dịch cả câu để hiện trong bảng tra (dùng ở bài đọc dài, nơi không có nút Dịch cạnh từng câu).
+ * `slot(n)`: vẽ chỗ trống [n] nằm trong câu.
  */
-export function TapText({ text }: { text: string }) {
+export function TapText({ text, vi, speech, slot }: { text: string; vi?: ReactNode; speech?: string; slot?: (n: number) => ReactNode }) {
   const tokens = useMemo(() => tokenize(text), [text]);
   const firstWord = tokens.findIndex((t) => t.word);
   const [stop, setStop] = useState(firstWord);
@@ -35,6 +48,7 @@ export function TapText({ text }: { text: string }) {
   const box = useRef<HTMLSpanElement>(null);
 
   const onKeyDown = (e: KeyboardEvent) => {
+    if (e.defaultPrevented) return;
     const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     if (!dir) return;
     let i = stop + dir;
@@ -42,25 +56,27 @@ export function TapText({ text }: { text: string }) {
     if (!tokens[i]) return;
     e.preventDefault();
     setStop(i);
-    box.current?.querySelector<HTMLElement>(`[data-i="${i}"]`)?.focus();
+    box.current?.querySelector<HTMLElement>(`[data-i="${id}:${i}"]`)?.focus();
   };
+
+  const raw = (s: string) => (slot ? s.split(/(\[\d\])/).map((x, i) => (/^\[\d\]$/.test(x) ? <Fragment key={i}>{slot(Number(x[1]))}</Fragment> : x)) : s);
 
   return (
     <span ref={box} lang="en" role="group" aria-label={text} onKeyDown={onKeyDown}>
       {tokens.map((t, i) => {
         // Dấu câu dính liền với từ trước nó: gom vào một khối để không bị rớt xuống dòng dưới.
-        if (!t.word) return <span key={i}>{tokens[i - 1]?.word ? t.text.replace(/^\S+/, "") : t.text}</span>;
+        if (!t.word) return <span key={i}>{raw(tokens[i - 1]?.word ? t.text.replace(/^\S+/, "") : t.text)}</span>;
         const tail = tokens[i + 1]?.word === false ? /^\S+/.exec(tokens[i + 1].text)?.[0] : undefined;
         const word = (
           <button
             key={i}
             type="button"
-            data-i={i}
+            data-i={`${id}:${i}`}
             tabIndex={i === stop ? 0 : -1}
             className={`inline cursor-pointer rounded-sm text-left hover:underline hover:decoration-dotted hover:underline-offset-4 ${active === `${id}:${i}` ? "bg-brand-600 text-white" : ""}`}
             onClick={(e) => {
               setStop(i);
-              open({ key: `${id}:${i}`, sentence: text, index: i, el: e.currentTarget });
+              open({ key: `${id}:${i}`, sentence: text, index: i, el: e.currentTarget, vi, speech });
             }}
           >
             {t.text}
@@ -95,9 +111,9 @@ export function ViButton({ shown, onClick, label = "Dịch", what }: { shown: bo
   );
 }
 
-function PlayButton({ text, speech = text, onPlay, playing }: { text: string; /** Lời cho giọng thiết bị đọc, mặc định là `text`. */ speech?: string; onPlay?: () => void; playing: boolean }) {
-  const { available, say } = useSpeech();
-  if (!onPlay && !available) return null;
+export function PlayButton({ text, speech = text, onPlay, playing }: { text: string; /** Lời cho giọng thiết bị đọc, mặc định là `text`. */ speech?: string; onPlay?: () => void; playing: boolean }) {
+  const { canSay, say } = useSpeech();
+  if (!onPlay && !canSay(speech)) return null;
   return (
     <button
       type="button"
@@ -114,7 +130,7 @@ function PlayButton({ text, speech = text, onPlay, playing }: { text: string; /*
  * Một câu tiếng Anh đầy đủ công cụ: chạm từ để tra, nút nghe, nút dịch.
  * `onPlay` phát âm thanh dựng sẵn; không có thì đọc bằng giọng thiết bị.
  */
-export function EnglishLine({ text, vi, onPlay, playing = false, prefix, showVi, className = "" }: { text: string; vi?: string; onPlay?: () => void; playing?: boolean; prefix?: ReactNode; /** Hiện sẵn bản dịch (vd đã bấm "Dịch cả bài"). */ showVi?: boolean; className?: string }) {
+export function EnglishLine({ text, vi, onPlay, playing = false, prefix, showVi, speech, className = "" }: { text: string; vi?: string; speech?: string; onPlay?: () => void; playing?: boolean; prefix?: ReactNode; /** Hiện sẵn bản dịch (vd đã bấm "Dịch cả bài"). */ showVi?: boolean; className?: string }) {
   const { shown, toggle, allowed } = useShowVi(showVi);
   return (
     <div className={className}>
@@ -123,10 +139,10 @@ export function EnglishLine({ text, vi, onPlay, playing = false, prefix, showVi,
           {prefix}
           <TapText text={text} />
         </div>
-        <PlayButton text={text} onPlay={onPlay} playing={playing} />
+        <PlayButton text={text} speech={speech} onPlay={onPlay} playing={playing} />
         {allowed && vi && <ViButton shown={shown} onClick={toggle} what={text} />}
       </div>
-      {shown && vi && <p className="mb-1.5 border-l-2 border-current pl-2 text-sm italic">{vi}</p>}
+      {shown && vi && <p className="mb-1.5 border-l-2 border-current pl-2 text-sm italic"><ViText vi={vi} /></p>}
     </div>
   );
 }
@@ -141,7 +157,7 @@ export function ChoiceOption({ text, lang, vi, mark, state, answered, chosen, on
       {mark}
       <span className="min-w-0">
         {answered && tap ? <TapText text={text} /> : <span lang={lang}>{text}</span>}
-        {vi && <span className="block text-sm italic">{vi}</span>}
+        {vi && <span className="block text-sm italic"><ViText vi={vi} /></span>}
       </span>
       {answered && state === "correct" && <Icon name="check" label="đáp án đúng" className="ml-auto size-5 shrink-0 text-emerald-700 dark:text-emerald-300" />}
       {answered && state === "wrong" && <Icon name="x" label="bạn chọn, sai" className="ml-auto size-5 shrink-0 text-red-700 dark:text-red-300" />}
@@ -166,8 +182,26 @@ export function QuestionHead({ n, q, options, vi, children }: { n: number; q: st
         <PlayButton text={q} speech={[q, ...options].join(" \n ")} playing={false} />
         {allowed && meaning && <ViButton shown={shown} onClick={toggle} what={q} />}
       </div>
-      {shown && meaning && <p className="text-sm italic text-soft">{meaning}</p>}
+      {shown && meaning && <p className="text-sm italic text-soft"><ViText vi={meaning} /></p>}
       {children(shown)}
     </>
+  );
+}
+
+/** Một từ liên quan (họ từ, đồng nghĩa...): bấm để xem nghĩa, nghe và lưu. */
+export function LookupChip({ text, note }: { text: string; note?: string }) {
+  const id = useId();
+  const { active, open } = useWordLookup();
+  const index = tokenize(text).findIndex((t) => t.word);
+  return (
+    <button
+      type="button"
+      lang="en"
+      className={`inline-flex min-h-10 items-center gap-1.5 rounded-lg border px-2.5 ${active === id ? "border-brand-600 bg-brand-600 text-white" : "border-line hover:bg-track"}`}
+      onClick={(e) => open({ key: id, sentence: text, index, el: e.currentTarget })}
+    >
+      {text}
+      {note && <span className="text-xs opacity-75">{note}</span>}
+    </button>
   );
 }

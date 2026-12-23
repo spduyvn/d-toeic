@@ -9,6 +9,10 @@ export interface Target {
   sentence: string;
   index: number;
   el: HTMLElement;
+  /** Bản dịch cả câu, khi nơi chạm chưa hiện sẵn. */
+  vi?: ReactNode;
+  /** Lời đọc cả câu, nếu khác chữ đang hiện (câu có chỗ trống). */
+  speech?: string;
 }
 
 const LookupContext = createContext<{ active: string | null; open: (t: Target) => void }>({ active: null, open: () => {} });

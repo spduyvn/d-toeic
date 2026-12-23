@@ -1,8 +1,20 @@
+"use client";
+
+import type { ReactNode } from "react";
 import type { Part7Item } from "@/lib/content/schema";
 import { FORMAT_LABELS } from "@/lib/reading/data";
+import { chatMessages, isChat } from "@/lib/translate/segments";
+import { useShowVi, useTranslations } from "../english/english-text";
+import { PassageText, PassageTools } from "../english/passage-text";
 
-/** Các bài đọc của một bộ Part 7. Chuỗi tin nhắn tách từng tin; các vị trí [1]-[4] được tô nổi. */
-export function Passages({ item }: { item: Part7Item }) {
+const Mark = ({ n }: { n: number }) => <span className="rounded bg-track px-1 font-mono text-sm font-semibold">[{n}]</span>;
+const slot = (n: number) => <Mark n={n} />;
+
+/**
+ * Các bài đọc của một bộ Part 7. Chuỗi tin nhắn tách từng tin; các vị trí [1]-[4] được tô nổi.
+ * `tools`: có dịch, nghe, tra từ (tắt trong lúc thi).
+ */
+export function Passages({ item, tools = false }: { item: Part7Item; tools?: boolean }) {
   return (
     <div className="space-y-3">
       <p className="text-xs font-medium uppercase tracking-wide text-muted">
@@ -14,35 +26,36 @@ export function Passages({ item }: { item: Part7Item }) {
             {item.passages.length > 1 ? `Bài ${i + 1} · ` : ""}
             {p.kind}
           </p>
-          {item.format === "chuoi" || p.kind === "Tin nhắn" ? <Chat text={p.text} /> : <Body text={p.text} />}
+          {tools ? <Tapped text={p.text} chat={isChat(item, p)} /> : isChat(item, p) ? <Chat text={p.text} body={(b) => <p className="whitespace-pre-line">{b}</p>} /> : <Body text={p.text} />}
         </article>
       ))}
     </div>
   );
 }
 
+function Tapped({ text, chat }: { text: string; chat: boolean }) {
+  const vi = useTranslations("reading");
+  const { shown, toggle, allowed } = useShowVi();
+  const body = (t: string) => <PassageText text={t} part={7} vi={vi} showVi={shown} slot={slot} />;
+  const speech = (chat ? chatMessages(text).map((m) => m.body).join("\n") : text).replace(/\[\d\]/g, "");
+  return (
+    <>
+      <PassageTools speech={speech} showVi={shown} onToggle={allowed ? toggle : undefined} />
+      {chat ? <Chat text={text} body={body} /> : body(text)}
+    </>
+  );
+}
+
 function Body({ text }: { text: string }) {
-  const parts = text.split(/(\[[1-4]\])/g);
   return (
     <p lang="en" className="whitespace-pre-line leading-relaxed">
-      {parts.map((s, i) =>
-        /^\[[1-4]\]$/.test(s) ? (
-          <span key={i} className="rounded bg-track px-1 font-mono text-sm font-semibold">{s}</span>
-        ) : (
-          <span key={i}>{s}</span>
-        ),
-      )}
+      {text.split(/(\[[1-4]\])/g).map((s, i) => (/^\[[1-4]\]$/.test(s) ? <Mark key={i} n={Number(s[1])} /> : <span key={i}>{s}</span>))}
     </p>
   );
 }
 
-/** Tin nhắn dạng "Tên [giờ]\nnội dung", các tin cách nhau một dòng trống. */
-function Chat({ text }: { text: string }) {
-  const msgs = text.split(/\n\s*\n/).map((m) => {
-    const [head, ...rest] = m.split("\n");
-    const at = /^(.*?) \[(.+)\]$/.exec(head);
-    return at ? { who: at[1], time: at[2], body: rest.join("\n") } : { who: "", time: "", body: m };
-  });
+function Chat({ text, body }: { text: string; body: (text: string) => ReactNode }) {
+  const msgs = chatMessages(text);
   const first = msgs[0]?.who;
   return (
     <ol className="space-y-2" lang="en">
@@ -53,7 +66,7 @@ function Chat({ text }: { text: string }) {
               {m.who} <span className="font-normal text-muted">{m.time}</span>
             </p>
           )}
-          <p className="whitespace-pre-line">{m.body}</p>
+          {body(m.body)}
         </li>
       ))}
     </ol>

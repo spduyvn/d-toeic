@@ -29,7 +29,7 @@ export interface VocabQuestion {
   prompt: string;
   options: string[];
   correctIndex: number;
-  /** Lời giải tiếng Việt: vì sao đúng và (nếu có) vì sao các phương án khác sai. */
+  /** Lời giải tiếng Việt: vì sao đúng và (nếu có) vì sao các phương án khác sai. Câu ví dụ do giao diện hiện riêng, có dịch và nghe. */
   explanation: string;
   /** Có giá trị thì phát âm khi hiện câu (câu nghe). */
   speak?: string;
@@ -164,7 +164,6 @@ export interface BuildOptions {
 
 export function buildQuestion(word: Word, kind: QuestionKind, pool: Word[], rng: () => number = Math.random, opts: BuildOptions = {}): VocabQuestion | null {
   const id = `${word.id}:${kind}`;
-  const ex = ` Ví dụ: ${word.example}`;
   switch (kind) {
     case "family":
       return buildFamily(word, rng);
@@ -174,22 +173,22 @@ export function buildQuestion(word: Word, kind: QuestionKind, pool: Word[], rng:
       return buildCollocation(word, pool, rng);
     case "meaning": {
       const d = pickDistractors(word, pool, 3, rng, (w) => w.vi);
-      return assemble({ id, kind, wordId: word.id, prompt: `"${word.word}" nghĩa là gì?`, explanation: `${gloss(word)}.${ex}${wrongNote(d)}` }, word.vi, d.map((w) => w.vi), rng);
+      return assemble({ id, kind, wordId: word.id, prompt: `"${word.word}" nghĩa là gì?`, explanation: `${gloss(word)}.${wrongNote(d)}` }, word.vi, d.map((w) => w.vi), rng);
     }
     case "reverse": {
       const d = pickDistractors(word, pool, 3, rng, (w) => w.word);
-      return assemble({ id, kind, wordId: word.id, prompt: `Từ nào có nghĩa là "${word.vi}"?`, explanation: `${gloss(word)}.${ex}${wrongNote(d)}` }, word.word, d.map((w) => w.word), rng);
+      return assemble({ id, kind, wordId: word.id, prompt: `Từ nào có nghĩa là "${word.vi}"?`, explanation: `${gloss(word)}.${wrongNote(d)}` }, word.word, d.map((w) => w.word), rng);
     }
     case "cloze": {
       const blank = makeCloze(word.word, word.example);
       if (!blank) return null;
       const d = pickDistractors(word, pool, 3, rng, (w) => w.word);
-      return assemble({ id, kind, wordId: word.id, prompt: blank, explanation: `${gloss(word)}. Câu đầy đủ: ${word.example}${wrongNote(d)}` }, word.word, d.map((w) => w.word), rng);
+      return assemble({ id, kind, wordId: word.id, prompt: blank, explanation: `${gloss(word)}.${wrongNote(d)}` }, word.word, d.map((w) => w.word), rng);
     }
     case "listen": {
       if (opts.canSpeak === false) return null;
       const d = pickDistractors(word, pool, 3, rng, (w) => w.word);
-      return assemble({ id, kind, wordId: word.id, prompt: "Nghe và chọn từ bạn vừa nghe", explanation: `${gloss(word)}.${ex}`, speak: word.word }, word.word, d.map((w) => w.word), rng);
+      return assemble({ id, kind, wordId: word.id, prompt: "Nghe và chọn từ bạn vừa nghe", explanation: `${gloss(word)}.`, speak: word.word }, word.word, d.map((w) => w.word), rng);
     }
   }
 }

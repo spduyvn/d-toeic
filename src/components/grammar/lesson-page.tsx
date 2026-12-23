@@ -8,12 +8,13 @@ import { StatusBadge } from "./status-badge";
 import { useGrammarStats } from "./use-grammar-stats";
 import { useFlow } from "../plan/flow";
 import { withFlow } from "@/lib/plan/flow";
+import { EnglishLine, spoken, TapText, useTranslations } from "../english/english-text";
 import { Icon } from "../icon";
 
 /** Câu Part 5/6 thuộc chủ điểm mà lần gần nhất làm sai (chiều "đề → bài học" thấy được ngay trong bài). */
 function missedOfTopic(topicId: string, missed: Set<string>) {
-  const out: { id: string; text: string; answer: string; why: string }[] = [];
-  for (const p of PART5) if (p.topics.includes(topicId) && missed.has(p.id)) out.push({ id: p.id, text: p.q, answer: p.options[p.answer], why: p.why });
+  const out: { id: string; text: string; answer: string; why: string; /** Câu tiếng Anh có bản dịch (Part 5). */ vi?: boolean }[] = [];
+  for (const p of PART5) if (p.topics.includes(topicId) && missed.has(p.id)) out.push({ id: p.id, text: p.q, answer: p.options[p.answer], why: p.why, vi: true });
   for (const p of PART6)
     p.blanks.forEach((b, i) => {
       if (b.topics.includes(topicId) && missed.has(blankId(p.id, i + 1))) out.push({ id: blankId(p.id, i + 1), text: `${p.title} (Part 6), chỗ trống [${i + 1}]`, answer: b.options[b.answer], why: b.why });
@@ -26,6 +27,8 @@ export function LessonPage() {
   const t = getTopic(id);
   const flow = useFlow();
   const data = useGrammarStats();
+  const vi = useTranslations("grammar");
+  const readingVi = useTranslations("reading");
 
   if (!t) {
     return (
@@ -57,26 +60,17 @@ export function LessonPage() {
 
       <div>
         <h2 className="mb-2 font-semibold">Công thức</h2>
-        <div className="overflow-x-auto rounded-2xl border border-line">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-track/60">
-              <tr>
-                <th scope="col" className="px-3 py-2">Dạng</th>
-                <th scope="col" className="px-3 py-2">Dùng</th>
-                <th scope="col" className="px-3 py-2">Ví dụ</th>
-              </tr>
-            </thead>
-            <tbody>
-              {t.patterns.map((p) => (
-                <tr key={p.form} className="border-t border-line">
-                  <td className="px-3 py-2 font-mono text-xs" lang="en">{p.form}</td>
-                  <td className="px-3 py-2">{p.use}</td>
-                  <td className="px-3 py-2 italic" lang="en">{p.example}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <ul className="divide-y divide-line rounded-2xl border border-line bg-surface">
+          {t.patterns.map((p) => (
+            <li key={p.form} className="px-4 py-2.5 sm:grid sm:grid-cols-2 sm:items-center sm:gap-4">
+              <div>
+                <p className="font-mono text-sm font-semibold" lang="en">{p.form}</p>
+                <p className="text-sm text-soft">{p.use}</p>
+              </div>
+              <EnglishLine text={p.example} vi={vi(p.example)} />
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div>
@@ -84,7 +78,7 @@ export function LessonPage() {
         <ul className="space-y-2">
           {t.examples.map((e) => (
             <li key={e.en} className="card py-3">
-              <p lang="en">{e.en}</p>
+              <EnglishLine text={e.en} />
               <p className="text-sm text-muted">{e.vi}</p>
             </li>
           ))}
@@ -97,7 +91,7 @@ export function LessonPage() {
           {t.mistakes.map((m) => (
             <li key={m.wrong} className="card space-y-1 py-3 text-sm">
               <p><span className="font-semibold text-red-700 dark:text-red-300"><Icon name="x" className="inline size-4" /> Sai:</span> <span lang="en" className="line-through decoration-red-400">{m.wrong}</span></p>
-              <p><span className="font-semibold text-emerald-700 dark:text-emerald-300"><Icon name="check" className="inline size-4" /> Đúng:</span> <span lang="en">{m.right}</span></p>
+              <EnglishLine text={m.right} vi={vi(m.right)} prefix={<span className="mr-1 font-semibold text-emerald-700 dark:text-emerald-300"><Icon name="check" className="inline size-4" /> Đúng:</span>} />
               <p className="text-soft">{m.why}</p>
             </li>
           ))}
@@ -128,8 +122,8 @@ export function LessonPage() {
           <ul className="space-y-2">
             {missed.map((m) => (
               <li key={m.id} className="card py-3 text-sm">
-                <p lang="en">{m.text}</p>
-                <p className="mt-1"><span className="font-semibold">Đáp án:</span> <span lang="en">{m.answer}</span>. {m.why}</p>
+                {m.vi ? <EnglishLine text={m.text} vi={readingVi(m.text)} speech={spoken(m.text, m.answer)} /> : <p>{m.text}</p>}
+                <p className="mt-1"><span className="font-semibold">Đáp án:</span> <TapText text={m.answer} />. {m.why}</p>
               </li>
             ))}
           </ul>

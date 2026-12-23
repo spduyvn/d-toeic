@@ -40,7 +40,7 @@ Chuỗi ngày (ngày có hoạt động hoặc có câu trả lời), mục tiê
 
 ## Phát âm
 
-`src/lib/pronunciation/ipa.ts` chuyển nguyên từ Quizzuy: đếm âm tiết, trọng âm, tô âm tiết nhấn, mẹo cho người Việt, chấm bản đọc lại. Ở mốc này âm thanh dùng Web Speech của máy (dự phòng); âm thanh dựng sẵn và phòng luyện phát âm đầy đủ thuộc mốc 4.
+`src/lib/pronunciation/ipa.ts` chuyển nguyên từ Quizzuy: đếm âm tiết, trọng âm, tô âm tiết nhấn, mẹo cho người Việt, chấm bản đọc lại. Mỗi từ và câu ví dụ đầu có âm thanh dựng sẵn (xem docs/nghe.md); câu ví dụ thứ hai và cụm từ do giọng của thiết bị đọc. Từ mới hoặc sửa từ, phiên âm, ví dụ thì chạy `npm run audio`.
 
 ## Chưa làm ở mốc này
 

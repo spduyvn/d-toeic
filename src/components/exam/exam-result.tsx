@@ -13,7 +13,9 @@ import { SKILL_LABELS } from "@/lib/listening/data";
 import { P7_SKILL_LABELS } from "@/lib/reading/data";
 import { formatClock } from "@/lib/reading/timing";
 import { GROUPS } from "@/lib/vocab/data";
-import { EnglishLine, useTranslations } from "../english/english-text";
+import { EnglishLine, spoken, useTranslations } from "../english/english-text";
+import { Passage } from "../grammar/passage";
+import { Passages } from "../reading/passages";
 import { Icon } from "../icon";
 import { ClipLine, Transcript } from "../listening/player-ui";
 import { usePlayer, type Player } from "../listening/use-player";
@@ -115,6 +117,37 @@ function ListeningReview({ q, picked, unit, player }: { q: ExamQuestion; picked?
   );
 }
 
+/** Xem lại một câu Đọc: dịch, nghe, tra từ; mở được cả bài đọc của câu. */
+function ReadingReview({ q, picked, unit }: { q: ExamQuestion; picked?: number; unit: ExamUnit }) {
+  const vi = useTranslations("reading");
+  const number = <span className="mr-1 font-semibold">{q.n}.</span>;
+  const prompt = q.prompt ?? "";
+  // Chỉ dịch phương án là cụm từ hay câu; phương án một từ thì chạm vào để xem nghĩa.
+  return (
+    <>
+      {unit.kind === "p6" ? <p className="font-medium">{number}{prompt}</p> : <EnglishLine className="font-medium" text={prompt} vi={vi(prompt)} prefix={number} speech={spoken(prompt, q.options[q.correctIndex])} />}
+      <ul>
+        {q.options.map((o, i) => {
+          const right = i === q.correctIndex;
+          return (
+            <li key={i} className={right ? "font-semibold text-emerald-700 dark:text-emerald-300" : i === picked ? "text-red-700 dark:text-red-300" : ""}>
+              <EnglishLine text={o} vi={unit.kind === "p5" ? undefined : vi(o)} prefix={<span className="mr-1 font-semibold">({LETTERS[i]}){right && <Icon name="check" label="đáp án đúng" className="ml-1 inline size-4" />}{i === picked && !right && <Icon name="x" label="bạn chọn, sai" className="ml-1 inline size-4" />}</span>} />
+            </li>
+          );
+        })}
+      </ul>
+      {(unit.kind === "p6" || unit.kind === "p7") && (
+        <details>
+          <summary className="min-h-9 cursor-pointer py-1.5 font-medium">Xem lại bài đọc</summary>
+          <div className="mt-2">{unit.kind === "p6" ? <Passage p={unit.item} filled={ALL_BLANKS} tools /> : <Passages item={unit.item} tools />}</div>
+        </details>
+      )}
+    </>
+  );
+}
+
+const ALL_BLANKS = new Map([1, 2, 3, 4].map((n) => [n, true]));
+
 /** /thi-thu/ket-qua/?id= : điểm ước lượng, phân tích điểm yếu, xem lại câu sai. */
 export function ExamResultPage() {
   const id = Number(useSearchParams()?.get("id"));
@@ -215,19 +248,7 @@ export function ExamResultPage() {
               const ok = a === q.correctIndex;
               return (
                 <li key={q.n} className={`card space-y-1 text-sm ${ok ? "" : "border-red-300 dark:border-red-900"}`}>
-                  {isListening(q.part) ? <ListeningReview q={q} picked={a} unit={paper!.units.find((u) => u.id === q.unitId)!} player={player} /> : <>
-                  <p className="font-medium" lang="en">
-                    {q.n}. {q.prompt}
-                  </p>
-                  <ul className="space-y-0.5" lang="en">
-                    {q.options.map((o, i) => (
-                      <li key={i} className={i === q.correctIndex ? "font-semibold text-emerald-700 dark:text-emerald-300" : i === a ? "text-red-700 line-through dark:text-red-300" : ""}>
-                        ({LETTERS[i]}) {o}
-                        {i === q.correctIndex && <Icon name="check" label="đáp án đúng" className="ml-1 inline size-4" />}
-                      </li>
-                    ))}
-                  </ul>
-                  </>}
+                  {isListening(q.part) ? <ListeningReview q={q} picked={a} unit={paper!.units.find((u) => u.id === q.unitId)!} player={player} /> : <ReadingReview q={q} picked={a} unit={paper!.units.find((u) => u.id === q.unitId)!} />}
                   {a === undefined && <p className="text-red-700 dark:text-red-300">Bỏ trống.</p>}
                   <p className="text-soft">{q.why}</p>
                 </li>

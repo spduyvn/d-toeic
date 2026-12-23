@@ -31,7 +31,10 @@ export interface Lookup {
   name?: boolean;
 }
 
-const WORD_RE = /[ap]\.m\.|[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
+/** Địa chỉ e-mail, trang web và số thứ tự (25th) không tra từ. */
+const SKIP = String.raw`[\w.-]+@[\w.-]+|[\w-]+\.(?:com|example|org|net)\b[\w/.-]*|\d+(?:st|nd|rd|th)\b`;
+const SKIP_RE = new RegExp(`^(?:${SKIP})$`);
+const WORD_RE = new RegExp(String.raw`${SKIP}|[ap]\.m\.|[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*`, "g");
 
 /** Tách câu thành từ và phần còn lại; ghép lại đúng bằng câu gốc. */
 export function tokenize(text: string): Token[] {
@@ -40,7 +43,7 @@ export function tokenize(text: string): Token[] {
   for (const m of text.matchAll(WORD_RE)) {
     if (m.index > at) out.push({ text: text.slice(at, m.index), word: false });
     // Chữ cái lẻ (Room B) không phải từ; "a" và "I" thì có.
-    out.push({ text: m[0], word: m[0].length > 1 || /[aI]/i.test(m[0]) });
+    out.push({ text: m[0], word: !SKIP_RE.test(m[0]) && (m[0].length > 1 || /[aI]/i.test(m[0])) });
     at = m.index + m[0].length;
   }
   if (at < text.length) out.push({ text: text.slice(at), word: false });

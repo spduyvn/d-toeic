@@ -44,7 +44,7 @@ Chi tiết ở `docs/nghe.md`. Mã câu Part 1-4 là khóa câu trả lời: kh�
 
 ## Dịch và tra từ
 
-Chi tiết ở `docs/dich-tra-tu.md`. Chữ tiếng Anh hiện cho người học dùng `TapText` / `EnglishLine` / `ChoiceOption` (`src/components/english/`), không viết `<span lang="en">` trần ở phần Nghe. Câu mới phải có bản dịch trong `content/translations/` và mọi từ tra được trong `content/dictionary.json` hoặc kho từ (CI chặn). `lib/dictionary/data.ts` chỉ nhập động. Giấu bản dịch khi nó làm lộ đáp án.
+Chi tiết ở `docs/dich-tra-tu.md`. Chữ tiếng Anh hiện cho người học dùng `TapText` / `EnglishLine` / `ChoiceOption` (`src/components/english/`), không viết `<span lang="en">` trần. Câu mới phải có bản dịch trong `content/translations/` và mọi từ tra được trong `content/dictionary.json` hoặc kho từ (CI chặn). `lib/dictionary/data.ts` chỉ nhập động. Nghĩa của đáp án trong bản dịch đặt trong ngoặc vuông (`[...]`, Part 6 là `[1:...]`) để che khi chưa trả lời. Từ mới trong kho cũng cần dịch ví dụ, cụm từ (`vocab.json`) và chạy `npm run audio`.
 
 ## Đọc và Thi thử
 

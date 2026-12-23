@@ -12,6 +12,7 @@ import { ScoreCard } from "./plan/score-card";
 import { useToday } from "./plan/use-today";
 import { useSettings } from "./settings-provider";
 import { DailyStats, useDaily, WordOfDay } from "./vocab/daily-panel";
+import { TapText } from "./english/english-text";
 import { Icon } from "./icon";
 import { HeroCard, LinkCard, PageLayout, SectionTitle } from "./page-layout";
 import { Loading, ProgressBar, SkillIcon } from "./ui";
@@ -58,7 +59,7 @@ export function TodayPage() {
       {hard.length > 0 && (
         <div className="card">
           <h2 className="font-semibold">Từ khó</h2>
-          <p className="mt-1 text-sm" lang="en">{hard.map((c) => pool.getWord(c.wordId)?.word ?? c.wordId).join(", ")}</p>
+          <p className="mt-1 text-sm"><TapText text={hard.map((c) => pool.getWord(c.wordId)?.word ?? c.wordId).join(", ")} /></p>
           <Link href="/tu-vung/hoc/?che-do=kho" className="btn-ghost mt-3">Luyện từ khó</Link>
         </div>
       )}

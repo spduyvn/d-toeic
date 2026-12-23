@@ -5,7 +5,8 @@ import type { Word } from "@/lib/content/schema";
 import { pronunciationTips, splitStress } from "@/lib/pronunciation/ipa";
 import { MASTERY_LABELS, masteryOf, type StoredCard } from "@/lib/srs/card";
 import { topicOf } from "@/lib/vocab/data";
-import { SpeakButton, SpeakChip } from "./speak-button";
+import { EnglishLine, LookupChip, useTranslations } from "../english/english-text";
+import { SpeakButton } from "./speak-button";
 import { Icon } from "../icon";
 import { Tag } from "../ui";
 
@@ -27,17 +28,17 @@ export function Ipa({ ipa }: { ipa: string }) {
   );
 }
 
-function Row({ label, items }: { label: string; items?: string[] }) {
+function Row({ label, items }: { label: string; items?: { text: string; note?: string }[] }) {
   if (!items?.length) return null;
   return (
-    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm">
       <span className="w-24 shrink-0 text-muted">{label}</span>
-      {items.map((t) => (
-        <SpeakChip key={t} text={t} say={t.replace(/ \(.+\)$/, "")} />
-      ))}
+      {items.map((t) => <LookupChip key={t.text} {...t} />)}
     </div>
   );
 }
+
+const chips = (list?: string[]) => list?.map((text) => ({ text }));
 
 /** Phần họ từ, đồng nghĩa...: hiện luôn, hoặc thu gọn khi thẻ nằm trong phiên học (`brief`). */
 function Extra({ brief, children }: { brief: boolean; children: ReactNode }) {
@@ -53,6 +54,7 @@ function Extra({ brief, children }: { brief: boolean; children: ReactNode }) {
 /** Thẻ từ đầy đủ: phát âm, nghĩa, ví dụ, họ từ, đồng/trái nghĩa, cụm đi kèm, cảnh báo dễ nhầm, mẹo phát âm. */
 export function WordCard({ word, card, compact = false, brief = false, heading: Heading = "h3" }: { word: Word; card?: StoredCard; compact?: boolean; brief?: boolean; /** Cấp tiêu đề theo vị trí của thẻ trong trang. */ heading?: "h2" | "h3" }) {
   const t = topicOf(word.topic);
+  const vi = useTranslations("vocab");
   const tips = pronunciationTips(word.word, word.ipa);
   const hasMore = [word.family, word.syn, word.ant, word.coll].some((x) => x?.length);
   return (
@@ -79,19 +81,21 @@ export function WordCard({ word, card, compact = false, brief = false, heading: 
       )}
       <div className="space-y-1.5">
         {[word.example, word.example2].filter((x): x is string => !!x).map((ex) => (
-          <p key={ex} className="flex items-center gap-2" lang="en">
-            <span className="flex-1">{ex}</span>
-            <SpeakButton text={ex} />
-          </p>
+          <EnglishLine key={ex} text={ex} vi={vi(ex)} />
         ))}
       </div>
       {!compact && (
         <>
           {hasMore && <Extra brief={brief}>
-            <Row label="Họ từ" items={word.family?.map((f) => `${f.form} (${f.pos})`)} />
-            <Row label="Đồng nghĩa" items={word.syn} />
-            <Row label="Trái nghĩa" items={word.ant} />
-            <Row label="Cụm đi kèm" items={word.coll} />
+            <Row label="Họ từ" items={word.family?.map((f) => ({ text: f.form, note: `(${f.pos})` }))} />
+            <Row label="Đồng nghĩa" items={chips(word.syn)} />
+            <Row label="Trái nghĩa" items={chips(word.ant)} />
+            {!!word.coll?.length && (
+              <div className="text-sm">
+                <p className="text-muted">Cụm đi kèm</p>
+                {word.coll.map((c) => <EnglishLine key={c} text={c} vi={vi(c)} />)}
+              </div>
+            )}
           </Extra>}
           {word.mnemonic && <p className="text-sm"><strong>Mẹo nhớ:</strong> {word.mnemonic}</p>}
           {tips.length > 0 && (

@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { KokoroTTS } from "kokoro-js";
 import { Mp3Encoder } from "@breezystack/lamejs";
+import { phonemize } from "phonemizer";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..", "..");
@@ -45,18 +46,57 @@ function mp3(pcm, rate) {
   return Buffer.concat(parts);
 }
 
+/** Phiên âm của kho từ (/ˈriːfʌnd/) → chuỗi âm Kokoro hiểu: dấu trọng âm đứng ngay trước nguyên âm. */
+function toPhonemes(ipa) {
+  return ipa
+    .replace(/\//g, "")
+    .replace(/ɝː|ɜːr/g, "ɜːɹ")
+    .replace(/r/g, "ɹ")
+    .replace(/ʃn/g, "ʃən")
+    .replace(/tl$/, "ɾəl")
+    .replace(/e(?!ɪ)/g, "ɛ")
+    .replace(/([ˈˌ])([^aeiouæɑɒɔəɛɪʊʌɜɚ ]+)/g, "$2$1");
+}
+
+/** Âm bộ đọc tự sinh → âm đúng, cho các từ có `fix` trong plan.json. */
+const heard = new Map();
+/** Từ bị đọc khác khi đứng trong câu: âm cần tìm để thay. */
+const IN_SENTENCE = { buffet: "bˈʌfeɪ" };
+async function fixesOf(c) {
+  const out = [];
+  for (const f of c.fix ?? []) {
+    if (!heard.has(f.word)) heard.set(f.word, (await phonemize(f.word, "en-us")).join(" ").trim());
+    const whole = c.text === f.word;
+    out.push({ from: (!whole && IN_SENTENCE[f.word]) || heard.get(f.word), to: toPhonemes(f.ipa), whole, word: f.word });
+  }
+  return out;
+}
+
 // SHARD="1/3": chỉ dựng một phần để chạy song song vài tiến trình; chạy lại không có SHARD để dọn và ghi index.json.
 const [shard, shards] = (process.env.SHARD ?? "1/1").split("/").map(Number);
 const todo = plan.filter((c, i) => i % shards === shard - 1 && !existsSync(join(OUT, `${c.key}.mp3`)));
 console.log(`${plan.length} câu, cần dựng ${todo.length} (Kokoro ${DTYPE})`);
 if (todo.length) {
   const tts = await KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX", { dtype: DTYPE, device: "cpu" });
+  // Chặn giữa bước đổi chữ ra âm và bước đọc để sửa âm của các từ trong `fix`.
+  const tokenize = tts.tokenizer;
+  let fixes = [];
+  tts.tokenizer = (phonemes, options) => {
+    let p = phonemes;
+    for (const f of fixes) {
+      if (f.whole) p = f.to;
+      else if (p.includes(f.from)) p = p.replaceAll(f.from, f.to);
+      else if (!p.includes(f.to)) console.log(`  chưa sửa được "${f.word}": ${p}`);
+    }
+    return tokenize(p, options);
+  };
   const t0 = Date.now();
   for (let i = 0; i < todo.length; i++) {
     const c = todo[i];
+    fixes = await fixesOf(c);
     const audio = await tts.generate(c.text, { voice: c.engine });
     writeFileSync(join(OUT, `${c.key}.mp3`), mp3(toPcm(audio.audio, audio.sampling_rate), audio.sampling_rate));
-    if ((i + 1) % 10 === 0 || i === todo.length - 1) {
+    if ((i + 1) % 100 === 0 || i === todo.length - 1) {
       const per = (Date.now() - t0) / (i + 1);
       console.log(`  ${i + 1}/${todo.length}  còn khoảng ${Math.round((per * (todo.length - i - 1)) / 1000)} giây`);
     }
