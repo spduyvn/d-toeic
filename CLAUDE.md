@@ -48,7 +48,7 @@ Chi tiết ở `docs/doc-thi-thu.md`. Mã bộ Part 7 (`p7-<chủ đề>-<n>`) v
 
 ## Lộ trình
 
-Chi tiết ở `docs/lo-trinh.md`. Xếp lớp và kiểm tra cuối chặng dùng ngân hàng `src/lib/placement/bank.ts` (mã `w:`, `p5:`, `p1:`, `p2:`, `t:<bài>:<n>`, `p7:<bộ>:<n>`), lưu ở bảng `tests` (DB v4). Mục tiêu chặng, điểm dự đoán, kế hoạch ngày, cảnh báo bỏ bê và huy hiệu là hàm thuần trong `src/lib/plan/progress.ts`; trang Hôm nay và Tiến độ lấy dữ liệu qua `components/plan/use-progress.ts`.
+Chi tiết ở `docs/lo-trinh.md`. Xếp lớp và kiểm tra cuối chặng dùng ngân hàng `src/lib/placement/bank.ts` (mã `w:`, `p5:`, `p1:`, `p2:`, `t:<bài>:<n>`, `p7:<bộ>:<n>`), lưu ở bảng `tests` (DB v4). Mục tiêu chặng, điểm dự đoán, kế hoạch ngày, cảnh báo bỏ bê và huy hiệu là hàm thuần trong `src/lib/plan/progress.ts`; trang Hôm nay và Tiến độ lấy dữ liệu qua `components/plan/use-progress.ts`. Mạch "Học hôm nay" ở `lib/plan/flow.ts` và `components/plan/flow.tsx`; số từ mới theo ngày thi lấy bằng `newWordLimit` (`lib/plan/exam-date.ts`).
 
 ## Sổ lỗi sai
 

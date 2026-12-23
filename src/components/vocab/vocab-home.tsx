@@ -7,6 +7,7 @@ import { useLive } from "@/hooks/use-live";
 import { masteryOf, MASTERY_LABELS } from "@/lib/srs/card";
 import { hardWords, masteryCounts, planDay } from "@/lib/srs/plan";
 import { GROUPS } from "@/lib/vocab/data";
+import { newWordLimit } from "@/lib/plan/exam-date";
 import { useSettings } from "../settings-provider";
 import { HeroCard, LinkCard, PageLayout, SectionTitle } from "../page-layout";
 import { Loading, ProgressBar } from "../ui";
@@ -31,7 +32,7 @@ export function VocabHome() {
   const daily = useDaily();
   const byId = useMemo(() => new Map((cards ?? []).map((c) => [c.wordId, c])), [cards]);
 
-  const plan = cards ? planDay({ cards, words: WORDS, now: Date.now(), newPerDay: settings.newPerDay, stage: settings.stage }) : null;
+  const plan = cards ? planDay({ cards, words: WORDS, now: Date.now(), newPerDay: newWordLimit(settings, WORDS, cards, Date.now()), stage: settings.stage }) : null;
   const counts = cards ? masteryCounts(cards, WORDS) : null;
   const hard = cards ? hardWords(cards) : [];
 

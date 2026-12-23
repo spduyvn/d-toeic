@@ -9,14 +9,15 @@ import { KIND_LABELS, mistakeItem } from "@/lib/mistakes/items";
 import { INTERVALS, mistakePlan, REVIEWS_PER_DAY, type MistakeRow, type Reason } from "@/lib/mistakes/schedule";
 import { FocusHeader, FocusLoading, SessionSummary } from "../focus";
 import { BankQuestion } from "../plan/bank-question";
+import { FlowActions, useFlow } from "../plan/flow";
 import { EmptyState } from "../ui";
 import { PendingReason } from "./reason-picker";
 
-const TITLE = "Ôn câu sai";
-const EXIT = "/so-loi/";
-
 /** /so-loi/on/ : hỏi lại các câu đến hạn. Danh sách chốt lúc mở, mỗi câu hỏi đúng một lần trong lượt. */
 export function MistakeReviewPage() {
+  const flow = useFlow();
+  const TITLE = flow.title("Ôn câu sai");
+  const EXIT = flow.exit("/so-loi/");
   const [queue, setQueue] = useState<MistakeRow[] | null>(null);
   const [left, setLeft] = useState(0);
   const [results, setResults] = useState<boolean[]>([]);
@@ -45,7 +46,7 @@ export function MistakeReviewPage() {
       <section>
         <FocusHeader title={TITLE} exit={EXIT} />
         <div className="card">
-          <EmptyState icon="checkCircle" action={<Link href={EXIT} className="btn-primary">Về Sổ lỗi sai</Link>}>
+          <EmptyState icon="checkCircle" action={<FlowActions current="mistakes"><Link href={EXIT} className="btn-primary">Về Sổ lỗi sai</Link></FlowActions>}>
             Hôm nay không còn câu sai nào đến hạn.
           </EmptyState>
         </div>
@@ -68,10 +69,10 @@ export function MistakeReviewPage() {
           right={right}
           total={queue.length}
           actions={
-            <>
+            <FlowActions current="mistakes">
               <Link href={EXIT} className={left ? "btn-ghost min-h-12" : "btn-primary min-h-12 flex-1"}>Xong</Link>
               {left > 0 && <button type="button" className="btn-primary min-h-12 flex-1" onClick={() => setRound((n) => n + 1)}>Ôn tiếp {Math.min(left, REVIEWS_PER_DAY)} câu</button>}
-            </>
+            </FlowActions>
           }
         >
           <ul className="space-y-1 text-sm">

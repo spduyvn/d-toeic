@@ -12,5 +12,7 @@ describe("parseSettings", () => {
     expect(s.accent).toBe("uk");
     expect(s.dailyMinutes).toBe(DEFAULT_SETTINGS.dailyMinutes);
     expect("extra" in s).toBe(false);
+    expect(parseSettings({ examDate: "2027-03-14" }).examDate).toBe("2027-03-14");
+    expect(parseSettings({ examDate: "14/3" }).examDate).toBe("");
   });
 });

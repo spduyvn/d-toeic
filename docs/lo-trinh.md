@@ -31,9 +31,20 @@ Trung bình mục tiêu từ 70% thì app gợi ý làm bài kiểm tra cuối c
 
 ## Bảng điều khiển (trang Hôm nay)
 
-- Việc hôm nay theo `settings.dailyMinutes`: từ vựng (20 giây/thẻ ôn, 45 giây/từ mới, tối đa nửa quỹ giờ), ngữ pháp 10 phút, nghe 8, đọc 8. Thiếu giờ thì bỏ kỹ năng vừa luyện gần nhất. Xong khi hết thẻ (từ vựng) hoặc đủ 8 câu ngữ pháp, 6 câu nghe, 3 câu đọc trong ngày.
+- Việc hôm nay theo `settings.dailyMinutes`: từ vựng (20 giây/thẻ ôn, 45 giây/từ mới, tối đa nửa quỹ giờ), ngữ pháp 10 phút, nghe 8, đọc 8. Thiếu giờ thì bỏ kỹ năng vừa luyện gần nhất. Danh sách tính từ tình trạng đầu ngày nên không dài thêm khi làm xong một việc. Xong khi hết thẻ (từ vựng) hoặc đủ 8 câu ngữ pháp, 6 câu nghe, 3 câu đọc trong ngày.
+- Danh sách việc dựng một chỗ ở `components/plan/use-today.ts`.
 - Cảnh báo bỏ bê: vẫn học trong 3 ngày qua nhưng một kỹ năng 3 ngày trở lên chưa luyện (hoặc chưa luyện bao giờ sau 3 ngày học).
 - Điểm dự đoán, mục tiêu chặng, từ khó, chuỗi ngày và biểu đồ 14 ngày.
+
+## Mạch "Học hôm nay" (`src/lib/plan/flow.ts`)
+
+- Nút ở thẻ nổi bật mở việc đầu tiên chưa xong với dấu `hom-nay=1` trên đường dẫn. Màn có dấu này thoát về trang Hôm nay, và cuối lượt hiện "Tiếp: ..." thay cho các nút riêng (`components/plan/flow.tsx`: `useFlow`, `FlowActions`). Màn luyện mới muốn vào mạch thì bọc nút cuối lượt bằng `FlowActions` và trang phải có `Suspense`.
+- Ngữ pháp, nghe, đọc chưa đủ câu thì làm thêm một lượt. Thẻ từ đến hạn lại sau vài phút không giữ chân, được hỏi lại một lần ở cuối.
+
+## Ngày thi (`src/lib/plan/exam-date.ts`)
+
+- `settings.examDate` rỗng là chưa đặt. Đã đặt thì số từ mới mỗi ngày = số từ chưa học của các chặng cần cho điểm mục tiêu, chia cho số ngày trước tuần cuối; trong khoảng 5-30 từ và tối đa 40% giờ học. Tuần cuối không học từ mới. Lấy số từ mới bằng `newWordLimit`, không đọc thẳng `settings.newPerDay`.
+- Trang Hôm nay báo có kịp không, cần bao nhiêu phút, và nhắc thi thử mỗi tuần trong 4 tuần cuối.
 
 ## Huy hiệu
 

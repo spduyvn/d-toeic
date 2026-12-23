@@ -14,6 +14,7 @@ import { PART_LABELS } from "@/lib/listening/stats";
 import type { Part1Item, Part2Item } from "@/lib/content/schema";
 import type { Reason } from "@/lib/mistakes/schedule";
 import { PendingReason, SavedReason } from "../mistakes/reason-picker";
+import { FlowActions, useFlow } from "../plan/flow";
 import { useSettings } from "../settings-provider";
 import { DictationView } from "./dictation-view";
 import { Part1Question, Part2Question, TalkView } from "./questions";
@@ -27,10 +28,11 @@ export function ListeningPage() {
   const params = useSearchParams();
   const raw = params?.get("che-do") ?? "part1";
   const source = MODES[raw] ?? "part1";
+  const flow = useFlow();
   const answers = useLive(() => listeningAnswers(getDb()));
   const waiting = useLive(() => openMistakeIds(getDb()));
   const [round, setRound] = useState(0);
-  if (!answers || !waiting) return <FocusLoading title={PART_LABELS[source]} exit="/nghe/" />;
+  if (!answers || !waiting) return <FocusLoading title={flow.title(PART_LABELS[source])} exit={flow.exit("/nghe/")} />;
   return <Round key={`${source}:${round}`} source={source} answers={answers} waiting={waiting} onAgain={() => setRound((n) => n + 1)} />;
 }
 
@@ -40,6 +42,7 @@ type Result = { skill?: string; correct: boolean; text?: string; score?: number 
 function Round({ source, answers, waiting, onAgain }: { source: ListeningSource; answers: AnswerRow[]; waiting: Set<string>; onAgain: () => void }) {
   const { settings } = useSettings();
   const player = usePlayer();
+  const flow = useFlow();
   const [rng] = useState(() => Math.random);
   const [queue] = useState(() => {
     const h = { ...historyOf(answers, source), waiting };
@@ -56,12 +59,12 @@ function Round({ source, answers, waiting, onAgain }: { source: ListeningSource;
   const isTalk = source === "part3" || source === "part4";
   const [talkDone, setTalkDone] = useState(0);
   const max = isTalk ? 3 : queue.length;
-  const header = <FocusHeader title={PART_LABELS[source]} exit="/nghe/" value={isTalk ? talkDone : step} max={max} progressLabel="Tiến độ lượt luyện" />;
+  const header = <FocusHeader title={flow.title(PART_LABELS[source])} exit={flow.exit("/nghe/")} value={isTalk ? talkDone : step} max={max} progressLabel="Tiến độ lượt luyện" />;
   const again = (
-    <>
+    <FlowActions current="listening" onAgain={onAgain}>
       <Link href="/nghe/" className="btn-ghost min-h-12">Xong</Link>
       <button type="button" className="btn-primary min-h-12 flex-1" onClick={onAgain}>{isTalk ? "Bài khác" : "Lượt khác"}</button>
-    </>
+    </FlowActions>
   );
 
   const reason = useRef<Reason | undefined>(undefined);

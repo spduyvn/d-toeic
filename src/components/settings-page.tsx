@@ -3,6 +3,8 @@
 import { useRef, useState, type ReactNode } from "react";
 import { BackupError, clearAll, importBackup, parseBackupJson } from "@/db/backup";
 import { getDb } from "@/db/schema";
+import { dayKey } from "@/lib/date";
+import { daysUntil } from "@/lib/plan/exam-date";
 import type { Settings } from "@/lib/settings";
 import { AudioPackPanel } from "./listening/audio-pack-panel";
 import { DataSafetyPanel, InstallPanel, useDataGuard } from "./data-guard";
@@ -28,6 +30,7 @@ export function SettingsPage() {
   const fileRef = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
 
+  const byExam = (daysUntil(settings.examDate, Date.now()) ?? -1) >= 0;
   const set = <K extends keyof Settings>(k: K, v: Settings[K]) => void update({ [k]: v } as Partial<Settings>);
 
   async function doImport(file: File) {
@@ -83,6 +86,12 @@ export function SettingsPage() {
             ))}
           </select>
         </Row>
+        <Row label="Ngày thi" htmlFor="ngay-thi" hint="Có ngày thi thì app tự chia số từ mới mỗi ngày">
+          <span className="flex flex-wrap items-center gap-2">
+            <input id="ngay-thi" type="date" className="field" min={dayKey()} value={settings.examDate} onChange={(e) => set("examDate", e.target.value)} />
+            {settings.examDate && <button type="button" className="btn-ghost" onClick={() => set("examDate", "")}>Bỏ ngày thi</button>}
+          </span>
+        </Row>
         <Row label="Mục tiêu mỗi ngày" htmlFor="muc-tieu-cau" hint="Số câu trả lời">
           <select id="muc-tieu-cau" className="field" value={settings.dailyGoal} onChange={(e) => set("dailyGoal", Number(e.target.value))}>
             {[10, 20, 30, 50, 80, 100].map((m) => (
@@ -90,8 +99,9 @@ export function SettingsPage() {
             ))}
           </select>
         </Row>
-        <Row label="Từ mới mỗi ngày" htmlFor="tu-moi" hint="Nhiều từ mới thì các ngày sau nhiều thẻ ôn">
-          <select id="tu-moi" className="field" value={settings.newPerDay} onChange={(e) => set("newPerDay", Number(e.target.value))}>
+        <Row label="Từ mới mỗi ngày" htmlFor="tu-moi" hint={byExam ? "Đang chia theo ngày thi. Bỏ ngày thi để tự chọn" : "Nhiều từ mới thì các ngày sau nhiều thẻ ôn"}>
+          <select id="tu-moi" className="field disabled:opacity-60" disabled={byExam} value={byExam ? "" : settings.newPerDay} onChange={(e) => set("newPerDay", Number(e.target.value))}>
+            {byExam && <option value="">Theo ngày thi</option>}
             {[0, 5, 10, 15, 20, 30].map((m) => (
               <option key={m} value={m}>{m} từ</option>
             ))}

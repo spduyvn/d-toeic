@@ -16,6 +16,7 @@ import { ChoiceView } from "../choice-view";
 import { Clock, useRemaining } from "../reading/countdown";
 import { Passage } from "./passage";
 import { FocusHeader, FocusLoading, SessionSummary } from "../focus";
+import { FlowActions, useFlow } from "../plan/flow";
 import { EmptyState } from "../ui";
 
 export type PracticeMode = "bai-tap" | "part5" | "part6" | "yeu";
@@ -46,6 +47,7 @@ function TopicLinks({ topics, strong }: { topics: string[]; strong: boolean }) {
 
 /** Lập lượt luyện một lần khi mở (theo lịch sử lúc đó), rồi hỏi từng câu và ghi mỗi câu trả lời. */
 export function PracticeRunner({ mode, topic, timed = false }: { mode: PracticeMode; topic?: string; timed?: boolean }) {
+  const flow = useFlow();
   const [queue, setQueue] = useState<PracticeQuestion[] | null>(null);
   const [passage, setPassage] = useState<Part6Item | null>(null);
   const [results, setResults] = useState<Result[]>([]);
@@ -89,8 +91,8 @@ export function PracticeRunner({ mode, topic, timed = false }: { mode: PracticeM
     if (clock && step + 1 === queue?.length) setClock({ ...clock, end: Date.now() });
   }
 
-  const title = `${LABELS[mode]}${topicInfo ? `: ${topicInfo.title}` : ""}`;
-  const back = topicInfo ? `/ngu-phap/bai/?id=${topicInfo.id}` : "/ngu-phap/";
+  const title = flow.title(`${LABELS[mode]}${topicInfo ? `: ${topicInfo.title}` : ""}`);
+  const back = flow.exit(topicInfo ? `/ngu-phap/bai/?id=${topicInfo.id}` : "/ngu-phap/");
   const header = (
     <FocusHeader title={title} exit={back} value={queue ? step : undefined} max={queue?.length} progressLabel="Tiến độ lượt luyện" right={remaining !== null ? <Clock remaining={remaining} /> : undefined} />
   );
@@ -120,10 +122,10 @@ export function PracticeRunner({ mode, topic, timed = false }: { mode: PracticeM
           right={right}
           total={results.length}
           actions={
-            <>
+            <FlowActions current="grammar" onAgain={() => setRound((n) => n + 1)}>
               <Link href={back} className="btn-ghost min-h-12">{topicInfo ? "Về bài học" : "Xong"}</Link>
               <button type="button" className="btn-primary min-h-12 flex-1" onClick={() => setRound((n) => n + 1)}>Lượt khác</button>
-            </>
+            </FlowActions>
           }
         >
           {clock?.end && (

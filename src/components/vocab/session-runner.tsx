@@ -8,10 +8,12 @@ import { useSpeech } from "@/hooks/use-speech";
 import type { Word } from "@/lib/content/schema";
 import type { StoredCard } from "@/lib/srs/card";
 import { chooseKind } from "@/lib/srs/kinds";
+import { newWordLimit } from "@/lib/plan/exam-date";
 import { hardWords, planDay } from "@/lib/srs/plan";
 import { advance, startSession, type SessionStep } from "@/lib/srs/session";
 import { wordsOfTopic } from "@/lib/vocab/data";
 import { availableKinds, buildQuestion, type VocabQuestion } from "@/lib/vocab/questions";
+import { FlowActions, useFlow } from "../plan/flow";
 import { useSettings } from "../settings-provider";
 import { QuestionView } from "./question-view";
 import { useWordPool } from "./use-word-pool";
@@ -29,6 +31,7 @@ const NO_STATS = { right: 0, wrong: 0, words: new Set<string>(), missed: new Set
 /** Lập hàng đợi một lần khi mở phiên (từ dữ liệu lúc đó), rồi chạy từng bước. */
 export function SessionRunner({ mode, topic }: { mode: SessionMode; topic?: string }) {
   const { settings, loaded } = useSettings();
+  const flow = useFlow();
   const { available: canSpeak, say } = useSpeech();
   const pool = useWordPool();
   const WORDS = pool.words;
@@ -53,14 +56,14 @@ export function SessionRunner({ mode, topic }: { mode: SessionMode; topic?: stri
         const rest = [...ids].filter((id) => !p.review.includes(id) && !p.fresh.includes(id));
         steps = startSession([...p.review, ...rest].slice(0, 20), p.fresh.slice(0, 12));
       } else {
-        const p = planDay({ cards: all, words: WORDS, now, newPerDay: settings.newPerDay, stage: settings.stage });
-        steps = mode === "moi" ? startSession([], p.fresh) : startSession(p.review, settings.newPerDay ? p.fresh : []);
+        const p = planDay({ cards: all, words: WORDS, now, newPerDay: newWordLimit(settings, WORDS, all, now), stage: settings.stage });
+        steps = mode === "moi" ? startSession([], p.fresh) : startSession(p.review, p.fresh);
       }
       total.current = steps.filter((s) => s.type === "ask").length;
       setQueue(steps);
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loaded, pool.ready, queue, mode, topic, settings.newPerDay, settings.stage]);
+  }, [loaded, pool.ready, queue, mode, topic, settings]);
 
   const step = queue?.[0];
   const word: Word | undefined = step ? pool.getWord(step.wordId) : undefined;
@@ -91,11 +94,13 @@ export function SessionRunner({ mode, topic }: { mode: SessionMode; topic?: stri
     setQueue((q) => (q ? advance(q, correct) : q));
   }
 
-  if (!queue) return <FocusLoading title={TITLES[mode]} exit="/tu-vung/" />;
+  const title = flow.title(TITLES[mode]);
+  const exit = flow.exit("/tu-vung/");
+  if (!queue) return <FocusLoading title={title} exit={exit} />;
 
   const done = stats.right + stats.wrong;
   const remaining = queue.filter((s) => s.type === "ask").length;
-  const header = <FocusHeader title={TITLES[mode]} exit="/tu-vung/" value={done} max={done + remaining} progressLabel="Tiến độ phiên" />;
+  const header = <FocusHeader title={title} exit={exit} value={done} max={done + remaining} progressLabel="Tiến độ phiên" />;
 
   if (!step) {
     if (total.current === 0) {
@@ -103,7 +108,7 @@ export function SessionRunner({ mode, topic }: { mode: SessionMode; topic?: stri
         <section>
           {header}
           <div className="card">
-            <EmptyState icon="checkCircle" action={<Link href="/tu-vung/" className="btn-primary">Về trang Từ vựng</Link>}>
+            <EmptyState icon="checkCircle" action={<FlowActions current="vocab"><Link href="/tu-vung/" className="btn-primary">Về trang Từ vựng</Link></FlowActions>}>
               {mode === "kho" ? "Sổ từ khó đang trống. Tuyệt!" : mode === "moi" ? "Hôm nay đã học đủ số từ mới. Có thể tăng giới hạn trong Cài đặt." : "Không có thẻ nào đến hạn. Quay lại sau nhé!"}
             </EmptyState>
           </div>
@@ -119,10 +124,10 @@ export function SessionRunner({ mode, topic }: { mode: SessionMode; topic?: stri
           total={done}
           extra={`${stats.words.size} từ đã gặp`}
           actions={
-            <>
+            <FlowActions current="vocab">
               <button type="button" className="btn-ghost min-h-12" onClick={() => { setQueue(null); setStats(NO_STATS); }}>Phiên khác</button>
               <Link href="/tu-vung/" className="btn-primary min-h-12 flex-1">Xong</Link>
-            </>
+            </FlowActions>
           }
         >
           {missed.length > 0 && (

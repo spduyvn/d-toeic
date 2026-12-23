@@ -204,19 +204,21 @@ const TASK_MINUTES: Record<Exclude<Skill, "vocab">, number> = { grammar: 10, lis
 /**
  * Việc hôm nay theo thời gian có: từ vựng (khoảng 20 giây một thẻ ôn, 45 giây một từ mới, tối đa nửa quỹ giờ),
  * rồi ngữ pháp, nghe, đọc mỗi việc 8-10 phút. Không đủ giờ thì bỏ kỹ năng vừa luyện gần đây nhất,
- * giữ kỹ năng lâu chưa luyện. Luôn có ít nhất một việc.
+ * giữ kỹ năng lâu chưa luyện. Luôn có ít nhất một việc. Danh sách tính từ tình trạng đầu ngày (thứ tự theo các ngày
+ * trước, giờ từ vựng gồm cả phần đã làm), nên làm xong một việc không làm việc khác mọc thêm.
  */
 export function dailyTasks(p: PlanInput): Task[] {
   const today = dayKey(new Date(p.now));
   const todayCount = (skill: Skill) => p.answers.filter((a) => a.day === today && SKILL_OF_SOURCE[a.source] === skill).length;
-  const lastAt = (skill: Skill) => Math.max(0, ...p.answers.filter((a) => SKILL_OF_SOURCE[a.source] === skill).map((a) => a.at));
+  const lastAt = (skill: Skill) => Math.max(0, ...p.answers.filter((a) => a.day !== today && SKILL_OF_SOURCE[a.source] === skill).map((a) => a.at));
 
-  const vocabMin = Math.min(Math.ceil((p.vocabReview * 20 + p.vocabNew * 45) / 60), Math.ceil(p.minutes / 2));
+  const vocabLeft = p.vocabReview * 20 + p.vocabNew * 45;
+  const capped = (seconds: number) => Math.min(Math.ceil(seconds / 60), Math.ceil(p.minutes / 2));
+  const vocabMin = capped(vocabLeft);
   const tasks: Task[] = [];
-  let left = p.minutes;
+  let left = p.minutes - capped(vocabLeft + todayCount("vocab") * 20);
   if (vocabMin > 0) {
     tasks.push({ skill: "vocab", minutes: vocabMin, done: false });
-    left -= vocabMin;
   } else {
     tasks.push({ skill: "vocab", minutes: 0, done: true });
   }

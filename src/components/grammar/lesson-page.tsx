@@ -6,6 +6,8 @@ import { blankId, getTopic, linkedItems, PART5, PART6 } from "@/lib/grammar/data
 import { Rich } from "./rich";
 import { StatusBadge } from "./status-badge";
 import { useGrammarStats } from "./use-grammar-stats";
+import { useFlow } from "../plan/flow";
+import { withFlow } from "@/lib/plan/flow";
 import { Icon } from "../icon";
 
 /** Câu Part 5/6 thuộc chủ điểm mà lần gần nhất làm sai (chiều "đề → bài học" thấy được ngay trong bài). */
@@ -22,6 +24,7 @@ function missedOfTopic(topicId: string, missed: Set<string>) {
 export function LessonPage() {
   const id = useSearchParams()?.get("id") ?? "";
   const t = getTopic(id);
+  const flow = useFlow();
   const data = useGrammarStats();
 
   if (!t) {
@@ -110,8 +113,9 @@ export function LessonPage() {
 
       <div className="card space-y-3">
         <h2 className="font-semibold">Luyện tập</h2>
+        {flow.on && <p className="text-sm text-soft">Làm xong bài tập, app dẫn bạn sang việc kế tiếp của hôm nay.</p>}
         <div className="flex flex-wrap gap-2">
-          <Link href={`/ngu-phap/luyen/?che-do=bai-tap&id=${t.id}`} className="btn-primary">Làm bài tập ({t.exercises.length} câu)</Link>
+          <Link href={flow.on ? withFlow(`/ngu-phap/luyen/?che-do=bai-tap&id=${t.id}`) : `/ngu-phap/luyen/?che-do=bai-tap&id=${t.id}`} className="btn-primary">Làm bài tập ({t.exercises.length} câu)</Link>
           {linked.part5.length > 0 && <Link href={`/ngu-phap/luyen/?che-do=part5&id=${t.id}`} className="btn-ghost">Câu Part 5 của chủ điểm ({linked.part5.length})</Link>}
           {blanks > 0 && <Link href={`/ngu-phap/luyen/?che-do=part6&id=${t.id}`} className="btn-ghost">Đoạn Part 6 có chủ điểm này</Link>}
         </div>

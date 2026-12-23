@@ -15,6 +15,8 @@ export const SettingsSchema = z.object({
   dailyGoal: z.number().int().min(5).max(300).default(20),
   /** Số từ mới tối đa mỗi ngày. */
   newPerDay: z.number().int().min(0).max(50).default(10),
+  /** Ngày thi (YYYY-MM-DD), rỗng là chưa đặt. Có ngày thi thì số từ mới chia theo ngày thi (lib/plan/exam-date.ts). */
+  examDate: z.union([z.literal(""), z.iso.date()]).default(""),
   /** Tỉ lệ nhớ mục tiêu của lịch ôn (FSRS). */
   retention: z.number().min(0.7).max(0.97).default(0.9),
   /** Chặng đang học: bài xếp lớp đặt chặng đầu, qua bài kiểm tra cuối chặng thì lên chặng sau. */

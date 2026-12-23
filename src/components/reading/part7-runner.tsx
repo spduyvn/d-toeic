@@ -10,6 +10,7 @@ import { isMulti, p7QuestionId, P7_SKILL_LABELS, pickPart7, readingOptions } fro
 import { formatClock, timeLimitMs } from "@/lib/reading/timing";
 import { ActionBar, FocusHeader, FocusLoading } from "../focus";
 import { SavedReason } from "../mistakes/reason-picker";
+import { FlowActions, useFlow } from "../plan/flow";
 import { useSettings } from "../settings-provider";
 import { Clock, useRemaining } from "./countdown";
 import { Passages } from "./passages";
@@ -45,12 +46,14 @@ function Part7Runner({ kind, timed }: { kind: Kind; timed: boolean }) {
     })();
   }, [kind, round, loaded, settings.stage]);
 
-  const title = kind === "ghep" ? "Part 7 · Bài ghép" : "Part 7 · Bài đơn";
-  if (!item) return <FocusLoading title={title} exit="/doc/" />;
+  const flow = useFlow();
+  const title = flow.title(kind === "ghep" ? "Part 7 · Bài ghép" : "Part 7 · Bài đơn");
+  if (!item) return <FocusLoading title={title} exit={flow.exit("/doc/")} />;
   return <SetRun key={`${round}:${item.id}`} item={item} title={title} timed={timed} onNext={() => setRound((n) => n + 1)} />;
 }
 
 function SetRun({ item, title, timed, onNext }: { item: Part7Item; title: string; timed: boolean; onNext: () => void }) {
+  const flow = useFlow();
   const qs = useMemo(() => item.questions.map((q) => ({ q: q.q, why: q.why, skill: q.skill, ...readingOptions(q, Math.random) })), [item]);
   const [picked, setPicked] = useState<(number | undefined)[]>(() => qs.map(() => undefined));
   const limit = timeLimitMs(isMulti(item) ? "part7multi" : "part7", qs.length);
@@ -74,7 +77,7 @@ function SetRun({ item, title, timed, onNext }: { item: Part7Item; title: string
 
   return (
     <section className="page-wide space-y-4">
-      <FocusHeader title={title} exit="/doc/" value={picked.filter((p) => p !== undefined).length} max={qs.length} progressLabel="Số câu đã trả lời" right={remaining !== null ? <Clock remaining={remaining} /> : undefined} />
+      <FocusHeader title={title} exit={flow.exit("/doc/")} value={picked.filter((p) => p !== undefined).length} max={qs.length} progressLabel="Số câu đã trả lời" right={remaining !== null ? <Clock remaining={remaining} /> : undefined} />
       {remaining !== null && remaining < 0 && !done && (
         <p role="alert" className="rounded-xl bg-amber-50 px-4 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-100">
           Đã quá thời gian gợi ý ({formatClock(limit)}). Trong đề thật, nên chọn nhanh một đáp án rồi sang bài khác.
@@ -99,8 +102,10 @@ function SetRun({ item, title, timed, onNext }: { item: Part7Item; title: string
           )}
           {done && (
             <ActionBar>
-              <Link href="/doc/" className="btn-ghost min-h-12">Xong</Link>
-              <button type="button" className="btn-primary min-h-12 flex-1" onClick={onNext}>Bộ khác</button>
+              <FlowActions current="reading" onAgain={onNext}>
+                <Link href="/doc/" className="btn-ghost min-h-12">Xong</Link>
+                <button type="button" className="btn-primary min-h-12 flex-1" onClick={onNext}>Bộ khác</button>
+              </FlowActions>
             </ActionBar>
           )}
         </div>
