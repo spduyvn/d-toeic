@@ -1,16 +1,16 @@
 /** Đọc/ghi dữ liệu học từ vựng. Luật học nằm ở lib/srs; ở đây chỉ lưu. */
 import type { Word } from "@/lib/content/schema";
 import { dayKey } from "@/lib/date";
-import { answerCard, newCard, type StoredCard } from "@/lib/srs/card";
+import { answerCard, newCard, type CardKind, type StoredCard } from "@/lib/srs/card";
 import { masteryCounts } from "@/lib/srs/plan";
-import type { QuestionKind } from "@/lib/vocab/questions";
 import type { ToeicDB } from "./schema";
 
 export interface VocabAnswer {
   wordId: string;
-  kind: QuestionKind;
+  kind: CardKind;
   correct: boolean;
   ms?: number;
+  hard?: boolean;
   now?: number;
   retention?: number;
 }
@@ -21,7 +21,7 @@ export async function recordVocabAnswer(db: ToeicDB, words: Word[], a: VocabAnsw
   const day = dayKey(new Date(now));
   return db.transaction("rw", db.cards, db.answers, db.snapshots, async () => {
     const card = (await db.cards.get(a.wordId)) ?? newCard(a.wordId, now);
-    const next = answerCard(card, { kind: a.kind, correct: a.correct, ms: a.ms, now, retention: a.retention });
+    const next = answerCard(card, { kind: a.kind, correct: a.correct, ms: a.ms, hard: a.hard, now, retention: a.retention });
     await db.cards.put(next);
     await db.answers.add({ at: now, day, source: "vocab", itemId: a.wordId, kind: a.kind, correct: a.correct, ms: a.ms });
     const counts = masteryCounts(await db.cards.toArray(), words);

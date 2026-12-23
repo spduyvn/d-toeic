@@ -10,6 +10,9 @@ export interface KindStat {
   wrong: number;
 }
 
+/** Kiểu câu ghi trên thẻ: bảy kiểu trắc nghiệm và game Xếp chữ. */
+export type CardKind = QuestionKind | "spell";
+
 export interface StoredCard {
   wordId: string;
   // Trường FSRS (ts-fsrs Card), ngày đổi thành ms
@@ -26,7 +29,7 @@ export interface StoredCard {
   // Thống kê riêng của app
   right: number;
   wrong: number;
-  kinds: Partial<Record<QuestionKind, KindStat>>;
+  kinds: Partial<Record<CardKind, KindStat>>;
   /** Lần đầu học từ này (ms), dùng đếm số từ mới mỗi ngày. */
   addedAt: number;
 }
@@ -82,25 +85,28 @@ function fromFsrs(c: Card) {
   };
 }
 
-/** Quy câu trả lời ra mức đánh giá FSRS: sai → Again; đúng nhưng chậm → Hard; đúng → Good. */
-export function gradeOf(correct: boolean, ms?: number): Grade {
+/** Quy câu trả lời ra mức đánh giá FSRS: sai → Again; đúng nhưng chậm → Hard; đúng → Good. `hard` có giá trị thì thay cho thời gian. */
+export function gradeOf(correct: boolean, ms?: number, hard?: boolean): Grade {
   if (!correct) return Rating.Again;
+  if (hard !== undefined) return hard ? Rating.Hard : Rating.Good;
   if (ms !== undefined && ms > 15_000) return Rating.Hard;
   return Rating.Good;
 }
 
 export interface AnswerInput {
-  kind: QuestionKind;
+  kind: CardKind;
   correct: boolean;
   /** Thời gian trả lời (ms), không bắt buộc. */
   ms?: number;
+  /** Đúng nhưng vất vả (xếp chữ có gợi ý); không đặt thì suy từ thời gian. */
+  hard?: boolean;
   now: number;
   retention?: number;
 }
 
 export function answerCard(card: StoredCard, a: AnswerInput): StoredCard {
   const f = scheduler(a.retention ?? DEFAULT_RETENTION);
-  const { card: next } = f.next(toFsrs(card), new Date(a.now), gradeOf(a.correct, a.ms));
+  const { card: next } = f.next(toFsrs(card), new Date(a.now), gradeOf(a.correct, a.ms, a.hard));
   const k = card.kinds[a.kind] ?? { right: 0, wrong: 0 };
   return {
     ...card,

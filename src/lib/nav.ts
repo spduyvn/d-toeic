@@ -26,7 +26,7 @@ export const NAV: NavItem[] = [
 ];
 
 /** Màn học và làm bài: ẩn điều hướng chính để tập trung, màn tự có thanh trên với nút thoát. */
-export const FOCUS_PATHS = ["/tu-vung/hoc/", "/ngu-phap/luyen/", "/nghe/luyen/", "/doc/luyen/", "/phat-am/luyen/", "/so-loi/on/", "/thi-thu/lam/", "/tien-do/xep-lop/", "/tien-do/kiem-tra/"];
+export const FOCUS_PATHS = ["/tu-vung/hoc/", "/tu-vung/tro-choi/choi/", "/ngu-phap/luyen/", "/nghe/luyen/", "/doc/luyen/", "/phat-am/luyen/", "/so-loi/on/", "/thi-thu/lam/", "/tien-do/xep-lop/", "/tien-do/kiem-tra/"];
 
 export function isFocusPage(pathname: string): boolean {
   return FOCUS_PATHS.includes(pathname.endsWith("/") ? pathname : `${pathname}/`);

@@ -29,6 +29,10 @@ Chi tiết ở `docs/giao-dien.md`. Màu theo vai trò (`canvas`, `surface`, `tr
 
 Chi tiết ở `docs/tu-vung.md`. Mã từ (`id` = slug) là khóa lưu tiến độ: không đổi mã khi sửa từ. Mọi câu trả lời đi qua `recordVocabAnswer` (`src/db/vocab-repo.ts`) để thẻ FSRS, nhật ký và ảnh chụp ngày luôn khớp nhau. Dùng `ts-fsrs` 5.x (bản 6 đòi Node 24).
 
+## Trò chơi từ vựng
+
+Chi tiết ở `docs/tro-choi.md`. Luật ở `src/lib/games/` (hàm thuần), giao diện ở `src/components/games/`. Chỉ game Xếp chữ ghi vào lịch FSRS, và chỉ với từ đã đến hạn; kỷ lục ở bảng `kv` khóa `games`.
+
 ## Ngữ pháp và Part 5/6
 
 Chi tiết ở `docs/ngu-phap.md`. Mã chủ điểm, mã bài tập, mã câu Part 5 và mã đoạn Part 6 là khóa của câu trả lời đã lưu: không đổi mã. Chủ điểm mới phải thêm vào danh sách nhập trong `src/lib/grammar/data.ts` (có test bắt thiếu). Câu trả lời ghi qua `recordPracticeAnswer` (`src/db/practice-repo.ts`). Trắc nghiệm dùng chung `components/choice-view.tsx`.

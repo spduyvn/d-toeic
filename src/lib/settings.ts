@@ -22,6 +22,8 @@ export const SettingsSchema = z.object({
   autoSpeak: z.boolean().default(true),
   /** Phát bài nghe chậm lại (0,75 lần) để luyện. */
   slowAudio: z.boolean().default(false),
+  /** Bấm giờ trong mini game (tắt thì kỷ lục chỉ tính số từ đúng). */
+  gameTimer: z.boolean().default(true),
   /** Tên in trên giấy chứng nhận qua chặng (chỉ lưu trên máy). */
   learnerName: z.string().max(60).default(""),
 });

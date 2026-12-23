@@ -9,7 +9,7 @@ import { SpeakButton, SpeakChip } from "./speak-button";
 import { Icon } from "../icon";
 import { Tag } from "../ui";
 
-const POS_VI: Record<string, string> = { n: "danh từ", v: "động từ", adj: "tính từ", adv: "trạng từ", prep: "giới từ", conj: "liên từ", pron: "đại từ", phr: "cụm từ" };
+export const POS_VI: Record<string, string> = { n: "danh từ", v: "động từ", adj: "tính từ", adv: "trạng từ", prep: "giới từ", conj: "liên từ", pron: "đại từ", phr: "cụm từ" };
 
 export function MasteryBadge({ card }: { card?: StoredCard }) {
   const m = masteryOf(card);
