@@ -4,6 +4,7 @@
  */
 import type { Word } from "@/lib/content/schema";
 import { shuffle } from "@/lib/random";
+import { FALL_BOOSTS, FALL_MS, fallSpeed, FIRST_SURPRISE_MS, surpriseMs, type FallBoost } from "./boosts";
 import { conflicts } from "./match";
 import { FULL_LIFE, hit, type Life } from "./survival";
 
@@ -40,9 +41,13 @@ export interface FallState extends Life {
   last: { word: Word; ok: boolean; lane: number; y: number } | null;
   /** Số lần gõ sai chữ. */
   slips: number;
+  /** Buff hoặc debuff vừa ra; `left` là thời gian còn tác dụng, `n` tăng mỗi lần. */
+  boost: { kind: FallBoost; left: number; n: number } | null;
+  /** Bao lâu nữa có bất ngờ mới. */
+  surprise: number;
 }
 
-export const startFall = (words: readonly Word[]): FallState => ({ ...FULL_LIFE, drops: [], queue: [...words], wait: 0, active: null, seq: 0, cleared: 0, lost: 0, missed: [], last: null, slips: 0 });
+export const startFall = (words: readonly Word[]): FallState => ({ ...FULL_LIFE, drops: [], queue: [...words], wait: 0, active: null, seq: 0, cleared: 0, lost: 0, missed: [], last: null, slips: 0, boost: null, surprise: FIRST_SURPRISE_MS });
 
 export const level = (cleared: number) => Math.floor(cleared / 5);
 /** Rơi nhanh dần theo số từ đã gõ được; từ dài được thêm thời gian. */
@@ -66,16 +71,48 @@ function spawn(s: FallState, words: readonly Word[], rng: () => number): FallSta
   return { ...s, drops: [...s.drops, drop], queue: queue.filter((_, i) => i !== at), seq: s.seq + 1, wait: spawnMs(s.cleared) };
 }
 
+const LIFT = 0.3;
+/** Kéo các thùng trong một làn lên cùng một đoạn, để không thùng nào chồng lên thùng khác. */
+const lift = (drops: readonly Drop[]) =>
+  drops.map((d) => ({ ...d, y: d.y - Math.min(LIFT, ...drops.filter((x) => x.lane === d.lane).map((x) => x.y)) }));
+
+/** Tung một buff hoặc debuff dùng được lúc này, không lặp loại vừa ra. */
+export function surprise(s: FallState, words: readonly Word[], rng: () => number): FallState {
+  const target = targetOf(s);
+  if (!target) return s;
+  const usable: Record<FallBoost, boolean> = {
+    slow: true,
+    gust: true,
+    lift: s.drops.some((d) => d.y > LIFT),
+    gift: target.letters.length - target.used.length > 2,
+    extra: s.drops.length < MAX_DROPS && !s.drops.some((d) => d.lane === s.seq % LANES && d.y < 0.35),
+  };
+  const kinds = (Object.keys(FALL_BOOSTS) as FallBoost[]).filter((k) => usable[k] && k !== s.boost?.kind);
+  const kind = kinds[Math.min(kinds.length - 1, Math.floor(rng() * kinds.length))];
+  const next: FallState = { ...s, boost: { kind, left: FALL_MS[kind] ?? 0, n: (s.boost?.n ?? 0) + 1 }, surprise: surpriseMs(rng) };
+  if (kind === "extra") return spawn(next, words, rng);
+  // Vừa kéo lên thì hoãn thùng mới để không rơi chồng
+  if (kind === "lift") return { ...next, drops: lift(next.drops), wait: Math.max(next.wait, spawnMs(next.cleared)) };
+  if (kind === "gift") {
+    let d = target;
+    for (let i = 0; i < 2; i += 1) d = { ...d, used: [...d.used, freeTile(d, d.letters[d.used.length])] };
+    return { ...patch(next, d), active: d.key };
+  }
+  return next;
+}
+
 /** Trôi thêm `dt` ms: từ rơi xuống, từ chạm đáy mất một mạng, đến lượt thì thả từ mới. */
 export function stepFall(s: FallState, dt: number, words: readonly Word[], rng: () => number): FallState {
   if (s.lives <= 0) return s;
-  const moved = s.drops.map((d) => ({ ...d, y: d.y + dt / d.fallMs }));
-  let next: FallState = { ...s, wait: s.wait - dt, drops: moved.filter((d) => d.y < 1) };
+  const speed = fallSpeed(s.boost && s.boost.left > 0 ? s.boost.kind : null);
+  const moved = s.drops.map((d) => ({ ...d, y: d.y + (dt * speed) / d.fallMs }));
+  let next: FallState = { ...s, boost: s.boost && { ...s.boost, left: Math.max(0, s.boost.left - dt) }, surprise: s.surprise - dt, wait: s.wait - dt, drops: moved.filter((d) => d.y < 1) };
   for (const d of moved) {
     if (d.y < 1) continue;
     next = { ...next, ...hit(next, false), lost: next.lost + 1, last: { word: d.word, ok: false, lane: d.lane, y: 1 }, missed: next.missed.some((w) => w.id === d.word.id) ? next.missed : [...next.missed, d.word], active: next.active === d.key ? null : next.active };
   }
   if (next.lives > 0 && (next.drops.length === 0 || (next.wait <= 0 && next.drops.length < MAX_DROPS))) next = spawn(next, words, rng);
+  if (next.lives > 0 && next.surprise <= 0) next = surprise(next, words, rng);
   return next;
 }
 

@@ -2,11 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Word } from "@/lib/content/schema";
-import { FULL_LIFE, HEAL_EVERY, hit, limitMs, survivalOptions } from "@/lib/games/survival";
+import { CHASE_BOOSTS, chaseHit, chaseLimit, FOG_MS, hintOut, nextChase, type ChaseBoost } from "@/lib/games/boosts";
+import { FULL_LIFE, HEAL_EVERY, limitMs, survivalOptions } from "@/lib/games/survival";
 import { shuffle } from "@/lib/random";
 import { useScrollTop } from "../focus";
 import { useSettings } from "../settings-provider";
 import { ChaseScene, type ChaseEvent } from "./arcade/chase-scene";
+import { SurpriseLayer } from "./fx/surprise";
 import { useCountdown, useGameSound } from "./fx/use-stage";
 import type { GameProps } from "./game-page";
 import { useStopwatch, useVisible } from "./use-stopwatch";
@@ -29,9 +31,13 @@ export function SurvivalGame({ words, onFinish }: GameProps) {
   const [event, setEvent] = useState<ChaseEvent | null>(null);
   useScrollTop();
   const word = deck[n % deck.length];
+  const [due, setDue] = useState(() => nextChase(0, null, Math.random));
+  const boost = due.at === n ? due.kind : null;
+  // Giữ lại lần gần nhất để hiệu ứng tan hết, không biến mất giữa chừng
+  const [shown, setShown] = useState<{ n: number; kind: ChaseBoost } | null>(null);
 
   const settle = (ok: boolean) => {
-    const now = hit(life, ok);
+    const now = chaseHit(life, ok, boost);
     setLife(now);
     setAsking(false);
     setEvent({ n, ok, streak: now.streak, healed: now.lives > life.lives });
@@ -46,34 +52,43 @@ export function SurvivalGame({ words, onFinish }: GameProps) {
       setDeck(again[0] === word ? [...again.slice(1), again[0]] : again);
     }
     setN(n + 1);
+    if (due.at === n) setDue(nextChase(n, due.kind, Math.random));
+    else if (due.at === n + 1) setShown({ n: due.at, kind: due.kind });
     setLeft(1);
     setAsking(true);
   };
 
   return (
     <div className="space-y-3">
-      <ChaseScene racer={settings.racer} lives={life.lives} score={right} left={left} asking={asking} event={event} count={count} />
+      <SurpriseLayer surprise={shown && { n: shown.n, info: CHASE_BOOSTS[shown.kind], left: boost && asking ? null : undefined, cover: shown.kind === "fog" ? "fog" : undefined }}>
+        <ChaseScene racer={settings.racer} lives={life.lives} score={right} left={left} asking={asking} event={event} count={count} />
+      </SurpriseLayer>
       {count > 0 ? (
         <p role="status" className="py-6 text-center text-3xl font-black">Chuẩn bị chạy!</p>
       ) : (
-        <Question key={n} word={word} words={words} limit={limitMs(n)} onLeft={setLeft} onSettle={settle} onNext={next} />
+        <Question key={n} word={word} words={words} limit={chaseLimit(limitMs(n), boost)} boost={boost} onLeft={setLeft} onSettle={settle} onNext={next} />
       )}
       <p className="text-center text-sm text-muted">Đúng liền {HEAL_EVERY} câu được thêm một mạng. Chuỗi hiện tại: {life.streak}</p>
     </div>
   );
 }
 
-function Question({ word, words, limit, onLeft, onSettle, onNext }: { word: Word; words: Word[]; limit: number; onLeft: (left: number) => void; onSettle: (ok: boolean) => void; onNext: () => void }) {
+function Question({ word, words, limit, boost, onLeft, onSettle, onNext }: { word: Word; words: Word[]; limit: number; boost: ChaseBoost | null; onLeft: (left: number) => void; onSettle: (ok: boolean) => void; onNext: () => void }) {
   const [options] = useState(() => survivalOptions(word, words, Math.random));
+  const [gone] = useState(() => (boost === "hint" ? hintOut(options, word.id, Math.random) : []));
   const [picked, setPicked] = useState<string | null>(null);
   const over = picked !== null;
   const visible = useVisible();
   const clock = useStopwatch(visible && !over, 100);
   const ok = picked === word.id;
 
+  /** Đáp án chưa hiện (sương mù) hoặc đã bị bỏ (mắt thần) thì chưa chọn được. */
+  const hidden = (i: number) => !over && boost === "fog" && clock.shown < i * FOG_MS;
+  const blocked = (id: string) => gone.includes(id) || hidden(options.findIndex((o) => o.id === id));
+
   // Chuỗi rỗng nghĩa là hết giờ
   const pick = (id: string) => {
-    if (over) return;
+    if (over || (id && blocked(id))) return;
     setPicked(id);
     onSettle(id === word.id);
   };
@@ -116,15 +131,15 @@ function Question({ word, words, limit, onLeft, onSettle, onNext }: { word: Word
       <ul className="space-y-2" aria-label="Chọn nghĩa">
         {options.map((o, i) => (
           <li key={o.id}>
-            <button type="button" aria-disabled={over} onClick={() => pick(o.id)} className={`flex min-h-14 w-full items-center gap-3 rounded-xl border px-4 py-2 text-left transition-colors ${tone(o.id)}`}>
+            <button type="button" aria-disabled={over || blocked(o.id)} onClick={() => pick(o.id)} className={`flex min-h-14 w-full items-center gap-3 rounded-xl border px-4 py-2 text-left transition-colors ${tone(o.id)} ${gone.includes(o.id) ? "line-through opacity-40" : ""}`}>
               <kbd className="grid size-6 shrink-0 place-items-center rounded-md bg-track text-xs text-ink max-md:hidden">{i + 1}</kbd>
-              {o.vi}
+              {hidden(i) ? "…" : o.vi}
             </button>
           </li>
         ))}
       </ul>
       <p role="status" className="min-h-6 text-center text-sm font-semibold">
-        {over && (ok ? <span className="text-emerald-700 dark:text-emerald-300">Đúng!</span> : <span className="text-red-700 dark:text-red-300">{picked ? "Sai rồi" : "Hết giờ"}, mất một mạng. Đáp án: {word.vi}</span>)}
+        {over && (ok ? <span className="text-emerald-700 dark:text-emerald-300">Đúng!</span> : <span className="text-red-700 dark:text-red-300">{picked ? "Sai rồi" : "Hết giờ"}, {boost === "armor" ? "giáp đỡ hộ một mạng" : "mất một mạng"}. Đáp án: {word.vi}</span>)}
       </p>
     </>
   );

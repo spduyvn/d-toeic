@@ -1,5 +1,5 @@
 /** Âm thanh ngắn của game, tạo bằng Web Audio nên không cần tệp. Lỗi âm thanh không bao giờ làm hỏng ván chơi. */
-export type GameSound = "right" | "wrong" | "nitro" | "tick" | "go" | "win" | "lose";
+export type GameSound = "right" | "wrong" | "nitro" | "tick" | "go" | "win" | "lose" | "buff" | "debuff";
 
 /** [tần số Hz, bắt đầu giây, dài giây] */
 const NOTES: Record<GameSound, { type: OscillatorType; notes: [number, number, number][] }> = {
@@ -8,6 +8,8 @@ const NOTES: Record<GameSound, { type: OscillatorType; notes: [number, number, n
   nitro: { type: "triangle", notes: [[660, 0, 0.06], [880, 0.05, 0.06], [1175, 0.1, 0.14]] },
   tick: { type: "square", notes: [[440, 0, 0.09]] },
   go: { type: "square", notes: [[880, 0, 0.25]] },
+  buff: { type: "square", notes: [[523, 0, 0.06], [784, 0.06, 0.06], [1047, 0.12, 0.06], [1568, 0.18, 0.18]] },
+  debuff: { type: "sawtooth", notes: [[440, 0, 0.1], [349, 0.1, 0.1], [233, 0.2, 0.24]] },
   win: { type: "triangle", notes: [[523, 0, 0.12], [659, 0.12, 0.12], [784, 0.24, 0.12], [1047, 0.36, 0.3]] },
   lose: { type: "triangle", notes: [[392, 0, 0.18], [330, 0.18, 0.18], [262, 0.36, 0.35]] },
 };

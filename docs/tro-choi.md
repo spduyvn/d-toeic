@@ -57,6 +57,14 @@ Tên hiển thị (`title` trong `GAMES`, `DUEL_TITLES`) đặt theo chủ đề
 - Nháy đỏ và rung khi sai giữ nhẹ, rung không quá hai lần mỗi giây, để an toàn cho người nhạy với ánh sáng nháy.
 - Âm thanh tạo bằng Web Audio (`lib/games/game-sound.ts`), tắt bằng cài đặt `gameSound`. Đếm ngược 3 giây chạy trước khi tính giờ, cho cả hai game đấu.
 
+## Buff và debuff bất ngờ (`boosts.ts`)
+
+Chỉ đổi điểm, thời gian, tốc độ trong ván, không ghi vào lịch ôn. Tên hiệu ứng theo chủ đề game; màn hình dùng `fx/surprise.tsx` bọc quanh cảnh. Có ở bốn chế độ có áp lực thời gian; ba game thư giãn (Xếp chữ, Ghép cặp, Nghe rồi ghép) không có.
+
+- **Đấu 60 giây**: năm lần mỗi ván, bốc sẵn từ đầu (`planDuel`), cách nhau ít nhất 7 giây. Điểm nhân đôi hoặc còn một nửa trong 7 giây, khiên cho một câu sai, đối thủ mất hoặc được 15 điểm. Phần của đối thủ tính sẵn vào diễn biến của nó (`boostRival`) nên kết quả và hạng luôn khớp điểm trên màn hình.
+- **Sinh tồn**: cứ 3-5 câu một lần, tác dụng trong đúng câu đó: thêm 60% giờ, bớt hai đáp án sai, giáp giữ mạng, bớt 30% giờ (không dưới 2 giây), sương mù (đáp án hiện từng câu).
+- **Chữ rơi**: lần đầu sau 12 giây, rồi mỗi 11-16 giây: rơi chậm, kéo thùng lên, điền sẵn hai chữ, gió (nhanh 1,6 lần), thêm một thùng. Chỉ tung loại dùng được lúc đó.
+
 ## Thử thách ba mạng (`endless` trong `GAMES`)
 
 Chơi đến khi hết mạng, cần ít nhất 8 từ. Đúng liền 10 từ được thêm một mạng, tối đa 3 (`hit` trong `survival.ts`). Kỷ lục là số từ vượt qua. Không ghi vào lịch ôn. "Luyện lại từ sai" chuyển sang Ghép cặp.

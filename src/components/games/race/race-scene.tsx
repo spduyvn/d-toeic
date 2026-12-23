@@ -32,6 +32,8 @@ interface Props {
   left: number;
   event: RaceEvent | null;
   end: RaceEnd | null;
+  /** Bất ngờ của đối thủ: bật nitro (`ok`) hoặc trượt dầu. */
+  foul?: { n: number; ok: boolean } | null;
   /** Số đếm ngược trước khi xuất phát. */
   count: number;
 }
@@ -41,7 +43,7 @@ const rnd = Math.random;
 const carWidth = (w: number) => Math.min(160, w * 0.33);
 
 /** Đường đua: màn hình đi theo hai xe, khoảng cách giữa hai xe là chênh lệch điểm. */
-export function RaceScene({ map, me, rival, running, left, event, end, count }: Props) {
+export function RaceScene({ map, me, rival, running, left, event, end, foul = null, count }: Props) {
   const scene = SCENES[map];
   const pos = racePositions(me.score, rival?.score ?? null);
   const at = {
@@ -58,6 +60,23 @@ export function RaceScene({ map, me, rival, running, left, event, end, count }: 
   useEffect(() => {
     xMe.current = at.me;
   });
+
+  // Xe đối thủ trượt dầu hoặc vọt lên
+  const foulN = foul?.n;
+  const foulOk = foul?.ok ?? false;
+  const xRival = useRef(at.rival);
+  useEffect(() => {
+    xRival.current = at.rival;
+  });
+  const [jolt, setJolt] = useState<RaceEvent | null>(null);
+  useEffect(() => {
+    if (foulN === undefined) return;
+    setJolt({ n: foulN, ok: foulOk, nitro: foulOk, delta: 0, streak: 0 });
+    fx.current?.emit((w, h) => {
+      const x = (xRival.current / 100) * w;
+      return foulOk ? exhaust(x, h - 88, 2, rnd) : smoke(x + carWidth(w) / 2, h - 80, rnd);
+    });
+  }, [foulN, foulOk, fx]);
 
   // Hiệu ứng cho từng câu trả lời
   useEffect(() => {
@@ -141,7 +160,7 @@ export function RaceScene({ map, me, rival, running, left, event, end, count }: 
           </div>
         )}
         {rival && (
-          <Car x={at.rival} racer={rival.racer} night={map === "saigon"} className={`bottom-[4rem] ${rival.ghost ? "opacity-55 grayscale" : ""}`} bubble={say?.who === "rival" ? say.text : null} />
+          <Car x={at.rival} racer={rival.racer} night={map === "saigon"} event={jolt} className={`bottom-[4rem] ${rival.ghost ? "opacity-55 grayscale" : ""}`} bubble={say?.who === "rival" ? say.text : null} />
         )}
         <Car x={at.me} racer={me.racer} night={map === "saigon"} className="bottom-0" event={event} bubble={say?.who === "me" ? say.text : null} />
         {event?.nitro && <SpeedLines key={event.n} />}

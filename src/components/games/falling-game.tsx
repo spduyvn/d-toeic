@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { FALL_BOOSTS, FALL_MS } from "@/lib/games/boosts";
 import { choose, release, startFall, stepFall, tapTile, targetOf, typeFall, type FallState } from "@/lib/games/falling";
 import { useScrollTop } from "../focus";
 import { useSettings } from "../settings-provider";
 import { DropScene } from "./arcade/drop-scene";
 import { calmMotion } from "./calm-motion";
+import { SurpriseLayer, type Surprise } from "./fx/surprise";
 import { useCountdown } from "./fx/use-stage";
 import type { GameProps } from "./game-page";
 
@@ -66,9 +68,16 @@ export function FallingGame({ words, onFinish }: GameProps) {
   }, []);
 
   const target = targetOf(s);
+  const lasts = s.boost && FALL_MS[s.boost.kind];
+  const surprise: Surprise | null = s.boost && {
+    n: s.boost.n,
+    info: FALL_BOOSTS[s.boost.kind],
+    left: lasts && s.boost.left > 0 && !over ? s.boost.left / lasts : undefined,
+    cover: s.boost.kind === "gust" ? "wind" : undefined,
+  };
   return (
     <div className="space-y-3">
-      <DropScene s={s} racer={settings.racer} calm={calm} count={count} onChoose={(key) => act((x) => choose(x, key))} />
+      <SurpriseLayer surprise={surprise}><DropScene s={s} racer={settings.racer} calm={calm} count={count} onChoose={(key) => act((x) => choose(x, key))} /></SurpriseLayer>
       <p role="status" className="min-h-6 text-center text-sm">
         {s.last && (
           <span className={s.last.ok ? "text-emerald-700 dark:text-emerald-300" : "text-red-700 dark:text-red-300"}>

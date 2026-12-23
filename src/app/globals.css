@@ -189,6 +189,12 @@ body {
 .fx-gold { color: #fde047; }
 .fx-blue { color: #7dd3fc; }
 .fx-red { color: #fb7185; }
+.fx-aura-good { box-shadow: inset 0 0 0 4px #fbbf24, inset 0 0 34px #fbbf24b0; }
+.fx-aura-bad { box-shadow: inset 0 0 0 4px #a855f7, inset 0 0 34px #a855f7b0; }
+.fx-fog { background: radial-gradient(60% 70% at 25% 70%, #f1f5f9f0, transparent), radial-gradient(60% 60% at 75% 45%, #e2e8f0e6, transparent), #cbd5e180; animation: fx-fog 3s ease-in-out infinite alternate; }
+.fx-gust { background: repeating-linear-gradient(100deg, transparent 0 46px, #ffffff40 46px 49px, transparent 49px 90px); background-size: 200% 100%; animation: fx-gust 0.7s linear infinite; }
+@keyframes fx-fog { from { transform: translateX(-4%); } to { transform: translateX(4%) scale(1.08); } }
+@keyframes fx-gust { from { background-position: 0 0; } to { background-position: 180px 0; } }
 .fx-slam { animation: fx-slam 1.15s cubic-bezier(0.2, 1.4, 0.4, 1) forwards; }
 .fx-count { animation: fx-count 0.35s cubic-bezier(0.2, 1.5, 0.4, 1); }
 .fx-float { animation: fx-float 0.9s ease-out forwards; }

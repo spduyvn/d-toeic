@@ -11,6 +11,7 @@ import {
   DUEL_MIN_WORDS, DUEL_MS, DUEL_TITLES, DUEL_WORDS, ghostScore, isDuelGame, LOSSES, makeRival, NO_TALLY, POINTS, RANKS, scoreAt, STARS, tally, targetFor,
   type DuelGame, type DuelOutcome, type DuelState, type Mark, type Tally, type Versus,
 } from "@/lib/games/duel";
+import { boostAt, BOOST_MS, boostRival, duelBoostInfo, multAt, planDuel, shieldAt, type TimedBoost } from "@/lib/games/boosts";
 import { RACERS, rivalRacer, type RacerId } from "@/lib/games/racers";
 import { pickGameWords } from "@/lib/games/games";
 import { formatClock } from "@/lib/reading/timing";
@@ -23,6 +24,7 @@ import { TugScene } from "./arcade/tug-scene";
 import { MatchPlay, TrueFalsePlay } from "./duel-play";
 import { Round } from "./game-page";
 import { MissedWords } from "./missed-words";
+import { SurpriseLayer, type Surprise } from "./fx/surprise";
 import { useCountdown, useGameSound } from "./fx/use-stage";
 import { RaceFinish, RaceScene, type RaceEnd, type RaceEvent } from "./race/race-scene";
 import { RaceSetup } from "./race/race-setup";
@@ -34,6 +36,8 @@ interface Match {
   versus: Versus;
   rival: Mark[] | null;
   words: Word[];
+  /** Các lần buff, debuff của ván; `rival` đã tính sẵn phần của đối thủ. */
+  plan: TimedBoost[];
   /** Tay đua của đối thủ (bóng thì đi cùng xe với người chơi). */
   rivalRacer: RacerId;
 }
@@ -134,7 +138,8 @@ function DuelRunner({ game }: { game: DuelGame }) {
 
   const start = (versus: Versus) => {
     const rival = versus === "bong" ? (state.ghosts[game] ?? null) : makeRival(targetFor(state, game, Math.random), RANKS[state.rank].accuracy, Math.random);
-    setMatch({ versus, rival, words, rivalRacer: versus === "bong" ? settings.racer : rivalRacer(settings.racer, Math.random) });
+    const plan = planDuel(!!rival, Math.random);
+    setMatch({ versus, rival: rival && boostRival(rival, plan), words, plan, rivalRacer: versus === "bong" ? settings.racer : rivalRacer(settings.racer, Math.random) });
   };
   return <Lobby title={title} game={game} state={state} onStart={start} />;
 }
@@ -190,7 +195,7 @@ function Lobby({ title, game, state, onStart }: { title: string; game: DuelGame;
           Âm thanh và rung
         </label>
         <p className="text-sm text-muted">
-          60 giây. Đúng +{POINTS.right}, từ câu đúng thứ {POINTS.streak} liên tiếp thêm {POINTS.bonus}. Sai −{POINTS.wrong}, nên chậm mà chắc vẫn thắng. Kết quả không ảnh hưởng lịch ôn từ.
+          60 giây. Đúng +{POINTS.right}, từ câu đúng thứ {POINTS.streak} liên tiếp thêm {POINTS.bonus}. Sai −{POINTS.wrong}, nên chậm mà chắc vẫn thắng. Giữa ván có buff và debuff bất ngờ cho cả hai bên. Kết quả không ảnh hưởng lịch ôn từ.
         </p>
       </div>
     </section>
@@ -198,7 +203,7 @@ function Lobby({ title, game, state, onStart }: { title: string; game: DuelGame;
 }
 
 function Fight({ title, game, match, onEnd }: { title: string; game: DuelGame; match: Match; onEnd: (e: End) => void }) {
-  const { versus, rival, words } = match;
+  const { versus, rival, words, plan } = match;
   const visible = useVisible();
   const [t, setT] = useState<Tally>(NO_TALLY);
   const live = useRef<{ tally: Tally; marks: Mark[]; missed: Word[] }>({ tally: NO_TALLY, marks: [], missed: [] });
@@ -208,6 +213,8 @@ function Fight({ title, game, match, onEnd }: { title: string; game: DuelGame; m
   const [event, setEvent] = useState<RaceEvent | null>(null);
   const play = useGameSound();
   const saving = useRef(false);
+  /** Lúc dùng khiên gần nhất. */
+  const [shieldUsed, setShieldUsed] = useState(-1);
   // Chuyển sang ứng dụng khác thì dừng đồng hồ của cả hai bên
   const clock = useStopwatch(visible && !over && count === 0, 200);
   useScrollTop();
@@ -217,7 +224,9 @@ function Fight({ title, game, match, onEnd }: { title: string; game: DuelGame; m
     if (at >= DUEL_MS) return;
     const run = live.current;
     const before = run.tally.score;
-    run.tally = tally(run.tally, ok);
+    const shield = shieldAt(plan, at, shieldUsed);
+    run.tally = tally(run.tally, ok, { mult: multAt(plan, at), shield });
+    if (!ok && shield) setShieldUsed(at);
     run.marks.push({ t: at, score: run.tally.score });
     if (!ok && !run.missed.includes(word)) run.missed.push(word);
     setT(run.tally);
@@ -244,6 +253,15 @@ function Fight({ title, game, match, onEnd }: { title: string; game: DuelGame; m
     })();
   }, [timeUp, game, versus, rival, onEnd, play]);
 
+  const now = clock.shown;
+  const boost = boostAt(plan, now);
+  let surprise: Surprise | null = null;
+  if (boost) {
+    const age = now - boost.at;
+    const timed = boost.kind === "x2" || boost.kind === "half" ? BOOST_MS : 3000;
+    const left = boost.kind === "shield" ? (shieldAt(plan, now, shieldUsed) ? null : undefined) : age < timed ? 1 - age / timed : undefined;
+    surprise = { n: plan.indexOf(boost) + 1, info: duelBoostInfo(game, boost.kind), left: over ? undefined : left };
+  }
   const theirs = rival ? scoreAt(rival, clock.shown) : 0;
   const left = Math.ceil(Math.max(0, DUEL_MS - clock.shown) / 1000);
   const scene = {
@@ -253,6 +271,7 @@ function Fight({ title, game, match, onEnd }: { title: string; game: DuelGame; m
     left,
     event,
     end: over,
+    foul: boost && (boost.kind === "trap" || boost.kind === "rivalUp") ? { n: plan.indexOf(boost), ok: boost.kind === "rivalUp" } : null,
     count,
   };
   const Play = game === "dung-sai" ? TrueFalsePlay : MatchPlay;
@@ -264,7 +283,7 @@ function Fight({ title, game, match, onEnd }: { title: string; game: DuelGame; m
         confirm="Thoát bây giờ thì ván này không được tính."
         right={<span role="timer" aria-label={`Còn ${left} giây`} className={`inline-flex shrink-0 items-center gap-1 font-bold tabular-nums ${left <= 10 ? "text-red-700 dark:text-red-300" : ""}`}><Icon name="timer" className="size-4" /> {formatClock(left * 1000)}</span>}
       />
-      <div className="mb-4">{game === "dung-sai" ? <RaceScene map={settings.raceMap} {...scene} /> : <TugScene {...scene} />}</div>
+      <div className="mb-4"><SurpriseLayer surprise={surprise}>{game === "dung-sai" ? <RaceScene map={settings.raceMap} {...scene} /> : <TugScene {...scene} />}</SurpriseLayer></div>
       {count > 0 && <p role="status" className="py-6 text-center text-4xl font-black">Sẵn sàng!</p>}
       {!over && count === 0 && <Play words={words} onAnswer={answer} />}
     </section>

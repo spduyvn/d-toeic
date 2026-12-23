@@ -45,6 +45,8 @@ interface Props {
   running: boolean;
   event: RaceEvent | null;
   end: RaceEnd | null;
+  /** Bất ngờ của đối thủ: khỏe lên (`ok`) hoặc trượt chân. */
+  foul?: { n: number; ok: boolean } | null;
   count: number;
 }
 
@@ -56,7 +58,7 @@ const Puller = ({ id, down }: { id: RacerId; down: boolean }) => (
 );
 
 /** Kéo co qua vũng bùn: hơn điểm thì dây về phía mình, hết giờ ai thua điểm thì ngã xuống bùn. */
-export function TugScene({ me, rival, left, running, event, end, count }: Props) {
+export function TugScene({ me, rival, left, running, event, end, foul = null, count }: Props) {
   const { stage, fx, banner, shout, shake, punch } = useStage();
   const team = useRef<HTMLDivElement>(null);
   const shift = tugShift(me.score, rival?.score ?? null);
@@ -77,6 +79,15 @@ export function TugScene({ me, rival, left, running, event, end, count }: Props)
     team.current?.animate([{ transform: "none" }, { transform: `translateX(${pull}px)` }, { transform: `translateX(${pull * -0.2}px)` }, { transform: "none" }], { duration: 460, easing: "ease-out" });
   }, [event, fx, punch, shake, shout]);
 
+  const foulN = foul?.n;
+  const foulOk = foul?.ok ?? false;
+  useEffect(() => {
+    if (foulN === undefined) return;
+    fx.current?.emit((w, h) => smoke(w * 0.78, h - 18, rnd, DUST));
+    if (calmMotion()) return;
+    const pull = foulOk ? 26 : -26;
+    team.current?.animate([{ transform: "none" }, { transform: `translateX(${pull}px)` }, { transform: "none" }], { duration: 620, easing: "ease-out" });
+  }, [foulN, foulOk, fx]);
   useEffect(() => {
     if (!leader || leader === last.current) return;
     if (last.current) shout(leader > 0 ? "LẬT KÈO!" : "BỊ KÉO LẠI!", leader > 0 ? "gold" : "red");

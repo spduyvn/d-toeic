@@ -23,11 +23,12 @@ export interface Tally {
 }
 export const NO_TALLY: Tally = { score: 0, streak: 0, right: 0, wrong: 0 };
 
-/** Đúng +10, từ câu đúng thứ ba liên tiếp thêm 5; sai −15 (đoán bừa thì lỗ), điểm không xuống dưới 0. */
-export function tally(t: Tally, ok: boolean): Tally {
+/** Đúng +10, từ câu đúng thứ ba liên tiếp thêm 5; sai −15 (đoán bừa thì lỗ), điểm không xuống dưới 0. `boost`: hệ số điểm khi đúng, khiên giữ điểm và chuỗi khi sai. */
+export function tally(t: Tally, ok: boolean, boost: { mult: number; shield: boolean } = { mult: 1, shield: false }): Tally {
+  if (!ok && boost.shield) return { ...t, wrong: t.wrong + 1 };
   if (!ok) return { ...t, score: Math.max(0, t.score - POINTS.wrong), streak: 0, wrong: t.wrong + 1 };
   const streak = t.streak + 1;
-  return { ...t, score: t.score + POINTS.right + (streak >= POINTS.streak ? POINTS.bonus : 0), streak, right: t.right + 1 };
+  return { ...t, score: t.score + Math.round((POINTS.right + (streak >= POINTS.streak ? POINTS.bonus : 0)) * boost.mult), streak, right: t.right + 1 };
 }
 
 /** Diễn biến một ván: điểm ngay sau mỗi câu trả lời. */
