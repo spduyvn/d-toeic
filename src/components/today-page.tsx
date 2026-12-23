@@ -10,6 +10,7 @@ import { dailyTasks, DONE_ANSWERS, SKILL_OF_SOURCE, todayFocus } from "@/lib/pla
 import { stageInfo } from "@/lib/plan/stages";
 import { mistakePlan, reviewMinutes } from "@/lib/mistakes/schedule";
 import { hardWords, planDay } from "@/lib/srs/plan";
+import { BackupReminder } from "./data-guard";
 import { MODE_OF } from "./listening/listening-home";
 import { useMistakes } from "./mistakes/use-mistakes";
 import { ScoreCard } from "./plan/score-card";
@@ -165,6 +166,8 @@ export function TodayPage() {
         </ul>
         {view.tasks.length < 4 && <p className="mt-2 text-sm text-muted">Thời gian mỗi ngày còn ít nên app chọn kỹ năng lâu chưa luyện. Đổi số phút ở <Link href="/cai-dat/" className="underline">Cài đặt</Link>.</p>}
       </div>
+
+      <BackupReminder />
 
       {p.neglect.length > 0 && (
         <div className="rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-100">

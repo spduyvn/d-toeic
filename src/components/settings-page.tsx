@@ -1,11 +1,11 @@
 "use client";
 
 import { useRef, useState, type ReactNode } from "react";
-import { BackupError, clearAll, exportBackup, importBackup, parseBackupJson } from "@/db/backup";
+import { BackupError, clearAll, importBackup, parseBackupJson } from "@/db/backup";
 import { getDb } from "@/db/schema";
-import { dayKey } from "@/lib/date";
 import type { Settings } from "@/lib/settings";
 import { AudioPackPanel } from "./listening/audio-pack-panel";
+import { DataSafetyPanel, InstallPanel, useDataGuard } from "./data-guard";
 import { usePwa } from "./pwa-provider";
 import { useSettings } from "./settings-provider";
 
@@ -24,21 +24,11 @@ function Row({ label, htmlFor, children, hint }: { label: string; htmlFor: strin
 export function SettingsPage() {
   const { settings, update } = useSettings();
   const pwa = usePwa();
+  const guard = useDataGuard();
   const fileRef = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
 
   const set = <K extends keyof Settings>(k: K, v: Settings[K]) => void update({ [k]: v } as Partial<Settings>);
-
-  async function doExport() {
-    const backup = await exportBackup(getDb());
-    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `d-toeic-sao-luu-${dayKey()}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    setMsg({ kind: "ok", text: "Đã tạo tệp sao lưu." });
-  }
 
   async function doImport(file: File) {
     try {
@@ -46,6 +36,7 @@ export function SettingsPage() {
       const rows = Object.values(backup.tables).reduce((s, t) => s + t.length, 0);
       if (!confirm(`Nhập bản sao lưu ngày ${backup.exportedAt.slice(0, 10)} (${rows} dòng dữ liệu)? Dữ liệu hiện tại trên máy sẽ bị thay thế.`)) return;
       await importBackup(getDb(), backup);
+      await guard.resetMeta({ at: Date.parse(backup.exportedAt) || null, answers: backup.tables.answers?.length ?? 0 });
       setMsg({ kind: "ok", text: "Đã nhập bản sao lưu." });
     } catch (e) {
       setMsg({ kind: "err", text: e instanceof BackupError ? e.message : "Không nhập được tệp này." });
@@ -56,8 +47,11 @@ export function SettingsPage() {
 
   async function doClear() {
     if (!confirm("Xóa toàn bộ dữ liệu học trên máy này (tiến độ, nhật ký, cài đặt)? Không hoàn tác được. Nên sao lưu trước.")) return;
+    // Tắt tự sao lưu trước, để kho trống không đè lên các bản đã lưu
+    await guard.dropFolder();
     await clearAll(getDb());
-    setMsg({ kind: "ok", text: "Đã xóa dữ liệu học trên máy." });
+    await guard.resetMeta({});
+    setMsg({ kind: "ok", text: "Đã xóa dữ liệu học trên máy và tắt tự sao lưu." });
   }
 
   return (
@@ -184,6 +178,8 @@ export function SettingsPage() {
             </button>
           )}
         </div>
+        <h3 className="pt-2 text-sm font-semibold">Cài app</h3>
+        <InstallPanel />
         <h3 className="pt-2 text-sm font-semibold">Gói âm thanh bài nghe</h3>
         <AudioPackPanel compact />
       </div>
@@ -191,10 +187,10 @@ export function SettingsPage() {
       <div className="card space-y-3">
         <h2 className="font-semibold">Dữ liệu học</h2>
         <p className="text-sm text-soft">
-          Dữ liệu chỉ nằm trên máy này. Sao lưu thường xuyên để chuyển sang máy khác hoặc phòng khi xóa dữ liệu trình duyệt.
+          Dữ liệu chỉ nằm trên máy này. Tệp sao lưu dùng để chuyển sang máy khác hoặc phòng khi xóa dữ liệu trình duyệt.
         </p>
+        <DataSafetyPanel onMessage={setMsg} />
         <div className="flex flex-wrap gap-2">
-          <button type="button" className="btn-primary" onClick={() => void doExport()}>Tải bản sao lưu (JSON)</button>
           <button type="button" className="btn-ghost" onClick={() => fileRef.current?.click()}>Nhập bản sao lưu</button>
           <input
             ref={fileRef}

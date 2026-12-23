@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/app-shell";
+import { DataGuardProvider } from "@/components/data-guard";
 import { PwaProvider } from "@/components/pwa-provider";
 import { SettingsProvider } from "@/components/settings-provider";
 import { withBase } from "@/lib/base-path";
@@ -37,7 +38,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <PwaProvider>
           <SettingsProvider>
-            <AppShell>{children}</AppShell>
+            <DataGuardProvider>
+              <AppShell>{children}</AppShell>
+            </DataGuardProvider>
           </SettingsProvider>
         </PwaProvider>
       </body>
