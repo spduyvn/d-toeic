@@ -12,9 +12,9 @@ import type { RaceEnd, RaceEvent } from "../race/race-scene";
 import { Fan, Hero } from "./hero";
 
 const rnd = Math.random;
-/** Mép ngoài của hai người (% chiều ngang) khi hòa; khung người rộng 96px, tay nắm dây cách mép 57px. */
+/** Mép ngoài của hai người (% chiều ngang) khi hòa; khung người rộng 96px, tay nắm dây cách mép 51px. */
 const EDGE = 11;
-const HAND = 57;
+const HAND = 51;
 
 const CROWD = ["#f43f5e", "#0ea5e9", "#facc15", "#a855f7", "#22c55e", "#fb923c", "#ec4899", "#14b8a6"];
 /** Sân đình ngày hội: lũy tre, mái đình, cờ. */
@@ -138,8 +138,8 @@ export function TugScene({ me, rival, left, running, event, end, foul = null, co
           <div className={person} style={meDown ? fallen : { left: `${EDGE - shift}%` }}>
             <Puller id={me.racer} down={meDown} />
           </div>
-          <div className={`absolute bottom-[3.65rem] h-1.5 rounded-full border border-[#451a03] bg-[#fcd34d] transition-all duration-500 ease-out ${end && end !== "draw" ? "opacity-0" : ""}`} style={{ left: `calc(${EDGE - shift}% + ${HAND}px)`, right: `calc(${EDGE + shift}% + ${rival ? HAND : 76}px)` }} />
-          <div className="absolute bottom-[2.6rem] h-7 w-2 rounded-b-full border border-black bg-red-600 transition-all duration-500 ease-out" style={{ left: `calc(${50 - shift}% - 4px)`, opacity: end && end !== "draw" ? 0 : 1 }} />
+          <div className={`absolute bottom-[4.75rem] h-1.5 rounded-full border border-[#451a03] bg-[#fcd34d] transition-all duration-500 ease-out ${end && end !== "draw" ? "opacity-0" : ""}`} style={{ left: `calc(${EDGE - shift}% + ${HAND}px)`, right: `calc(${EDGE + shift}% + ${rival ? HAND : 76}px)` }} />
+          <div className="absolute bottom-[3.7rem] h-7 w-2 rounded-b-full border border-black bg-red-600 transition-all duration-500 ease-out" style={{ left: `calc(${50 - shift}% - 4px)`, opacity: end && end !== "draw" ? 0 : 1 }} />
         </div>
         {event && event.delta !== 0 && (
           <span key={event.n} className={`fx-float absolute top-10 left-[24%] text-2xl font-black ${event.ok ? "fx-gold" : "fx-red"}`}>{event.delta > 0 ? `+${event.delta}` : `−${-event.delta}`}</span>

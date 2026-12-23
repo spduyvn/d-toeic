@@ -2,7 +2,7 @@ import { withBase } from "@/lib/base-path";
 import type { RacerId } from "@/lib/games/racers";
 
 /** Bảng 6×2 ô, dựng bằng tools/characters/build.mjs (thứ tự ô phải khớp POSES ở đó). */
-export const SHEET = { cols: 6, rows: 2, w: 192, h: 256 };
+export const SHEET = { cols: 6, rows: 2, w: 240, h: 320 };
 const CELL = { idle: 0, run: 1, jump: 4, down: 5, cheer: 6, pull: 8, catch: 9, crouch: 10, shock: 11 } as const;
 export type HeroPose = keyof typeof CELL;
 

@@ -1,4 +1,4 @@
-/** Nhân vật, map và vị trí xe của đường đua. Nhân vật là hư cấu, không dựa trên người thật. Hàm thuần. */
+/** Nhân vật, map và vị trí xe của đường đua. Nhân vật tự thiết kế, chỉ gợi phong cách. Hàm thuần. */
 export const RACER_IDS = ["ti", "thay", "coba", "sep"] as const;
 export type RacerId = (typeof RACER_IDS)[number];
 export const MAP_IDS = ["saigon", "haivan", "sanbay"] as const;
@@ -14,13 +14,13 @@ export interface Racer {
 export const RACERS: Record<RacerId, Racer> = {
   ti: {
     name: "Mini School",
-    blurb: "Mũ trắng áo bò, xe xanh",
-    lines: { lead: ["Hít khói nha!", "Xe độ mà lị!"], behind: ["Nhường chút thôi!", "Chờ sang số đã!"], win: ["Về nhất, mũ vẫn trắng tinh!"], lose: ["Hết xăng chứ không hết tài."] },
+    blurb: "Cao gầy ngậm tăm, xe xanh",
+    lines: { lead: ["Hít khói nha!", "Túi rỗng, tăm vẫn ngậm!"], behind: ["Nhường anh em chút!", "Chờ sang số đã!"], win: ["Đói mà vẫn về nhất!"], lose: ["Hết xăng chứ không hết tài."] },
   },
   thay: {
     name: "Rose Teacher",
-    blurb: "Kính vàng, mui trần trắng",
-    lines: { lead: ["Đời là đường đua.", "Chậm do tâm chưa tĩnh."], behind: ["Đi sau để ngắm cảnh.", "Nhanh chưa chắc tới."], win: ["Có học, có đến đích."], lose: ["Thua một ván, ngộ một từ."] },
+    blurb: "Sơ mi hoa hồng, mui trần",
+    lines: { lead: ["Chịu khó là có điểm!", "Có học mới có từ!"], behind: ["Cần cù bù tốc độ.", "Cứ từ từ, chắc ăn."], win: ["Có làm, có cúp!"], lose: ["Thua thì học tiếp thôi."] },
   },
   coba: {
     name: "Cô Ba Bún",
