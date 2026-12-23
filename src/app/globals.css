@@ -173,6 +173,24 @@ body {
   border-radius: 6px;
 }
 
+/* Đường đua trong game. Quy tắc giảm chuyển động bên dưới tắt hết các hiệu ứng này. */
+.race-outline { filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 -1px 0 #fff); }
+.race-scroll { animation: race-scroll linear infinite; }
+.race-road { animation: race-road 0.35s linear infinite; }
+.race-wheel { animation: race-spin 0.5s linear infinite; transform-box: fill-box; transform-origin: center; }
+.race-bounce { animation: race-bounce 0.4s ease-in-out infinite alternate; }
+.race-puff { animation: race-puff 1.2s ease-in-out infinite alternate; }
+.race-blast { animation: race-blast 0.6s ease-out forwards; }
+.race-cheer { animation: race-cheer 0.45s ease-in-out infinite alternate; }
+.race-paused :is(.race-scroll, .race-road, .race-wheel) { animation-play-state: paused; }
+@keyframes race-scroll { to { transform: translateX(-400px); } }
+@keyframes race-road { to { transform: translateX(-80px); } }
+@keyframes race-spin { to { transform: rotate(1turn); } }
+@keyframes race-bounce { to { transform: translateY(-2px); } }
+@keyframes race-puff { to { transform: translateY(-4px); } }
+@keyframes race-blast { from { opacity: 1; } to { opacity: 0; transform: translateX(-14px) scale(1.25); } }
+@keyframes race-cheer { to { transform: translateY(-8px) rotate(-6deg); } }
+
 /* Tôn trọng prefers-reduced-motion, và lựa chọn "Giảm chuyển động" trong cài đặt. */
 @media (prefers-reduced-motion: reduce) {
   :root:not(.motion-on) *,

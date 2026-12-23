@@ -3,16 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { choose, release, startFall, stepFall, tapTile, targetOf, typedText, typeFall, type FallState } from "@/lib/games/falling";
 import { useScrollTop } from "../focus";
+import { calmMotion } from "./calm-motion";
 import type { GameProps } from "./game-page";
 import { Lives } from "./lives";
 
 /** Máy có cảm ứng là chính thì hiện chữ rời để bấm; máy có bàn phím thì gõ. */
 const touchFirst = () => window.matchMedia("(pointer: coarse)").matches;
-/** Giảm chuyển động (hệ thống hoặc cài đặt của app): từ nhảy từng nấc thay vì trôi. */
-const calmMotion = () => {
-  const root = document.documentElement.classList;
-  return root.contains("motion-off") || (!root.contains("motion-on") && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-};
 
 /** Chữ rơi: nghĩa rơi xuống, gõ hoặc bấm chữ cái thành từ trước khi chạm đáy. */
 export function FallingGame({ words, onFinish }: GameProps) {

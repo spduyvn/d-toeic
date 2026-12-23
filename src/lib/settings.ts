@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { MAP_IDS, RACER_IDS } from "./games/racers";
 
 /** Cài đặt của người học. Trường mới luôn có mặc định để dữ liệu cũ vẫn đọc được. */
 export const SettingsSchema = z.object({
@@ -24,6 +25,11 @@ export const SettingsSchema = z.object({
   slowAudio: z.boolean().default(false),
   /** Bấm giờ trong mini game (tắt thì kỷ lục chỉ tính số từ đúng). */
   gameTimer: z.boolean().default(true),
+  /** Âm thanh và rung trong game. */
+  gameSound: z.boolean().default(true),
+  /** Tay đua và đường đua đã chọn. */
+  racer: z.enum(RACER_IDS).default("ti"),
+  raceMap: z.enum(MAP_IDS).default("saigon"),
   /** Tên in trên giấy chứng nhận qua chặng (chỉ lưu trên máy). */
   learnerName: z.string().max(60).default(""),
 });
