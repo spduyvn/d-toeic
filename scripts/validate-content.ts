@@ -148,11 +148,8 @@ CHECKS.push({
       const file = `listening/part${n}.json`;
       for (const p of schema.parse(readJson(file))) p.questions.forEach((q, i) => items.push({ set: `part${n}`, file, where: `${p.id}-${i + 1}`, ...q }));
     }
-    // Đã biết, sửa ở Mốc 7d khi mở rộng Nghe/Đọc: lời giải Part 3/4/7 mới chỉ trích câu tiếng Anh
-    // và đáp án đúng hay dài nhất. Bỏ bộ khỏi danh sách này khi đã sửa xong để kiểm tra chặn CI.
-    const lenient = new Set(["part3", "part4", "part7"]);
     console.log(`   ${items.length} câu`);
-    return qualityIssues(items, { lenient });
+    return qualityIssues(items);
   },
 });
 

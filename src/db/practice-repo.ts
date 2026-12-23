@@ -1,7 +1,7 @@
 /** Đọc/ghi câu trả lời ngữ pháp, Part 5/6 và nghe. Luật luyện tập nằm ở lib/grammar, lib/listening; ở đây chỉ lưu. */
 import { dayKey } from "@/lib/date";
 import type { PracticeSource } from "@/lib/grammar/practice";
-import { LISTENING_SOURCES, type ListeningSource } from "@/lib/listening/data";
+import { LISTENING_SOURCES, type ListeningSource } from "@/lib/listening/sources";
 import type { AnswerRow, ToeicDB } from "./schema";
 
 export const PRACTICE_SOURCES: PracticeSource[] = ["grammar", "part5", "part6"];

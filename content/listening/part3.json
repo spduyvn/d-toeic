@@ -46,12 +46,12 @@
         "q": "When does Anna need the copies?",
         "options": [
           "Before a two o'clock meeting",
-          "Tomorrow morning",
+          "Tomorrow morning before nine o'clock",
           "At the end of the week",
           "Before lunch"
         ],
         "answer": 0,
-        "why": "\"before the meeting at two o'clock\".",
+        "why": "Bản sao cần có trước cuộc họp lúc 2 giờ: \"before the meeting at two o'clock\".",
         "skill": "chi-tiet"
       },
       {
@@ -60,7 +60,7 @@
           "Using a machine on another floor",
           "Waiting for the technician",
           "Printing at a copy shop",
-          "Sending the agenda by e-mail"
+          "Sending the agenda to everyone by e-mail"
         ],
         "answer": 0,
         "why": "Tom bảo dùng máy ở phòng kinh doanh tầng hai.",
@@ -124,7 +124,7 @@
           "At a travel agency"
         ],
         "answer": 0,
-        "why": "\"you worked at a bank for five years\".",
+        "why": "Người phỏng vấn nhắc lại rằng cô từng làm ở ngân hàng năm năm: \"you worked at a bank for five years\".",
         "skill": "chi-tiet"
       },
       {
@@ -133,10 +133,10 @@
           "On the first of next month",
           "Tomorrow",
           "In three months",
-          "At the end of the year"
+          "Not until the end of the year"
         ],
         "answer": 0,
-        "why": "\"Could you start next month?\" — \"Yes, I could start on the first of the month.\"",
+        "why": "Cô trả lời có thể bắt đầu vào ngày mùng 1 tháng sau: \"Could you start next month?\" — \"Yes, I could start on the first of the month.\"",
         "skill": "chi-tiet"
       }
     ]
@@ -257,24 +257,24 @@
         "q": "What does the man want to do?",
         "options": [
           "Open an account for his daughter",
-          "Borrow money",
+          "Borrow money to buy a family car",
           "Exchange currency",
           "Close an account"
         ],
         "answer": 0,
-        "why": "\"open a savings account for my daughter\".",
+        "why": "Người đàn ông muốn mở tài khoản tiết kiệm cho con gái: \"open a savings account for my daughter\".",
         "skill": "chu-de"
       },
       {
         "q": "What does the man have with him?",
         "options": [
           "A passport and a birth certificate",
-          "A bank statement",
+          "A bank statement and an insurance card",
           "An employment contract",
-          "An insurance card"
+          "A driver's license"
         ],
         "answer": 0,
-        "why": "\"I have my passport and her birth certificate with me.\"",
+        "why": "Anh mang theo hộ chiếu và giấy khai sinh của con: \"I have my passport and her birth certificate with me.\"",
         "skill": "chi-tiet"
       },
       {
@@ -286,7 +286,7 @@
           "When his daughter turns eighteen"
         ],
         "answer": 0,
-        "why": "\"active as soon as you make the first deposit today\".",
+        "why": "Tài khoản dùng được ngay sau lần gửi tiền đầu tiên trong hôm nay: \"active as soon as you make the first deposit today\".",
         "skill": "chi-tiet"
       }
     ]
@@ -335,7 +335,7 @@
           "She was charged twice."
         ],
         "answer": 0,
-        "why": "\"it is too small\".",
+        "why": "Áo quá chật nên cô muốn đổi, không phải vì hỏng hay sai màu: \"it is too small\".",
         "skill": "chi-tiet"
       },
       {
@@ -347,7 +347,7 @@
           "A phone number"
         ],
         "answer": 0,
-        "why": "\"Do you have the receipt?\"",
+        "why": "Nhân viên hỏi cô có hóa đơn không: \"Do you have the receipt?\"",
         "skill": "chi-tiet"
       },
       {
@@ -408,7 +408,7 @@
           "Five"
         ],
         "answer": 0,
-        "why": "\"a reservation ... for three nights\".",
+        "why": "Anh đặt phòng ba đêm: \"a reservation ... for three nights\".",
         "skill": "chi-tiet"
       },
       {
@@ -420,7 +420,7 @@
           "Laundry service"
         ],
         "answer": 0,
-        "why": "\"Breakfast is included in the price.\"",
+        "why": "Bữa sáng đã tính trong giá phòng; xe đưa đón thì phải đặt chỗ riêng: \"Breakfast is included in the price.\"",
         "skill": "chi-tiet"
       },
       {
@@ -428,7 +428,7 @@
         "options": [
           "Book a seat on the shuttle bus",
           "Call a taxi",
-          "Change his room",
+          "Move him to a room with a better view",
           "Print a map"
         ],
         "answer": 0,
@@ -481,7 +481,7 @@
           "Pasta"
         ],
         "answer": 0,
-        "why": "\"I would like the grilled chicken\".",
+        "why": "Cô gọi món gà nướng: \"I would like the grilled chicken\".",
         "skill": "chi-tiet"
       },
       {
@@ -501,7 +501,7 @@
         "options": [
           "The restaurant has no orange juice.",
           "It is cheaper.",
-          "The waiter recommends it.",
+          "The waiter says it is the most popular drink.",
           "She does not like apple juice."
         ],
         "answer": 0,
@@ -550,7 +550,7 @@
           "He is too late."
         ],
         "answer": 0,
-        "why": "\"that showing is sold out\".",
+        "why": "Suất 7 giờ đã bán hết vé: \"that showing is sold out\".",
         "skill": "chi-tiet"
       },
       {
@@ -562,7 +562,7 @@
           "Eleven o'clock"
         ],
         "answer": 0,
-        "why": "\"We will take the nine fifteen.\"",
+        "why": "Suất 5 giờ quá sớm nên họ chọn suất 9 giờ 15: \"We will take the nine fifteen.\"",
         "skill": "chi-tiet"
       },
       {
@@ -574,7 +574,7 @@
           "A movie poster"
         ],
         "answer": 0,
-        "why": "\"Just one small popcorn, please.\"",
+        "why": "Anh mua thêm một phần bỏng ngô nhỏ: \"Just one small popcorn, please.\"",
         "skill": "chi-tiet"
       }
     ]
@@ -631,7 +631,7 @@
           "He has no insurance."
         ],
         "answer": 0,
-        "why": "\"she is fully booked today\".",
+        "why": "Bác sĩ đã kín lịch trong hôm nay: \"she is fully booked today\".",
         "skill": "chi-tiet"
       },
       {
@@ -708,7 +708,7 @@
           "Parking"
         ],
         "answer": 0,
-        "why": "\"Electricity is paid separately.\"",
+        "why": "Tiền thuê gồm nước và ga, còn tiền điện trả riêng: \"Electricity is paid separately.\"",
         "skill": "chi-tiet"
       },
       {
@@ -720,7 +720,7 @@
           "Free repairs"
         ],
         "answer": 0,
-        "why": "\"Is it possible to have a cat?\"",
+        "why": "Anh hỏi có được nuôi mèo không, tức là hỏi về nuôi thú cưng: \"Is it possible to have a cat?\"",
         "skill": "chi-tiet"
       }
     ]
@@ -782,7 +782,7 @@
           "The room is too small."
         ],
         "answer": 0,
-        "why": "\"the projector in Room B still isn't working\".",
+        "why": "Luis nói máy chiếu ở phòng B vẫn hỏng: \"the projector in Room B still isn't working\".",
         "skill": "chi-tiet"
       },
       {
@@ -855,7 +855,7 @@
           "The payment failed."
         ],
         "answer": 0,
-        "why": "\"the desk lamp ... was out of stock at our warehouse\".",
+        "why": "Đèn bàn hết hàng trong kho nên phải gửi từ cửa hàng khác: \"the desk lamp ... was out of stock at our warehouse\".",
         "skill": "chi-tiet"
       },
       {
@@ -867,7 +867,7 @@
           "Deliver the order today"
         ],
         "answer": 0,
-        "why": "\"I'll refund your shipping charge\".",
+        "why": "Để bù cho việc giao chậm, anh hoàn lại phí vận chuyển: \"I'll refund your shipping charge\".",
         "skill": "chi-tiet"
       }
     ]
@@ -924,7 +924,7 @@
           "She was traveling."
         ],
         "answer": 0,
-        "why": "\"I had to work late.\"",
+        "why": "Cô phải làm việc muộn nên lỡ buổi tập: \"I had to work late.\"",
         "skill": "chi-tiet"
       },
       {
@@ -938,6 +938,944 @@
         "answer": 0,
         "why": "Cô thấy hơi sớm nhưng vẫn sẽ thử: giờ đó chưa thật hợp nhưng chấp nhận.",
         "skill": "suy-luan"
+      }
+    ]
+  },
+  {
+    "id": "p3-office-b",
+    "stage": 2,
+    "title": "Cập nhật phần mềm",
+    "speakers": {
+      "Ken": "us-m1",
+      "Julia": "uk-f1"
+    },
+    "turns": [
+      {
+        "speaker": "Ken",
+        "text": "Julia, my computer has been very slow since this morning. Is yours having the same problem?"
+      },
+      {
+        "speaker": "Julia",
+        "text": "It was, but it's fine now. Everyone's computer is getting a software update today."
+      },
+      {
+        "speaker": "Ken",
+        "text": "I see. I have a video call with a customer in twenty minutes. Will it be finished by then?"
+      },
+      {
+        "speaker": "Julia",
+        "text": "Probably not. Mine took almost an hour. You can use the laptop in my office if you like."
+      },
+      {
+        "speaker": "Ken",
+        "text": "That would be a big help. I'll come and get it right now."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is the man's problem?",
+        "options": [
+          "His computer is slow.",
+          "His office is too noisy.",
+          "He forgot a password.",
+          "He missed a call from a customer."
+        ],
+        "answer": 0,
+        "why": "Ken nói máy tính của anh rất chậm từ sáng: \"my computer has been very slow since this morning\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What does the woman say about the update?",
+        "options": [
+          "It took nearly an hour on her computer.",
+          "It will be done again next week by a technician.",
+          "It was canceled.",
+          "It is only for new laptops."
+        ],
+        "answer": 0,
+        "why": "Máy của Julia mất gần một tiếng: \"Mine took almost an hour.\" \"Almost\" = \"nearly\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What will the man do next?",
+        "options": [
+          "Pick up a laptop",
+          "Restart his computer",
+          "Call the software company",
+          "Reschedule his meeting"
+        ],
+        "answer": 0,
+        "why": "Ken nói sẽ sang lấy laptop ngay: \"I'll come and get it right now.\"",
+        "skill": "tiep-theo"
+      }
+    ]
+  },
+  {
+    "id": "p3-hr-b",
+    "stage": 2,
+    "title": "Xin nghỉ phép",
+    "speakers": {
+      "Woman": "us-f1",
+      "Manager": "uk-m2"
+    },
+    "turns": [
+      {
+        "speaker": "Woman",
+        "text": "Mr. Grant, do you have a minute? I'd like to take the last week of August off."
+      },
+      {
+        "speaker": "Manager",
+        "text": "Let me look at the calendar. Two other people on your team will be away that week."
+      },
+      {
+        "speaker": "Woman",
+        "text": "Oh, I didn't know that. My brother is getting married on the thirtieth, so I can't change the date."
+      },
+      {
+        "speaker": "Manager",
+        "text": "In that case, could you ask Daniel to cover your customers while you're away?"
+      },
+      {
+        "speaker": "Woman",
+        "text": "Sure. He owes me a favor, actually. I'll talk to him after lunch."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What does the woman want to do?",
+        "options": [
+          "Take some time off",
+          "Move to another team",
+          "Hire an assistant",
+          "Change her working hours"
+        ],
+        "answer": 0,
+        "why": "Cô xin nghỉ tuần cuối tháng 8: \"take the last week of August off\".",
+        "skill": "chu-de"
+      },
+      {
+        "q": "Why is the date important to the woman?",
+        "options": [
+          "She has a family wedding.",
+          "She has already bought plane tickets.",
+          "Her lease ends in August.",
+          "Her customers are visiting."
+        ],
+        "answer": 0,
+        "why": "Anh trai cô cưới ngày 30: \"My brother is getting married on the thirtieth\". Cô không nhắc gì đến vé máy bay.",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What will the woman do after lunch?",
+        "options": [
+          "Speak with a coworker",
+          "Meet some customers",
+          "Fill out a request form",
+          "Look at a calendar"
+        ],
+        "answer": 0,
+        "why": "Cô sẽ nói chuyện với Daniel, đồng nghiệp làm thay cô: \"I'll talk to him after lunch.\"",
+        "skill": "tiep-theo"
+      }
+    ]
+  },
+  {
+    "id": "p3-business-b",
+    "stage": 3,
+    "title": "Chuẩn bị hội chợ thương mại",
+    "speakers": {
+      "Omar": "us-m2",
+      "Claire": "uk-f2"
+    },
+    "turns": [
+      {
+        "speaker": "Omar",
+        "text": "Claire, the trade show is only two weeks away. How is our booth coming along?"
+      },
+      {
+        "speaker": "Claire",
+        "text": "The banners arrived this morning, and they look great. But the company that prints our brochures has a problem with its machines."
+      },
+      {
+        "speaker": "Omar",
+        "text": "Can they still deliver on time?"
+      },
+      {
+        "speaker": "Claire",
+        "text": "They said the day before the show, which makes me nervous."
+      },
+      {
+        "speaker": "Omar",
+        "text": "Me too. Let's have a smaller number printed at the shop across the street, just in case."
+      },
+      {
+        "speaker": "Claire",
+        "text": "Good idea. I'll ask them for a price this afternoon."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What are the speakers getting ready for?",
+        "options": [
+          "A trade show",
+          "A store opening",
+          "A board meeting",
+          "A training session"
+        ],
+        "answer": 0,
+        "why": "Omar nói hội chợ thương mại chỉ còn hai tuần: \"the trade show is only two weeks away\".",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What is the problem with the brochures?",
+        "options": [
+          "They may arrive very late.",
+          "They contain the wrong prices.",
+          "They are too expensive to print.",
+          "They are the wrong size for the booth."
+        ],
+        "answer": 0,
+        "why": "Nhà in hỏng máy và chỉ kịp giao một ngày trước hội chợ: \"the day before the show\". Hai người lo sẽ không kịp.",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What does Claire say she will do?",
+        "options": [
+          "Ask a local shop for a price",
+          "Repair a printing machine",
+          "Hang up some banners in the office",
+          "Visit the trade show early"
+        ],
+        "answer": 0,
+        "why": "Claire sẽ hỏi giá cửa hàng in bên kia đường: \"I'll ask them for a price this afternoon.\"",
+        "skill": "tiep-theo"
+      }
+    ]
+  },
+  {
+    "id": "p3-finance-b",
+    "stage": 3,
+    "title": "Báo mất thẻ tín dụng",
+    "speakers": {
+      "Agent": "uk-m1",
+      "Caller": "us-f2"
+    },
+    "turns": [
+      {
+        "speaker": "Agent",
+        "text": "Thank you for calling Union Bank. How may I help you?"
+      },
+      {
+        "speaker": "Caller",
+        "text": "I think I left my credit card in a taxi last night. I called the taxi company, but they haven't found it."
+      },
+      {
+        "speaker": "Agent",
+        "text": "I'm sorry to hear that. I'll block the card right away. Did you notice any payments you don't recognize?"
+      },
+      {
+        "speaker": "Caller",
+        "text": "No, the last one is the taxi fare. How long will it take to get a new card?"
+      },
+      {
+        "speaker": "Agent",
+        "text": "About five business days. Is your address still forty Park Lane?"
+      },
+      {
+        "speaker": "Caller",
+        "text": "No, I moved in March. Let me give you the new one."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why is the woman calling the bank?",
+        "options": [
+          "Her credit card is missing.",
+          "She was charged twice for a taxi.",
+          "Her payment was refused.",
+          "She wants to open a second account."
+        ],
+        "answer": 0,
+        "why": "Cô nghĩ mình để quên thẻ tín dụng trên taxi: \"I think I left my credit card in a taxi last night.\"",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What will the man do right away?",
+        "options": [
+          "Block a card",
+          "Call a taxi company",
+          "Refund a payment",
+          "Increase a spending limit"
+        ],
+        "answer": 0,
+        "why": "Nhân viên nói sẽ khóa thẻ ngay: \"I'll block the card right away.\" Người gọi hãng taxi là cô ấy.",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What information will the woman most likely give next?",
+        "options": [
+          "Her new address",
+          "Her account number",
+          "Her date of birth",
+          "The amount of the taxi fare"
+        ],
+        "answer": 0,
+        "why": "Cô đã chuyển nhà nên sẽ đọc địa chỉ mới: \"Let me give you the new one.\" \"One\" thay cho \"address\".",
+        "skill": "tiep-theo"
+      }
+    ]
+  },
+  {
+    "id": "p3-commerce-b",
+    "stage": 3,
+    "title": "Chọn nhà cung cấp túi (ba người)",
+    "speakers": {
+      "Helen": "uk-f1",
+      "Marcus": "us-m1",
+      "Aisha": "us-f1"
+    },
+    "turns": [
+      {
+        "speaker": "Helen",
+        "text": "Thanks for coming. We need to choose a new supplier for our shopping bags."
+      },
+      {
+        "speaker": "Marcus",
+        "text": "Greenway has the lowest price, but we'd have to order ten thousand bags at a time."
+      },
+      {
+        "speaker": "Aisha",
+        "text": "We don't have room for that many. The storage area is already full."
+      },
+      {
+        "speaker": "Helen",
+        "text": "What about the other company, Fairpack?"
+      },
+      {
+        "speaker": "Marcus",
+        "text": "They're a little more expensive, but there's no minimum order, and their bags are made of recycled paper."
+      },
+      {
+        "speaker": "Aisha",
+        "text": "Our customers would like that."
+      },
+      {
+        "speaker": "Helen",
+        "text": "Then let's ask Fairpack for some samples."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What are the speakers discussing?",
+        "options": [
+          "Selecting a supplier",
+          "Moving to a larger store",
+          "Reducing the price of a product",
+          "Complaints from customers"
+        ],
+        "answer": 0,
+        "why": "Helen mở đầu bằng việc cần chọn nhà cung cấp túi mới: \"choose a new supplier\".",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What problem does Aisha mention?",
+        "options": [
+          "There is not enough storage space.",
+          "The bags tear easily.",
+          "A delivery is late.",
+          "The recycled paper is too expensive."
+        ],
+        "answer": 0,
+        "why": "Kho đã đầy nên không chứa nổi mười nghìn túi: \"We don't have room for that many.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What does Helen suggest?",
+        "options": [
+          "Requesting some samples",
+          "Ordering ten thousand bags",
+          "Meeting with some customers",
+          "Visiting the Greenway factory"
+        ],
+        "answer": 0,
+        "why": "Helen đề nghị xin mẫu của Fairpack: \"let's ask Fairpack for some samples\".",
+        "skill": "tiep-theo"
+      }
+    ]
+  },
+  {
+    "id": "p3-travel-b",
+    "stage": 2,
+    "title": "Lỡ chuyến nối",
+    "speakers": {
+      "Passenger": "uk-m1",
+      "Agent": "us-f2"
+    },
+    "turns": [
+      {
+        "speaker": "Passenger",
+        "text": "Excuse me. My flight from Chicago landed late, and I've missed my connection to Boston."
+      },
+      {
+        "speaker": "Agent",
+        "text": "I'm sorry, sir. Let me see what we have. There's a flight at four, but it's full. The next one leaves at six thirty."
+      },
+      {
+        "speaker": "Passenger",
+        "text": "Six thirty is all right. Will my suitcase be on the same plane?"
+      },
+      {
+        "speaker": "Agent",
+        "text": "Yes, we'll move it for you. And here's a voucher, so you can have a meal while you wait."
+      },
+      {
+        "speaker": "Passenger",
+        "text": "Thank you. Where is the nearest restaurant?"
+      },
+      {
+        "speaker": "Agent",
+        "text": "There are several upstairs, across from Gate ten."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why did the man miss his flight?",
+        "options": [
+          "Another flight arrived late.",
+          "He went to the wrong gate.",
+          "He could not find his suitcase.",
+          "Traffic was heavy."
+        ],
+        "answer": 0,
+        "why": "Chuyến từ Chicago hạ cánh muộn nên lỡ chuyến nối: \"My flight from Chicago landed late\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "When will the man most likely leave for Boston?",
+        "options": [
+          "At 6:30",
+          "At 4:00",
+          "At 10:00",
+          "At 7:30"
+        ],
+        "answer": 0,
+        "why": "Chuyến 4 giờ đã đầy, anh nhận chuyến 6 giờ 30: \"Six thirty is all right.\" Số mười là số cổng.",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What does the woman give the man?",
+        "options": [
+          "A meal voucher",
+          "A hotel reservation",
+          "A map of the airport",
+          "A refund for his ticket"
+        ],
+        "answer": 0,
+        "why": "Cô đưa phiếu ăn để dùng trong lúc chờ: \"here's a voucher, so you can have a meal\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p3-dining-b",
+    "stage": 2,
+    "title": "Đặt tiệc trưa giao tận nơi",
+    "speakers": {
+      "Caller": "us-f1",
+      "Baker": "uk-m2"
+    },
+    "turns": [
+      {
+        "speaker": "Caller",
+        "text": "Hi, this is Dana from Lowell Insurance. I ordered sandwiches for twenty people for tomorrow."
+      },
+      {
+        "speaker": "Baker",
+        "text": "Yes, I have your order here. Delivery at noon, right?"
+      },
+      {
+        "speaker": "Caller",
+        "text": "That's right, but a few more people are coming. Could you make it twenty-five?"
+      },
+      {
+        "speaker": "Baker",
+        "text": "No problem at all. Do any of your guests avoid meat?"
+      },
+      {
+        "speaker": "Caller",
+        "text": "Oh, I'm glad you asked. Four of them do."
+      },
+      {
+        "speaker": "Baker",
+        "text": "Then I'll prepare six cheese and vegetable sandwiches, to be safe. I'll send you a new bill this evening."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why is the woman calling the man?",
+        "options": [
+          "To change an order",
+          "To complain about a delivery",
+          "To ask for a recipe",
+          "To reserve a table for a group"
+        ],
+        "answer": 0,
+        "why": "Cô muốn tăng số bánh từ 20 lên 25: \"Could you make it twenty-five?\"",
+        "skill": "chu-de"
+      },
+      {
+        "q": "How many people will be served tomorrow?",
+        "options": [
+          "Twenty-five",
+          "Twenty",
+          "Four",
+          "Six"
+        ],
+        "answer": 0,
+        "why": "Lúc đầu là 20, nay có thêm người thành 25. Bốn là số người không ăn thịt, sáu là số bánh chay.",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What will the man send the woman?",
+        "options": [
+          "An updated bill",
+          "Some photographs",
+          "A list of ingredients",
+          "A sample sandwich"
+        ],
+        "answer": 0,
+        "why": "Anh sẽ gửi hóa đơn mới trong tối nay: \"I'll send you a new bill this evening.\" \"New\" = \"updated\".",
+        "skill": "tiep-theo"
+      }
+    ]
+  },
+  {
+    "id": "p3-entertainment-b",
+    "stage": 2,
+    "title": "Vé nhóm xem hòa nhạc",
+    "speakers": {
+      "Woman": "uk-f2",
+      "Man": "us-m1"
+    },
+    "turns": [
+      {
+        "speaker": "Woman",
+        "text": "Have you bought tickets for the jazz concert in the park yet?"
+      },
+      {
+        "speaker": "Man",
+        "text": "Not yet. They're thirty dollars each, and I was hoping to find something cheaper."
+      },
+      {
+        "speaker": "Woman",
+        "text": "Groups of eight or more pay only twenty. Six people from my office are going, so with you and me, that makes eight."
+      },
+      {
+        "speaker": "Man",
+        "text": "Perfect! Count me in. Should I pay you now?"
+      },
+      {
+        "speaker": "Woman",
+        "text": "You can pay me on Friday. By the way, the seats are on the grass, so bring a blanket."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What does the man say about the tickets?",
+        "options": [
+          "They cost more than he would like.",
+          "They are already sold out.",
+          "They were a gift from a friend.",
+          "They can only be bought online."
+        ],
+        "answer": 0,
+        "why": "Anh mong tìm được vé rẻ hơn: \"I was hoping to find something cheaper\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "How much will the man pay for his ticket?",
+        "options": [
+          "$20",
+          "$30",
+          "$8",
+          "$6"
+        ],
+        "answer": 0,
+        "why": "Nhóm từ tám người chỉ trả 20 đô la một vé: \"Groups of eight or more pay only twenty.\" 30 là giá vé lẻ.",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What does the woman tell the man to bring?",
+        "options": [
+          "A blanket",
+          "An umbrella",
+          "Some food",
+          "A folding chair"
+        ],
+        "answer": 0,
+        "why": "Chỗ ngồi trên cỏ nên cần mang chăn trải: \"bring a blanket\".",
+        "skill": "tiep-theo"
+      }
+    ]
+  },
+  {
+    "id": "p3-health-b",
+    "stage": 2,
+    "title": "Lấy thuốc theo đơn",
+    "speakers": {
+      "Customer": "us-m2",
+      "Pharmacist": "us-f2"
+    },
+    "turns": [
+      {
+        "speaker": "Customer",
+        "text": "Hello. I'm here to pick up some medicine for my wife. Her name is Laura Benson."
+      },
+      {
+        "speaker": "Pharmacist",
+        "text": "Let me check. I'm afraid we haven't received anything from her doctor."
+      },
+      {
+        "speaker": "Customer",
+        "text": "That's strange. She saw Dr. Hill yesterday, and he said he would send it here."
+      },
+      {
+        "speaker": "Pharmacist",
+        "text": "Maybe he sent it to our Oak Street store. Give me a moment, and I'll call them."
+      },
+      {
+        "speaker": "Customer",
+        "text": "Thanks. I'll look for some vitamins while I wait."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Who is the medicine for?",
+        "options": [
+          "The man's wife",
+          "The man himself",
+          "Dr. Hill",
+          "The man's daughter"
+        ],
+        "answer": 0,
+        "why": "Anh đến lấy thuốc cho vợ: \"pick up some medicine for my wife\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What is the problem at the pharmacy?",
+        "options": [
+          "A prescription cannot be found.",
+          "A medicine has become more expensive.",
+          "The computer is not working.",
+          "The doctor is on vacation."
+        ],
+        "answer": 0,
+        "why": "Nhà thuốc chưa nhận được đơn của bác sĩ: \"we haven't received anything from her doctor\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What will the woman probably do next?",
+        "options": [
+          "Contact another store",
+          "Write a new prescription",
+          "Recommend some vitamins",
+          "Send the man to Oak Street"
+        ],
+        "answer": 0,
+        "why": "Cô nghĩ đơn được gửi nhầm sang cửa hàng Oak Street và nói \"I'll call them\". Cô gọi điện chứ không bảo anh tự đi.",
+        "skill": "tiep-theo"
+      }
+    ]
+  },
+  {
+    "id": "p3-property-b",
+    "stage": 3,
+    "title": "Báo hỏng máy sưởi",
+    "speakers": {
+      "Tenant": "uk-f1",
+      "Manager": "us-m2"
+    },
+    "turns": [
+      {
+        "speaker": "Tenant",
+        "text": "Hi, this is Nora in apartment twelve. The heater in my living room stopped working last night."
+      },
+      {
+        "speaker": "Manager",
+        "text": "I'm sorry, Nora. It's supposed to snow this weekend, so let's get that fixed quickly."
+      },
+      {
+        "speaker": "Tenant",
+        "text": "Can someone come today?"
+      },
+      {
+        "speaker": "Manager",
+        "text": "The repair person is at another building until five. Would you be home after that?"
+      },
+      {
+        "speaker": "Tenant",
+        "text": "I have a class this evening, but you're welcome to let him in with your key."
+      },
+      {
+        "speaker": "Manager",
+        "text": "Fine. In the meantime, I can lend you a small electric heater. It's in my office."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is the conversation mainly about?",
+        "options": [
+          "A broken heater",
+          "A lost key",
+          "A noisy neighbor",
+          "A change in the rent"
+        ],
+        "answer": 0,
+        "why": "Máy sưởi phòng khách bị hỏng: \"The heater in my living room stopped working\".",
+        "skill": "chu-de"
+      },
+      {
+        "q": "Why will the woman not be home this evening?",
+        "options": [
+          "She has a class.",
+          "She has to work late.",
+          "She is visiting another building.",
+          "She is leaving before the snow."
+        ],
+        "answer": 0,
+        "why": "Tối nay cô có lớp học: \"I have a class this evening\". Người ở tòa nhà khác là thợ sửa.",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What does the man offer the woman?",
+        "options": [
+          "The use of an electric heater",
+          "A lower monthly rent",
+          "A room in another building",
+          "A copy of his office key"
+        ],
+        "answer": 0,
+        "why": "Ông cho mượn máy sưởi điện nhỏ trong lúc chờ sửa: \"I can lend you a small electric heater\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p3-business-c",
+    "stage": 4,
+    "title": "Góp ý trang web mới",
+    "speakers": {
+      "Paula": "us-f2",
+      "Simon": "uk-m2"
+    },
+    "turns": [
+      {
+        "speaker": "Paula",
+        "text": "Simon, have you seen the first version of our new Web site?"
+      },
+      {
+        "speaker": "Simon",
+        "text": "I looked at it last night. The photographs are beautiful, but it took me five minutes to find our phone number."
+      },
+      {
+        "speaker": "Paula",
+        "text": "You're not the only one. Two other people told me the same thing."
+      },
+      {
+        "speaker": "Simon",
+        "text": "Shouldn't the contact details be at the top of every page?"
+      },
+      {
+        "speaker": "Paula",
+        "text": "I agree. The designer is coming in at three, so I'll bring it up with her then. Could you join us?"
+      },
+      {
+        "speaker": "Simon",
+        "text": "I'm meeting a client at three. But I'll write down my comments and leave them on your desk."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What does Simon like about the Web site?",
+        "options": [
+          "Its photographs",
+          "Its colors",
+          "Its speed",
+          "Its contact page"
+        ],
+        "answer": 0,
+        "why": "Simon khen ảnh đẹp: \"The photographs are beautiful\". Phần liên hệ là chỗ anh chê.",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What does Paula mean when she says, \"You're not the only one\"?",
+        "options": [
+          "Other people had the same difficulty.",
+          "Several designers will be hired.",
+          "Simon must share his office.",
+          "Many customers have called today."
+        ],
+        "answer": 0,
+        "why": "Hai người khác cũng thấy khó tìm số điện thoại: \"Two other people told me the same thing.\"",
+        "skill": "suy-luan"
+      },
+      {
+        "q": "What will Simon do for Paula?",
+        "options": [
+          "Give her written feedback",
+          "Attend a meeting at three",
+          "Call the designer",
+          "Take some new photographs"
+        ],
+        "answer": 0,
+        "why": "Simon bận gặp khách nên sẽ viết góp ý để trên bàn: \"I'll write down my comments\".",
+        "skill": "tiep-theo"
+      }
+    ]
+  },
+  {
+    "id": "p3-travel-c",
+    "stage": 2,
+    "title": "Thuê xe ô tô",
+    "speakers": {
+      "Clerk": "us-f1",
+      "Customer": "uk-m1"
+    },
+    "turns": [
+      {
+        "speaker": "Clerk",
+        "text": "Welcome to Metro Car Rental. Do you have a reservation?"
+      },
+      {
+        "speaker": "Customer",
+        "text": "Yes, a small car for three days. The name is Walsh."
+      },
+      {
+        "speaker": "Clerk",
+        "text": "Here it is. I'm afraid we're out of small cars, Mr. Walsh. I can give you a larger one for the same price."
+      },
+      {
+        "speaker": "Customer",
+        "text": "That's fine with me. Do I have to return it here?"
+      },
+      {
+        "speaker": "Clerk",
+        "text": "No, you can leave it at any of our offices. Just fill up the tank first, or we'll charge you for the gas."
+      },
+      {
+        "speaker": "Customer",
+        "text": "Got it. I'll be driving to the coast, so I'll return it there."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why does the man receive a larger car?",
+        "options": [
+          "No small cars are available.",
+          "He is traveling with his family.",
+          "He paid an extra fee.",
+          "He has a lot of luggage."
+        ],
+        "answer": 0,
+        "why": "Hết xe cỡ nhỏ nên anh được đổi xe lớn hơn cùng giá: \"we're out of small cars\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What should the man do before he returns the car?",
+        "options": [
+          "Fill the gas tank",
+          "Wash the car",
+          "Call the office",
+          "Take photographs of it"
+        ],
+        "answer": 0,
+        "why": "Phải đổ đầy xăng trước khi trả, nếu không sẽ bị tính tiền: \"fill up the tank first\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What is suggested about Metro Car Rental?",
+        "options": [
+          "It has more than one office.",
+          "It is located near the airport.",
+          "It rents only small cars.",
+          "It opened recently."
+        ],
+        "answer": 0,
+        "why": "Xe trả được ở \"any of our offices\", nên công ty có nhiều văn phòng.",
+        "skill": "suy-luan"
+      }
+    ]
+  },
+  {
+    "id": "p3-hr-c",
+    "stage": 3,
+    "title": "Đào tạo nhân viên mới",
+    "speakers": {
+      "Rosa": "uk-f2",
+      "Ethan": "us-m2"
+    },
+    "turns": [
+      {
+        "speaker": "Rosa",
+        "text": "Ethan, the four new sales assistants start on Monday. Are you still able to train them?"
+      },
+      {
+        "speaker": "Ethan",
+        "text": "Yes, but only in the mornings. I'm helping with the inventory every afternoon next week."
+      },
+      {
+        "speaker": "Rosa",
+        "text": "Hmm. The training usually takes three full days. Could you spread it over the whole week?"
+      },
+      {
+        "speaker": "Ethan",
+        "text": "That should work. They could watch the safety videos on their own in the afternoons."
+      },
+      {
+        "speaker": "Rosa",
+        "text": "Great idea. I'll reserve the computer room for them."
+      },
+      {
+        "speaker": "Ethan",
+        "text": "And I'll make copies of the handbook before I leave today."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What will happen on Monday?",
+        "options": [
+          "Some new employees will begin work.",
+          "A sale will start.",
+          "A computer room will be painted.",
+          "The inventory will be completed."
+        ],
+        "answer": 0,
+        "why": "Bốn trợ lý bán hàng mới bắt đầu làm: \"the four new sales assistants start on Monday\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Why is Ethan unavailable in the afternoons?",
+        "options": [
+          "He is helping with the inventory.",
+          "He is taking a safety course.",
+          "He works part-time.",
+          "He has appointments with customers."
+        ],
+        "answer": 0,
+        "why": "Chiều nào tuần sau anh cũng phải kiểm kê hàng: \"I'm helping with the inventory every afternoon next week\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What will Ethan do before he leaves today?",
+        "options": [
+          "Copy some handbooks",
+          "Reserve a room",
+          "Watch some videos",
+          "Call the new assistants"
+        ],
+        "answer": 0,
+        "why": "Ethan sẽ in thêm sổ tay: \"I'll make copies of the handbook\". Người đặt phòng là Rosa.",
+        "skill": "tiep-theo"
       }
     ]
   }

@@ -45,7 +45,9 @@ function mp3(pcm, rate) {
   return Buffer.concat(parts);
 }
 
-const todo = plan.filter((c) => !existsSync(join(OUT, `${c.key}.mp3`)));
+// SHARD="1/3": chỉ dựng một phần để chạy song song vài tiến trình; chạy lại không có SHARD để dọn và ghi index.json.
+const [shard, shards] = (process.env.SHARD ?? "1/1").split("/").map(Number);
+const todo = plan.filter((c, i) => i % shards === shard - 1 && !existsSync(join(OUT, `${c.key}.mp3`)));
 console.log(`${plan.length} câu, cần dựng ${todo.length} (Kokoro ${DTYPE})`);
 if (todo.length) {
   const tts = await KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX", { dtype: DTYPE, device: "cpu" });
@@ -60,6 +62,8 @@ if (todo.length) {
     }
   }
 }
+
+if (shards > 1) process.exit(0);
 
 const keep = new Set(plan.map((c) => c.key));
 let removed = 0;

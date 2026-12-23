@@ -16,7 +16,7 @@
         "q": "What is the purpose of the memo?",
         "options": [
           "To explain a new way to book meeting rooms",
-          "To invite staff to a meeting",
+          "To invite all staff members to a training meeting",
           "To request more projectors",
           "To announce that a room has closed"
         ],
@@ -33,7 +33,7 @@
           "The office manager calls the user."
         ],
         "answer": 0,
-        "why": "\"Rooms that are not used within fifteen minutes ... will be released automatically.\"",
+        "why": "Phòng đã đặt mà bỏ trống quá 15 phút thì tự động được trả lại cho người khác đặt: \"Rooms that are not used within fifteen minutes ... will be released automatically.\"",
         "skill": "chi-tiet"
       },
       {
@@ -68,11 +68,11 @@
         "options": [
           "He was recently promoted.",
           "He was recently hired.",
-          "He asked for training.",
+          "He asked for more training.",
           "He is retiring."
         ],
         "answer": 0,
-        "why": "\"Congratulations on your recent promotion to team leader.\"",
+        "why": "Email chúc mừng ông Wu vừa được thăng chức trưởng nhóm; ông không phải nhân viên mới: \"Congratulations on your recent promotion to team leader.\"",
         "skill": "chu-de"
       },
       {
@@ -80,11 +80,11 @@
         "options": [
           "Confirm that he will attend",
           "Request time off",
-          "Reserve a conference room",
+          "Reserve a conference room for two days",
           "Send his certificate"
         ],
         "answer": 0,
-        "why": "\"Please confirm your attendance by May 28.\"",
+        "why": "Ông cần xác nhận tham dự trước ngày 28/5: \"Please confirm your attendance by May 28.\"",
         "skill": "chi-tiet"
       },
       {
@@ -123,7 +123,7 @@
           "Its many colors"
         ],
         "answer": 0,
-        "why": "\"durable aluminum case\" và \"tested for ten thousand hours\".",
+        "why": "Quảng cáo nhấn mạnh loa bền: vỏ nhôm chắc (\"durable aluminum case\") và đã thử chạy 10.000 giờ (\"tested for ten thousand hours\").",
         "skill": "chu-de"
       },
       {
@@ -135,7 +135,7 @@
           "A ten-year warranty"
         ],
         "answer": 0,
-        "why": "\"Order before March 31 and receive a free carrying bag.\"",
+        "why": "Đặt trước 31/3 thì được tặng túi đựng: \"Order before March 31 and receive a free carrying bag.\"",
         "skill": "chi-tiet"
       },
       {
@@ -174,31 +174,31 @@
           "Nothing"
         ],
         "answer": 0,
-        "why": "\"a refund of 1,240 dollars\".",
+        "why": "Số tiền hoàn thuế ghi rõ trong email: \"a refund of 1,240 dollars\".",
         "skill": "chi-tiet"
       },
       {
         "q": "What is Ms. Nair asked to do by April 10?",
         "options": [
           "Sign and return a form",
-          "Pay a service fee",
+          "Pay a service fee of forty dollars",
           "Open a new account",
           "Call the tax office"
         ],
         "answer": 0,
-        "why": "\"please sign the attached form and return it to us by April 10\".",
+        "why": "Cô cần ký vào mẫu đính kèm rồi gửi lại trước 10/4: \"please sign the attached form and return it to us by April 10\".",
         "skill": "chi-tiet"
       },
       {
         "q": "According to the e-mail, what may happen to late returns?",
         "options": [
           "They may be charged a penalty.",
-          "They will lose the refund.",
+          "They will not be eligible for a refund.",
           "They must pay twice.",
           "They will be audited."
         ],
         "answer": 0,
-        "why": "\"late returns may be subject to a penalty\".",
+        "why": "Tờ khai nộp muộn có thể bị phạt; \"be subject to\" nghĩa là có thể phải chịu: \"late returns may be subject to a penalty\".",
         "skill": "chi-tiet"
       }
     ]
@@ -225,7 +225,7 @@
           "A delivery company"
         ],
         "answer": 0,
-        "why": "\"Customer: Harlow Design Studio\".",
+        "why": "Tên khách hàng ghi trên hóa đơn; Bright Office Supply là bên bán: \"Customer: Harlow Design Studio\".",
         "skill": "chi-tiet"
       },
       {
@@ -237,7 +237,7 @@
           "By accepting a weekend delivery"
         ],
         "answer": 0,
-        "why": "\"A two percent discount applies if the invoice is paid within ten days.\"",
+        "why": "Thanh toán trong vòng 10 ngày thì được giảm 2%: \"A two percent discount applies if the invoice is paid within ten days.\"",
         "skill": "chi-tiet"
       },
       {
@@ -276,19 +276,19 @@
           "At 8:30 a.m."
         ],
         "answer": 0,
-        "why": "\"The new departure time is 7:30 a.m. instead of 8:00 a.m.\"",
+        "why": "Giờ khởi hành mới là 7:30, còn 8:00 là giờ cũ: \"The new departure time is 7:30 a.m. instead of 8:00 a.m.\"",
         "skill": "chi-tiet"
       },
       {
         "q": "What should passengers going to Maple Street do?",
         "options": [
           "Get off at Central Station and take a shuttle bus",
-          "Change their tickets at Harbor City",
+          "Change their tickets at Harbor City before boarding",
           "Take a different train for free",
           "Wait until September"
         ],
         "answer": 0,
-        "why": "\"get off at Central Station and take the free shuttle bus\".",
+        "why": "Khách đi Maple Street xuống ở Central Station rồi đi xe buýt trung chuyển miễn phí: \"get off at Central Station and take the free shuttle bus\".",
         "skill": "chi-tiet"
       },
       {
@@ -300,7 +300,7 @@
           "Because the waiting room is being rebuilt"
         ],
         "answer": 0,
-        "why": "\"Because of track repairs\".",
+        "why": "Tàu không dừng vì đang sửa đường ray: \"Because of track repairs\".",
         "skill": "chi-tiet"
       }
     ]
@@ -322,12 +322,12 @@
         "q": "What is the restaurant announcing?",
         "options": [
           "It will start serving lunch.",
-          "It will close for repairs.",
+          "It will close for two weeks of repairs.",
           "It has a new owner.",
           "It is raising its prices."
         ],
         "answer": 0,
-        "why": "\"starting Monday, we will serve lunch from 11 a.m. to 3 p.m.\"",
+        "why": "Nhà hàng bắt đầu phục vụ bữa trưa từ thứ Hai: \"starting Monday, we will serve lunch from 11 a.m. to 3 p.m.\"",
         "skill": "chu-de"
       },
       {
@@ -336,22 +336,22 @@
           "A sandwich or salad, a side dish, and a drink",
           "Only a drink",
           "Soup and dessert",
-          "A main dish and two side dishes"
+          "A main dish of any kind, two side dishes, and dessert"
         ],
         "answer": 0,
-        "why": "\"a sandwich or salad, a side dish, and a drink for only nine dollars\".",
+        "why": "Suất trưa gồm bánh mì kẹp hoặc salad, một món phụ và đồ uống: \"a sandwich or salad, a side dish, and a drink for only nine dollars\".",
         "skill": "chi-tiet"
       },
       {
         "q": "What should groups of ten or more do?",
         "options": [
           "Reserve a table in advance",
-          "Arrive before 11 a.m.",
+          "Arrive before 11 a.m. on weekdays",
           "Order online",
           "Pay in cash"
         ],
         "answer": 0,
-        "why": "\"Groups of ten or more should reserve a table in advance\".",
+        "why": "Nhóm từ mười người nên đặt bàn trước: \"Groups of ten or more should reserve a table in advance\".",
         "skill": "chi-tiet"
       }
     ]
@@ -373,24 +373,24 @@
         "q": "What does the exhibit feature?",
         "options": [
           "Objects found along a river",
-          "Paintings by local artists",
+          "Paintings of the city by local artists",
           "Modern sculptures",
           "Photographs of the river"
         ],
         "answer": 0,
-        "why": "\"more than two hundred artifacts found along the river\".",
+        "why": "Triển lãm trưng bày hiện vật tìm thấy dọc con sông: \"artifacts\" = \"objects\". \"more than two hundred artifacts found along the river\".",
         "skill": "chi-tiet"
       },
       {
         "q": "Who can enter the exhibit for free?",
         "options": [
           "Children under twelve",
-          "Senior citizens",
+          "Teachers with a school group",
           "Students",
           "Museum members"
         ],
         "answer": 0,
-        "why": "\"Admission is free for children under twelve\".",
+        "why": "Trẻ dưới 12 tuổi được vào cửa miễn phí: \"Admission is free for children under twelve\".",
         "skill": "chi-tiet"
       },
       {
@@ -429,7 +429,7 @@
           "Eight teaspoons"
         ],
         "answer": 0,
-        "why": "\"Adults ... should take two teaspoons every six hours.\"",
+        "why": "Người lớn uống mỗi lần hai thìa cà phê; \"six\" là số giờ giữa hai lần uống: \"Adults ... should take two teaspoons every six hours.\"",
         "skill": "chi-tiet"
       },
       {
@@ -448,12 +448,12 @@
         "q": "When should users see a doctor?",
         "options": [
           "If symptoms last more than a week",
-          "After finishing the bottle",
+          "After they finish the whole bottle of medicine",
           "Before each dose",
           "Before driving"
         ],
         "answer": 0,
-        "why": "\"If symptoms last more than seven days ... see a physician.\"",
+        "why": "Triệu chứng kéo dài quá bảy ngày thì đi khám: \"more than seven days\" = \"more than a week\". \"If symptoms last more than seven days ... see a physician.\"",
         "skill": "chi-tiet"
       }
     ]
@@ -480,7 +480,7 @@
           "High-speed Internet"
         ],
         "answer": 0,
-        "why": "\"utilities are included\".",
+        "why": "Tiền thuê đã gồm điện nước: \"utilities\" là điện, nước, ga. \"utilities are included\".",
         "skill": "chi-tiet"
       },
       {
@@ -489,10 +489,10 @@
           "By contacting Mr. Hale before May 20",
           "By visiting on the weekend",
           "By applying online",
-          "By paying a deposit"
+          "By paying a deposit of one month's rent"
         ],
         "answer": 0,
-        "why": "\"contact the property manager, Mr. Hale ... before May 20\".",
+        "why": "Muốn xem nhà thì liên hệ ông Hale trước 20/5: \"contact the property manager, Mr. Hale ... before May 20\".",
         "skill": "chi-tiet"
       },
       {
@@ -538,12 +538,12 @@
         "q": "What can the recommended printer do?",
         "options": [
           "Scan documents directly to e-mail",
-          "Print large color posters",
+          "Print large color posters for events",
           "Send faxes",
           "Bind documents"
         ],
         "answer": 0,
-        "why": "\"print on both sides ... and scan documents directly to e-mail\".",
+        "why": "Máy in được đề xuất có thể quét tài liệu gửi thẳng vào email: \"print on both sides ... and scan documents directly to e-mail\".",
         "skill": "chi-tiet"
       },
       {
@@ -555,7 +555,7 @@
           "It was already approved."
         ],
         "answer": 0,
-        "why": "\"within our equipment budget for this quarter\".",
+        "why": "Giá máy nằm trong ngân sách thiết bị của quý này: \"within our equipment budget for this quarter\".",
         "skill": "chi-tiet"
       }
     ]
@@ -594,7 +594,7 @@
           "At 7:30 a.m."
         ],
         "answer": 0,
-        "why": "\"start at 8:00 a.m. instead of 8:30 a.m.\".",
+        "why": "Giờ vào làm mới là 8:00; 8:30 là giờ cũ: \"start at 8:00 a.m. instead of 8:30 a.m.\".",
         "skill": "chi-tiet"
       },
       {
@@ -603,10 +603,10 @@
           "Employees who will work late on a Friday",
           "Reception staff",
           "Managers",
-          "The last person to leave"
+          "The last person to leave the building each day"
         ],
         "answer": 0,
-        "why": "\"Employees who need to work late on a Friday should inform their supervisors\".",
+        "why": "Ai cần ở lại muộn vào thứ Sáu thì báo trước cho người quản lý: \"Employees who need to work late on a Friday should inform their supervisors\".",
         "skill": "chi-tiet"
       }
     ]
@@ -633,7 +633,7 @@
           "Regional director"
         ],
         "answer": 0,
-        "why": "\"STORE MANAGER WANTED\".",
+        "why": "Tiêu đề quảng cáo ghi rõ cần tuyển quản lý cửa hàng: \"STORE MANAGER WANTED\".",
         "skill": "chu-de"
       },
       {
@@ -642,7 +642,7 @@
           "Three years of retail management experience",
           "A degree in business",
           "Several foreign languages",
-          "Previous work at BrightMart"
+          "At least one year of previous work at BrightMart"
         ],
         "answer": 0,
         "why": "Ba năm kinh nghiệm là bắt buộc; bằng kinh doanh chỉ là \"preferred but not required\".",
@@ -657,7 +657,7 @@
           "Submit original diplomas"
         ],
         "answer": 0,
-        "why": "\"Send your résumé to jobs@brightmart.example by April 30.\"",
+        "why": "Ứng viên gửi sơ yếu lý lịch qua email trước 30/4: \"Send your résumé to jobs@brightmart.example by April 30.\"",
         "skill": "chi-tiet"
       }
     ]
@@ -684,7 +684,7 @@
           "Business English"
         ],
         "answer": 0,
-        "why": "\"Your registration for the Time Management workshop has been confirmed.\"",
+        "why": "Email xác nhận ông đã đăng ký khóa quản lý thời gian: \"Your registration for the Time Management workshop has been confirmed.\"",
         "skill": "chi-tiet"
       },
       {
@@ -696,7 +696,7 @@
           "The workshop organizer"
         ],
         "answer": 0,
-        "why": "\"deducted from your department's training budget\".",
+        "why": "Học phí trừ vào ngân sách đào tạo của phòng ông, không phải tiền của ông: \"deducted from your department's training budget\".",
         "skill": "chi-tiet"
       },
       {
@@ -704,11 +704,11 @@
         "options": [
           "Give notice at least three days before",
           "Pay a cancellation fee",
-          "Send a replacement",
+          "Send a colleague to take his place at the workshop",
           "Nothing"
         ],
         "answer": 0,
-        "why": "\"let us know at least three days before the workshop\".",
+        "why": "Không dự được thì phải báo trước ít nhất ba ngày: \"let us know at least three days before the workshop\".",
         "skill": "chi-tiet"
       }
     ]
@@ -735,7 +735,7 @@
           "A new factory"
         ],
         "answer": 0,
-        "why": "\"will merge by the end of the year\".",
+        "why": "Hai công ty sẽ sáp nhập trước cuối năm: \"merge\" (động từ), \"merger\" (danh từ). \"will merge by the end of the year\".",
         "skill": "chu-de"
       },
       {
@@ -747,7 +747,7 @@
           "It has not been decided."
         ],
         "answer": 0,
-        "why": "\"which will keep the name Sunfield\".",
+        "why": "Công ty mới giữ tên Sunfield: \"which will keep the name Sunfield\".",
         "skill": "chi-tiet"
       },
       {
@@ -756,10 +756,10 @@
           "Vote on the agreement",
           "Elect a new director",
           "Receive a payment",
-          "Tour a factory"
+          "Tour one of the factories"
         ],
         "answer": 0,
-        "why": "\"Shareholders will vote on the agreement at a special meeting in November.\"",
+        "why": "Cổ đông sẽ bỏ phiếu về thỏa thuận trong cuộc họp tháng 11: \"Shareholders will vote on the agreement at a special meeting in November.\"",
         "skill": "chi-tiet"
       }
     ]
@@ -786,7 +786,7 @@
           "Packing the product"
         ],
         "answer": 0,
-        "why": "\"Second, a sample from each batch is tested for durability.\"",
+        "why": "Bước thứ hai là thử độ bền của một mẫu trong mỗi lô: \"Second, a sample from each batch is tested for durability.\"",
         "skill": "chi-tiet"
       },
       {
@@ -798,7 +798,7 @@
           "It is returned to the supplier."
         ],
         "answer": 0,
-        "why": "\"must be marked with a red label and sent to the repair area\".",
+        "why": "Sản phẩm không đạt bị dán nhãn đỏ và chuyển sang khu sửa chữa: \"must be marked with a red label and sent to the repair area\".",
         "skill": "chi-tiet"
       },
       {
@@ -849,19 +849,19 @@
           "Open a new account"
         ],
         "answer": 0,
-        "why": "\"You do not need to take any action; the new rate will be applied automatically.\"",
+        "why": "Khách không phải làm gì, lãi suất mới tự áp dụng: \"You do not need to take any action; the new rate will be applied automatically.\"",
         "skill": "chi-tiet"
       },
       {
         "q": "What is required for a Premium account?",
         "options": [
           "A minimum balance of $5,000",
-          "A monthly fee of $5,000",
+          "A monthly fee of up to $5,000",
           "A monthly branch visit",
           "Being a new customer"
         ],
         "answer": 0,
-        "why": "\"A minimum balance of 5,000 dollars is required for Premium accounts.\"",
+        "why": "Tài khoản Premium cần số dư tối thiểu 5.000 đô la, không phải phí: \"A minimum balance of 5,000 dollars is required for Premium accounts.\"",
         "skill": "chi-tiet"
       }
     ]
@@ -888,7 +888,7 @@
           "An accountant"
         ],
         "answer": 0,
-        "why": "\"Taxpayer: Moore Bakery\".",
+        "why": "Tên người nộp thuế ghi ngay trên thông báo: \"Taxpayer: Moore Bakery\".",
         "skill": "chi-tiet"
       },
       {
@@ -900,7 +900,7 @@
           "There is no late fee."
         ],
         "answer": 0,
-        "why": "\"a late fee of two percent per month\".",
+        "why": "Phí nộp muộn là 2% mỗi tháng, không phải mỗi năm: \"a late fee of two percent per month\".",
         "skill": "chi-tiet"
       },
       {
@@ -912,7 +912,7 @@
           "Pay half the amount"
         ],
         "answer": 0,
-        "why": "\"may apply for a payment plan before the due date. Applications must be submitted online\".",
+        "why": "Người không trả đủ một lần có thể xin trả góp, nộp đơn trực tuyến trước hạn: \"may apply for a payment plan before the due date. Applications must be submitted online\".",
         "skill": "chi-tiet"
       }
     ]
@@ -939,7 +939,7 @@
           "Sixty days"
         ],
         "answer": 0,
-        "why": "\"within thirty days of purchase\".",
+        "why": "Khách có 30 ngày kể từ ngày mua để trả hàng: \"within thirty days of purchase\".",
         "skill": "chi-tiet"
       },
       {
@@ -951,19 +951,19 @@
           "They can be half refunded."
         ],
         "answer": 0,
-        "why": "\"Sale items can be exchanged for another item but cannot be refunded.\"",
+        "why": "Hàng giảm giá được đổi món khác nhưng không được hoàn tiền: \"Sale items can be exchanged for another item but cannot be refunded.\"",
         "skill": "chi-tiet"
       },
       {
         "q": "When does the store pay the shipping cost for a return?",
         "options": [
           "When the item was damaged or incorrect",
-          "When the item is returned in a store",
+          "When the item is returned to a store in person",
           "When the item was bought online",
           "Never"
         ],
         "answer": 0,
-        "why": "\"unless the item was damaged or incorrect\".",
+        "why": "Cửa hàng chỉ chịu phí gửi trả khi hàng hỏng hoặc giao sai: \"unless the item was damaged or incorrect\".",
         "skill": "chi-tiet"
       }
     ]
@@ -990,7 +990,7 @@
           "She was charged twice."
         ],
         "answer": 0,
-        "why": "\"two of them were broken\".",
+        "why": "Hai chiếc ly bị vỡ khi nhận hàng: \"two of them were broken\".",
         "skill": "chu-de"
       },
       {
@@ -1002,7 +1002,7 @@
           "To cancel the order"
         ],
         "answer": 0,
-        "why": "\"I would prefer to receive replacements ... rather than a refund\".",
+        "why": "Cô muốn nhận ly thay thế hơn là hoàn tiền: \"I would prefer to receive replacements ... rather than a refund\".",
         "skill": "chi-tiet"
       },
       {
@@ -1014,7 +1014,7 @@
           "She plans to resell the glasses."
         ],
         "answer": 0,
-        "why": "\"I need the full set for a party next weekend\".",
+        "why": "Cô cần đủ bộ ly cho bữa tiệc cuối tuần sau: \"I need the full set for a party next weekend\".",
         "skill": "suy-luan"
       }
     ]
@@ -1041,7 +1041,7 @@
           "There is no requirement."
         ],
         "answer": 0,
-        "why": "\"Members who fly more than 20,000 kilometers in a year become Silver members\".",
+        "why": "Bay hơn 20.000 km trong một năm thì lên hạng Bạc: \"Members who fly more than 20,000 kilometers in a year become Silver members\".",
         "skill": "chi-tiet"
       },
       {
@@ -1061,11 +1061,11 @@
         "options": [
           "After three years without account activity",
           "After one year",
-          "When a member is upgraded",
+          "When a member is upgraded to a higher level",
           "Never"
         ],
         "answer": 0,
-        "why": "\"Miles expire after three years if there has been no activity\".",
+        "why": "Dặm bay hết hạn sau ba năm nếu tài khoản không có hoạt động: \"Miles expire after three years if there has been no activity\".",
         "skill": "chi-tiet"
       }
     ]
@@ -1092,7 +1092,7 @@
           "At 3 p.m."
         ],
         "answer": 0,
-        "why": "\"The tour starts every morning at 10 a.m.\"",
+        "why": "Tour khởi hành lúc 10 giờ mỗi sáng: \"The tour starts every morning at 10 a.m.\"",
         "skill": "chi-tiet"
       },
       {
@@ -1104,7 +1104,7 @@
           "One third of the price"
         ],
         "answer": 0,
-        "why": "\"children under twelve ride for half price\".",
+        "why": "Trẻ dưới 12 tuổi trả nửa giá: \"children under twelve ride for half price\".",
         "skill": "chi-tiet"
       },
       {
@@ -1116,7 +1116,7 @@
           "Participants pay an extra fee."
         ],
         "answer": 0,
-        "why": "\"moved to the next available day at no extra cost\".",
+        "why": "Mưa to thì tour dời sang ngày trống gần nhất, không thu thêm tiền: \"moved to the next available day at no extra cost\".",
         "skill": "chi-tiet"
       }
     ]
@@ -1140,10 +1140,10 @@
           "To celebrate an anniversary",
           "For a company party",
           "To meet a client",
-          "For a friend's birthday"
+          "To attend a friend's birthday dinner"
         ],
         "answer": 0,
-        "why": "\"My wife and I celebrated our anniversary\".",
+        "why": "Vợ chồng ông đến để kỷ niệm ngày cưới: \"My wife and I celebrated our anniversary\".",
         "skill": "chi-tiet"
       },
       {
@@ -1163,11 +1163,11 @@
         "options": [
           "Apologize or offer a drink to waiting guests",
           "Give a discount on the meal",
-          "Offer a different table",
+          "Offer waiting guests a different table by the window",
           "Send letters of apology"
         ],
         "answer": 0,
-        "why": "\"a short apology or a free drink would have made the wait more pleasant\".",
+        "why": "Ông cho rằng một lời xin lỗi hoặc ly nước miễn phí sẽ khiến khách đỡ khó chịu khi chờ: \"a short apology or a free drink would have made the wait more pleasant\".",
         "skill": "suy-luan"
       }
     ]
@@ -1194,7 +1194,7 @@
           "Fifteen minutes"
         ],
         "answer": 0,
-        "why": "\"cook one chopped onion for about five minutes\".",
+        "why": "Hành được xào khoảng năm phút trước khi cho tỏi: \"cook one chopped onion for about five minutes\".",
         "skill": "chi-tiet"
       },
       {
@@ -1206,19 +1206,19 @@
           "One hour"
         ],
         "answer": 0,
-        "why": "\"simmer for twenty minutes\".",
+        "why": "Súp đun nhỏ lửa trong 20 phút: \"simmer\" là đun liu riu. \"simmer for twenty minutes\".",
         "skill": "chi-tiet"
       },
       {
         "q": "What is indicated about the soup?",
         "options": [
           "It can be stored for a few days.",
-          "It must be eaten immediately.",
+          "It must be eaten as soon as it is ready.",
           "No blender is needed.",
           "The recipe serves one person."
         ],
         "answer": 0,
-        "why": "\"can be kept in the refrigerator for up to three days\".",
+        "why": "Súp để tủ lạnh được tối đa ba ngày: \"can be kept in the refrigerator for up to three days\".",
         "skill": "suy-luan"
       }
     ]
@@ -1241,11 +1241,11 @@
         "options": [
           "A family living above a bakery",
           "A mysterious crime",
-          "A young music group",
+          "A young music group on its first tour",
           "A famous artist"
         ],
         "answer": 0,
-        "why": "\"three generations of a family living above a small bakery\".",
+        "why": "Vở kịch kể về ba thế hệ một gia đình sống phía trên tiệm bánh: \"three generations of a family living above a small bakery\".",
         "skill": "chu-de"
       },
       {
@@ -1257,7 +1257,7 @@
           "The set"
         ],
         "answer": 0,
-        "why": "\"My only complaint is that the second act feels a little long.\"",
+        "why": "Điều duy nhất bị chê là màn hai hơi dài: \"complaint\" báo hiệu lời chê. \"My only complaint is that the second act feels a little long.\"",
         "skill": "chi-tiet"
       },
       {
@@ -1296,7 +1296,7 @@
           "It will open a new gift shop."
         ],
         "answer": 0,
-        "why": "\"stay open until 8 p.m. on Thursdays\".",
+        "why": "Bảo tàng mở cửa muộn hơn vào thứ Năm, đến 8 giờ tối: \"stay open until 8 p.m. on Thursdays\".",
         "skill": "chu-de"
       },
       {
@@ -1308,19 +1308,19 @@
           "Double the price"
         ],
         "answer": 0,
-        "why": "\"Admission after 5 p.m. will be half price\".",
+        "why": "Vé sau 5 giờ chiều còn nửa giá: \"Admission after 5 p.m. will be half price\".",
         "skill": "chi-tiet"
       },
       {
         "q": "Why is the museum offering the late hours?",
         "options": [
           "To help people who work during the day",
-          "To increase café sales",
+          "To increase sales at the café and the gift shop",
           "To attract foreign tourists",
           "To promote memberships"
         ],
         "answer": 0,
-        "why": "\"to make the museum more accessible to people who work during the day\".",
+        "why": "Mục đích là để người đi làm ban ngày cũng đến được: \"to make the museum more accessible to people who work during the day\".",
         "skill": "suy-luan"
       }
     ]
@@ -1347,19 +1347,19 @@
           "Every evening"
         ],
         "answer": 0,
-        "why": "\"closed on Sundays and public holidays\".",
+        "why": "Phòng khám nghỉ Chủ nhật và ngày lễ: \"closed on Sundays and public holidays\".",
         "skill": "chi-tiet"
       },
       {
         "q": "What should new patients do?",
         "options": [
           "Arrive early to fill out a form",
-          "Call a week in advance",
+          "Call the clinic at least a week in advance",
           "Pay a registration fee",
           "Bring their test results"
         ],
         "answer": 0,
-        "why": "\"arrive fifteen minutes early to complete a registration form\".",
+        "why": "Bệnh nhân mới đến sớm 15 phút để điền mẫu đăng ký: \"arrive fifteen minutes early to complete a registration form\".",
         "skill": "chi-tiet"
       },
       {
@@ -1371,7 +1371,7 @@
           "If they forget their insurance card"
         ],
         "answer": 0,
-        "why": "\"not cancelled at least 24 hours in advance may be charged a fee of twenty dollars\".",
+        "why": "Hủy hẹn trễ hơn mốc 24 giờ trước giờ khám thì có thể mất 20 đô la: \"not cancelled at least 24 hours in advance may be charged a fee of twenty dollars\".",
         "skill": "chi-tiet"
       }
     ]
@@ -1394,23 +1394,23 @@
         "options": [
           "His cholesterol is a little high.",
           "His blood sugar is low.",
-          "His blood pressure is high.",
+          "His blood pressure has gone up sharply.",
           "He lacks vitamins."
         ],
         "answer": 0,
-        "why": "\"your cholesterol level is slightly higher than recommended\".",
+        "why": "Mức cholesterol của ông hơi cao so với khuyến nghị: \"slightly\" = \"a little\". \"your cholesterol level is slightly higher than recommended\".",
         "skill": "chi-tiet"
       },
       {
         "q": "What does Dr. Lee recommend?",
         "options": [
           "Eating less fried food and exercising",
-          "Taking medicine every day",
+          "Taking medicine every day for three weeks",
           "Staying in the hospital",
           "Not eating for two days"
         ],
         "answer": 0,
-        "why": "\"reduce the amount of fried food ... and exercise at least three times a week\".",
+        "why": "Bác sĩ khuyên ăn bớt đồ chiên và tập thể dục ít nhất ba lần mỗi tuần: \"reduce the amount of fried food ... and exercise at least three times a week\".",
         "skill": "chi-tiet"
       },
       {
@@ -1449,7 +1449,7 @@
           "A fitness room"
         ],
         "answer": 0,
-        "why": "\"a reception area, two meeting rooms, and a small kitchen\".",
+        "why": "Văn phòng có khu tiếp khách, hai phòng họp và bếp nhỏ: \"a reception area, two meeting rooms, and a small kitchen\".",
         "skill": "chi-tiet"
       },
       {
@@ -1461,7 +1461,7 @@
           "Five years"
         ],
         "answer": 0,
-        "why": "\"a minimum of two years\".",
+        "why": "Hợp đồng thuê tối thiểu hai năm: \"a minimum of two years\".",
         "skill": "chi-tiet"
       },
       {
@@ -1473,7 +1473,7 @@
           "By applying online"
         ],
         "answer": 0,
-        "why": "\"by appointment. To arrange a visit, contact Ms. Patel\".",
+        "why": "Muốn xem phòng phải hẹn trước với bà Patel: \"by appointment. To arrange a visit, contact Ms. Patel\".",
         "skill": "chi-tiet"
       }
     ]
@@ -1500,7 +1500,7 @@
           "A new chairperson"
         ],
         "answer": 0,
-        "why": "\"The board approved the budget for the new lobby renovation\".",
+        "why": "Ban quản lý đã duyệt ngân sách sửa sảnh: \"The board approved the budget for the new lobby renovation\".",
         "skill": "chi-tiet"
       },
       {
@@ -1512,7 +1512,7 @@
           "On June 12"
         ],
         "answer": 0,
-        "why": "\"the elevator inspection will take place on June 28\".",
+        "why": "Thang máy được kiểm tra vào ngày 28/6: \"the elevator inspection will take place on June 28\".",
         "skill": "chi-tiet"
       },
       {
@@ -1590,7 +1590,7 @@
           "A supplier raised its prices."
         ],
         "answer": 0,
-        "why": "\"The paper order still hasn't arrived.\"",
+        "why": "Đơn đặt giấy vẫn chưa được giao đến: \"The paper order still hasn't arrived.\"",
         "skill": "chu-de"
       },
       {
@@ -1629,7 +1629,7 @@
           "The meeting time has changed."
         ],
         "answer": 0,
-        "why": "\"My flight to Denver has been delayed by three hours.\"",
+        "why": "Chuyến bay của cô bị hoãn ba tiếng nên không kịp cuộc họp 10 giờ: \"My flight to Denver has been delayed by three hours.\"",
         "skill": "chi-tiet"
       },
       {
@@ -1641,7 +1641,7 @@
           "Book a different flight"
         ],
         "answer": 0,
-        "why": "\"I'll send you the slides so you can follow along on your phone.\"",
+        "why": "Ông Patel sẽ gửi các trang trình chiếu để cô theo dõi trên điện thoại: \"I'll send you the slides so you can follow along on your phone.\"",
         "skill": "tiep-theo"
       }
     ]
@@ -1731,7 +1731,7 @@
           "It will be smaller than the kiosk."
         ],
         "answer": 0,
-        "why": "\"a room that can be reserved for meetings\".",
+        "why": "Quán mới có một phòng cho khách đặt để họp: \"a room that can be reserved for meetings\".",
         "skill": "chi-tiet"
       },
       {
@@ -1770,7 +1770,7 @@
         "q": "What is the purpose of the notice?",
         "options": [
           "To list training courses for employees",
-          "To announce a new training room",
+          "To announce the opening of a new training room",
           "To recruit computer instructors",
           "To change a meeting time"
         ],
@@ -1787,7 +1787,7 @@
           "They have no limit on participants."
         ],
         "answer": 0,
-        "why": "\"Courses are free for employees.\"",
+        "why": "Nhân viên học miễn phí: \"Courses are free for employees.\"",
         "skill": "chi-tiet"
       },
       {
@@ -1808,7 +1808,7 @@
           "The registration deadline has passed.",
           "The course is full.",
           "She has a meeting on Mondays.",
-          "Her manager did not approve it."
+          "Her manager has not approved her request yet."
         ],
         "answer": 0,
         "why": "Email ngày 4/9, khóa bắt đầu 8/9; phải đăng ký trước ít nhất một tuần nên đã quá hạn.",
@@ -1823,7 +1823,7 @@
           "He is planning to leave the company."
         ],
         "answer": 0,
-        "why": "\"My manager has asked me to learn both skills before our department's planning meeting in December.\"",
+        "why": "Quản lý muốn cô học cả hai kỹ năng trước cuộc họp tháng 12: \"My manager has asked me to learn both skills before our department's planning meeting in December.\"",
         "skill": "chi-tiet"
       }
     ]
@@ -1866,7 +1866,7 @@
           "It is in Accra."
         ],
         "answer": 0,
-        "why": "\"Hotel: Harbor Suites, 3 nights (breakfast included)\".",
+        "why": "Giá phòng ba đêm đã gồm bữa sáng: \"Hotel: Harbor Suites, 3 nights (breakfast included)\".",
         "skill": "chi-tiet"
       },
       {
@@ -1902,7 +1902,7 @@
           "Cancel his meeting"
         ],
         "answer": 0,
-        "why": "\"Please send the updated itinerary to my assistant as well.\"",
+        "why": "Ông nhờ gửi lịch trình mới cho cả trợ lý: \"Please send the updated itinerary to my assistant as well.\"",
         "skill": "chi-tiet"
       }
     ]
@@ -1933,7 +1933,7 @@
           "Bread"
         ],
         "answer": 0,
-        "why": "\"All packages include coffee, tea, and bottled water.\"",
+        "why": "Gói nào cũng kèm đồ uống: cà phê, trà và nước đóng chai. \"All packages include coffee, tea, and bottled water.\"",
         "skill": "chi-tiet"
       },
       {
@@ -2016,7 +2016,7 @@
           "Free parking"
         ],
         "answer": 0,
-        "why": "\"All units include Internet access and cleaning twice a week.\"",
+        "why": "Mọi văn phòng đều có Internet và dịch vụ dọn dẹp hai lần mỗi tuần: \"All units include Internet access and cleaning twice a week.\"",
         "skill": "chi-tiet"
       },
       {
@@ -2028,7 +2028,7 @@
           "A cleaning service"
         ],
         "answer": 0,
-        "why": "\"My accounting firm is growing\".",
+        "why": "Ông viết rằng công ty kế toán của mình đang phát triển: \"My accounting firm is growing\".",
         "skill": "chi-tiet"
       },
       {
@@ -2099,7 +2099,7 @@
           "Tickets will cost $25."
         ],
         "answer": 0,
-        "why": "\"Sunday: Family Day with children's choirs\".",
+        "why": "Chủ nhật là ngày gia đình, có dàn hợp xướng thiếu nhi: \"Sunday: Family Day with children's choirs\".",
         "skill": "chi-tiet"
       },
       {
@@ -2182,7 +2182,7 @@
           "Hotel manager"
         ],
         "answer": 0,
-        "why": "\"Restaurant Server ... No experience necessary\".",
+        "why": "Công việc phục vụ nhà hàng không cần kinh nghiệm, có đào tạo: \"Restaurant Server ... No experience necessary\".",
         "skill": "chi-tiet"
       },
       {
@@ -2232,6 +2232,683 @@
         "answer": 0,
         "why": "\"You run most of our events\": anh phụ trách sự kiện nên được mời phỏng vấn cùng.",
         "skill": "suy-luan"
+      }
+    ]
+  },
+  {
+    "id": "p7-finance-4",
+    "group": "finance",
+    "stage": 3,
+    "format": "don",
+    "title": "Thư báo đổi thẻ tín dụng",
+    "passages": [
+      {
+        "kind": "Thư",
+        "text": "Lakeland Credit Union\nOctober 12\n\nDear Mr. Petrov,\n\nThank you for being a customer of Lakeland Credit Union for more than ten years. [1] We are writing to let you know that your credit card will expire on November 30.\n\nA new card will be mailed to you during the first week of November. [2] The card has a new design, but your account number will stay the same. When it arrives, please activate it by calling the number on the front of the card or by using our mobile app. [3]\n\nIf you pay any bills automatically with your card, remember to give those companies your new expiration date. [4] If you have not received your new card by November 15, please contact us at once so that we can cancel it and send another.\n\nSincerely,\nJudith Amos\nCard Services"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why was the letter sent to Mr. Petrov?",
+        "options": [
+          "His card will soon expire.",
+          "His payment was late.",
+          "He applied for a new account.",
+          "He reported that his card was stolen."
+        ],
+        "answer": 0,
+        "why": "Thư báo thẻ của ông hết hạn ngày 30/11 và sẽ có thẻ mới: \"your credit card will expire on November 30\".",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What will remain the same?",
+        "options": [
+          "The account number",
+          "The design of the card",
+          "The expiration date",
+          "The telephone number of the bank"
+        ],
+        "answer": 0,
+        "why": "Thẻ có mẫu mới nhưng số tài khoản giữ nguyên: \"your account number will stay the same\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What should Mr. Petrov do if the card does not arrive by November 15?",
+        "options": [
+          "Contact the credit union",
+          "Visit a branch with identification",
+          "Wait until the end of the month",
+          "Use the mobile app to activate it"
+        ],
+        "answer": 0,
+        "why": "Quá ngày 15/11 mà chưa có thẻ thì liên hệ ngay: \"please contact us at once\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"Once you have done this, please cut up your old card.\"",
+        "options": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]"
+        ],
+        "answer": 2,
+        "why": "\"Done this\" chỉ việc kích hoạt thẻ mới, nên câu phải đứng ngay sau hướng dẫn kích hoạt, ở vị trí [3].",
+        "skill": "chen-cau",
+        "ordered": true
+      }
+    ]
+  },
+  {
+    "id": "p7-entertainment-5",
+    "group": "entertainment",
+    "stage": 3,
+    "format": "don",
+    "title": "Nhà hát mở cửa trở lại",
+    "passages": [
+      {
+        "kind": "Bài báo",
+        "text": "HARTWELL (June 9) — After eighteen months of construction work, the Orpheum Theater will open its doors again on July 1. [1] The building, which dates from 1924, had been closed since a storm damaged its roof.\n\nThe city paid for most of the repairs, and residents donated nearly $200,000. [2] \"People stopped me in the street to ask how they could help,\" said theater director Naomi Frey.\n\nThe theater now has wider seats, an elevator, and a new lighting system. [3] However, the painted ceiling has been kept exactly as it was.\n\nThe first event will be a free concert by the Hartwell Youth Orchestra. Seats cannot be reserved. [4]"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why was the Orpheum Theater closed?",
+        "options": [
+          "Its roof was damaged.",
+          "It was losing money.",
+          "The building was sold to the city.",
+          "Its director had left the company."
+        ],
+        "answer": 0,
+        "why": "Một cơn bão làm hỏng mái nhà hát: \"a storm damaged its roof\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What does Ms. Frey suggest about the people of Hartwell?",
+        "options": [
+          "They were eager to support the theater.",
+          "They often complained about the noise.",
+          "They wanted a more modern building.",
+          "They did not know that the theater was closed."
+        ],
+        "answer": 0,
+        "why": "Nhiều người chặn bà lại để hỏi cách giúp đỡ, và họ góp gần 200.000 đô la.",
+        "skill": "suy-luan"
+      },
+      {
+        "q": "What is NOT mentioned as a new feature of the theater?",
+        "options": [
+          "A painted ceiling",
+          "Wider seats",
+          "An elevator",
+          "Modern lights"
+        ],
+        "answer": 0,
+        "why": "Trần vẽ được giữ nguyên như cũ (\"kept exactly as it was\"), nên không phải điểm mới. Ba thứ còn lại đều mới.",
+        "skill": "khong-dung"
+      },
+      {
+        "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"Visitors are therefore advised to arrive early.\"",
+        "options": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]"
+        ],
+        "answer": 3,
+        "why": "\"Therefore\" cần một lý do đứng ngay trước: không đặt chỗ được nên phải đến sớm. Vị trí đúng là [4].",
+        "skill": "chen-cau",
+        "ordered": true
+      }
+    ]
+  },
+  {
+    "id": "p7-health-5",
+    "group": "health",
+    "stage": 4,
+    "format": "don",
+    "title": "Bàn đứng có tốt cho sức khỏe không?",
+    "passages": [
+      {
+        "kind": "Bài báo",
+        "text": "DO STANDING DESKS WORK?\n\nMany companies have bought desks that can be raised so that employees can work on their feet. [1] A new study from Weston University, however, suggests that the desks alone make little difference.\n\nResearchers followed 240 office workers for one year. Half of them were given adjustable desks, while the others kept their usual ones. [2] By the end of the year, most of them had gone back to sitting all day. \"People simply forget,\" said Dr. Ivan Cole, who led the study. [3]\n\nThe workers who benefited most were those whose computers reminded them to move every hour. They reported less back pain and took fewer sick days. [4] Dr. Cole advises companies to spend less on furniture and more on building good habits."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is the article mainly about?",
+        "options": [
+          "The results of a study on office workers",
+          "A company that makes adjustable furniture",
+          "The cost of health insurance for office staff",
+          "A university that is buying new desks"
+        ],
+        "answer": 0,
+        "why": "Bài báo tường thuật kết quả nghiên cứu theo dõi 240 nhân viên văn phòng trong một năm.",
+        "skill": "chu-de"
+      },
+      {
+        "q": "According to the article, who benefited the most?",
+        "options": [
+          "Workers who were reminded to move",
+          "Workers who stood up all day",
+          "Workers who kept their usual desks",
+          "Workers who took more sick days"
+        ],
+        "answer": 0,
+        "why": "Nhóm được máy tính nhắc vận động mỗi giờ có lợi nhất: \"those whose computers reminded them to move every hour\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What would Dr. Cole most likely recommend to a company?",
+        "options": [
+          "Helping employees form healthy routines",
+          "Buying an adjustable desk for everyone",
+          "Giving employees longer lunch breaks",
+          "Hiring a doctor for the office"
+        ],
+        "answer": 0,
+        "why": "Ông khuyên bớt tiền mua bàn ghế, dành tiền xây dựng thói quen tốt: \"building good habits\" = \"form healthy routines\".",
+        "skill": "suy-luan"
+      },
+      {
+        "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"At first, the employees with the new desks stood for about three hours a day.\"",
+        "options": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]"
+        ],
+        "answer": 1,
+        "why": "\"At first\" (lúc đầu) đi với \"By the end of the year\" (đến cuối năm). Câu cũng cần đứng sau chỗ nói một nửa số người được phát bàn mới: vị trí [2].",
+        "skill": "chen-cau",
+        "ordered": true
+      }
+    ]
+  },
+  {
+    "id": "p7-dining-5",
+    "group": "dining",
+    "stage": 2,
+    "format": "chuoi",
+    "title": "Tin nhắn trong bếp nhà hàng",
+    "passages": [
+      {
+        "kind": "Tin nhắn",
+        "text": "Leo Hart [10:31 A.M.]\nThe dishwasher has stopped again, and lunch starts in an hour.\n\nNina Costa [10:32 A.M.]\nHave you called the repair company?\n\nLeo Hart [10:33 A.M.]\nYes. They can't come before three.\n\nNina Costa [10:35 A.M.]\nThen use the paper plates in the storage room. We have enough for one day.\n\nLeo Hart [10:36 A.M.]\nGood thinking. Should I tell the servers?\n\nNina Costa [10:37 A.M.]\nI'm on it. Just get the kitchen ready."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What does Ms. Costa suggest?",
+        "options": [
+          "Using paper plates",
+          "Opening at three o'clock",
+          "Buying a new dishwasher",
+          "Calling another repair company"
+        ],
+        "answer": 0,
+        "why": "Máy rửa bát hỏng nên cô bảo dùng đĩa giấy trong kho: \"use the paper plates in the storage room\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "At 10:37 A.M., what does Ms. Costa most likely mean when she writes, \"I'm on it\"?",
+        "options": [
+          "She will speak to the servers.",
+          "She will repair the machine herself.",
+          "She is standing in the storage room.",
+          "She wants Mr. Hart to serve lunch today."
+        ],
+        "answer": 0,
+        "why": "Leo hỏi có nên báo nhân viên phục vụ không. \"I'm on it\" nghĩa là \"để tôi lo việc đó\".",
+        "skill": "y-dinh"
+      }
+    ]
+  },
+  {
+    "id": "p7-property-6",
+    "group": "property",
+    "stage": 3,
+    "format": "chuoi",
+    "title": "Tin nhắn về giá một căn nhà",
+    "passages": [
+      {
+        "kind": "Tin nhắn",
+        "text": "Carla Dunn [3:02 P.M.]\nThe couple who saw the house on Birch Lane this morning just called.\n\nBen Ashe [3:03 P.M.]\nAnd?\n\nCarla Dunn [3:04 P.M.]\nThey love the kitchen, but they think the price is too high.\n\nBen Ashe [3:06 P.M.]\nThe owner told me he wants to sell before he moves abroad in June.\n\nCarla Dunn [3:07 P.M.]\nSo he might accept less?\n\nBen Ashe [3:08 P.M.]\nI'd say so. I'll call him now and see how low he'll go."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Who most likely are Ms. Dunn and Mr. Ashe?",
+        "options": [
+          "Real estate agents",
+          "Owners of the house",
+          "Travel agents",
+          "Kitchen designers"
+        ],
+        "answer": 0,
+        "why": "Họ dẫn khách xem nhà và làm việc với chủ nhà để bán, nên là nhân viên môi giới nhà đất.",
+        "skill": "suy-luan"
+      },
+      {
+        "q": "At 3:08 P.M., what does Mr. Ashe mean when he writes, \"I'd say so\"?",
+        "options": [
+          "The price can probably be reduced.",
+          "The couple should look at another house.",
+          "He told the owner about the kitchen.",
+          "The house has already been sold."
+        ],
+        "answer": 0,
+        "why": "Carla hỏi chủ nhà có chịu bán rẻ hơn không. \"I'd say so\" là \"tôi nghĩ là có\", vì ông ấy muốn bán trước tháng Sáu.",
+        "skill": "y-dinh"
+      }
+    ]
+  },
+  {
+    "id": "p7-health-4",
+    "group": "health",
+    "stage": 3,
+    "format": "kep",
+    "title": "Lớp sức khỏe mùa thu và email đăng ký",
+    "passages": [
+      {
+        "kind": "Thông báo",
+        "text": "RIVERSIDE COMMUNITY CENTER\nAutumn Health Classes\n\nGentle Yoga — Mondays, 9:00 a.m. — $60\nSwimming for Fitness — Tuesdays, 6:30 p.m. — $80\nHealthy Cooking — Wednesdays, 6:00 p.m. — $90 (ingredients included)\nWalking Group — Fridays, 8:00 a.m. — $20\n\nEach class meets once a week for eight weeks, beginning the week of September 15. Center members pay half price. Please register at the front desk or on our Web site by September 8."
+      },
+      {
+        "kind": "Email",
+        "text": "To: Riverside Community Center\nFrom: Elena Marsh\nDate: September 4\nSubject: Autumn classes\n\nHello,\n\nI became a member of the center last month, and I would like to take a class this autumn. I work until five on weekdays, so the morning classes are not possible for me, and I have never learned to swim.\n\nIs the remaining class suitable for someone who does not eat meat? If so, please save me a place. I am traveling and will not be able to use your Web site or visit the front desk until September 10, so I hope that you can register me by e-mail.\n\nThank you,\nElena Marsh"
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is true about all of the classes?",
+        "options": [
+          "They last for eight weeks.",
+          "They are held in the evening.",
+          "They are open only to members.",
+          "They include free ingredients."
+        ],
+        "answer": 0,
+        "why": "Lớp nào cũng học mỗi tuần một buổi trong tám tuần: \"Each class meets once a week for eight weeks\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Which class does Ms. Marsh want to join?",
+        "options": [
+          "Healthy Cooking",
+          "Gentle Yoga",
+          "Swimming for Fitness",
+          "Walking Group"
+        ],
+        "answer": 0,
+        "why": "Cô không học được buổi sáng (yoga, đi bộ) và không biết bơi, nên chỉ còn lớp nấu ăn lúc 6 giờ tối thứ Tư.",
+        "skill": "lien-ket"
+      },
+      {
+        "q": "How much will Ms. Marsh most likely pay for the class?",
+        "options": [
+          "$45",
+          "$90",
+          "$40",
+          "$80"
+        ],
+        "answer": 0,
+        "why": "Lớp nấu ăn giá 90 đô la, thành viên trả nửa giá. Email cho biết cô là thành viên từ tháng trước: 90 / 2 = 45.",
+        "skill": "lien-ket"
+      },
+      {
+        "q": "Why does Ms. Marsh ask to be registered by e-mail?",
+        "options": [
+          "She will return after the registration deadline.",
+          "She has forgotten her Web site password.",
+          "She does not want to pay at the front desk.",
+          "She was told that the class is full."
+        ],
+        "answer": 0,
+        "why": "Hạn đăng ký là 8/9 (thông báo), còn cô đi xa đến 10/9 (email).",
+        "skill": "lien-ket"
+      },
+      {
+        "q": "What does Ms. Marsh mention about herself?",
+        "options": [
+          "She does not eat meat.",
+          "She works at the community center.",
+          "She starts work at five o'clock.",
+          "She used to be a cook."
+        ],
+        "answer": 0,
+        "why": "Cô hỏi lớp có hợp với người không ăn thịt không: \"someone who does not eat meat\". Năm giờ là giờ cô tan làm.",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p7-commerce-5",
+    "group": "commerce",
+    "stage": 3,
+    "format": "kep",
+    "title": "Thu hồi ấm đun nước và email khách hàng",
+    "passages": [
+      {
+        "kind": "Thông báo",
+        "text": "IMPORTANT PRODUCT NOTICE\n\nHomewell is recalling the ClearBoil electric kettle, model K-210, sold between January 5 and March 30. On some kettles, the handle may become loose when the water is hot. No one has been hurt, but customers should stop using the product.\n\nYou may return the kettle to any Homewell store for a full refund. If you prefer, write to service@homewell.example, and we will send you our newer model, K-220, free of charge.\n\nThe serial number is printed on the bottom of each kettle. Kettles with a serial number ending in \"R\" have already been repaired and can be used safely."
+      },
+      {
+        "kind": "Email",
+        "text": "To: service@homewell.example\nFrom: Martin Doyle\nDate: April 14\nSubject: K-210 kettles\n\nHello,\n\nOn February 11, I bought two K-210 kettles at your Pinehurst store, one for my home and one for my office. The serial number of the kettle at home ends in \"R,\" but the one at my office does not.\n\nThe Pinehurst store is more than an hour from here, so I would rather not take the kettle back in person. Could you please send a replacement to my office? The address is below. Also, should I mail the old kettle to you, or may I throw it away?\n\nRegards,\nMartin Doyle\nDoyle Accounting, 18 Station Street, Merton"
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is the purpose of the notice?",
+        "options": [
+          "To warn customers about a faulty product",
+          "To advertise a new kind of electric kettle",
+          "To announce the opening of a store",
+          "To explain how to clean a kettle"
+        ],
+        "answer": 0,
+        "why": "Hãng thu hồi ấm K-210 vì tay cầm có thể bị lỏng: \"recalling\" là thu hồi sản phẩm lỗi.",
+        "skill": "chu-de"
+      },
+      {
+        "q": "According to the notice, what can be found on the bottom of the kettle?",
+        "options": [
+          "A serial number",
+          "A safety warning",
+          "The date of sale",
+          "The address of the company"
+        ],
+        "answer": 0,
+        "why": "Số sê-ri in dưới đáy ấm: \"The serial number is printed on the bottom of each kettle.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What is suggested about the kettle in Mr. Doyle's home?",
+        "options": [
+          "It is safe to use.",
+          "It has a loose handle.",
+          "It is a newer model.",
+          "It was bought in April."
+        ],
+        "answer": 0,
+        "why": "Số sê-ri của ấm ở nhà kết thúc bằng \"R\" (email), nghĩa là đã được sửa và dùng an toàn (thông báo).",
+        "skill": "lien-ket"
+      },
+      {
+        "q": "What will Homewell most likely send to Mr. Doyle?",
+        "options": [
+          "A K-220 kettle",
+          "A repaired K-210 kettle",
+          "A full refund",
+          "A new handle"
+        ],
+        "answer": 0,
+        "why": "Ông xin đổi ấm chứ không hoàn tiền; theo thông báo, ấm đổi là mẫu K-220.",
+        "skill": "lien-ket"
+      },
+      {
+        "q": "Why does Mr. Doyle not want to go to the store?",
+        "options": [
+          "It is far away.",
+          "It is closed for repairs.",
+          "He is too busy at the office.",
+          "He was unhappy with the service there."
+        ],
+        "answer": 0,
+        "why": "Cửa hàng cách hơn một giờ đi đường: \"more than an hour from here\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p7-business-5",
+    "group": "business",
+    "stage": 4,
+    "format": "ba",
+    "title": "Diễn đàn doanh nghiệp nhỏ",
+    "passages": [
+      {
+        "kind": "Lịch trình",
+        "text": "SMALL BUSINESS FORUM\nSaturday, October 18 — Lakeside Convention Hall\n\n9:30 Opening Remarks (Main Hall)\n10:00 Finding Your First Customers — Dana Whitlock (Room 1)\n11:15 Managing Cash Flow — Peter Osman (Room 2)\n1:30 Selling Online — Grace Lim (Room 1)\n2:45 Hiring Your First Employee — Victor Sands (Room 2)\n\nEach of the four sessions lasts one hour. Lunch is included for participants who register by October 3."
+      },
+      {
+        "kind": "Email",
+        "text": "To: All registered participants\nFrom: Helen Brandt\nDate: October 14\nSubject: Changes to Saturday's program\n\nDear participants,\n\nPlease note two changes. Peter Osman is ill and will be unable to attend. His session will be led by Dana Whitlock, who worked as an accountant for ten years before she started her own company. In addition, because so many of you are interested in selling online, that session will be moved to the Main Hall. The starting times remain the same.\n\nThe parking garage will be closed this weekend, so we recommend taking the number 12 bus, which stops in front of the hall.\n\nHelen Brandt\nEvent Organizer"
+      },
+      {
+        "kind": "Phản hồi",
+        "text": "FEEDBACK FORM\nName: Omar Haddad\n\nI registered on October 10, so I had to buy my own lunch, but the café was not expensive. The session on cash flow was the most useful part of the day. The speaker answered every question, and I have already changed the way I record my expenses. Unfortunately, I had to leave at 2:35 to catch a train. I hope that the slides from the session I missed will be posted online."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is indicated about the four sessions?",
+        "options": [
+          "They are all the same length.",
+          "They all take place in the morning.",
+          "They are led by accountants.",
+          "They require separate registration."
+        ],
+        "answer": 0,
+        "why": "Buổi nào cũng kéo dài một giờ: \"Each of the four sessions lasts one hour.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Why did Mr. Haddad have to pay for his lunch?",
+        "options": [
+          "He registered after October 3.",
+          "He arrived late on Saturday.",
+          "The café did not have enough food.",
+          "He was not on the list of participants."
+        ],
+        "answer": 0,
+        "why": "Bữa trưa chỉ gồm cho người đăng ký trước 3/10 (lịch trình); ông đăng ký ngày 10/10 (phản hồi).",
+        "skill": "lien-ket"
+      },
+      {
+        "q": "Who led the session that Mr. Haddad found most useful?",
+        "options": [
+          "Dana Whitlock",
+          "Peter Osman",
+          "Grace Lim",
+          "Victor Sands"
+        ],
+        "answer": 0,
+        "why": "Ông thích buổi về dòng tiền. Lịch ghi Peter Osman, nhưng email báo Dana Whitlock dạy thay.",
+        "skill": "lien-ket"
+      },
+      {
+        "q": "Where did Ms. Lim most likely speak?",
+        "options": [
+          "In the Main Hall",
+          "In Room 1",
+          "In Room 2",
+          "In the café"
+        ],
+        "answer": 0,
+        "why": "Grace Lim dạy bán hàng trực tuyến. Lịch ghi Phòng 1, nhưng email báo chuyển sang Main Hall.",
+        "skill": "lien-ket"
+      },
+      {
+        "q": "What was the topic of the session that Mr. Haddad missed?",
+        "options": [
+          "Hiring employees",
+          "Selling products online",
+          "Finding new customers",
+          "Managing cash flow"
+        ],
+        "answer": 0,
+        "why": "Ông về lúc 2:35, trước buổi 2:45 về tuyển nhân viên đầu tiên.",
+        "skill": "lien-ket"
+      }
+    ]
+  },
+  {
+    "id": "p7-property-5",
+    "group": "property",
+    "stage": 4,
+    "format": "ba",
+    "title": "Dịch vụ chuyển nhà",
+    "passages": [
+      {
+        "kind": "Trang web",
+        "text": "SWIFTLINE MOVERS — PRICES\n\nStudio or one bedroom: two movers, $320\nTwo bedrooms: three movers, $480\nThree bedrooms or more: four movers, $690\nPacking service: add $150\n\nMove on any day from Monday to Thursday and receive 10 percent off. Cancel at least 48 hours before your move for a full refund. Pianos and other heavy items must be mentioned when you make your booking."
+      },
+      {
+        "kind": "Email",
+        "text": "To: Swiftline Movers\nFrom: Rita Novak\nDate: May 3\nSubject: Moving day\n\nHello,\n\nI would like to book a move from my two-bedroom apartment on Elm Street to a house in Fairview on Wednesday, May 14. I will pack everything myself. I also have a small piano, which will need to be moved with care.\n\nThe elevator in my building can be used for moving only from 8:00 to 11:00 a.m., so please send your team as early as possible.\n\nThank you,\nRita Novak"
+      },
+      {
+        "kind": "Đánh giá",
+        "text": "Swiftline Movers ★★★★☆\nPosted by Rita N. on May 20\n\nThe team arrived at 8:15 and had everything in the truck by 10:30. They were polite and handled my piano beautifully. One box of books was left behind in the lobby, but the company brought it to my new home the next morning at no charge. I would gladly use them again."
+      }
+    ],
+    "questions": [
+      {
+        "q": "According to the Web page, what must customers do to receive a full refund?",
+        "options": [
+          "Cancel at least two days in advance",
+          "Pay for the move on a weekday",
+          "Pack their own belongings",
+          "Speak to a manager by telephone"
+        ],
+        "answer": 0,
+        "why": "Hủy trước ít nhất 48 giờ, tức là hai ngày: \"Cancel at least 48 hours before your move\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What is most likely true about Ms. Novak's move?",
+        "options": [
+          "She received a discount.",
+          "She paid for the packing service.",
+          "Four movers came to her home.",
+          "It cost more than $480."
+        ],
+        "answer": 0,
+        "why": "Cô chuyển vào thứ Tư (email), mà từ thứ Hai đến thứ Năm được giảm 10% (trang web).",
+        "skill": "lien-ket"
+      },
+      {
+        "q": "How many movers were most likely sent to Elm Street?",
+        "options": [
+          "Three",
+          "Two",
+          "Four",
+          "Five"
+        ],
+        "answer": 0,
+        "why": "Căn hộ của cô có hai phòng ngủ (email), ứng với ba người khuân vác (trang web).",
+        "skill": "lien-ket"
+      },
+      {
+        "q": "What can be concluded about the movers?",
+        "options": [
+          "They finished using the elevator in time.",
+          "They arrived earlier than Ms. Novak asked.",
+          "They had to carry the piano down the stairs.",
+          "They were unable to find the house in Fairview."
+        ],
+        "answer": 0,
+        "why": "Thang máy chỉ dùng được đến 11:00 (email), còn họ xếp xong lên xe lúc 10:30 (đánh giá).",
+        "skill": "lien-ket"
+      },
+      {
+        "q": "What problem does Ms. Novak mention in the review?",
+        "options": [
+          "A box was not put on the truck.",
+          "The team was impolite to her.",
+          "Some of her books were damaged.",
+          "She was charged an extra fee."
+        ],
+        "answer": 0,
+        "why": "Một thùng sách bị bỏ quên ở sảnh: \"One box of books was left behind in the lobby\". Công ty mang trả miễn phí.",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p7-office-6",
+    "group": "office",
+    "stage": 4,
+    "format": "ba",
+    "title": "Mượn thiết bị làm việc tại nhà",
+    "passages": [
+      {
+        "kind": "Memo",
+        "text": "To: All employees\nFrom: IT Department\nDate: August 25\nSubject: Equipment for home offices\n\nStarting September 1, employees who work from home at least two days a week may borrow a monitor, a headset, or an office chair from the company.\n\nPlease complete the request form and have it signed by your manager. Any item that costs more than $300 must also be approved by the Finance Department. Equipment can be collected from the IT desk, Monday to Friday, between 1:00 and 4:00 p.m. It must be returned if you stop working from home."
+      },
+      {
+        "kind": "Mẫu yêu cầu",
+        "text": "EQUIPMENT REQUEST FORM\n\nName: Paul Nakamura\nDepartment: Customer Support\nDays at home: Monday, Thursday, Friday\nItem 1: 27-inch monitor ($240)\nItem 2: Office chair ($360)\nReason: I work at my kitchen table, and my back has started to hurt.\n\nManager's signature: Linda Reyes, September 8"
+      },
+      {
+        "kind": "Email",
+        "text": "To: Paul Nakamura\nFrom: Soo-jin Park, IT Department\nDate: September 12\nSubject: Your request\n\nHi Paul,\n\nYour monitor is ready, so please come by the IT desk to pick it up. I have not ordered your chair yet because one more signature is needed. I have sent your form to the right department and expect an answer by Wednesday.\n\nSince the chair is heavy, we will have it delivered to your home. It comes in gray and black. Which would you like?\n\nSoo-jin"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why was the memo written?",
+        "options": [
+          "To explain how to borrow equipment",
+          "To ask employees to work from home",
+          "To announce new working hours at the IT desk",
+          "To report that some equipment is missing"
+        ],
+        "answer": 0,
+        "why": "Memo cho biết ai được mượn thiết bị làm việc tại nhà và cách xin.",
+        "skill": "chu-de"
+      },
+      {
+        "q": "Why is Mr. Nakamura allowed to borrow equipment?",
+        "options": [
+          "He works at home three days a week.",
+          "He works in the IT Department.",
+          "He bought his own office chair.",
+          "He has worked for the company for two years."
+        ],
+        "answer": 0,
+        "why": "Điều kiện là làm ở nhà ít nhất hai ngày mỗi tuần (memo); anh làm ở nhà thứ Hai, Năm, Sáu (mẫu yêu cầu).",
+        "skill": "lien-ket"
+      },
+      {
+        "q": "Who most likely needs to sign the form next?",
+        "options": [
+          "Someone in the Finance Department",
+          "Someone in the IT Department",
+          "Ms. Reyes in Customer Support",
+          "The company that delivers the chairs"
+        ],
+        "answer": 0,
+        "why": "Ghế giá 360 đô la, trên mức 300 nên cần phòng Tài chính duyệt (memo). Quản lý Linda Reyes đã ký rồi.",
+        "skill": "lien-ket"
+      },
+      {
+        "q": "When could Mr. Nakamura pick up his monitor?",
+        "options": [
+          "On a weekday at 2 p.m.",
+          "On a weekday at 9 a.m.",
+          "On a Saturday afternoon",
+          "Any day after 4 p.m."
+        ],
+        "answer": 0,
+        "why": "Email bảo đến bàn IT lấy màn hình; bàn IT giao đồ từ 1 đến 4 giờ chiều, thứ Hai đến thứ Sáu (memo).",
+        "skill": "lien-ket"
+      },
+      {
+        "q": "What does Ms. Park ask Mr. Nakamura to do?",
+        "options": [
+          "Choose a color",
+          "Return a monitor",
+          "Pay for the delivery",
+          "Measure his kitchen table"
+        ],
+        "answer": 0,
+        "why": "Ghế có màu xám và đen, cô hỏi anh thích màu nào: \"Which would you like?\"",
+        "skill": "chi-tiet"
       }
     ]
   }

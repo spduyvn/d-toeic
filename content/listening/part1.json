@@ -178,5 +178,95 @@
     ],
     "answer": 0,
     "why": "Người đàn ông nghe điện thoại và nhìn màn hình. Cốc có trên bàn nhưng anh ấy không uống: bẫy đồ vật có trong ảnh."
+  },
+  {
+    "id": "p1-shopping-cart",
+    "scene": "shopping-cart",
+    "stage": 1,
+    "voice": "us-f2",
+    "skill": "nguoi",
+    "statements": [
+      "A woman is pushing a shopping cart.",
+      "A woman is paying for some groceries.",
+      "A woman is reaching for a box.",
+      "A woman is carrying two bags."
+    ],
+    "answer": 0,
+    "why": "Người phụ nữ đang đẩy xe hàng giữa các kệ. Hàng hóa có trong ảnh nhưng cô không trả tiền, không với lấy hộp và không xách túi."
+  },
+  {
+    "id": "p1-empty-meeting-room",
+    "scene": "empty-meeting-room",
+    "stage": 2,
+    "voice": "uk-m2",
+    "skill": "vat",
+    "statements": [
+      "Some chairs have been arranged around a table.",
+      "Some people are attending a meeting.",
+      "A screen is being installed on a wall.",
+      "The table is covered with documents."
+    ],
+    "answer": 0,
+    "why": "Ghế được xếp quanh bàn, phòng không có người. Câu \"is being installed\" cần có người đang lắp màn hình; trên bàn cũng không có giấy tờ."
+  },
+  {
+    "id": "p1-boats-dock",
+    "scene": "boats-dock",
+    "stage": 2,
+    "voice": "us-m1",
+    "skill": "vat",
+    "statements": [
+      "Some boats are tied up at a dock.",
+      "Some people are getting into a boat.",
+      "A boat is passing under a bridge.",
+      "Some boats are being painted."
+    ],
+    "answer": 0,
+    "why": "Các thuyền buộc ở cầu tàu và không có ai. \"Are being painted\" chỉ đúng khi có người đang sơn."
+  },
+  {
+    "id": "p1-painting-wall",
+    "scene": "painting-wall",
+    "stage": 1,
+    "voice": "uk-f1",
+    "skill": "nguoi",
+    "statements": [
+      "A man is painting a wall.",
+      "A man is hanging a picture.",
+      "A man is climbing a ladder.",
+      "A man is washing a window."
+    ],
+    "answer": 0,
+    "why": "Người đàn ông dùng con lăn để sơn tường. Trong ảnh không có thang, tranh hay cửa sổ."
+  },
+  {
+    "id": "p1-stairs-walking",
+    "scene": "stairs-walking",
+    "stage": 2,
+    "voice": "us-m2",
+    "skill": "nguoi",
+    "statements": [
+      "Some people are walking down the stairs.",
+      "Some people are sitting on the steps.",
+      "Some people are waiting for an elevator.",
+      "Some people are shaking hands."
+    ],
+    "answer": 0,
+    "why": "Hai người đang đi xuống cầu thang. Đề hay đổi hành động (ngồi trên bậc) trong khi giữ đúng địa điểm."
+  },
+  {
+    "id": "p1-photocopier",
+    "scene": "photocopier",
+    "stage": 1,
+    "voice": "uk-f2",
+    "skill": "nguoi",
+    "statements": [
+      "A woman is using a photocopier.",
+      "A woman is filling a glass with water.",
+      "A woman is typing at a desk.",
+      "A woman is opening a cabinet."
+    ],
+    "answer": 0,
+    "why": "Người phụ nữ đứng trước máy photocopy và đặt tay lên máy. Cạnh đó có tủ hồ sơ nhưng cô không mở tủ."
   }
 ]

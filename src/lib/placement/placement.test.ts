@@ -1,14 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { seeded } from "@/lib/random";
-import { answerItemId, BANK, bankItem, part5Level, SKILLS } from "./bank";
+import { SKILLS } from "@/lib/skills";
+import { answerItemId, BANK, bankItem, part5Level } from "./bank";
 import { answer, nextItem, PLACEMENT_LENGTH, placementDone, placementResult, stageOfScore, startPlacement, thetaToScore, type PlacementState } from "./adaptive";
 import { buildStageTest, gradeStageTest, STAGE_TEST_LENGTH } from "./stage-test";
 
-function run(decide: (level: number, i: number) => boolean, seed = 1): PlacementState {
+function run(decide: (level: number, i: number) => boolean, seed = 1, bank = BANK): PlacementState {
   let s = startPlacement();
   const rng = seeded(seed);
   for (let i = 0; !placementDone(s); i += 1) {
-    const it = nextItem(s, rng);
+    const it = nextItem(s, rng, bank);
     if (!it) throw new Error("hết câu");
     s = answer(s, it, decide(it.level, i));
   }
@@ -52,14 +53,25 @@ describe("bài xếp lớp thích ứng", () => {
     expect(r.bySkill.vocab.total).toBe(6);
   });
 
+  it("vững đến mức k thì vào chặng k + 1, dù ngân hàng nhiều hay ít câu khó", () => {
+    const noTalks = BANK.filter((b) => !b.id.startsWith("t:"));
+    const fewHard = BANK.filter((b) => b.level <= 2 || b.skill === "vocab" || b.skill === "grammar");
+    for (const bank of [BANK, noTalks, fewHard]) {
+      for (const k of [0, 1, 2, 3]) {
+        for (const seed of [1, 2, 3]) expect(placementResult(run((level) => level <= k, seed, bank)).stage).toBe(k + 1);
+      }
+    }
+  });
+
   it("câu khó dần khi làm đúng", () => {
     const s = run(() => true);
     expect(s.asked[s.asked.length - 4].level).toBeGreaterThan(s.asked[0].level);
   });
 
   it("quy đổi năng lực ra điểm và chặng", () => {
-    expect(thetaToScore(2)).toBe(325);
-    expect(thetaToScore(3.5)).toBe(540);
+    expect([1.2, 2.2, 3.2].map(thetaToScore)).toEqual([250, 400, 550]);
+    expect(thetaToScore(0.5)).toBe(50);
+    expect(thetaToScore(4.5)).toBe(680);
     expect([stageOfScore(100), stageOfScore(250), stageOfScore(549), stageOfScore(600)]).toEqual([1, 2, 3, 4]);
   });
 });

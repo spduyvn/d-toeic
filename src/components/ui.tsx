@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { IconName } from "@/lib/icons";
-import type { Skill } from "@/lib/placement/bank";
+import type { Skill } from "@/lib/skills";
 import { Icon } from "./icon";
 
 const BAR_TONES = { brand: "bg-brand-600 dark:bg-brand-500", ok: "bg-emerald-500", warn: "bg-amber-500", bad: "bg-red-500" } as const;

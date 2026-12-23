@@ -383,6 +383,123 @@ const SCENES: Record<SceneId, () => ReactNode> = {
       <path d="M288,101 q8,3 0,10" fill="none" stroke="#f97316" strokeWidth={3} />
     </>
   ),
+  "shopping-cart": () => (
+    <>
+      <Room wall="#fef9c3" floor="#d6d3d1" horizon={160} />
+      {[36, 78, 120].map((y, r) => (
+        <g key={y}>
+          {Array.from({ length: 10 }, (_, i) => (
+            <rect key={i} x={14 + i * 30} y={y - 22} width={20} height={22} rx={3} fill={["#f97316", "#22c55e", "#3b82f6", "#eab308", "#ec4899"][(i + r * 2) % 5]} />
+          ))}
+          <rect x={0} y={y} width={320} height={6} fill="#a8a29e" />
+        </g>
+      ))}
+      <Person x={118} y={188} walking shirt="#7c3aed" long hair="#1f2937" skin={SKIN.b} left={{ elbow: [134, 128], to: [156, 128] }} right={{ elbow: [140, 132], to: [158, 130] }} />
+      <g fill="none" stroke="#475569" strokeWidth={3}>
+        <path d="M152,126 h12 l8,38 h54 l8,-30 h-66" />
+        <path d="M168,144 h64 M170,154 h60 M186,134 v30 M202,134 v30 M218,134 v30" strokeWidth={1.5} />
+        <path d="M172,164 v12 h50" />
+      </g>
+      <circle cx={180} cy={182} r={5} fill={INK} />
+      <circle cx={218} cy={182} r={5} fill={INK} />
+      <rect x={184} y={118} width={16} height={18} fill="#ef4444" />
+      <rect x={204} y={122} width={18} height={14} fill="#22c55e" />
+    </>
+  ),
+  "empty-meeting-room": () => (
+    <>
+      <Room wall="#dbeafe" floor="#cbd5e1" horizon={125} />
+      <rect x={105} y={18} width={110} height={62} rx={3} fill="#1f2937" />
+      <rect x={110} y={23} width={100} height={52} fill="#93c5fd" />
+      {[78, 132, 186, 240].map((x) => (
+        <g key={x} fill="#475569">
+          <rect x={x - 14} y={92} width={28} height={34} rx={5} />
+        </g>
+      ))}
+      <path d="M58,122 h204 l28,34 h-260 z" fill={WOOD} />
+      <rect x={30} y={156} width={260} height={8} fill={WOOD_DARK} />
+      {[70, 128, 192, 250].map((x) => (
+        <g key={x} fill={INK}>
+          <rect x={x - 17} y={146} width={34} height={34} rx={5} />
+          <rect x={x - 3} y={180} width={6} height={10} />
+          <rect x={x - 14} y={189} width={28} height={4} rx={2} />
+        </g>
+      ))}
+    </>
+  ),
+  "boats-dock": () => (
+    <>
+      <rect width={320} height={90} fill="#bae6fd" />
+      <circle cx={48} cy={30} r={14} fill="#fde68a" />
+      <path d="M0,90 q40,-34 90,-12 q50,-36 110,0 q60,-26 120,12 z" fill="#65a30d" />
+      <rect y={90} width={320} height={110} fill="#38bdf8" />
+      {[108, 128, 186].map((y) => (
+        <path key={y} d={`M10,${y} q12,-5 24,0 t24,0 M250,${y + 4} q12,-5 24,0 t24,0`} fill="none" stroke="#e0f2fe" strokeWidth={2} />
+      ))}
+      {[["#dc2626", 62], ["#f8fafc", 160], ["#16a34a", 258]].map(([c, x]) => (
+        <g key={x}>
+          <path d={`M${(x as number) - 38},118 h76 l-12,24 h-52 z`} fill={c as string} stroke={INK} strokeWidth={1.5} />
+          <rect x={(x as number) - 16} y={102} width={30} height={16} rx={2} fill="#fef3c7" stroke={INK} strokeWidth={1} />
+          <line x1={(x as number) + 20} y1={130} x2={(x as number) + 30} y2={156} stroke="#78350f" strokeWidth={2.5} />
+        </g>
+      ))}
+      <rect y={160} width={320} height={16} fill={WOOD} />
+      {Array.from({ length: 16 }, (_, i) => (
+        <line key={i} x1={i * 20 + 10} y1={160} x2={i * 20 + 10} y2={176} stroke={WOOD_DARK} strokeWidth={1.5} />
+      ))}
+      {[30, 92, 190, 288].map((x) => (
+        <rect key={x} x={x - 4} y={150} width={8} height={46} rx={2} fill={WOOD_DARK} />
+      ))}
+    </>
+  ),
+  "painting-wall": () => (
+    <>
+      <Room wall="#f1f5f9" floor="#d6d3d1" horizon={165} />
+      <path d="M170,20 h150 v145 h-138 v-40 h-12 z" fill="#5eead4" />
+      <Person x={118} y={188} shirt="#f59e0b" pants="#1e3a8a" skin={SKIN.c} hair="#111827" right={{ elbow: [140, 104], to: [156, 86] }} />
+      <line x1={152} y1={92} x2={174} y2={62} stroke={INK} strokeWidth={3} strokeLinecap="round" />
+      <rect x={166} y={42} width={12} height={34} rx={5} fill="#14b8a6" stroke="#0f766e" />
+      <path d="M54,162 h32 l-3,26 h-26 z" fill="#94a3b8" stroke="#64748b" />
+      <ellipse cx={70} cy={162} rx={16} ry={4} fill="#14b8a6" />
+      <path d="M55,160 q15,-20 30,0" fill="none" stroke="#64748b" strokeWidth={2} />
+    </>
+  ),
+  "stairs-walking": () => (
+    <>
+      <rect width={320} height={200} fill="#e2e8f0" />
+      <rect x={16} y={18} width={70} height={48} fill="#bfdbfe" stroke="#f8fafc" strokeWidth={4} />
+      {Array.from({ length: 7 }, (_, i) => (
+        <rect key={i} x={0} y={92 + i * 15} width={100 + i * 32} height={16} fill={i % 2 ? "#94a3b8" : "#a8b3c4"} />
+      ))}
+      <Person x={110} y={106} walking shirt="#2563eb" skin={SKIN.b} hair="#111827" />
+      <Person x={206} y={151} walking shirt="#db2777" long hair="#7c2d12" skin={SKIN.a} right={{ elbow: [222, 96], to: [232, 106] }} />
+    </>
+  ),
+  photocopier: () => (
+    <>
+      <Room wall="#ede9fe" floor="#c4b5fd" horizon={155} />
+      <g fill="#94a3b8" stroke="#64748b" strokeWidth={2}>
+        {[84, 118, 152].map((y) => (
+          <rect key={y} x={24} y={y} width={56} height={34} />
+        ))}
+      </g>
+      {[100, 134, 168].map((y) => (
+        <rect key={y} x={44} y={y} width={16} height={4} fill={INK} />
+      ))}
+      <Person x={150} y={188} shirt="#0d9488" long hair="#a16207" skin={SKIN.a} left={{ elbow: [166, 126], to: [188, 114] }} right={{ elbow: [174, 128], to: [198, 114] }} />
+      <rect x={180} y={118} width={104} height={70} rx={4} fill="#e2e8f0" stroke="#64748b" strokeWidth={2} />
+      <rect x={180} y={108} width={104} height={12} rx={3} fill="#475569" />
+      <rect x={226} y={100} width={50} height={9} rx={2} fill="#64748b" />
+      <rect x={190} y={102} width={22} height={7} rx={1.5} fill="#4ade80" />
+      {[138, 160].map((y) => (
+        <g key={y}>
+          <rect x={190} y={y} width={84} height={16} fill="#f8fafc" stroke="#94a3b8" />
+          <rect x={222} y={y + 6} width={20} height={4} fill="#94a3b8" />
+        </g>
+      ))}
+      <path d="M284,126 h22 l-4,8 h-18 z" fill="#f8fafc" stroke="#94a3b8" />
+    </>
+  ),
 };
 
 /** Ảnh một cảnh Part 1. `label` là nhãn cho trình đọc màn hình (để chung chung khi chưa trả lời). */

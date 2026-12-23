@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { TOPICS } from "@/lib/grammar/data";
 import { STATUS_LABELS, topicStats, topicStatus } from "@/lib/grammar/stats";
-import { SKILL_NAMES, type Skill } from "@/lib/placement/bank";
+import { SKILL_NAMES, type Skill } from "@/lib/skills";
 import type { StageTestResult } from "@/lib/placement/stage-test";
 import { goalsAverage, splitBadges, studyCalendar, weakestGoal, type Badge, type CalendarDay } from "@/lib/plan/progress";
 import { stageInfo, STAGES } from "@/lib/plan/stages";

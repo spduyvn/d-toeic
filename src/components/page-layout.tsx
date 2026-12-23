@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { IconName } from "@/lib/icons";
-import type { Skill } from "@/lib/placement/bank";
+import type { Skill } from "@/lib/skills";
 import { Icon } from "./icon";
 import { ProgressBar, SKILL_TILE } from "./ui";
 

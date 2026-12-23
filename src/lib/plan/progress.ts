@@ -8,7 +8,7 @@ import { dayKey } from "@/lib/date";
 import { LISTENING_TABLE, READING_TABLE, scaled } from "@/lib/exam/score";
 import { topicStats, topicStatus } from "@/lib/grammar/stats";
 import { masteryOf, type StoredCard } from "@/lib/srs/card";
-import type { Skill } from "@/lib/placement/bank";
+import type { Skill } from "@/lib/skills";
 
 export interface AnswerLike {
   at: number;

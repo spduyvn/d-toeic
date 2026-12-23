@@ -18,7 +18,7 @@ const ICONS: Record<ListeningSource, IconName> = { part1: "image", part2: "speec
 const BLURBS: Record<ListeningSource, string> = {
   part1: "Nhìn ảnh, nghe bốn câu mô tả, chọn câu đúng. Mỗi lượt 6 ảnh.",
   part2: "Nghe câu hỏi và ba lời đáp, chọn lời đáp hợp lý. Mỗi lượt 10 câu.",
-  part3: "Hội thoại hai người, ba câu hỏi in sẵn. Mỗi lượt một bài.",
+  part3: "Hội thoại hai hoặc ba người, ba câu hỏi in sẵn. Mỗi lượt một bài.",
   part4: "Thông báo, quảng cáo, bản tin một người nói, ba câu hỏi.",
   dictation: "Nghe từng câu rồi gõ lại; app chỉ ra từ thiếu, sai, thừa. Mỗi lượt 10 câu.",
 };

@@ -14,8 +14,7 @@ export const PART3 = part3Json as unknown as Part3Item[];
 export const PART4 = part4Json as unknown as Part4Item[];
 
 export type ListeningPart = 1 | 2 | 3 | 4;
-export type ListeningSource = "part1" | "part2" | "part3" | "part4" | "dictation";
-export const LISTENING_SOURCES: ListeningSource[] = ["part1", "part2", "part3", "part4", "dictation"];
+export { LISTENING_SOURCES, type ListeningSource } from "./sources";
 
 /** Một lượt nói (Part 3) hoặc một đoạn (Part 4), đã chia câu. */
 export interface Turn {

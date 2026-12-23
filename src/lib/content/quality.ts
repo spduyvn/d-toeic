@@ -14,8 +14,8 @@ export interface QualityItem {
 }
 
 const VI = /[àáảãạăắằẳẵặâấầẩẫậđèéẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵ]/i;
-/** Lời giải phải có tiếng Việt (có thể kèm câu trích tiếng Anh làm dẫn chứng). */
-export const hasVietnamese = (s: string) => VI.test(s);
+/** Lời giải phải có tiếng Việt ngoài phần trích trong ngoặc kép (câu trích có thể chứa "é" như "résumé"). */
+export const hasVietnamese = (s: string) => VI.test(s.replace(/"[^"]*"/g, ""));
 
 /** Đáp án đúng dài nhất hẳn (không hòa) trong một câu. */
 export const correctIsLongest = (options: string[], answer: number) => {

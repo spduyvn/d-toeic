@@ -4,7 +4,8 @@
  * nửa bước (và câu khó hơn θ làm sai chỉ mất nửa bước), để ngân hàng thiếu câu khó không làm lệch kết quả.
  */
 import { shuffle } from "@/lib/random";
-import { BANK, SKILLS, type BankItem, type Skill } from "./bank";
+import { SKILLS, type Skill } from "@/lib/skills";
+import { BANK, type BankItem } from "./bank";
 
 export const PLACEMENT_LENGTH = 24;
 export const THETA_START = 2;
@@ -47,14 +48,16 @@ export function answer(s: PlacementState, item: BankItem, correct: boolean): Pla
   };
 }
 
-/** θ → điểm ước lượng (nội suy: 1 → 150, 2 → 325, 3 → 475, 4 → 600). */
+/**
+ * θ → điểm ước lượng. Người vững đến mức k (đúng mọi câu tới mức k, sai câu khó hơn) dừng ở θ trong khoảng
+ * k + 0,25 đến k + 0,75, nên mốc sang chặng k + 1 (250, 400, 550 điểm) đặt ở θ = k + 0,2, ngoài khoảng dao động.
+ */
 export function thetaToScore(theta: number): number {
   const pts: [number, number][] = [
     [0.5, 50],
-    [1, 150],
-    [2, 325],
-    [3, 475],
-    [4, 600],
+    [1.2, 250],
+    [2.2, 400],
+    [3.2, 550],
     [4.5, 680],
   ];
   for (let i = 1; i < pts.length; i += 1) {

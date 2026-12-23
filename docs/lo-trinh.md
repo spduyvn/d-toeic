@@ -5,7 +5,7 @@
 - 24 câu xoay vòng Từ vựng → Ngữ pháp → Nghe → Đọc, lấy từ ngân hàng `src/lib/placement/bank.ts` (tham chiếu tới nội dung sẵn có, không soạn câu riêng).
 - Mức câu (1-4): từ theo `stage` của từ; câu Part 5 theo chặng cao nhất trong các chủ điểm của câu (câu từ vựng tính 2); Part 1/2 theo `stage`; câu Part 3/4 bằng chặng của bài + 1; câu Part 7 (bài đơn, tin nhắn) theo chặng của bộ.
 - Năng lực θ bắt đầu ở 2, đúng +bước, sai −bước (bước 0,6 → 0,4 → 0,25). Câu dễ hơn θ làm đúng, hay câu khó hơn θ làm sai, chỉ tính nửa bước. Câu tiếp theo có mức gần θ nhất; không hỏi hai câu của cùng một bài.
-- θ → điểm ước lượng (1 → 150, 2 → 325, 3 → 475, 4 → 600) → chặng (dưới 250, 400, 550). Người vững mức 2 nhưng sai mức 3 ra chặng 3 (chặng cần học tiếp).
+- θ → điểm ước lượng (0,5 → 50; 1,2 → 250; 2,2 → 400; 3,2 → 550; 4,5 → 680) → chặng (dưới 250, 400, 550). Người vững đến mức k dừng ở θ từ k + 0,25 đến k + 0,75, nên mốc chặng đặt ở k + 0,2; đặt mốc trong khoảng đó thì thêm bớt câu trong ngân hàng sẽ làm đổi kết quả xếp lớp. Người vững mức 2 nhưng sai mức 3 ra chặng 3 (chặng cần học tiếp).
 - Kết quả lưu ở bảng `tests` (DB v4), câu trả lời ghi vào nhật ký với nguồn `test`. Người học bấm "Học ở chặng N" để đổi `settings.stage`.
 
 ## Lộ trình và mục tiêu chặng (`src/lib/plan/progress.ts`)

@@ -448,5 +448,305 @@
     ],
     "answer": 0,
     "why": "Câu hỏi lựa chọn đôi khi có đáp án thứ ba: \"đã dời sang tháng Năm\"."
+  },
+  {
+    "id": "p2-31",
+    "stage": 2,
+    "skill": "who",
+    "voiceQ": "us-m1",
+    "voiceA": "uk-f2",
+    "question": "Who should I speak to about the parking permit?",
+    "responses": [
+      "Try the security desk downstairs.",
+      "Yes, I parked near the gate.",
+      "It's valid for a year."
+    ],
+    "answer": 0,
+    "why": "\"Who\" hỏi người cần gặp; câu trả lời chỉ tới quầy an ninh. Câu \"Yes\" không trả lời cho Wh-; \"parked\" lặp lại âm của \"parking\"."
+  },
+  {
+    "id": "p2-32",
+    "stage": 3,
+    "skill": "who",
+    "voiceQ": "uk-f1",
+    "voiceA": "us-m2",
+    "question": "Who approved this change to the schedule?",
+    "responses": [
+      "I thought you did.",
+      "At a quarter past ten.",
+      "It changes every season."
+    ],
+    "answer": 0,
+    "why": "Trả lời gián tiếp: \"Tôi tưởng chính bạn duyệt\". \"Changes\" lặp âm, còn giờ giấc là câu trả lời cho \"When\"."
+  },
+  {
+    "id": "p2-33",
+    "stage": 2,
+    "skill": "what",
+    "voiceQ": "us-f1",
+    "voiceA": "uk-m2",
+    "question": "What's the fastest way to the airport from here?",
+    "responses": [
+      "The express train, probably.",
+      "About forty kilometers.",
+      "My flight leaves at six."
+    ],
+    "answer": 0,
+    "why": "Hỏi cách đi nhanh nhất nên đáp án là một phương tiện. Khoảng cách và giờ bay chỉ cùng chủ đề."
+  },
+  {
+    "id": "p2-34",
+    "stage": 3,
+    "skill": "what",
+    "voiceQ": "uk-m1",
+    "voiceA": "us-f2",
+    "question": "What happened to the plant that was in the lobby?",
+    "responses": [
+      "It needed more sunlight, so we moved it.",
+      "The factory is outside the city.",
+      "In front of the main entrance."
+    ],
+    "answer": 0,
+    "why": "\"Plant\" ở đây là cây cảnh. Câu \"factory\" gài nghĩa khác của \"plant\" là nhà máy."
+  },
+  {
+    "id": "p2-35",
+    "stage": 1,
+    "skill": "which",
+    "voiceQ": "us-m2",
+    "voiceA": "uk-f1",
+    "question": "Which bus goes to the city library?",
+    "responses": [
+      "Number twelve does.",
+      "A book about history.",
+      "Yes, it's open today."
+    ],
+    "answer": 0,
+    "why": "\"Which bus\" cần số xe. \"Book\" chỉ liên quan đến thư viện."
+  },
+  {
+    "id": "p2-36",
+    "stage": 3,
+    "skill": "which",
+    "voiceQ": "uk-f2",
+    "voiceA": "us-m1",
+    "question": "Which of these designs do you prefer?",
+    "responses": [
+      "Neither one, to be honest.",
+      "She's a well-known designer.",
+      "Yes, I'd prefer to."
+    ],
+    "answer": 0,
+    "why": "Không chọn mẫu nào cũng là một câu trả lời hợp lý. \"Designer\" và \"prefer\" lặp lại âm của câu hỏi."
+  },
+  {
+    "id": "p2-37",
+    "stage": 2,
+    "skill": "when",
+    "voiceQ": "us-m1",
+    "voiceA": "uk-f2",
+    "question": "When is the deadline for the travel report?",
+    "responses": [
+      "Ms. Ortega would know.",
+      "To Singapore and Bangkok.",
+      "It was a long report."
+    ],
+    "answer": 0,
+    "why": "Trả lời gián tiếp: người đáp không biết và chỉ sang người khác. Kiểu này rất hay gặp ở Part 2."
+  },
+  {
+    "id": "p2-38",
+    "stage": 1,
+    "skill": "when",
+    "voiceQ": "uk-f1",
+    "voiceA": "us-m2",
+    "question": "When did you start learning Spanish?",
+    "responses": [
+      "When I was in college.",
+      "Three times a week.",
+      "From a private teacher."
+    ],
+    "answer": 0,
+    "why": "\"When\" hỏi mốc thời gian. \"Three times a week\" trả lời cho \"How often\"."
+  },
+  {
+    "id": "p2-39",
+    "stage": 2,
+    "skill": "where",
+    "voiceQ": "us-f1",
+    "voiceA": "uk-m2",
+    "question": "Where did you buy that desk lamp?",
+    "responses": [
+      "It was a gift, actually.",
+      "It's not very bright.",
+      "On my desk at home."
+    ],
+    "answer": 0,
+    "why": "Trả lời gián tiếp: đèn được tặng nên không phải mua. \"On my desk\" trả lời cho câu hỏi đèn đang để ở đâu."
+  },
+  {
+    "id": "p2-40",
+    "stage": 1,
+    "skill": "where",
+    "voiceQ": "uk-m1",
+    "voiceA": "us-f2",
+    "question": "Where can I leave my umbrella?",
+    "responses": [
+      "There's a stand by the door.",
+      "It's going to rain tonight.",
+      "I left early yesterday."
+    ],
+    "answer": 0,
+    "why": "Hỏi chỗ để ô, đáp án chỉ chỗ có giá để. \"Left\" lặp âm của \"leave\" nhưng nghĩa là rời đi."
+  },
+  {
+    "id": "p2-41",
+    "stage": 2,
+    "skill": "why",
+    "voiceQ": "us-m2",
+    "voiceA": "uk-f1",
+    "question": "Why did the marketing team change hotels?",
+    "responses": [
+      "The first one was fully booked.",
+      "For three nights in May.",
+      "Yes, the market is closed."
+    ],
+    "answer": 0,
+    "why": "Lý do: khách sạn đầu hết phòng, dù câu đáp không có \"because\". \"Market\" gài âm với \"marketing\"."
+  },
+  {
+    "id": "p2-42",
+    "stage": 3,
+    "skill": "why",
+    "voiceQ": "uk-f2",
+    "voiceA": "us-m1",
+    "question": "Why isn't the elevator working today?",
+    "responses": [
+      "Didn't you see the notice?",
+      "On the seventh floor.",
+      "No, I work on Mondays."
+    ],
+    "answer": 0,
+    "why": "Đáp bằng một câu hỏi: lý do đã ghi trong thông báo. \"Work\" và số tầng chỉ gây nhiễu."
+  },
+  {
+    "id": "p2-43",
+    "stage": 2,
+    "skill": "how",
+    "voiceQ": "us-m1",
+    "voiceA": "uk-f2",
+    "question": "How did the interview go?",
+    "responses": [
+      "Better than I expected.",
+      "By taxi, I think.",
+      "At two in the afternoon."
+    ],
+    "answer": 0,
+    "why": "\"How did ... go\" hỏi kết quả ra sao, không hỏi phương tiện nên \"By taxi\" sai."
+  },
+  {
+    "id": "p2-44",
+    "stage": 1,
+    "skill": "how",
+    "voiceQ": "uk-f1",
+    "voiceA": "us-m2",
+    "question": "How many people are coming to the party?",
+    "responses": [
+      "Around thirty, I believe.",
+      "It was a lot of fun.",
+      "At my sister's house."
+    ],
+    "answer": 0,
+    "why": "\"How many\" cần một con số."
+  },
+  {
+    "id": "p2-45",
+    "stage": 2,
+    "skill": "yesno",
+    "voiceQ": "us-f1",
+    "voiceA": "uk-m2",
+    "question": "Have you met the new regional manager?",
+    "responses": [
+      "No, she starts next Monday.",
+      "The region is very large.",
+      "We met at noon, thanks."
+    ],
+    "answer": 0,
+    "why": "Chưa gặp vì tuần sau người đó mới bắt đầu làm. \"Region\" và \"met\" lặp âm."
+  },
+  {
+    "id": "p2-46",
+    "stage": 3,
+    "skill": "yesno",
+    "voiceQ": "uk-m1",
+    "voiceA": "us-f2",
+    "question": "Aren't you supposed to be on vacation this week?",
+    "responses": [
+      "I had to postpone it.",
+      "Yes, it's a nice beach.",
+      "I suppose it's his."
+    ],
+    "answer": 0,
+    "why": "Đáng lẽ đang nghỉ nhưng phải hoãn. \"Suppose\" gài âm với \"supposed\"."
+  },
+  {
+    "id": "p2-47",
+    "stage": 2,
+    "skill": "choice",
+    "voiceQ": "us-m2",
+    "voiceA": "uk-f1",
+    "question": "Do you want to meet in person or by video?",
+    "responses": [
+      "Whichever is easier for you.",
+      "Yes, I saw that video.",
+      "He's a very nice person."
+    ],
+    "answer": 0,
+    "why": "Câu hỏi lựa chọn có thể đáp \"cách nào cũng được\". \"Video\" và \"person\" lặp lại từ trong câu hỏi."
+  },
+  {
+    "id": "p2-48",
+    "stage": 2,
+    "skill": "request",
+    "voiceQ": "uk-f2",
+    "voiceA": "us-m1",
+    "question": "Could you turn down the air conditioner a little?",
+    "responses": [
+      "Sure, it is cold in here.",
+      "Turn left at the corner.",
+      "He's in good condition."
+    ],
+    "answer": 0,
+    "why": "Lời nhờ được đồng ý bằng \"Sure\". \"Turn left\" và \"condition\" gài âm."
+  },
+  {
+    "id": "p2-49",
+    "stage": 2,
+    "skill": "suggestion",
+    "voiceQ": "us-m1",
+    "voiceA": "uk-f2",
+    "question": "How about inviting Mr. Sato to the presentation?",
+    "responses": [
+      "I've already sent him an e-mail.",
+      "It lasted about an hour.",
+      "Thanks, it's a nice present."
+    ],
+    "answer": 0,
+    "why": "Người đáp đã mời rồi, tức là đồng ý với gợi ý. \"Present\" gài âm với \"presentation\"."
+  },
+  {
+    "id": "p2-50",
+    "stage": 3,
+    "skill": "statement",
+    "voiceQ": "uk-f1",
+    "voiceA": "us-m2",
+    "question": "This invoice has the wrong address on it.",
+    "responses": [
+      "I'll have accounting send a new one.",
+      "She gave a short address.",
+      "It was a blue dress."
+    ],
+    "answer": 0,
+    "why": "Nghe báo lỗi thì đề nghị sửa. \"Address\" ở câu nhiễu nghĩa là bài phát biểu, còn \"dress\" chỉ giống âm."
   }
 ]

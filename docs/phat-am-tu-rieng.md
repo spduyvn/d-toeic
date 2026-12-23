@@ -21,4 +21,4 @@ Bước "Chất lượng câu trắc nghiệm" trong `validate-content` xét m�
 - đáp án đúng không được là phương án dài nhất hẳn ở quá 35% câu của một bộ (từ 20 câu trở lên);
 - không trùng câu hỏi giữa các bộ; không có ký tự lỗi mã hóa.
 
-Lỗi mặc định chặn CI. Bộ nào đã biết còn lỗi và có kế hoạch sửa thì nằm trong danh sách `lenient` của script (chỉ cảnh báo). Hiện còn Part 3, 4, 7 (130 lời giải chỉ trích dẫn, đáp án dài nhất 37-46%), sẽ sửa ở Mốc 7d rồi bỏ khỏi danh sách.
+Lỗi chặn CI. Phần trích trong ngoặc kép không tính là tiếng Việt. Các bộ từng còn lỗi (Part 3, 4, 7) đã sửa xong ở Mốc 7d; `qualityIssues` vẫn nhận tùy chọn `lenient` nếu sau này cần tạm hạ một bộ xuống mức cảnh báo.

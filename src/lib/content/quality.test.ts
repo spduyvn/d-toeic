@@ -6,6 +6,7 @@ const item = (i: number, over: Partial<QualityItem> = {}): QualityItem => ({ set
 describe("kiểm tra chất lượng", () => {
   it("nhận ra lời giải không có tiếng Việt", () => {
     expect(hasVietnamese('"Please confirm by May 28."')).toBe(false);
+    expect(hasVietnamese('"Send your résumé by April 30."')).toBe(false);
     expect(hasVietnamese('Dòng 2: "Please confirm by May 28."')).toBe(true);
     const issues = qualityIssues([item(1, { why: '"quote only"' })]);
     expect(issues).toHaveLength(1);

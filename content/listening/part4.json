@@ -19,19 +19,19 @@
           "A staff meeting"
         ],
         "answer": 0,
-        "why": "\"a fire drill will take place tomorrow\".",
+        "why": "Thông báo nhắc về buổi diễn tập chữa cháy ngày mai: \"a fire drill will take place tomorrow\".",
         "skill": "chu-de"
       },
       {
         "q": "What are employees told not to do?",
         "options": [
           "Use the elevators",
-          "Bring their laptops",
+          "Take their bags or laptops",
           "Talk during the drill",
           "Use the stairs"
         ],
         "answer": 0,
-        "why": "\"Do not use the elevators.\"",
+        "why": "Nhân viên phải đi cầu thang bộ và không được dùng thang máy: \"Do not use the elevators.\"",
         "skill": "chi-tiet"
       },
       {
@@ -43,7 +43,7 @@
           "In the basement"
         ],
         "answer": 0,
-        "why": "\"Gather in the parking lot behind the building\".",
+        "why": "Chỗ tập trung là bãi đỗ xe phía sau tòa nhà: \"Gather in the parking lot behind the building\".",
         "skill": "chi-tiet"
       }
     ]
@@ -80,19 +80,19 @@
           "Sign their contracts"
         ],
         "answer": 0,
-        "why": "\"we will start with a tour of the building\".",
+        "why": "Việc đầu tiên là đi tham quan tòa nhà; ăn trưa và nhận máy tính diễn ra sau đó: \"we will start with a tour of the building\".",
         "skill": "chi-tiet"
       },
       {
         "q": "What should the listeners bring before five o'clock?",
         "options": [
           "Contracts and bank details",
-          "Their diplomas",
+          "Copies of their university diplomas",
           "Photographs",
           "Their computers"
         ],
         "answer": 0,
-        "why": "\"bring your signed contracts and bank details to my office before five o'clock\".",
+        "why": "Người nghe cần nộp hợp đồng đã ký và thông tin ngân hàng trước 5 giờ: \"bring your signed contracts and bank details to my office before five o'clock\".",
         "skill": "chi-tiet"
       }
     ]
@@ -117,7 +117,7 @@
           "An air purifier"
         ],
         "answer": 0,
-        "why": "\"the Breeze portable fan\".",
+        "why": "Sản phẩm mới là quạt cầm tay: \"the Breeze portable fan\".",
         "skill": "chu-de"
       },
       {
@@ -125,11 +125,11 @@
         "options": [
           "It runs for ten hours on one charge.",
           "It is waterproof.",
-          "It has a remote control.",
+          "It can be operated with a remote control.",
           "It comes in two sizes."
         ],
         "answer": 0,
-        "why": "\"it runs for ten hours on one charge\".",
+        "why": "Quạt chạy được 10 giờ sau mỗi lần sạc: \"it runs for ten hours on one charge\".",
         "skill": "chi-tiet"
       },
       {
@@ -141,7 +141,7 @@
           "Free delivery"
         ],
         "answer": 0,
-        "why": "\"If you place an order today, you will receive a free carrying case.\"",
+        "why": "Đặt hàng hôm nay thì được tặng hộp đựng: \"If you place an order today, you will receive a free carrying case.\"",
         "skill": "chi-tiet"
       }
     ]
@@ -166,7 +166,7 @@
           "They rose for the first time this year."
         ],
         "answer": 0,
-        "why": "\"stock prices rose today for the third day in a row\".",
+        "why": "Giá cổ phiếu tăng ngày thứ ba liên tiếp: \"stock prices rose today for the third day in a row\".",
         "skill": "chi-tiet"
       },
       {
@@ -178,7 +178,7 @@
           "It will print new money."
         ],
         "answer": 0,
-        "why": "\"keep interest rates unchanged for the rest of the year\".",
+        "why": "Ngân hàng trung ương giữ nguyên lãi suất: \"unchanged\" = \"stay the same\". \"keep interest rates unchanged for the rest of the year\".",
         "skill": "chi-tiet"
       },
       {
@@ -190,7 +190,7 @@
           "It rose slightly."
         ],
         "answer": 0,
-        "why": "\"the price of oil fell slightly\".",
+        "why": "Giá dầu giảm nhẹ; đồng đô la mới là thứ tăng: \"the price of oil fell slightly\".",
         "skill": "chi-tiet"
       }
     ]
@@ -227,7 +227,7 @@
           "Drinks"
         ],
         "answer": 0,
-        "why": "\"all fresh fruit and vegetables in aisle three are twenty percent off\".",
+        "why": "Rau và trái cây tươi được giảm 20%; bánh mì chỉ được nhắc là mới ra lò: \"all fresh fruit and vegetables in aisle three are twenty percent off\".",
         "skill": "chi-tiet"
       },
       {
@@ -236,10 +236,10 @@
           "A coupon for their next purchase",
           "A free gift bag",
           "Free bread",
-          "Double reward points"
+          "Double reward points on their store cards"
         ],
         "answer": 0,
-        "why": "\"a coupon for ten dollars off their next purchase\".",
+        "why": "Mua trên 50 đô la thì được phiếu giảm giá cho lần mua sau: \"a coupon for ten dollars off their next purchase\".",
         "skill": "chi-tiet"
       }
     ]
@@ -264,7 +264,7 @@
           "In about two hours"
         ],
         "answer": 0,
-        "why": "\"arriving in approximately forty minutes\".",
+        "why": "Tàu sẽ đến ga sau khoảng 40 phút: \"approximately\" = \"about\". \"arriving in approximately forty minutes\".",
         "skill": "chi-tiet"
       },
       {
@@ -276,7 +276,7 @@
           "Because of bad weather"
         ],
         "answer": 0,
-        "why": "\"Due to track work ahead\".",
+        "why": "Tàu dừng vì phía trước đang sửa đường ray: \"Due to track work ahead\".",
         "skill": "chi-tiet"
       },
       {
@@ -288,7 +288,7 @@
           "All day"
         ],
         "answer": 0,
-        "why": "\"open until noon\".",
+        "why": "Toa bán đồ ăn mở cửa đến 12 giờ trưa: \"open until noon\".",
         "skill": "chi-tiet"
       }
     ]
@@ -313,7 +313,7 @@
           "Fast service"
         ],
         "answer": 0,
-        "why": "\"fresh seafood and a beautiful view of the lake\".",
+        "why": "Điểm nổi bật là hải sản tươi và khung cảnh nhìn ra hồ: \"fresh seafood and a beautiful view of the lake\".",
         "skill": "chu-de"
       },
       {
@@ -325,7 +325,7 @@
           "Regular customers"
         ],
         "answer": 0,
-        "why": "\"groups of six or more receive a free dessert for every guest\".",
+        "why": "Nhóm từ sáu người trở lên được tặng món tráng miệng: \"groups of six or more receive a free dessert for every guest\".",
         "skill": "chi-tiet"
       },
       {
@@ -337,7 +337,7 @@
           "6 p.m."
         ],
         "answer": 0,
-        "why": "\"until ten at night\".",
+        "why": "Nhà hàng mở từ 11 giờ sáng đến 10 giờ tối: \"until ten at night\".",
         "skill": "chi-tiet"
       }
     ]
@@ -362,7 +362,7 @@
           "Three hours"
         ],
         "answer": 0,
-        "why": "\"I will be your guide for the next hour\".",
+        "why": "Hướng dẫn viên đi cùng khách trong một giờ: \"I will be your guide for the next hour\".",
         "skill": "chi-tiet"
       },
       {
@@ -374,7 +374,7 @@
           "Ask questions"
         ],
         "answer": 0,
-        "why": "\"photographs are allowed but flash is not\".",
+        "why": "Được chụp ảnh nhưng không được bật đèn flash: \"photographs are allowed but flash is not\".",
         "skill": "chi-tiet"
       },
       {
@@ -386,7 +386,7 @@
           "At the main entrance"
         ],
         "answer": 0,
-        "why": "\"The tour will end at the museum shop\".",
+        "why": "Chuyến tham quan bắt đầu ở phòng tranh phía đông và kết thúc ở cửa hàng của bảo tàng: \"The tour will end at the museum shop\".",
         "skill": "chi-tiet"
       }
     ]
@@ -423,7 +423,7 @@
           "Only when needed"
         ],
         "answer": 0,
-        "why": "\"one tablet in the morning and one in the evening, with food\".",
+        "why": "Mỗi ngày uống hai lần, một viên buổi sáng và một viên buổi tối, cùng bữa ăn: \"one tablet in the morning and one in the evening, with food\".",
         "skill": "chi-tiet"
       },
       {
@@ -435,7 +435,7 @@
           "After three days"
         ],
         "answer": 0,
-        "why": "\"If you notice a rash or have difficulty breathing ... call your doctor\".",
+        "why": "Nổi mẩn hoặc khó thở thì phải ngừng thuốc và gọi bác sĩ: \"If you notice a rash or have difficulty breathing ... call your doctor\".",
         "skill": "chi-tiet"
       }
     ]
@@ -472,7 +472,7 @@
           "From 10 a.m. to noon"
         ],
         "answer": 0,
-        "why": "\"tomorrow from nine in the morning until one in the afternoon\".",
+        "why": "Nước bị cắt từ 9 giờ sáng đến 1 giờ chiều mai: \"tomorrow from nine in the morning until one in the afternoon\".",
         "skill": "chi-tiet"
       },
       {
@@ -484,7 +484,497 @@
           "Turn off their lights"
         ],
         "answer": 0,
-        "why": "\"store some water for drinking and cooking in advance\".",
+        "why": "Người dân nên trữ sẵn nước để uống và nấu ăn: \"store some water for drinking and cooking in advance\".",
+        "skill": "tiep-theo"
+      }
+    ]
+  },
+  {
+    "id": "p4-office-b",
+    "stage": 2,
+    "title": "Lời nhắn thoại về cuộc hẹn",
+    "voice": "us-m1",
+    "paragraphs": [
+      "Hello, Ms. Rivera. This is Alan Brooks from Brooks Office Design. I'm calling about our appointment on Wednesday.",
+      "I was planning to come at ten to measure your new office, but my morning is now full. Could I come at two in the afternoon instead?",
+      "Also, please send me the floor plan before then, if you have one. You can reach me at this number until six this evening. Thank you."
+    ],
+    "questions": [
+      {
+        "q": "Why is the speaker calling?",
+        "options": [
+          "To change the time of a visit",
+          "To cancel an order",
+          "To ask about a job",
+          "To confirm a delivery address"
+        ],
+        "answer": 0,
+        "why": "Anh muốn dời giờ đến đo văn phòng từ 10 giờ sang 2 giờ chiều: \"Could I come at two in the afternoon instead?\"",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What does the speaker plan to do at the office?",
+        "options": [
+          "Take some measurements",
+          "Paint the walls",
+          "Repair some furniture",
+          "Interview an assistant"
+        ],
+        "answer": 0,
+        "why": "Anh đến để đo văn phòng mới: \"to measure your new office\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What does the speaker ask Ms. Rivera to send?",
+        "options": [
+          "A floor plan",
+          "A signed contract",
+          "A list of employees",
+          "Some color samples"
+        ],
+        "answer": 0,
+        "why": "Anh xin bản vẽ mặt bằng: \"please send me the floor plan\".",
+        "skill": "tiep-theo"
+      }
+    ]
+  },
+  {
+    "id": "p4-hr-b",
+    "stage": 3,
+    "title": "Giới thiệu người được khen thưởng",
+    "voice": "uk-f1",
+    "paragraphs": [
+      "Good evening, and thank you for joining us at our annual dinner. It is my pleasure to present the Employee of the Year award.",
+      "This year's winner joined our customer service team only two years ago. Since then, she has created a training guide that every branch now uses.",
+      "Thanks to her work, customers wait half as long on the telephone as they did last year. Please welcome Miss Joanna Reed."
+    ],
+    "questions": [
+      {
+        "q": "What is the purpose of the talk?",
+        "options": [
+          "To introduce an award winner",
+          "To announce a retirement",
+          "To explain a new training guide",
+          "To welcome new customers"
+        ],
+        "answer": 0,
+        "why": "Người nói trao giải nhân viên của năm: \"present the Employee of the Year award\".",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What did Ms. Reed create?",
+        "options": [
+          "A training guide",
+          "A telephone system",
+          "A company Web site",
+          "An advertising campaign"
+        ],
+        "answer": 0,
+        "why": "Cô soạn tài liệu đào tạo mà chi nhánh nào cũng dùng: \"she has created a training guide\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What has improved since last year?",
+        "options": [
+          "Waiting times on the phone",
+          "The number of branches",
+          "Employee salaries",
+          "Sales in other countries"
+        ],
+        "answer": 0,
+        "why": "Khách chờ điện thoại chỉ còn một nửa thời gian: \"wait half as long on the telephone\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p4-business-b",
+    "stage": 3,
+    "title": "Mở đầu cuộc họp doanh số",
+    "voice": "us-f2",
+    "paragraphs": [
+      "Good morning, everyone. Let's begin with some good news. Sales of our winter coats went up by fifteen percent last month.",
+      "Most of that growth came from our online store. In our shops, however, sales were about the same as last year.",
+      "I'd like to know why. So this week, please talk to the staff in your shops and write down what customers are asking for. We'll discuss your notes next Monday."
+    ],
+    "questions": [
+      {
+        "q": "What did the company sell more of last month?",
+        "options": [
+          "Winter coats",
+          "Sports shoes",
+          "Travel bags",
+          "Summer dresses"
+        ],
+        "answer": 0,
+        "why": "Doanh số áo khoác mùa đông tăng 15%: \"Sales of our winter coats went up\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Who most likely are the listeners at the meeting?",
+        "options": [
+          "Store managers",
+          "Online shoppers",
+          "Clothing designers",
+          "Newspaper reporters"
+        ],
+        "answer": 0,
+        "why": "Họ được yêu cầu nói chuyện với nhân viên trong cửa hàng của mình: \"the staff in your shops\". Vậy họ là quản lý cửa hàng.",
+        "skill": "suy-luan"
+      },
+      {
+        "q": "What are the listeners asked to do this week?",
+        "options": [
+          "Collect information from their staff",
+          "Lower the price of some items",
+          "Update the online store",
+          "Order more coats for the winter"
+        ],
+        "answer": 0,
+        "why": "Người nghe hỏi nhân viên và ghi lại điều khách cần: \"write down what customers are asking for\".",
+        "skill": "tiep-theo"
+      }
+    ]
+  },
+  {
+    "id": "p4-finance-b",
+    "stage": 3,
+    "title": "Tổng đài tự động của ngân hàng",
+    "voice": "uk-m2",
+    "paragraphs": [
+      "Thank you for calling Harbor Bank. Our offices are now closed for the national holiday. We will open again on Tuesday at nine a.m.",
+      "To check your balance, press one. To report a lost or stolen card, press two. This service is available twenty-four hours a day.",
+      "You can also pay bills and transfer money with our free mobile app. Customers who sign up for the app this month will pay no transfer fees until the end of the year."
+    ],
+    "questions": [
+      {
+        "q": "Why is the bank closed?",
+        "options": [
+          "It is a holiday.",
+          "It is being repaired.",
+          "It is after 9 p.m.",
+          "The staff is in training."
+        ],
+        "answer": 0,
+        "why": "Ngân hàng nghỉ lễ quốc gia: \"closed for the national holiday\". Chín giờ là giờ mở cửa lại hôm thứ Ba.",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Why would a caller press two?",
+        "options": [
+          "To report a missing card",
+          "To check a balance",
+          "To speak to a manager",
+          "To transfer money abroad"
+        ],
+        "answer": 0,
+        "why": "Phím hai dành cho thẻ bị mất hoặc bị trộm: \"To report a lost or stolen card, press two.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What will customers who sign up for the app this month receive?",
+        "options": [
+          "Free transfers for a limited time",
+          "A small gift from the bank",
+          "A new credit card",
+          "A higher interest rate"
+        ],
+        "answer": 0,
+        "why": "Họ không mất phí chuyển tiền đến hết năm: \"pay no transfer fees until the end of the year\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p4-commerce-b",
+    "stage": 2,
+    "title": "Quảng cáo cửa hàng nội thất",
+    "voice": "us-m2",
+    "paragraphs": [
+      "Is your old sofa ready to retire? Then visit Comfort House during our spring sale. All sofas and beds are thirty percent off until Sunday.",
+      "And here's the best part. If you buy a new sofa, we'll take away your old one for free.",
+      "Our main store on Hill Road is open until nine every night this week. Can't come in? Visit our Web site to see every item in the sale."
+    ],
+    "questions": [
+      {
+        "q": "What type of business is being advertised?",
+        "options": [
+          "A furniture store",
+          "A moving company",
+          "A hotel",
+          "A cleaning service"
+        ],
+        "answer": 0,
+        "why": "Cửa hàng bán ghế sofa và giường: \"All sofas and beds are thirty percent off\".",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What does the business offer to do for free?",
+        "options": [
+          "Remove an old sofa",
+          "Deliver on Sundays",
+          "Clean the furniture",
+          "Repair a broken bed"
+        ],
+        "answer": 0,
+        "why": "Mua sofa mới thì cửa hàng chở sofa cũ đi miễn phí: \"we'll take away your old one for free\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What can people see on the Web site?",
+        "options": [
+          "All of the sale items",
+          "Photographs of the main store",
+          "Customer reviews",
+          "A map of Hill Road"
+        ],
+        "answer": 0,
+        "why": "Trang web có mọi món đang giảm giá: \"see every item in the sale\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p4-travel-b",
+    "stage": 2,
+    "title": "Thông báo đổi cổng lên máy bay",
+    "voice": "uk-f2",
+    "paragraphs": [
+      "Attention, passengers on Flight two eighteen to Madrid. Your departure gate has changed. The flight will now leave from Gate fifteen, not Gate nine.",
+      "Boarding will begin in about twenty minutes. Because the flight is completely full, we are looking for passengers who can check their carry-on bags. There is no charge for this service.",
+      "If you can help, please speak to an agent at the gate. Thank you."
+    ],
+    "questions": [
+      {
+        "q": "What has changed about the flight?",
+        "options": [
+          "The departure gate",
+          "The destination",
+          "The arrival time",
+          "The size of the plane"
+        ],
+        "answer": 0,
+        "why": "Chuyến bay chuyển từ cổng 9 sang cổng 15: \"Your departure gate has changed.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What is mentioned about Flight 218?",
+        "options": [
+          "There are no empty seats.",
+          "It will leave in nine minutes.",
+          "Meals will not be served.",
+          "It has been delayed by bad weather."
+        ],
+        "answer": 0,
+        "why": "Chuyến bay kín chỗ: \"the flight is completely full\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Why should some passengers speak to an agent?",
+        "options": [
+          "To check their bags",
+          "To change their seats",
+          "To buy a ticket",
+          "To ask for a refund of the baggage fee"
+        ],
+        "answer": 0,
+        "why": "Hãng cần người gửi hành lý xách tay: \"passengers who can check their carry-on bags\". Việc này miễn phí nên không có gì để hoàn lại.",
+        "skill": "tiep-theo"
+      }
+    ]
+  },
+  {
+    "id": "p4-dining-b",
+    "stage": 3,
+    "title": "Dặn dò nhân viên trước giờ mở cửa",
+    "voice": "uk-m1",
+    "paragraphs": [
+      "Okay, everyone, listen up, please. We open in fifteen minutes, and it's going to be a busy night. We have a group of thirty coming in at seven.",
+      "The salmon hasn't arrived, so please tell guests that it's not available. Offer them the grilled tuna instead.",
+      "One more thing. Kevin is sick today, so Maria will look after the tables by the window. All right, let's get to work."
+    ],
+    "questions": [
+      {
+        "q": "Where do the listeners most likely work?",
+        "options": [
+          "At a restaurant",
+          "At a fish market",
+          "At a hospital",
+          "At a theater"
+        ],
+        "answer": 0,
+        "why": "Có khách đặt bàn, món cá và khu bàn cạnh cửa sổ: đây là nhà hàng. Cá chỉ là một món trong thực đơn.",
+        "skill": "suy-luan"
+      },
+      {
+        "q": "What problem does the speaker mention?",
+        "options": [
+          "An ingredient was not delivered.",
+          "A window is broken.",
+          "A large group canceled.",
+          "The kitchen closed early."
+        ],
+        "answer": 0,
+        "why": "Cá hồi chưa được giao: \"The salmon hasn't arrived\".",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What will Maria do tonight?",
+        "options": [
+          "Take care of some tables",
+          "Cook the tuna",
+          "Drive Kevin home",
+          "Welcome guests at the front door"
+        ],
+        "answer": 0,
+        "why": "Maria thay Kevin phục vụ các bàn cạnh cửa sổ: \"look after the tables by the window\". \"Look after\" = \"take care of\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p4-entertainment-b",
+    "stage": 3,
+    "title": "Chương trình phát thanh về nhà văn",
+    "voice": "us-f1",
+    "paragraphs": [
+      "Welcome back to Book Talk on Radio Six. My guest today is Peter Lang, whose first novel, The Quiet Harbor, has sold more than a million copies.",
+      "What many listeners may not know is that Mr. Lang drove a city bus for twenty years. He wrote most of the book during his lunch breaks.",
+      "In a moment, he'll read a short part of his next novel. After that, we'll take your calls, so have your questions ready."
+    ],
+    "questions": [
+      {
+        "q": "Who is the speaker?",
+        "options": [
+          "A radio host",
+          "A bus driver",
+          "A novelist",
+          "A bookstore owner"
+        ],
+        "answer": 0,
+        "why": "Người nói dẫn chương trình \"Book Talk on Radio Six\" và giới thiệu khách mời. Nhà văn là khách, không phải người nói.",
+        "skill": "suy-luan"
+      },
+      {
+        "q": "What is unusual about Mr. Lang?",
+        "options": [
+          "He wrote his book while working as a driver.",
+          "He has never sold a novel.",
+          "He writes only at night.",
+          "He owns the radio station that broadcasts the show."
+        ],
+        "answer": 0,
+        "why": "Ông lái xe buýt 20 năm và viết sách trong giờ nghỉ trưa: \"He wrote most of the book during his lunch breaks.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "What will Mr. Lang do next?",
+        "options": [
+          "Read from a new book",
+          "Answer questions from callers",
+          "Sign copies of his novel",
+          "Talk about his travels"
+        ],
+        "answer": 0,
+        "why": "Ông sẽ đọc một đoạn tiểu thuyết sắp ra \"in a moment\"; trả lời điện thoại diễn ra sau đó (\"After that\").",
+        "skill": "tiep-theo"
+      }
+    ]
+  },
+  {
+    "id": "p4-health-b",
+    "stage": 2,
+    "title": "Lời nhắn từ phòng khám nha khoa",
+    "voice": "uk-f1",
+    "paragraphs": [
+      "Hello, this is a message for Daniel Foster from Bright Smile Dental Clinic. You have an appointment for a cleaning this Thursday at eleven.",
+      "Our clinic moved last week. We are now on the second floor of the Garden Building, next to the post office. Please don't go to our old address on Mill Street.",
+      "If you need to change your appointment, please call us by tomorrow afternoon. We look forward to seeing you."
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of the message?",
+        "options": [
+          "To remind a patient of an appointment",
+          "To ask for a payment",
+          "To offer a job to a dentist",
+          "To give the results of a test"
+        ],
+        "answer": 0,
+        "why": "Phòng khám nhắc lịch làm sạch răng: \"You have an appointment for a cleaning this Thursday at eleven.\"",
+        "skill": "chu-de"
+      },
+      {
+        "q": "What did the clinic do recently?",
+        "options": [
+          "It moved to a new location.",
+          "It hired another dentist.",
+          "It changed its name.",
+          "It extended its opening hours to Thursdays."
+        ],
+        "answer": 0,
+        "why": "Phòng khám mới chuyển địa điểm tuần trước: \"Our clinic moved last week.\"",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "By when should Mr. Foster call to change the appointment?",
+        "options": [
+          "Tomorrow afternoon",
+          "Thursday morning",
+          "This evening",
+          "The end of next week"
+        ],
+        "answer": 0,
+        "why": "Muốn đổi hẹn thì gọi trước chiều mai: \"call us by tomorrow afternoon\".",
+        "skill": "chi-tiet"
+      }
+    ]
+  },
+  {
+    "id": "p4-property-b",
+    "stage": 4,
+    "title": "Tham quan khu nhà mới",
+    "voice": "us-m1",
+    "paragraphs": [
+      "Thank you all for coming to see Maple Court. As you can see, construction is almost complete, and the first families will move in next spring.",
+      "Each home has solar panels on the roof, so your electricity bills will be very low. There is also a shared garden behind the buildings.",
+      "People often ask me about the train line over there. Well, I've lived next to it for ten years, and I sleep very well. Now, please put on these hard hats, and we'll go inside."
+    ],
+    "questions": [
+      {
+        "q": "What is mentioned about the homes?",
+        "options": [
+          "They use energy from the sun.",
+          "Each one has a private garden.",
+          "Families already live in them.",
+          "They were built ten years ago."
+        ],
+        "answer": 0,
+        "why": "Mái nhà có pin mặt trời: \"solar panels on the roof\". Vườn dùng chung, và đến mùa xuân mới có người dọn vào.",
+        "skill": "chi-tiet"
+      },
+      {
+        "q": "Why does the speaker say, \"I sleep very well\"?",
+        "options": [
+          "To suggest that the trains are not noisy",
+          "To explain why he arrived late",
+          "To recommend a type of bed",
+          "To say that he likes living in a quiet village"
+        ],
+        "answer": 0,
+        "why": "Ông sống cạnh đường tàu 10 năm mà vẫn ngủ ngon, ý nói tiếng tàu không đáng lo.",
+        "skill": "suy-luan"
+      },
+      {
+        "q": "What will the listeners do next?",
+        "options": [
+          "Put on safety equipment",
+          "Sign a contract",
+          "Plant some trees",
+          "Take a train"
+        ],
+        "answer": 0,
+        "why": "Họ đội mũ bảo hộ rồi vào trong: \"put on these hard hats\".",
         "skill": "tiep-theo"
       }
     ]

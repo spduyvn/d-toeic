@@ -14,7 +14,7 @@ Làm theo mốc (xem README). Mỗi mốc là một commit; không làm vượt 
 
 ## Kiến trúc
 
-- **Luật học là hàm thuần** trong `src/lib/` có test Vitest (môi trường node). UI trong `src/components/` không chứa luật học.
+- **Luật học là hàm thuần** trong `src/lib/` có test Vitest (môi trường node). UI trong `src/components/` không chứa luật học. Lấy tên kỹ năng từ `lib/skills.ts` và nguồn nghe từ `lib/listening/sources.ts`; nhập từ `placement/bank` hay `listening/data` sẽ kéo cả ngân hàng câu vào trang.
 - **Nội dung** nằm ở `content/` (JSON/TS), schema Zod ở `src/lib/content/schema.ts`, kiểm tra ở `src/lib/content/checks.ts`. Bộ nội dung mới phải đăng ký một bước trong `scripts/validate-content.ts`; CI chặn khi có lỗi.
 - **Dữ liệu người học** ở IndexedDB (`src/db/`). `DB_VERSIONS` trong `schema.ts` là lịch sử phiên bản: không sửa phiên bản cũ, thêm phiên bản mới có `upgrade`, thêm bảng vào `BACKUP_TABLES`, thêm bước vào `BACKUP_MIGRATIONS` (`backup.ts`) nếu hình dạng dòng đổi, và viết test trong `db.test.ts` (dùng fake-indexeddb). Cài đặt (`lib/settings.ts`) đọc bằng `parseSettings`: trường mới luôn có mặc định. localStorage chỉ dùng cho bản sao nhỏ của chủ đề màu (tránh nháy màn hình).
 - **Offline**: `scripts/sw-template.js` là mẫu service worker; `scripts/build-sw.mjs` liệt kê `out/`, tính phiên bản theo nội dung và ghi `out/sw.js` (cache-first, cache `d-toeic-app-<phiên bản>`). Bản mới chờ đến khi người dùng bấm "Cập nhật" (`pwa-provider.tsx`). Cache `d-toeic-audio-*` dành cho gói âm thanh, không bị xóa khi đổi phiên bản. Script này cũng chép tệp RSC sang tên phẳng (`__next.x.__PAGE__.txt`) vì Next 16 xuất theo thư mục nhưng prefetch tên phẳng.
@@ -35,7 +35,7 @@ Chi tiết ở `docs/ngu-phap.md`. Mã chủ điểm, mã bài tập, mã câu P
 
 ## Nghe
 
-Chi tiết ở `docs/nghe.md`. Mã câu Part 1-4 là khóa câu trả lời: không đổi mã. Mỗi câu nói là một tệp `public/audio/<băm giọng+chữ>.mp3`; sửa chữ hay giọng thì chạy `npm run audio` (validate-content chặn khi thiếu tệp). Công cụ dựng ở `tools/audio/` có package riêng, không thêm `kokoro-js` vào dependencies của app. Tệp mp3 không precache; gói âm thanh dùng cache `d-toeic-audio-v1` (`lib/audio-pack.ts`).
+Chi tiết ở `docs/nghe.md`. Mã câu Part 1-4 là khóa câu trả lời: không đổi mã. Mỗi câu nói là một tệp `public/audio/<băm giọng+chữ>.mp3`; sửa chữ hay giọng thì chạy `npm run audio` (validate-content chặn khi thiếu tệp). Công cụ dựng ở `tools/audio/` có package riêng, không thêm `kokoro-js` vào dependencies của app. Bài Part 3/4 mới đặt mã dạng `p3-<chủ đề>-b`, không dùng đuôi số (đuôi số trùng với mã câu). Tệp mp3 không precache; gói âm thanh dùng cache `d-toeic-audio-v1` (`lib/audio-pack.ts`).
 
 ## Đọc và Thi thử
 
@@ -47,7 +47,7 @@ Chi tiết ở `docs/lo-trinh.md`. Xếp lớp và kiểm tra cuối chặng dù
 
 ## Phát âm và từ riêng
 
-Chi tiết ở `docs/phat-am-tu-rieng.md`. Cặp âm ở `content/pronunciation/pairs.json`, âm thanh nằm trong gói chung (`npm run audio` khi sửa). Câu trả lời phát âm ghi nguồn `pronunciation`. Từ riêng lưu ở bảng `customWords` (DB v5), mã `u-<slug>`; màn ôn từ lấy kho qua `useWordPool()` chứ không dùng thẳng `WORDS`. Bộ câu còn lỗi chất lượng đã biết nằm trong danh sách `lenient` của bước "Chất lượng" trong `validate-content` (chỉ cảnh báo); sửa xong thì bỏ ra.
+Chi tiết ở `docs/phat-am-tu-rieng.md`. Cặp âm ở `content/pronunciation/pairs.json`, âm thanh nằm trong gói chung (`npm run audio` khi sửa). Câu trả lời phát âm ghi nguồn `pronunciation`. Từ riêng lưu ở bảng `customWords` (DB v5), mã `u-<slug>`; màn ôn từ lấy kho qua `useWordPool()` chứ không dùng thẳng `WORDS`. Bước "Chất lượng" trong `validate-content` chặn CI khi lời giải thiếu tiếng Việt hoặc đáp án đúng hay là câu dài nhất (trên 35%).
 
 ## Quyết định đã chốt
 

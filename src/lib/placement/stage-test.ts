@@ -1,6 +1,7 @@
 /** Bài kiểm tra cuối chặng: 30 câu cố định theo chặng, đạt từ 70% thì lên chặng sau. */
 import { seeded, shuffle } from "@/lib/random";
-import { BANK, type BankItem, type Skill } from "./bank";
+import type { Skill } from "@/lib/skills";
+import { BANK, type BankItem } from "./bank";
 
 export const STAGE_TEST_MIX: Record<Skill, number> = { vocab: 10, grammar: 8, listening: 6, reading: 6 };
 export const STAGE_TEST_LENGTH = Object.values(STAGE_TEST_MIX).reduce((a, b) => a + b, 0);

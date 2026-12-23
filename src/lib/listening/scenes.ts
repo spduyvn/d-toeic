@@ -15,6 +15,12 @@ export const SCENES = {
   "table-set": "Một bàn ăn đã bày đĩa, ly và dao nĩa, ghế đặt quanh bàn, không có người.",
   "watering-garden": "Một phụ nữ đứng tưới cây bằng bình tưới trong vườn hoa.",
   "phone-desk": "Một người đàn ông nghe điện thoại và nhìn màn hình máy tính, trên bàn có một cái cốc.",
+  "shopping-cart": "Một phụ nữ đẩy xe hàng giữa các kệ trong siêu thị.",
+  "empty-meeting-room": "Phòng họp trống, ghế xếp quanh bàn dài, trên tường có màn hình.",
+  "boats-dock": "Ba chiếc thuyền nhỏ buộc cạnh cầu tàu gỗ, không có người.",
+  "painting-wall": "Một người đàn ông dùng con lăn sơn tường, dưới chân có thùng sơn.",
+  "stairs-walking": "Một người đàn ông và một phụ nữ đi xuống cầu thang.",
+  "photocopier": "Một phụ nữ đứng dùng máy photocopy, cạnh đó có tủ hồ sơ.",
 } as const;
 
 export type SceneId = keyof typeof SCENES;

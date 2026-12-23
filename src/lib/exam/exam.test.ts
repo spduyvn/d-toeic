@@ -36,7 +36,7 @@ describe("dựng đề thi thử", () => {
     const u = buildExamUnits(1, new Map(PART7.filter((p) => p.id !== "p7-business-4").map((p) => [p.id, 5])));
     const q = paperFromUnits(u, 1).questions.find((x) => x.skill === "chen-cau");
     expect(q?.options).toEqual(["[1]", "[2]", "[3]", "[4]"]);
-    expect(q?.correctIndex).toBe(3);
+    expect(q?.correctIndex).toBe(PART7.flatMap((p) => p.questions.map((x, i) => ({ id: `${p.id}-${i + 1}`, x }))).find((y) => y.id === q?.qid)?.x.answer);
   });
 
   it("đề sau ưu tiên bài chưa gặp", () => {
@@ -45,6 +45,15 @@ describe("dựng đề thi thử", () => {
     const p5Old = units.filter((id) => id.startsWith("p5-"));
     const p5New = next.filter((id) => id.startsWith("p5-"));
     expect(p5New.some((id) => p5Old.includes(id))).toBe(false);
+  });
+
+  it("ngân hàng đủ hai đề liên tiếp không trùng bài nào", () => {
+    for (let seed = 1; seed <= 20; seed += 1) {
+      const first = buildExamUnits(seed);
+      const seen = seenUnits(paperFromUnits(first, seed).questions.map((q) => q.qid));
+      const second = buildExamUnits(seed + 100, seen);
+      expect(second.filter((id) => first.includes(id))).toEqual([]);
+    }
   });
 
   it("chọn bộ bài đơn có tổng số câu đúng bằng mục tiêu", () => {
@@ -57,6 +66,9 @@ describe("dựng đề thi thử", () => {
   it("đổi mã câu ra mã bài", () => {
     expect(unitOf("p5-office-05")).toBe("p5-office-05");
     expect(unitOf("p7-office-1-2")).toBe("p7-office-1");
+    // "p3-office-2" là câu 2 của bài p3-office, không phải bài p3-office-2
+    expect(unitOf("p3-office-2")).toBe("p3-office");
+    expect(unitOf("p3-office-2-1")).toBe("p3-office-2");
     expect(unitOf("bi-dong-01")).toBeUndefined();
     expect(unitOf("p2-01:q")).toBeUndefined();
     const seen = seenUnits(paper.questions.map((q) => q.qid));

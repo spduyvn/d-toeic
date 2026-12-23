@@ -185,11 +185,18 @@ export function buildExamUnits(seed: number, seen: Map<string, number> = new Map
   const kep = leastSeen(PART7.filter((p) => p.format === "kep"), seen, P7_MULTI.kep, rng);
   const ba = leastSeen(PART7.filter((p) => p.format === "ba"), seen, P7_MULTI.ba, rng);
   const singleTarget = PART_QUESTIONS[7] - 5 * (P7_MULTI.kep + P7_MULTI.ba);
-  const singles = pickExactQuestions(leastSeen(PART7.filter((p) => !isMulti(p)), seen, Infinity, rng), singleTarget);
+  // Thử ghép đủ số câu chỉ bằng bài ít gặp nhất, không được mới nới dần sang bài gặp nhiều hơn.
+  const pool = leastSeen(PART7.filter((p) => !isMulti(p)), seen, Infinity, rng);
+  const times = (p: { id: string }) => seen.get(p.id) ?? 0;
+  let singles: Part7Item[] | null = null;
+  for (const limit of new Set(pool.map(times))) {
+    singles = pickExactQuestions(pool.filter((p) => times(p) <= limit), singleTarget);
+    if (singles) break;
+  }
   need(p1.length === 6 && p2.length === 25, "Part 1-2");
   need(p3.length === 13 && p4.length === 10, "Part 3-4");
   need(p5.length === 30 && p6.length === 4, "Part 5-6");
-  need(kep.length === P7_MULTI.kep && ba.length === P7_MULTI.ba && !!singles, "Part 7");
+  need(kep.length === P7_MULTI.kep && ba.length === P7_MULTI.ba && singles !== null, "Part 7");
   // Thứ tự trong đề: các part liên tiếp; Part 7 bài đơn trước, rồi ghép đôi, ghép ba.
   return [...p1, ...p2, ...p3, ...p4, ...p5, ...p6, ...singles!, ...kep, ...ba].map((u) => u.id);
 }
@@ -198,9 +205,10 @@ const UNIT_IDS = new Set<string>([...PART1, ...PART2, ...TALKS, ...PART5, ...PAR
 
 /** Mã câu (khi luyện hoặc trong đề) → mã bài chứa nó, hoặc undefined nếu không thuộc ngân hàng đề. */
 export function unitOf(qid: string): string | undefined {
-  if (UNIT_IDS.has(qid)) return qid;
+  // Thử bỏ số câu trước: "p3-office-2" là câu 2 của bài "p3-office", dù cũng có bài mã "p3-office-2".
   const base = qid.replace(/-\d+$/, "");
-  return base !== qid && UNIT_IDS.has(base) ? base : undefined;
+  if (base !== qid && UNIT_IDS.has(base)) return base;
+  return UNIT_IDS.has(qid) ? qid : undefined;
 }
 
 /** Số lần đã gặp mỗi bài (mỗi lần trả lời một câu tính một), để đề mới ưu tiên bài lạ. */

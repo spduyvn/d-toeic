@@ -5,11 +5,8 @@
 import { getTopic, PART5 } from "@/lib/grammar/data";
 import { PART1, PART2, TALKS } from "@/lib/listening/data";
 import { PART7 } from "@/lib/reading/data";
+import type { Skill } from "@/lib/skills";
 import { WORDS } from "@/lib/vocab/data";
-
-export const SKILLS = ["vocab", "grammar", "listening", "reading"] as const;
-export type Skill = (typeof SKILLS)[number];
-export const SKILL_NAMES: Record<Skill, string> = { vocab: "Từ vựng", grammar: "Ngữ pháp", listening: "Nghe", reading: "Đọc" };
 
 /**
  * Mã câu: `w:<từ>`, `p5:<câu>`, `p1:<ảnh>`, `p2:<câu>`, `t:<bài nghe>:<n>` (câu n của Part 3/4),

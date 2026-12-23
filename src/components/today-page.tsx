@@ -5,7 +5,7 @@ import { useMemo } from "react";
 import { TOPICS } from "@/lib/grammar/data";
 import { nextTopic, topicStats } from "@/lib/grammar/stats";
 import { nextListening, PART_LABELS, partStats } from "@/lib/listening/stats";
-import { SKILL_NAMES, type Skill } from "@/lib/placement/bank";
+import { SKILL_NAMES, type Skill } from "@/lib/skills";
 import { dailyTasks, DONE_ANSWERS, SKILL_OF_SOURCE, todayFocus } from "@/lib/plan/progress";
 import { stageInfo } from "@/lib/plan/stages";
 import { hardWords, planDay } from "@/lib/srs/plan";
