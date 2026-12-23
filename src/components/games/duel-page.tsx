@@ -52,7 +52,7 @@ export function DuelPage() {
 }
 
 function DuelRunner({ game }: { game: DuelGame }) {
-  const title = `Đấu: ${DUEL_TITLES[game]}`;
+  const title = DUEL_TITLES[game];
   const pool = useWordPool();
   const { loaded, settings } = useSettings();
   const [ready, setReady] = useState<{ state: DuelState; words: Word[] } | null>(null);

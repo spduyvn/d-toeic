@@ -15,15 +15,15 @@ import { Loading } from "../ui";
 import { useWordPool } from "../vocab/use-word-pool";
 
 const CARDS: Record<GameId, { icon: IconName; blurb: string }> = {
-  "xep-chu": { icon: "letters", blurb: "Xem nghĩa, xếp chữ cái lên toa cho tàu chạy. Từ đến hạn được tính vào lịch ôn." },
-  "ghep-cap": { icon: "repeat", blurb: "Quầy hành lý sân bay: nối 12 từ với nghĩa để gửi vali lên máy bay." },
-  "sinh-ton": { icon: "heart", blurb: "Chạy trốn chó trong hẻm: chọn đúng nghĩa để nhảy qua vật cản, càng chạy càng gấp." },
-  "chu-roi": { icon: "letters", blurb: "Thùng hàng thả dù xuống kho: gõ đúng từ tiếng Anh để bắt trước khi vỡ." },
-  "ghep-nghe": { icon: "volume", blurb: "Như Ghép cặp nhưng chỉ nghe, không thấy chữ." },
+  "xep-chu": { icon: "letters", blurb: "Xếp chữ: xem nghĩa, xếp chữ cái lên toa thành từ đúng cho tàu chạy. Từ đến hạn được tính vào lịch ôn." },
+  "ghep-cap": { icon: "repeat", blurb: "Ghép cặp: nối 12 từ với nghĩa của chúng để gửi hết vali." },
+  "sinh-ton": { icon: "heart", blurb: "Sinh tồn: chọn đúng nghĩa trước khi chó đuổi kịp, càng chạy càng gấp." },
+  "chu-roi": { icon: "letters", blurb: "Chữ rơi: thùng hàng mang nghĩa rơi xuống, gõ đúng từ tiếng Anh để bắt trước khi vỡ." },
+  "ghep-nghe": { icon: "volume", blurb: "Nghe rồi ghép: chỉ nghe từ, không thấy chữ, rồi chọn nghĩa đúng." },
 };
 const DUELS: Record<DuelGame, { icon: IconName; blurb: string }> = {
-  "dung-sai": { icon: "check", blurb: "Đua xe: từ và nghĩa có khớp nhau không? Đúng thì xe vọt lên." },
-  "ghep-cap": { icon: "repeat", blurb: "Kéo co qua vũng bùn: ghép đúng từ và nghĩa để kéo dây về phía mình." },
+  "dung-sai": { icon: "check", blurb: "Đúng hay sai: xem từ và nghĩa có khớp nhau không, trả lời đúng thì xe vọt lên." },
+  "ghep-cap": { icon: "repeat", blurb: "Ghép cặp: nối đúng từ với nghĩa để kéo đối thủ xuống bùn." },
 };
 const link = (g: GameId) => `/tu-vung/tro-choi/choi/?game=${g}`;
 
@@ -64,7 +64,7 @@ export function GamesHome() {
       {ready("ghep-cap") ? (
         <HeroCard
           eyebrow="Nên chơi"
-          title={due && ready("xep-chu") ? "Xếp chữ" : "Ghép cặp"}
+          title={due && ready("xep-chu") ? GAMES["xep-chu"].title : GAMES["ghep-cap"].title}
           text={due && ready("xep-chu") ? `${due} từ đến hạn có thể ôn bằng game này.` : "Khởi động nhanh với các từ đã học."}
           action={{ href: link(due && ready("xep-chu") ? "xep-chu" : "ghep-cap"), label: "Chơi ngay" }}
         />

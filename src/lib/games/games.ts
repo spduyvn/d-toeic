@@ -20,11 +20,11 @@ export interface GameInfo {
 }
 
 export const GAMES: Record<GameId, GameInfo> = {
-  "ghep-cap": { title: "Ghép cặp", size: 12, min: 4, fits: () => true },
-  "ghep-nghe": { title: "Nghe rồi ghép", size: 12, min: 4, fits: () => true },
-  "xep-chu": { title: "Xếp chữ", size: 8, min: 1, fits: canSpell },
-  "sinh-ton": { title: "Sinh tồn", size: 40, min: 8, endless: true, fits: () => true },
-  "chu-roi": { title: "Chữ rơi", size: 40, min: 8, endless: true, fits: canSpell },
+  "ghep-cap": { title: "Vali lên máy bay", size: 12, min: 4, fits: () => true },
+  "ghep-nghe": { title: "Vali bí ẩn", size: 12, min: 4, fits: () => true },
+  "xep-chu": { title: "Chuyến tàu chữ cái", size: 8, min: 1, fits: canSpell },
+  "sinh-ton": { title: "Chạy trốn chó dữ", size: 40, min: 8, endless: true, fits: () => true },
+  "chu-roi": { title: "Kho hàng nhảy dù", size: 40, min: 8, endless: true, fits: canSpell },
 };
 export const isGame = (id: string | null | undefined): id is GameId => !!id && Object.hasOwn(GAMES, id);
 

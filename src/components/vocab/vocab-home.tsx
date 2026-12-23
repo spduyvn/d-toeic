@@ -102,7 +102,7 @@ export function VocabHome() {
         </LinkCard>
       )}
 
-      <LinkCard href="/tu-vung/tro-choi/" icon="game" skill="vocab" title="Trò chơi">Xếp chữ, Ghép cặp: ván ngắn 1-3 phút để ôn từ đã học.</LinkCard>
+      <LinkCard href="/tu-vung/tro-choi/" icon="game" skill="vocab" title="Trò chơi">Đua xe, kéo co, chạy trốn chó: ván ngắn 1-3 phút để ôn từ đã học.</LinkCard>
 
       <div>
         <label htmlFor="tim" className="mb-2 block text-lg font-semibold">Tra từ</label>

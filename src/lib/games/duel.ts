@@ -12,7 +12,7 @@ export const DUEL_MIN_WORDS = 8;
 export const DUEL_WORDS = 40;
 export const POINTS = { right: 10, bonus: 5, streak: 3, wrong: 15 } as const;
 
-export const DUEL_TITLES: Record<DuelGame, string> = { "dung-sai": "Đúng hay sai", "ghep-cap": "Ghép cặp" };
+export const DUEL_TITLES: Record<DuelGame, string> = { "dung-sai": "Đường đua từ vựng", "ghep-cap": "Kéo co hội làng" };
 export const isDuelGame = (s: string | null | undefined): s is DuelGame => !!s && Object.hasOwn(DUEL_TITLES, s);
 
 export interface Tally {
