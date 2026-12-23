@@ -17,12 +17,13 @@ function Limb({ d, color, w, cls }: { d: string; color: string; w: number; cls: 
   );
 }
 
-/** Nhân vật chạy bộ (`run`) hoặc giơ tay đỡ hàng (`catch`), quay mặt sang phải. */
-export function RunnerArt({ id, pose, className = "" }: { id: RacerId; pose: "run" | "catch"; className?: string }) {
+/** Nhân vật chạy bộ (`run`) giơ tay đỡ hàng (`catch`) hoặc ngả người kéo dây (`pull`), quay mặt sang phải. */
+export function RunnerArt({ id, pose, className = "" }: { id: RacerId; pose: "run" | "catch" | "pull"; className?: string }) {
   const o = OUTFIT[id];
   const run = pose === "run";
+  const pull = pose === "pull";
   const leg = (cls: string) => (
-    <g className={run ? cls : undefined} transform={run ? undefined : cls.endsWith("b") ? "rotate(14 35 66)" : "rotate(-10 35 66)"}>
+    <g className={run ? cls : undefined} transform={run ? undefined : pull ? `rotate(${cls.endsWith("b") ? 8 : -24} 35 66)` : cls.endsWith("b") ? "rotate(14 35 66)" : "rotate(-10 35 66)"}>
       <path d="M35 66q7 10 3 25h9" fill="none" stroke={INK} strokeWidth="11.5" strokeLinecap="round" strokeLinejoin="round" />
       <path d="M35 66q7 10 3 25" fill="none" stroke={o.pants} strokeWidth="8" strokeLinecap="round" />
       <path d="M39 92h8" stroke={o.shoe} strokeWidth="6.5" strokeLinecap="round" />
@@ -30,21 +31,28 @@ export function RunnerArt({ id, pose, className = "" }: { id: RacerId; pose: "ru
   );
   return (
     <svg viewBox="-2 -12 82 112" className={className} aria-hidden focusable="false">
+      <g transform={pull ? "rotate(-16 35 92)" : undefined}>
       {leg("run-b")}
-      {run ? <Limb cls="run-arm-b" d="M36 42l-9 11 9 8" color={o.shirt} w={6.5} /> : <Limb cls="catch-arm" d="M32 42l-12-14 2-20" color={o.shirt} w={6.5} />}
-      {!run && <circle cx="22" cy="6" r="4" fill={SKIN} stroke={INK} strokeWidth="1.5" />}
+      {run ? <Limb cls="run-arm-b" d="M36 42l-9 11 9 8" color={o.shirt} w={6.5} /> : pull ? <Limb cls="" d="M33 45l14 7 17-6" color={o.shirt} w={6.5} /> : <Limb cls="catch-arm" d="M32 42l-12-14 2-20" color={o.shirt} w={6.5} />}
+      {pose === "catch" && <circle cx="22" cy="6" r="4" fill={SKIN} stroke={INK} strokeWidth="1.5" />}
       <path d="M25 68q-2-30 11-31 13 0 12 31z" fill={o.shirt} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
       {id === "sep" && <path d="M42 39l5 12-5 5-3-6z" fill="#ef4444" stroke={INK} strokeWidth="1" />}
       {leg("run-a")}
       <Face x={38} y={23}>{HEADS[id]}</Face>
       {run ? (
         <Limb cls="run-arm-a" d="M37 43l10 10 11-6" color={o.shirt} w={6.5} />
+      ) : pull ? (
+        <>
+          <Limb cls="" d="M38 43l12 5 14-4" color={o.shirt} w={6.5} />
+          <circle cx="65" cy="44" r="4.5" fill={SKIN} stroke={INK} strokeWidth="1.5" />
+        </>
       ) : (
         <>
           <Limb cls="catch-arm" d="M42 43l17-13 3-20" color={o.shirt} w={6.5} />
           <circle cx="62" cy="8" r="4" fill={SKIN} stroke={INK} strokeWidth="1.5" />
         </>
       )}
+      </g>
     </svg>
   );
 }

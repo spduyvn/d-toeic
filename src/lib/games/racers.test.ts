@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { seeded } from "@/lib/random";
 import { parseSettings } from "@/lib/settings";
-import { racePositions, RACER_IDS, RACERS, rivalRacer } from "./racers";
+import { racePositions, RACER_IDS, RACERS, rivalRacer, TUG_REACH, tugShift } from "./racers";
 
 describe("đường đua", () => {
   it("bằng điểm thì ngang nhau, hơn điểm thì ở trước, không bao giờ ra khỏi màn", () => {
@@ -20,6 +20,13 @@ describe("đường đua", () => {
   it("chơi một mình thì mỗi câu đúng xe nhích lên", () => {
     expect(racePositions(10, null).me).toBeGreaterThan(racePositions(0, null).me);
     expect(racePositions(2000, null).me).toBeLessThanOrEqual(70);
+  });
+  it("kéo co: hơn điểm thì dây về phía mình, không quá giới hạn", () => {
+    expect(tugShift(50, 50)).toBe(0);
+    expect(tugShift(60, 50)).toBeGreaterThan(1);
+    expect(tugShift(50, 60)).toBe(-tugShift(60, 50));
+    expect(Math.abs(tugShift(0, 5000))).toBeLessThanOrEqual(TUG_REACH);
+    expect(tugShift(30, null)).toBeGreaterThan(tugShift(0, null));
   });
   it("máy luôn đi nhân vật khác, và gặp đủ các nhân vật", () => {
     const rng = seeded(4);

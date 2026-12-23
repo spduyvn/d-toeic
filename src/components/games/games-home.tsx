@@ -15,15 +15,15 @@ import { Loading } from "../ui";
 import { useWordPool } from "../vocab/use-word-pool";
 
 const CARDS: Record<GameId, { icon: IconName; blurb: string }> = {
-  "xep-chu": { icon: "letters", blurb: "Xem nghĩa, xếp các chữ cái thành từ. Từ đến hạn được tính vào lịch ôn." },
-  "ghep-cap": { icon: "repeat", blurb: "Nối 12 từ với nghĩa của chúng, hai bảng mỗi ván." },
+  "xep-chu": { icon: "letters", blurb: "Xem nghĩa, xếp chữ cái lên toa cho tàu chạy. Từ đến hạn được tính vào lịch ôn." },
+  "ghep-cap": { icon: "repeat", blurb: "Quầy hành lý sân bay: nối 12 từ với nghĩa để gửi vali lên máy bay." },
   "sinh-ton": { icon: "heart", blurb: "Chạy trốn chó trong hẻm: chọn đúng nghĩa để nhảy qua vật cản, càng chạy càng gấp." },
   "chu-roi": { icon: "letters", blurb: "Thùng hàng thả dù xuống kho: gõ đúng từ tiếng Anh để bắt trước khi vỡ." },
   "ghep-nghe": { icon: "volume", blurb: "Như Ghép cặp nhưng chỉ nghe, không thấy chữ." },
 };
 const DUELS: Record<DuelGame, { icon: IconName; blurb: string }> = {
-  "dung-sai": { icon: "check", blurb: "Hiện một từ và một nghĩa, bạn trả lời khớp hay không." },
-  "ghep-cap": { icon: "repeat", blurb: "Ghép càng nhiều cặp càng tốt, hết bảng này sang bảng khác." },
+  "dung-sai": { icon: "check", blurb: "Đua xe: từ và nghĩa có khớp nhau không? Đúng thì xe vọt lên." },
+  "ghep-cap": { icon: "repeat", blurb: "Kéo co qua vũng bùn: ghép đúng từ và nghĩa để kéo dây về phía mình." },
 };
 const link = (g: GameId) => `/tu-vung/tro-choi/choi/?game=${g}`;
 

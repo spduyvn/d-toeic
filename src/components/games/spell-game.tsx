@@ -13,6 +13,7 @@ import { useSettings } from "../settings-provider";
 import { SpeakButton } from "../vocab/speak-button";
 import { useWordPool } from "../vocab/use-word-pool";
 import { POS_VI } from "../vocab/word-card";
+import { TrainScene } from "./arcade/train-scene";
 import type { GameProps } from "./game-page";
 
 /** Xếp chữ: lần lượt từng từ. Từ đến hạn được ghi vào lịch ôn. */
@@ -33,10 +34,10 @@ export function SpellGame({ words, onProgress, onRunning, onFinish }: GameProps)
     else onFinish({ right: words.length - wrong.length, total: words.length, missed: wrong });
   }
 
-  return <SpellWord key={at} word={words[at]} label={`Từ ${at + 1}/${words.length}`} onRunning={onRunning} onDone={done} />;
+  return <SpellWord key={at} word={words[at]} round={at} label={`Từ ${at + 1}/${words.length}`} onRunning={onRunning} onDone={done} />;
 }
 
-function SpellWord({ word, label, onRunning, onDone }: { word: Word; label: string; onRunning: (on: boolean) => void; onDone: (s: SpellState, ms: number) => Promise<void> }) {
+function SpellWord({ word, round, label, onRunning, onDone }: { word: Word; round: number; label: string; onRunning: (on: boolean) => void; onDone: (s: SpellState, ms: number) => Promise<void> }) {
   const { settings } = useSettings();
   const { say } = useSpeech();
   const [s, setS] = useState(() => startSpell(word.word, Math.random));
@@ -85,15 +86,8 @@ function SpellWord({ word, label, onRunning, onDone }: { word: Word; label: stri
     }
   };
 
-  const slotTone = (i: number) => {
-    if (s.status === "right") return "border-emerald-600 bg-emerald-50 dark:border-emerald-500 dark:bg-emerald-950";
-    if ((bad || s.status === "wrong") && s.slots[i] !== null && !marks[i]) return "border-red-600 bg-red-50 dark:border-red-500 dark:bg-red-950";
-    if (s.locked[i]) return "border-line bg-track";
-    return s.slots[i] === null ? "border-dashed border-edge" : "border-edge bg-surface hover:border-brand-500";
-  };
-
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <div>
         <p className="text-xs font-medium uppercase tracking-wide text-muted">{label} · {POS_VI[word.pos] ?? word.pos} · {s.word.length} chữ cái</p>
         <div className="mt-1 flex items-center justify-between gap-3">
@@ -102,22 +96,7 @@ function SpellWord({ word, label, onRunning, onDone }: { word: Word; label: stri
         </div>
       </div>
 
-      <ol aria-label="Từ đang xếp" className="flex justify-center gap-1 sm:gap-2">
-        {s.slots.map((tile, i) => (
-          <li key={i} className="min-w-0 max-w-12 flex-1">
-            <button
-              type="button"
-              lang="en"
-              disabled={over || tile === null || s.locked[i]}
-              onClick={() => setS((x) => removeAt(x, i))}
-              aria-label={tile === null ? `Ô ${i + 1}, trống` : s.locked[i] ? `Ô ${i + 1}, chữ ${s.tiles[tile]}, gợi ý` : `Ô ${i + 1}, chữ ${s.tiles[tile]}, bấm để bỏ`}
-              className={`grid h-13 w-full place-items-center rounded-lg border-2 text-xl font-bold transition-colors ${slotTone(i)}`}
-            >
-              {tile === null ? "" : s.tiles[tile]}
-            </button>
-          </li>
-        ))}
-      </ol>
+      <TrainScene s={s} bad={bad} marks={marks} racer={settings.racer} round={round} onRemove={(i) => setS((x) => removeAt(x, i))} />
 
       {!over && (
         <>

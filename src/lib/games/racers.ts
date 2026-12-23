@@ -52,3 +52,7 @@ export function racePositions(mine: number, theirs: number | null): { me: number
   const shift = REACH * Math.tanh((mine - theirs) / 60);
   return { me: MID + shift, rival: MID - shift };
 }
+
+/** Kéo co: dây dịch về phía mình bao nhiêu phần trăm chiều ngang (âm là bị kéo đi). Chơi một mình thì kéo dần. */
+export const TUG_REACH = 12;
+export const tugShift = (mine: number, theirs: number | null): number => TUG_REACH * Math.tanh(theirs === null ? mine / 200 : (mine - theirs) / 60);

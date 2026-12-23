@@ -35,10 +35,12 @@ export function exhaust(x: number, y: number, power: 1 | 2, rng: Rng): Particle[
   });
 }
 
-export function smoke(x: number, y: number, rng: Rng): Particle[] {
+const SOOT = ["#1f2937", "#374151", "#6b7280"];
+export const DUST = ["#f5deb3", "#e0b878", "#c99a55"];
+export function smoke(x: number, y: number, rng: Rng, colors: readonly string[] = SOOT): Particle[] {
   return make(16, () => {
     const max = between(rng, 0.5, 1.1);
-    return { x: x + between(rng, -10, 10), y: y + between(rng, -6, 6), vx: -between(rng, 10, 70), vy: -between(rng, 10, 55), gravity: -12, drag: 0.4, life: max, max, size: between(rng, 4, 8), grow: 14, color: pick(rng, ["#1f2937", "#374151", "#6b7280"]), shape: "dot", spin: 0 };
+    return { x: x + between(rng, -10, 10), y: y + between(rng, -6, 6), vx: -between(rng, 10, 70), vy: -between(rng, 10, 55), gravity: -12, drag: 0.4, life: max, max, size: between(rng, 4, 8), grow: 14, color: pick(rng, colors), shape: "dot", spin: 0 };
   });
 }
 
@@ -56,6 +58,14 @@ export function splinters(x: number, y: number, rng: Rng): Particle[] {
   return make(26, () => {
     const max = between(rng, 0.5, 1);
     return { x: x + between(rng, -40, 40), y, vx: between(rng, -160, 160), vy: -between(rng, 80, 260), gravity: 620, drag: 0.6, life: max, max, size: between(rng, 3, 7), grow: 0, color: pick(rng, ["#b45309", "#d97706", "#78350f", "#fcd34d"]), shape: "paper", spin: between(rng, -12, 12) };
+  });
+}
+
+/** Bùn bắn tung khi ngã. */
+export function mud(x: number, y: number, rng: Rng): Particle[] {
+  return make(60, () => {
+    const max = between(rng, 0.6, 1.2);
+    return { x: x + between(rng, -30, 30), y, vx: between(rng, -190, 190), vy: -between(rng, 90, 330), gravity: 560, drag: 0.6, life: max, max, size: between(rng, 2.5, 7), grow: 0, color: pick(rng, ["#5b3413", "#7c4a1e", "#3f230c"]), shape: "dot", spin: 0 };
   });
 }
 

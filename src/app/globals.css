@@ -215,6 +215,29 @@ body {
 .run-hurdle { animation: run-hurdle 0.75s linear forwards; }
 .fall-sway { animation: fall-sway 1.4s ease-in-out infinite alternate; transform-origin: 50% -60%; }
 .race-paused :is(.run-a, .run-b, .run-arm-a, .run-arm-b, .dog-leg-a, .dog-leg-b) { animation-play-state: paused; }
+/* Kéo co, toa tàu và hành lý. */
+.tug-strain { animation: tug-strain 0.35s ease-in-out infinite alternate; transform-origin: 40% 100%; }
+.tug-crowd { animation: race-bounce 0.28s ease-in-out infinite alternate; }
+.train-in { animation: train-in 0.7s cubic-bezier(0.2, 0.8, 0.3, 1); }
+.train-go { animation: train-go 1.7s 0.6s ease-in forwards; }
+.train-puff { animation: train-puff 1.5s ease-out infinite; }
+.tile-shake { animation: tile-shake 0.4s ease-in-out; }
+.tile-pop { animation: tile-pop 0.35s ease-out; }
+.tile-land { animation: tile-land 0.25s cubic-bezier(0.2, 1.5, 0.4, 1); }
+.bag-ride { animation: bag-ride 2.6s linear forwards; }
+.bag-tag { animation: bag-tag 0.9s ease-out forwards; }
+.bag-plane { animation: bag-plane 2.4s ease-in forwards; }
+.race-paused :is(.tug-strain, .tug-crowd, .catch-arm) { animation-play-state: paused; }
+@keyframes tug-strain { from { transform: rotate(-2deg); } to { transform: rotate(3deg); } }
+@keyframes train-in { from { transform: translateX(110%); } }
+@keyframes train-go { to { transform: translateX(-115%); } }
+@keyframes train-puff { from { transform: none; opacity: 0.9; } to { transform: translate(22px, -34px) scale(2.4); opacity: 0; } }
+@keyframes tile-shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+@keyframes tile-pop { 45% { transform: scale(1.06); } }
+@keyframes tile-land { from { transform: translateY(-26px) scale(1.4); opacity: 0; } }
+@keyframes bag-ride { 0% { transform: translateY(-90px) rotate(-12deg); } 14% { transform: none; } 20% { transform: translateY(-9px); } 26% { transform: none; } 100% { transform: translateX(700px); } }
+@keyframes bag-tag { 0% { transform: scale(0.5); opacity: 1; } 100% { transform: translate(50px, -60px) rotate(220deg); opacity: 0; } }
+@keyframes bag-plane { from { transform: translate(-150px, 14px); } to { transform: translate(900px, -190px) rotate(-14deg); } }
 @keyframes run-leg { from { transform: rotate(48deg); } to { transform: rotate(-52deg); } }
 @keyframes run-arm { from { transform: rotate(40deg); } to { transform: rotate(-45deg); } }
 @keyframes dog-tail { to { transform: rotate(34deg); } }

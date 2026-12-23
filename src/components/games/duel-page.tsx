@@ -19,6 +19,7 @@ import { Icon } from "../icon";
 import { useSettings } from "../settings-provider";
 import { EmptyState } from "../ui";
 import { useWordPool } from "../vocab/use-word-pool";
+import { TugScene } from "./arcade/tug-scene";
 import { MatchPlay, TrueFalsePlay } from "./duel-play";
 import { Round } from "./game-page";
 import { MissedWords } from "./missed-words";
@@ -28,7 +29,6 @@ import { RaceSetup } from "./race/race-setup";
 import { useStopwatch, useVisible } from "./use-stopwatch";
 
 const EXIT = "/tu-vung/tro-choi/";
-const RIVAL_NAME: Record<Versus, string> = { may: "Máy", bong: "Bóng của bạn" };
 
 interface Match {
   versus: Versus;
@@ -101,7 +101,7 @@ function DuelRunner({ game }: { game: DuelGame }) {
     return (
       <section>
         <FocusHeader title={title} exit={EXIT} />
-        {game === "dung-sai" && <RaceFinish map={settings.raceMap} mine={settings.racer} rival={match.rival && match.rivalRacer} rivalName={rivalLabel(match)} end={endOf(outcome.result)} />}
+        <RaceFinish onFoot={game === "ghep-cap"} map={game === "ghep-cap" ? "haivan" : settings.raceMap} mine={settings.racer} rival={match.rival && match.rivalRacer} rivalName={rivalLabel(match)} end={endOf(outcome.result)} />
         <SessionSummary
           title={headline}
           right={right}
@@ -175,7 +175,7 @@ function Lobby({ title, game, state, onStart }: { title: string; game: DuelGame;
             <Icon name="duel" /> Vào trận
           </button>
         </div>
-        {game === "dung-sai" && <div className="card"><RaceSetup /></div>}
+        <div className="card"><RaceSetup onFoot={game === "ghep-cap"} /></div>
         <div className="card space-y-4">
           <div>
             <h2 className="text-lg font-bold">Đua với bóng của bạn</h2>
@@ -238,15 +238,23 @@ function Fight({ title, game, match, onEnd }: { title: string; game: DuelGame; m
       const outcome = await finishDuel(db, { game, versus, marks: run.marks, rival });
       if (run.marks.length) await logActivity(db, "game", run.marks.length);
       play(run.tally.score < theirs ? "lose" : "win");
-      // Xem xe về đích một nhịp rồi mới sang kết quả
-      if (game === "dung-sai") await new Promise((r) => setTimeout(r, 2600));
+      // Xem cảnh kết thúc một nhịp rồi mới sang kết quả
+      await new Promise((r) => setTimeout(r, 2600));
       onEnd({ tally: run.tally, rivalScore: rival && ghostScore(rival), missed: run.missed, outcome });
     })();
   }, [timeUp, game, versus, rival, onEnd, play]);
 
   const theirs = rival ? scoreAt(rival, clock.shown) : 0;
   const left = Math.ceil(Math.max(0, DUEL_MS - clock.shown) / 1000);
-  const scale = Math.max(100, t.score, theirs) * 1.15;
+  const scene = {
+    me: { racer: settings.racer, score: t.score },
+    rival: rival && { racer: match.rivalRacer, score: theirs, name: rivalLabel(match), ghost: versus === "bong" },
+    running: visible && !over && count === 0,
+    left,
+    event,
+    end: over,
+    count,
+  };
   const Play = game === "dung-sai" ? TrueFalsePlay : MatchPlay;
   return (
     <section>
@@ -256,42 +264,9 @@ function Fight({ title, game, match, onEnd }: { title: string; game: DuelGame; m
         confirm="Thoát bây giờ thì ván này không được tính."
         right={<span role="timer" aria-label={`Còn ${left} giây`} className={`inline-flex shrink-0 items-center gap-1 font-bold tabular-nums ${left <= 10 ? "text-red-700 dark:text-red-300" : ""}`}><Icon name="timer" className="size-4" /> {formatClock(left * 1000)}</span>}
       />
-      {game === "dung-sai" ? (
-        <div className="mb-4">
-          <RaceScene
-            map={settings.raceMap}
-            me={{ racer: settings.racer, score: t.score }}
-            rival={rival && { racer: match.rivalRacer, score: theirs, name: rivalLabel(match), ghost: versus === "bong" }}
-            running={visible && !over && count === 0}
-            left={left}
-            event={event}
-            end={over}
-            count={count}
-          />
-        </div>
-      ) : (
-      <div className="mb-4 space-y-2">
-        <Lane name="Bạn" score={t.score} scale={scale} tone="bg-brand-600 dark:bg-brand-500" note={t.streak >= POINTS.streak ? `Chuỗi ${t.streak}` : undefined} />
-        {rival && <Lane name={RIVAL_NAME[versus]} score={theirs} scale={scale} tone="bg-amber-600 dark:bg-amber-500" />}
-      </div>
-      )}
-      {count > 0 && <p role="status" className="py-6 text-center text-4xl font-black">{game === "dung-sai" ? "Sẵn sàng!" : count}</p>}
+      <div className="mb-4">{game === "dung-sai" ? <RaceScene map={settings.raceMap} {...scene} /> : <TugScene {...scene} />}</div>
+      {count > 0 && <p role="status" className="py-6 text-center text-4xl font-black">Sẵn sàng!</p>}
       {!over && count === 0 && <Play words={words} onAnswer={answer} />}
     </section>
-  );
-}
-
-function Lane({ name, score, scale, tone, note }: { name: string; score: number; scale: number; tone: string; note?: string }) {
-  return (
-    <div>
-      <div className="flex items-baseline gap-2 text-sm">
-        <span className="font-semibold">{name}</span>
-        {note && <span className="text-xs text-muted">{note}</span>}
-        <span className="ml-auto font-bold tabular-nums">{score}</span>
-      </div>
-      <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-track" aria-hidden>
-        <div className={`h-full origin-left rounded-full transition-transform duration-300 ${tone}`} style={{ transform: `scaleX(${score / scale})` }} />
-      </div>
-    </div>
   );
 }

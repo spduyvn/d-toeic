@@ -5,7 +5,9 @@ import { confetti, exhaust, firework, ring, smoke } from "@/lib/games/particles"
 import { racePositions, RACERS, type MapId, type Mood, type RacerId } from "@/lib/games/racers";
 import { pickOne } from "@/lib/random";
 import { calmMotion } from "../calm-motion";
+import { RunnerArt } from "../arcade/runner-art";
 import { FxCanvas, type Fx } from "../fx/fx-canvas";
+import { ScoreChips } from "../fx/score-chips";
 import { Banner, CountdownOverlay, useStage } from "../fx/use-stage";
 import { SCENES, ScrollLayer } from "./map-art";
 import { RacerArt } from "./racer-art";
@@ -149,11 +151,19 @@ export function RaceScene({ map, me, rival, running, left, event, end, count }: 
       <FxCanvas ref={fx} />
       <Banner banner={banner} />
       <CountdownOverlay count={count} />
-      <div className="absolute inset-x-2 top-2 flex justify-between text-sm font-bold text-white">
-        <span className="rounded-full bg-brand-700/90 px-3 py-0.5 tabular-nums">Bạn <span key={me.score} className="fx-pop inline-block">{me.score}</span></span>
-        {rival && <span className="rounded-full bg-black/65 px-3 py-0.5 tabular-nums">{rival.name} <span key={rival.score} className="fx-pop inline-block">{rival.score}</span></span>}
-      </div>
+      <ScoreChips mine={me.score} rival={rival} />
     </div>
+  );
+}
+
+/** Máy bay chở khách. */
+export function PlaneArt({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 92 40" className={className}>
+      <path d="M8 22q0-6 10-7h50q14 1 18 8-6 6-18 6H20Q10 29 8 22z" fill="#fff" stroke="#334155" strokeWidth="2" />
+      <path d="M10 18L2 3h9l12 13zM42 24L28 39h9l22-15z" fill="#2563eb" stroke="#334155" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M28 20h38" stroke="#38bdf8" strokeWidth="3" strokeDasharray="4 3" />
+    </svg>
   );
 }
 
@@ -177,13 +187,7 @@ function Flyer({ map }: { map: MapId }) {
       </svg>
     );
   }
-  return (
-    <svg viewBox="0 0 92 40" className="fx-plane absolute top-16 left-0 h-[40px] w-[92px]">
-      <path d="M8 22q0-6 10-7h50q14 1 18 8-6 6-18 6H20Q10 29 8 22z" fill="#fff" stroke="#334155" strokeWidth="2" />
-      <path d="M10 18L2 3h9l12 13zM42 24L28 39h9l22-15z" fill="#2563eb" stroke="#334155" strokeWidth="1.5" strokeLinejoin="round" />
-      <path d="M28 20h38" stroke="#38bdf8" strokeWidth="3" strokeDasharray="4 3" />
-    </svg>
-  );
+  return <PlaneArt className="fx-plane absolute top-16 left-0 h-[40px] w-[92px]" />;
 }
 
 /** Vệt tốc độ khi bật nitro. */
@@ -235,7 +239,7 @@ function Flame({ nitro }: { nitro: boolean }) {
 }
 
 /** Cảnh cuối trận: người thắng ăn mừng giữa pháo hoa, người thua đứng dưới mây mưa. */
-export function RaceFinish({ map, mine, rival, rivalName, end }: { map: MapId; mine: RacerId; rival: RacerId | null; rivalName: string; end: RaceEnd }) {
+export function RaceFinish({ map, mine, rival, rivalName, end, onFoot = false }: { onFoot?: boolean; map: MapId; mine: RacerId; rival: RacerId | null; rivalName: string; end: RaceEnd }) {
   const scene = SCENES[map];
   const fx = useRef<Fx>(null);
   useEffect(() => {
@@ -262,7 +266,7 @@ export function RaceFinish({ map, mine, rival, rivalName, end }: { map: MapId; m
             <path className="fx-rain" d="M18 25v5M30 25v5M42 25v5" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" />
           </svg>
         )}
-        <RacerArt id={who} className={`race-outline relative ${won ? "race-cheer w-32" : "w-20"}`} />
+        {onFoot ? <div className="race-paused relative"><RunnerArt id={who} pose={won ? "catch" : "pull"} className={`race-outline ${won ? "race-cheer w-20" : "w-16"}`} /></div> : <RacerArt id={who} className={`race-outline relative ${won ? "race-cheer w-32" : "w-20"}`} />}
       </div>
       <p className="relative rounded-full bg-black/65 px-2 text-xs font-bold text-white">{label}</p>
     </div>

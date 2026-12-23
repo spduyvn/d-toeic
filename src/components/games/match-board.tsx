@@ -14,7 +14,7 @@ const TONE = {
 } as const;
 
 /** Hai cột từ và nghĩa. Phím 1-6 chọn cột từ, A-F chọn cột nghĩa. Đổi `boardKey` khi sang bảng mới. */
-export function MatchBoard({ s, byId, boardKey, listen = false, onPick }: { s: MatchState; byId: Map<string, Word>; boardKey: number; listen?: boolean; onPick: (side: Side, id: string) => void }) {
+export function MatchBoard({ s, byId, boardKey, listen = false, luggage = false, onPick }: { s: MatchState; byId: Map<string, Word>; boardKey: number; listen?: boolean; /** Vẽ cột từ thành thẻ hành lý, cột nghĩa thành vali. */ luggage?: boolean; onPick: (side: Side, id: string) => void }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
@@ -35,7 +35,8 @@ export function MatchBoard({ s, byId, boardKey, listen = false, onPick }: { s: M
     const hidden = side === "word" && listen && !done;
     return (
       <li key={id}>
-        <button type="button" aria-pressed={picked} aria-disabled={done} onClick={() => onPick(side, id)} className={`${TILE} ${TONE[done ? "done" : picked ? "picked" : bad ? "bad" : "idle"]}`}>
+        <button type="button" aria-pressed={picked} aria-disabled={done} onClick={() => onPick(side, id)} className={`${TILE} ${luggage ? (side === "word" ? "rounded-l-3xl" : "border-l-8") : ""} ${done ? "tile-pop" : bad ? "tile-shake" : ""} ${TONE[done ? "done" : picked ? "picked" : bad ? "bad" : "idle"]}`}>
+          {luggage && side === "word" && !done && <span aria-hidden className="size-3 shrink-0 rounded-full border-2 border-edge bg-canvas" />}
           <kbd className="grid size-6 shrink-0 place-items-center rounded-md bg-track text-xs text-ink max-md:hidden">{side === "word" ? i + 1 : "ABCDEF"[i]}</kbd>
           {hidden ? (
             <span className="flex items-center gap-2"><Icon name="volume" /> Từ {i + 1}</span>

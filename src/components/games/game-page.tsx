@@ -109,7 +109,7 @@ export function Round({ game, words, onAgain, onRetry }: { game: GameId; words: 
     return (
       <section>
         <FocusHeader title={info.title} exit={EXIT} value={info.endless ? undefined : progress.max} max={progress.max} progressLabel="Tiến độ ván" />
-        {(game === "sinh-ton" || game === "chu-roi") && <ArcadeFinish game={game} racer={settings.racer} record={end.record} />}
+        <ArcadeFinish game={game} racer={settings.racer} happy={!info.endless || end.record} party={end.record || (!info.endless && end.missed.length === 0)} />
         <SessionSummary
           title={info.endless ? `Bạn vượt qua ${end.right} từ` : undefined}
           right={end.right}
