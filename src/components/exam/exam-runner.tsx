@@ -223,7 +223,7 @@ function ExamBody({ paper, listenUnits, readUnits, played, answers, remaining, o
                 type="button"
                 onClick={() => go(unitOfQ(q.n))}
                 aria-label={`Câu ${q.n}${answers[q.n] === undefined ? ", chưa làm" : ", đã làm"}`}
-                className={`h-11 w-full rounded-lg border text-sm tabular-nums ${q.unitId === u.id ? "border-brand-600 ring-2 ring-brand-500" : "border-slate-300 dark:border-slate-600"} ${answers[q.n] === undefined ? "" : "bg-brand-600 text-white"}`}
+                className={`h-11 w-full rounded-lg border text-sm tabular-nums ${q.unitId === u.id ? "border-brand-600 ring-2 ring-brand-500" : "border-edge"} ${answers[q.n] === undefined ? "" : "bg-brand-600 text-white"}`}
               >
                 {q.n}
               </button>
@@ -330,7 +330,7 @@ function ListenUnit({ unit, qs, answers, onPick, onPlayed, autoStart, onNext }: 
                 type="button"
                 aria-pressed={answers[qs[0].n] === oi}
                 onClick={() => onPick(qs[0].n, oi)}
-                className={`min-h-12 w-full rounded-xl border px-4 font-semibold ${answers[qs[0].n] === oi ? "border-brand-600 bg-brand-600 text-white" : "border-slate-300 bg-surface hover:border-brand-500 dark:border-slate-600"}`}
+                className={`min-h-12 w-full rounded-xl border px-4 font-semibold ${answers[qs[0].n] === oi ? "border-brand-600 bg-brand-600 text-white" : "border-edge bg-surface hover:border-brand-500"}`}
               >
                 ({LETTERS[oi]}) <kbd className="ml-1 text-xs opacity-70">{oi + 1}</kbd>
               </button>

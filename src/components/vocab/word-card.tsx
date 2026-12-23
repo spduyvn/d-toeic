@@ -51,7 +51,7 @@ function Extra({ brief, children }: { brief: boolean; children: ReactNode }) {
 }
 
 /** Thẻ từ đầy đủ: phát âm, nghĩa, ví dụ, họ từ, đồng/trái nghĩa, cụm đi kèm, cảnh báo dễ nhầm, mẹo phát âm. */
-export function WordCard({ word, card, compact = false, brief = false }: { word: Word; card?: StoredCard; compact?: boolean; brief?: boolean }) {
+export function WordCard({ word, card, compact = false, brief = false, heading: Heading = "h3" }: { word: Word; card?: StoredCard; compact?: boolean; brief?: boolean; /** Cấp tiêu đề theo vị trí của thẻ trong trang. */ heading?: "h2" | "h3" }) {
   const t = topicOf(word.topic);
   const tips = pronunciationTips(word.word, word.ipa);
   const hasMore = [word.family, word.syn, word.ant, word.coll].some((x) => x?.length);
@@ -59,7 +59,7 @@ export function WordCard({ word, card, compact = false, brief = false }: { word:
     <article className="card space-y-3" aria-label={`Thẻ từ ${word.word}`}>
       <header className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h3 className="text-2xl font-bold" lang="en">{word.word}</h3>
+          <Heading className="text-2xl font-bold" lang="en">{word.word}</Heading>
           <p className="mt-1 flex flex-wrap items-center gap-2 text-sm">
             {word.ipa && <Ipa ipa={word.ipa} />}
             <span className="text-muted">{POS_VI[word.pos] ?? word.pos}</span>

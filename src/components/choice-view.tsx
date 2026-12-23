@@ -30,9 +30,14 @@ export function ChoiceView({ label, prompt, promptLang, optionsLang, options, co
   const elapsed = useRef(0);
   const sent = useRef(false);
   const nextRef = useRef<HTMLButtonElement>(null);
+  const promptRef = useRef<HTMLHeadingElement>(null);
   const feedbackRef = useRef<HTMLDivElement>(null);
 
   useScrollTop();
+  // Nút Tiếp vừa biến mất cùng câu trước: đưa tiêu điểm vào câu mới để bàn phím và trình đọc màn hình đi tiếp từ đây.
+  useEffect(() => {
+    if (!document.activeElement || document.activeElement === document.body) promptRef.current?.focus({ preventScroll: true });
+  }, []);
 
   const choose = (i: number) => {
     if (picked !== null) return;
@@ -75,7 +80,7 @@ export function ChoiceView({ label, prompt, promptLang, optionsLang, options, co
   return (
     <div className="space-y-4">
       <p className="text-xs font-medium uppercase tracking-wide text-muted">{label}</p>
-      <h2 className="text-xl font-semibold" lang={promptLang}>{prompt}</h2>
+      <h2 ref={promptRef} tabIndex={-1} className="text-xl font-semibold outline-none!" lang={promptLang}>{prompt}</h2>
       {children}
       <ul className="grid gap-2" role="list">
         {options.map((opt, i) => {
@@ -99,7 +104,7 @@ export function ChoiceView({ label, prompt, promptLang, optionsLang, options, co
         })}
       </ul>
       {answered && (
-        <div ref={feedbackRef} role="status" className={`scroll-mb-28 scroll-mt-20 rounded-xl px-4 py-3 ${correct ? "bg-emerald-50 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100" : "bg-red-50 text-red-900 dark:bg-red-950 dark:text-red-100"}`}>
+        <div ref={feedbackRef} role="status" className={`rounded-xl px-4 py-3 ${correct ? "bg-emerald-50 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100" : "bg-red-50 text-red-900 dark:bg-red-950 dark:text-red-100"}`}>
           <p className="font-semibold">{correct ? "Đúng rồi!" : `Chưa đúng. Đáp án: ${options[correctIndex]}`}</p>
           <div className="mt-1">{explanation}</div>
           {after?.(correct)}

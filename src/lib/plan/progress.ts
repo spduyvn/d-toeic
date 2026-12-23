@@ -88,7 +88,13 @@ export function stageGoals(stage: number, o: { words: readonly Word[]; cards: re
 }
 
 /** Nên làm bài kiểm tra cuối chặng khi trung bình các mục tiêu từ 70%. */
-export const readyForStageTest = (goals: readonly Goal[]) => goals.reduce((s, g) => s + g.value, 0) / goals.length >= 0.7;
+export const readyForStageTest = (goals: readonly Goal[]) => goalsAverage(goals) >= 0.7;
+
+/** Đã đi được bao nhiêu phần chặng (0-1): trung bình bốn mục tiêu. */
+export const goalsAverage = (goals: readonly Goal[]) => (goals.length ? goals.reduce((s, g) => s + g.value, 0) / goals.length : 0);
+
+/** Mục tiêu còn xa nhất (bằng nhau thì lấy mục đứng trước). */
+export const weakestGoal = (goals: readonly Goal[]): Goal | undefined => goals.reduce<Goal | undefined>((w, g) => (!w || g.value < w.value ? g : w), undefined);
 
 // ===== Điểm dự đoán =====
 
@@ -264,6 +270,41 @@ export function badges(i: BadgeInput): Badge[] {
     ...[1, 2, 3, 4].map((s) => n(`chang-${s}`, "graduation", `Qua chặng ${s}`, `Đạt bài kiểm tra cuối chặng ${s}`, i.stagesPassed.includes(s) ? 1 : 0, 1)),
     ...[300, 450, 550, 650].map((m) => n(`diem-${m}`, "target", `Mốc ${m}`, `Đạt ${m} điểm (ước lượng) ở một đề thi thử`, bestExam, m)),
   ];
+}
+
+/** Chia huy hiệu để hiện: đã đạt, ba cái gần đạt nhất, và phần còn lại (giữ thứ tự gốc). */
+export function splitBadges(all: readonly Badge[], near = 3) {
+  const open = all.filter((b) => !b.earned);
+  const next = open.slice().sort((a, b) => b.progress - a.progress).slice(0, near);
+  return { earned: all.filter((b) => b.earned), next, rest: open.filter((b) => !next.includes(b)) };
+}
+
+// ===== Lịch học =====
+
+export interface CalendarDay {
+  day: string;
+  answers: number;
+  /** none: không học; some: có học; goal: đạt mục tiêu câu của ngày; future: ngày chưa tới. */
+  level: "none" | "some" | "goal" | "future";
+}
+
+/** Lịch `weeks` tuần gần nhất, mỗi tuần từ thứ Hai, tuần cuối là tuần này. Ngày có hoạt động nhưng không có câu nào vẫn là "some". */
+export function studyCalendar(o: { answers: readonly { day: string }[]; activeDays: readonly string[]; goal: number; now: number; weeks?: number }): CalendarDay[][] {
+  const count = new Map<string, number>();
+  for (const a of o.answers) count.set(a.day, (count.get(a.day) ?? 0) + 1);
+  const active = new Set(o.activeDays);
+  const weeks = o.weeks ?? 5;
+  const today = new Date(o.now);
+  const fromMonday = (today.getDay() + 6) % 7;
+  return Array.from({ length: weeks }, (_, w) =>
+    Array.from({ length: 7 }, (_, d) => {
+      const offset = (w - weeks + 1) * 7 + d - fromMonday;
+      const day = dayKey(new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset, 12));
+      const answers = count.get(day) ?? 0;
+      const level = offset > 0 ? "future" : answers >= Math.max(1, o.goal) ? "goal" : answers > 0 || active.has(day) ? "some" : "none";
+      return { day, answers, level } as CalendarDay;
+    }),
+  );
 }
 
 // ===== Việc nổi bật của trang Hôm nay =====

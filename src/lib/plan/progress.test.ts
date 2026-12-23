@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { dayKey } from "@/lib/date";
 import { TOPICS } from "@/lib/grammar/data";
 import { WORDS } from "@/lib/vocab/data";
-import { badges, dailyTasks, neglectedSkills, predictScore, readyForStageTest, stageGoals, todayFocus, type AnswerLike } from "./progress";
+import { badges, dailyTasks, goalsAverage, neglectedSkills, predictScore, readyForStageTest, splitBadges, stageGoals, studyCalendar, todayFocus, weakestGoal, type AnswerLike } from "./progress";
 
 const NOW = new Date(2026, 11, 22, 20).getTime();
 const DAY = 86_400_000;
@@ -107,5 +107,37 @@ describe("việc nổi bật hôm nay", () => {
   it("xong hết việc: kiểm tra cuối chặng khi đủ mục tiêu", () => {
     expect(todayFocus({ placed: true, hasAnswers: true, tasks: [done], ready: true })).toEqual({ kind: "stage-test" });
     expect(todayFocus({ placed: true, hasAnswers: true, tasks: [done], ready: false })).toEqual({ kind: "done" });
+  });
+});
+
+describe("trang Tiến độ", () => {
+  it("trung bình mục tiêu và mục tiêu còn xa nhất", () => {
+    const g = [{ skill: "vocab", value: 0.5, detail: "" }, { skill: "grammar", value: 0.1, detail: "" }, { skill: "listening", value: 0.1, detail: "" }] as const;
+    expect(goalsAverage([...g])).toBeCloseTo(0.7 / 3);
+    expect(weakestGoal([...g])?.skill).toBe("grammar");
+    expect(goalsAverage([])).toBe(0);
+    expect(weakestGoal([])).toBeUndefined();
+  });
+
+  it("chia huy hiệu: đã đạt, gần đạt nhất, còn lại, không thiếu không trùng", () => {
+    const all = badges({ streak: 6, knownWords: 100, placementDone: true, stagesPassed: [], examTotals: [], solidTopics: 0 });
+    const s = splitBadges(all);
+    expect(s.earned.map((b) => b.id)).toEqual(["xep-lop", "chuoi-3", "tu-100"]);
+    expect(s.next.map((b) => b.id)).toEqual(["chuoi-7", "tu-300", "chuoi-30"]);
+    expect(new Set([...s.earned, ...s.next, ...s.rest]).size).toBe(all.length);
+  });
+
+  it("lịch học: tuần từ thứ Hai, hôm nay ở dòng cuối, đúng mức từng ngày", () => {
+    // 23/12/2026 là thứ Tư; tuần đầu của lịch 5 tuần bắt đầu 23/11
+    const now = new Date(2026, 11, 23, 23, 50).getTime();
+    const answers = [...Array(3).fill({ day: "2026-12-22" }), { day: "2026-12-21" }];
+    const cal = studyCalendar({ answers, activeDays: ["2026-11-30"], goal: 3, now });
+    expect(cal).toHaveLength(5);
+    expect(cal[0][0].day).toBe("2026-11-23");
+    expect(cal[4].map((d) => d.level)).toEqual(["some", "goal", "none", "future", "future", "future", "future"]);
+    expect(cal[4][2].day).toBe("2026-12-23");
+    expect(cal[1][0].level).toBe("some"); // có hoạt động nhưng không có câu nào
+    // Chủ nhật là ngày cuối tuần, không phải đầu tuần sau
+    expect(studyCalendar({ answers: [], activeDays: [], goal: 3, now: new Date(2026, 11, 27, 8).getTime() })[4][6].day).toBe("2026-12-27");
   });
 });

@@ -16,7 +16,7 @@ export function TopicPage() {
   if (!t) {
     return (
       <div className="card">
-        <p>Không tìm thấy chủ đề.</p>
+        <h1 className="text-lg font-bold">Không tìm thấy chủ đề</h1>
         <Link href="/tu-vung/" className="btn-primary mt-3">Về trang Từ vựng</Link>
       </div>
     );
@@ -29,7 +29,7 @@ export function TopicPage() {
       <h1 id="tieu-de" className="text-2xl font-bold">{t.topic.name} <span className="text-base font-normal text-muted" lang="en">{t.topic.en}</span></h1>
       <Link href={`/tu-vung/hoc/?che-do=chu-de&chu-de=${id}`} className="btn-primary">Học chủ đề này ({words.length} từ)</Link>
       <div className="space-y-3">
-        {words.map((w) => <WordCard key={w.id} word={w} card={byId.get(w.id)} />)}
+        {words.map((w) => <WordCard key={w.id} word={w} card={byId.get(w.id)} heading="h2" />)}
       </div>
     </section>
   );

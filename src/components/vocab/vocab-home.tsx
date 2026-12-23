@@ -15,6 +15,13 @@ import { useWordPool } from "./use-word-pool";
 import { WordCard } from "./word-card";
 import { Icon } from "../icon";
 
+/** Mở sẵn nhóm được trỏ tới bằng `#nhom-<id>` (vd từ phần "chủ đề yếu nhất" của kết quả thi thử). */
+function openIfLinked(el: HTMLDetailsElement | null) {
+  if (!el || window.location.hash !== `#${el.id}` || el.open) return;
+  el.open = true;
+  el.scrollIntoView();
+}
+
 export function VocabHome() {
   const { settings } = useSettings();
   const cards = useLive(() => getDb().cards.toArray());
@@ -111,7 +118,7 @@ export function VocabHome() {
           {GROUPS.map((g) => {
             const sum = g.topics.map((t) => row(t.id)).reduce((x, r) => ({ total: x.total + r.total, seen: x.seen + r.seen }), { total: 0, seen: 0 });
             return (
-              <details key={g.id} className="group border-b border-line last:border-b-0">
+              <details key={g.id} id={`nhom-${g.id}`} ref={openIfLinked} className="group border-b border-line last:border-b-0">
                 <summary className="plain flex min-h-16 cursor-pointer items-center gap-3 px-4 py-3 transition-colors hover:bg-track/50 focus-visible:-outline-offset-2">
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-vocab/12 text-vocab"><Icon name={g.icon} /></span>
                   <span className="min-w-0 flex-1">

@@ -79,7 +79,7 @@ export function DictationView({ item, label, player, onDone }: { item: Dictation
       </form>
 
       {result && (
-        <div ref={resultRef} role="status" className={`scroll-mb-28 scroll-mt-20 space-y-2 rounded-xl px-4 py-3 ${result.correct ? "bg-emerald-50 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100" : "bg-amber-50 text-amber-900 dark:bg-amber-950 dark:text-amber-100"}`}>
+        <div ref={resultRef} role="status" className={`space-y-2 rounded-xl px-4 py-3 ${result.correct ? "bg-emerald-50 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100" : "bg-amber-50 text-amber-900 dark:bg-amber-950 dark:text-amber-100"}`}>
           <p className="font-semibold">{result.correct ? "Chính xác!" : `Đúng ${Math.round(result.score * 100)}% số từ.`}</p>
           <p className="flex flex-wrap gap-x-1.5 gap-y-1 text-lg" lang="en">
             {result.marks.map((m, i) => (

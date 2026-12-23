@@ -32,6 +32,16 @@ describe.each([
   });
 });
 
+describe.each([
+  ["sáng", ":root"],
+  ["tối", ":root.dark"],
+])("viền nền %s", (_, selector) => {
+  const t = tokens(selector);
+  it("viền ô nhập và phương án đạt 3:1 trên nền trang và nền thẻ", () => {
+    for (const bg of ["canvas", "surface"]) expect(contrast(t.edge, t[bg]), bg).toBeGreaterThanOrEqual(3);
+  });
+});
+
 describe("phông", () => {
   it("mọi tệp phông khai báo trong CSS đều có thật", () => {
     const files = [...css.matchAll(/url\("\.\/(fonts\/[^"]+)"\)/g)].map((m) => m[1]);

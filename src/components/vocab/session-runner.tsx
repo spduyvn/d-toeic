@@ -17,6 +17,7 @@ import { QuestionView } from "./question-view";
 import { useWordPool } from "./use-word-pool";
 import { WordCard } from "./word-card";
 import { ActionBar, FocusHeader, FocusLoading, KeyHint, SessionSummary, useScrollTop } from "../focus";
+import { EmptyState } from "../ui";
 import { SpeakButton } from "./speak-button";
 
 export type SessionMode = "on" | "moi" | "kho" | "chu-de";
@@ -101,9 +102,10 @@ export function SessionRunner({ mode, topic }: { mode: SessionMode; topic?: stri
       return (
         <section>
           {header}
-          <div className="card space-y-3">
-            <p>{mode === "kho" ? "Sổ từ khó đang trống. Tuyệt!" : mode === "moi" ? "Hôm nay đã học đủ số từ mới. Có thể tăng giới hạn trong Cài đặt." : "Không có thẻ nào đến hạn. Quay lại sau nhé!"}</p>
-            <Link href="/tu-vung/" className="btn-primary">Về trang Từ vựng</Link>
+          <div className="card">
+            <EmptyState icon="checkCircle" action={<Link href="/tu-vung/" className="btn-primary">Về trang Từ vựng</Link>}>
+              {mode === "kho" ? "Sổ từ khó đang trống. Tuyệt!" : mode === "moi" ? "Hôm nay đã học đủ số từ mới. Có thể tăng giới hạn trong Cài đặt." : "Không có thẻ nào đến hạn. Quay lại sau nhé!"}
+            </EmptyState>
           </div>
         </section>
       );
@@ -147,7 +149,7 @@ export function SessionRunner({ mode, topic }: { mode: SessionMode; topic?: stri
       {step.type === "intro" && word ? (
         <div className="space-y-3">
           <p className="text-sm text-muted">Từ mới: đọc kỹ thẻ, nghe phát âm rồi làm câu hỏi.</p>
-          <WordCard word={word} card={cards.get(word.id)} brief />
+          <WordCard word={word} card={cards.get(word.id)} brief heading="h2" />
           <ActionBar>
             <button key={word.id} type="button" className="btn-primary min-h-12 w-full" autoFocus onClick={() => setQueue((q) => (q ? advance(q) : q))}>
               Tiếp <KeyHint>Enter</KeyHint>

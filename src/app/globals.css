@@ -108,6 +108,7 @@
   --color-surface: var(--surface);
   --color-track: var(--track);
   --color-line: var(--line);
+  --color-edge: var(--edge);
   --color-ink: var(--ink);
   --color-soft: var(--soft);
   --color-muted: var(--muted);
@@ -122,6 +123,7 @@
   --surface: #ffffff;
   --track: #e6e9f1;
   --line: #dde1ea;
+  --edge: #838da3;
   --ink: #141a2a;
   --soft: #434d63;
   --muted: #5b657a;
@@ -136,6 +138,7 @@
   --surface: #161d2e;
   --track: #29324a;
   --line: #2a334a;
+  --edge: #6b7894;
   --ink: #eef1f8;
   --soft: #c5cddd;
   --muted: #9ba6bc;
@@ -155,6 +158,8 @@ summary.plain::-webkit-details-marker {
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* Mục đang có tiêu điểm không bị thanh trên và thanh nút dưới che khi dùng phím Tab. */
+  scroll-padding: 5rem 0 7rem;
 }
 
 body {
@@ -202,13 +207,13 @@ body {
   @apply btn bg-white text-brand-700 hover:bg-brand-50;
 }
 @utility btn-ghost {
-  @apply btn border border-slate-300 bg-surface text-ink hover:bg-track dark:border-slate-600;
+  @apply btn border border-edge/60 bg-surface text-ink hover:bg-track;
 }
 @utility btn-danger {
   @apply btn border border-red-300 bg-surface text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-300 dark:hover:bg-red-950;
 }
 @utility field {
-  @apply min-h-11 rounded-xl border border-slate-300 bg-surface px-3 text-base dark:border-slate-600;
+  @apply min-h-11 rounded-xl border border-edge bg-surface px-3 text-base;
 }
 
 /* Màu chuỗi dữ liệu cho biểu đồ (bảng màu đã kiểm tra mù màu; tối là các bước riêng, không đảo tự động). */

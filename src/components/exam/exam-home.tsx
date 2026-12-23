@@ -11,7 +11,8 @@ import type { ExamResult } from "@/lib/exam/score";
 import { formatClock } from "@/lib/reading/timing";
 import { ESTIMATE_NOTE, PART_NAMES } from "./exam-result";
 import { ScoreChart } from "./score-chart";
-import { Loading } from "../ui";
+import { HeroCard, PageLayout } from "../page-layout";
+import { EmptyState, Loading } from "../ui";
 
 /** Trang Thi thử: bắt đầu hoặc làm tiếp đề, lịch sử, biểu đồ tiến bộ, part yếu qua các lượt. */
 export function ExamHome() {
@@ -48,78 +49,85 @@ export function ExamHome() {
   });
   const weakest = partRates.filter((p) => p.rate !== null).sort((a, b) => a.rate! - b.rate!).slice(0, 2);
 
-  return (
-    <section aria-labelledby="tieu-de" className="space-y-6">
-      <div>
-        <h1 id="tieu-de" className="text-2xl font-bold">Thi thử</h1>
-        <p className="mt-1 text-soft">
-          Đề 200 câu theo cấu trúc chuẩn, {EXAM_MINUTES} phút: Nghe khoảng {LISTENING_MINUTES} phút (Part 1-4, mỗi bài phát một lần), Đọc làm trong thời gian còn lại. Đề lấy từ ngân hàng câu của app, ưu tiên câu bạn chưa gặp.
-        </p>
+  const hero = current ? (
+    <div className="space-y-3">
+      <HeroCard
+        eyebrow="Lượt đang làm dở"
+        title={`Đã trả lời ${Object.keys(current.answers).length}/200 câu, còn ${formatClock(Math.max(0, current.deadline - Date.now()))}`}
+        text="Đồng hồ vẫn chạy khi bạn rời trang, như đề thật. Hết giờ thì bài tự nộp khi mở lại."
+        action={{ href: "/thi-thu/lam/", label: "Làm tiếp" }}
+      />
+      <div className="flex flex-wrap items-center gap-2 text-sm">
+        {confirmDrop ? (
+          <>
+            <span className="text-soft">Bỏ lượt này thì không lưu điểm.</span>
+            <button type="button" className="btn-danger" onClick={() => void deleteExam(getDb(), current.id!).then(() => setConfirmDrop(false))}>Bỏ lượt</button>
+            <button type="button" className="btn-ghost" autoFocus onClick={() => setConfirmDrop(false)}>Giữ lại</button>
+          </>
+        ) : (
+          <button type="button" className="min-h-11 text-muted underline" onClick={() => setConfirmDrop(true)}>Bỏ lượt này để làm đề khác</button>
+        )}
       </div>
+    </div>
+  ) : (
+    <HeroCard
+      eyebrow={`${EXAM_MINUTES} phút · 200 câu`}
+      title={results.length ? "Làm một đề mới" : "Làm đề thi thử đầu tiên"}
+      text="Cần khoảng 2 tiếng liền và tai nghe. Nên tải gói âm thanh trước (Cài đặt, mục Dùng offline) để nghe giọng dựng sẵn."
+      action={{ onClick: () => void start(), label: busy ? "Đang tạo đề…" : "Bắt đầu thi", disabled: busy }}
+    />
+  );
 
-      {doing === undefined ? (
-        <Loading />
-      ) : current ? (
-        <div className="card space-y-3">
-          <h2 className="font-semibold">Lượt đang làm dở</h2>
-          <p className="text-sm text-soft">
-            Bắt đầu {new Date(current.startedAt).toLocaleString("vi-VN")} · đã trả lời {Object.keys(current.answers).length}/200 · còn {formatClock(Math.max(0, current.deadline - Date.now()))}
-          </p>
-          <p className="text-xs text-muted">Đồng hồ vẫn chạy khi bạn rời trang, như đề thật. Hết giờ thì bài tự nộp khi mở lại.</p>
-          <div className="flex flex-wrap gap-2">
-            <Link href="/thi-thu/lam/" className="btn-primary">Làm tiếp</Link>
-            {confirmDrop ? (
-              <>
-                <button type="button" className="btn-ghost text-red-700 dark:text-red-300" onClick={() => void deleteExam(getDb(), current.id!).then(() => setConfirmDrop(false))}>
-                  Xác nhận bỏ lượt (không lưu điểm)
-                </button>
-                <button type="button" className="btn-ghost" onClick={() => setConfirmDrop(false)}>Thôi</button>
-              </>
-            ) : (
-              <button type="button" className="btn-ghost" onClick={() => setConfirmDrop(true)}>Bỏ lượt này</button>
-            )}
-          </div>
-        </div>
-      ) : (
-        <div className="card space-y-3">
-          <h2 className="font-semibold">Làm một đề mới</h2>
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm sm:grid-cols-4">
+  return (
+    <PageLayout
+      title="Thi thử"
+      intro="Đề theo cấu trúc chuẩn, lấy từ ngân hàng câu của app, ưu tiên câu bạn chưa gặp."
+      aside={
+        <div className="card">
+          <h2 className="font-semibold">Cấu trúc đề</h2>
+          <ul className="mt-2 divide-y divide-line text-sm">
             {([1, 2, 3, 4, 5, 6, 7] as ExamPart[]).map((p) => (
-              <li key={p}>
-                Part {p}: {PART_QUESTIONS[p]} câu
+              <li key={p} className="flex justify-between gap-2 py-2">
+                <span>{PART_NAMES[p]}</span>
+                <span className="tabular-nums text-muted">{PART_QUESTIONS[p]} câu</span>
               </li>
             ))}
           </ul>
-          <p className="text-sm text-soft">Cần khoảng 2 tiếng liền, tai nghe, và nên tải gói âm thanh (Cài đặt → Dùng offline) để nghe bằng giọng dựng sẵn.</p>
-          <button type="button" className="btn-primary" disabled={busy} onClick={() => void start()}>
-            {busy ? "Đang tạo đề…" : "Bắt đầu thi (120 phút)"}
-          </button>
+          <p className="mt-2 text-sm text-muted">Nghe khoảng {LISTENING_MINUTES} phút, mỗi bài phát một lần. Đọc làm trong thời gian còn lại.</p>
         </div>
-      )}
+      }
+    >
+      {doing === undefined || done === undefined ? <Loading /> : hero}
 
-      {results.length > 0 && (
+      {done !== undefined && (
         <div className="card space-y-3">
-          <h2 className="font-semibold">Tiến bộ</h2>
-          <ScoreChart points={results.map(({ row, r }) => ({ at: row.startedAt, listening: r.listening, reading: r.reading }))} />
-          <p className="text-xs text-muted">{ESTIMATE_NOTE}</p>
-          {weakest.length > 0 && (
-            <p className="text-sm">
-              Part yếu nhất ({recent.length} lượt gần nhất):{" "}
-              {weakest.map((w, i) => (
-                <span key={w.part}>
-                  {i > 0 && ", "}
-                  <strong>{PART_NAMES[w.part]}</strong> {Math.round(w.rate! * 100)}%
-                </span>
-              ))}
-              . Luyện thêm ở trang {weakest[0].part <= 4 ? <Link href="/nghe/" className="underline">Nghe</Link> : <Link href="/doc/" className="underline">Đọc</Link>}.
-            </p>
+          <h2 className="text-lg font-semibold">Tiến bộ</h2>
+          {results.length === 0 ? (
+            <EmptyState icon="progress">Làm xong một đề, điểm ước lượng Nghe và Đọc của bạn sẽ hiện thành biểu đồ ở đây.</EmptyState>
+          ) : (
+            <>
+              <ScoreChart points={results.map(({ row, r }) => ({ at: row.startedAt, listening: r.listening, reading: r.reading }))} />
+              <p className="text-xs text-muted">{ESTIMATE_NOTE}</p>
+              {weakest.length > 0 && (
+                <p className="text-sm">
+                  Part yếu nhất ({recent.length} lượt gần nhất):{" "}
+                  {weakest.map((w, i) => (
+                    <span key={w.part}>
+                      {i > 0 && ", "}
+                      <strong>{PART_NAMES[w.part]}</strong> {Math.round(w.rate! * 100)}%
+                    </span>
+                  ))}
+                  . Luyện thêm ở trang {weakest[0].part <= 4 ? <Link href="/nghe/" className="underline">Nghe</Link> : <Link href="/doc/" className="underline">Đọc</Link>}.
+                </p>
+              )}
+            </>
           )}
         </div>
       )}
 
       {results.length > 0 && (
         <div className="card">
-          <h2 className="font-semibold">Lịch sử</h2>
+          <h2 className="text-lg font-semibold">Lịch sử</h2>
           <table className="mt-2 w-full text-sm">
             <thead className="text-left text-xs text-muted">
               <tr>
@@ -134,7 +142,7 @@ export function ExamHome() {
               {[...results].reverse().map(({ row, r }) => (
                 <tr key={row.id} className="border-t border-line">
                   <td className="py-2">
-                    <Link href={`/thi-thu/ket-qua/?id=${row.id}`} className="underline">Lượt {results.findIndex((x) => x.row.id === row.id) + 1}</Link>
+                    <Link href={`/thi-thu/ket-qua/?id=${row.id}`} className="inline-flex min-h-9 items-center underline">Lượt {results.findIndex((x) => x.row.id === row.id) + 1}</Link>
                   </td>
                   <td className="py-2">{new Date(row.startedAt).toLocaleDateString("vi-VN")}</td>
                   <td className="py-2 text-right">~{r.listening}</td>
@@ -146,6 +154,6 @@ export function ExamHome() {
           </table>
         </div>
       )}
-    </section>
+    </PageLayout>
   );
 }

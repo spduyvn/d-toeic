@@ -43,8 +43,8 @@ function TallyList({ items, name, href, limit = 5 }: { items: Tally[]; name: (k:
     <ul className="mt-2 space-y-2 text-sm">
       {items.slice(0, limit).map((t) => (
         <li key={t.key}>
-          <div className="flex justify-between gap-2">
-            {href ? <Link href={href(t.key)} className="font-medium underline">{name(t.key)}</Link> : <span className="font-medium">{name(t.key)}</span>}
+          <div className="flex items-center justify-between gap-2">
+            {href ? <Link href={href(t.key)} className="inline-flex min-h-9 items-center font-medium underline">{name(t.key)}</Link> : <span className="font-medium">{name(t.key)}</span>}
             <span className="tabular-nums text-muted">
               {t.correct}/{t.total}
             </span>
@@ -107,8 +107,8 @@ export function ExamResultPage() {
   return (
     <section className="space-y-5">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">Kết quả thi thử</h1>
-        <Link href="/thi-thu/" className="text-sm text-muted underline">Về Thi thử</Link>
+        <h1 className="text-2xl font-bold sm:text-3xl">Kết quả thi thử</h1>
+        <Link href="/thi-thu/" className="inline-flex min-h-11 items-center text-sm text-muted underline">Về Thi thử</Link>
       </div>
       <p className="text-sm text-soft">
         {new Date(row.startedAt).toLocaleString("vi-VN")} · làm trong {formatClock(used)} · trả lời {r.answered}/200 câu
@@ -143,8 +143,8 @@ export function ExamResultPage() {
           )}
         </div>
         <div className="card">
-          <h2 className="font-semibold">Chủ đề từ vựng yếu nhất</h2>
-          <TallyList items={r.groups} name={groupName} href={(k) => `/tu-vung/chu-de/?id=${k}`} />
+          <h2 className="font-semibold">Nhóm từ vựng yếu nhất</h2>
+          <TallyList items={r.groups} name={groupName} href={(k) => `/tu-vung/#nhom-${k}`} />
         </div>
         <div className="card sm:col-span-2">
           <h2 className="font-semibold">Dạng câu hỏi yếu nhất</h2>
@@ -162,8 +162,8 @@ export function ExamResultPage() {
               </button>
             ))}
           </div>
-          <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={only === "tat-ca"} onChange={(e) => setOnly(e.target.checked ? "tat-ca" : "sai")} />
+          <label className="flex min-h-11 items-center gap-2 text-sm">
+            <input type="checkbox" className="size-5 accent-brand-600" checked={only === "tat-ca"} onChange={(e) => setOnly(e.target.checked ? "tat-ca" : "sai")} />
             Hiện cả câu đúng ({PART_QUESTIONS[part]} câu)
           </label>
           {shown.length === 0 && <p className="text-sm">Không sai câu nào ở part này.</p>}

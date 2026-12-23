@@ -21,22 +21,26 @@ export function PageLayout({ title, intro, aside, children }: { title: string; i
   );
 }
 
-interface HeroAction {
-  href: string;
-  label: string;
-}
+/** Việc chính: liên kết, hoặc nút khi phải làm gì đó trước rồi mới sang trang (tạo đề thi). */
+type HeroAction = { href: string; label: string } | { onClick: () => void; label: string; disabled?: boolean };
 
 /** Thẻ nổi bật: mỗi trang chính có đúng một thẻ, chứa việc nên bấm trước. */
-export function HeroCard({ eyebrow, title, text, action, secondary }: { eyebrow: string; title: string; text?: ReactNode; action: HeroAction; secondary?: HeroAction }) {
+export function HeroCard({ eyebrow, title, text, action, secondary }: { eyebrow: string; title: string; text?: ReactNode; action: HeroAction; secondary?: { href: string; label: string } }) {
   return (
-    <div className="rounded-2xl bg-brand-600 p-5 text-white dark:bg-brand-700">
+    <div className="rounded-2xl bg-brand-600 p-5 text-white dark:bg-brand-700 [&_:focus-visible]:outline-white">
       <p className="text-sm font-medium text-brand-100">{eyebrow}</p>
       <h2 className="mt-1 text-xl font-bold text-balance sm:text-2xl">{title}</h2>
       {text && <p className="mt-1.5 max-w-prose text-brand-50">{text}</p>}
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-        <Link href={action.href} className="btn-hero min-h-12 px-6 text-base max-sm:w-full">
-          {action.label} <Icon name="arrowRight" />
-        </Link>
+        {"href" in action ? (
+          <Link href={action.href} className="btn-hero min-h-12 px-6 text-base max-sm:w-full">
+            {action.label} <Icon name="arrowRight" />
+          </Link>
+        ) : (
+          <button type="button" disabled={action.disabled} onClick={action.onClick} className="btn-hero min-h-12 px-6 text-base max-sm:w-full">
+            {action.label} <Icon name="arrowRight" />
+          </button>
+        )}
         {secondary && (
           <Link href={secondary.href} className="inline-flex min-h-11 items-center text-sm font-medium text-white underline underline-offset-4 max-sm:mx-auto">
             {secondary.label}

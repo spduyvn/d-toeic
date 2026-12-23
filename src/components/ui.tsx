@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { IconName } from "@/lib/icons";
 import type { Skill } from "@/lib/placement/bank";
 import { Icon } from "./icon";
 
@@ -23,6 +24,19 @@ export function Loading({ rows = 3 }: { rows?: number }) {
       {Array.from({ length: rows }, (_, i) => (
         <div key={i} aria-hidden className="h-24 animate-pulse rounded-2xl bg-track/60" />
       ))}
+    </div>
+  );
+}
+
+/** Trạng thái trống: nói vì sao chưa có gì và việc nên làm để có. */
+export function EmptyState({ icon, children, action }: { icon: IconName; children: ReactNode; action?: ReactNode }) {
+  return (
+    <div className="flex flex-col items-center gap-3 py-3 text-center">
+      <span className="grid size-12 place-items-center rounded-full bg-track text-muted">
+        <Icon name={icon} className="size-6" />
+      </span>
+      <p className="max-w-prose text-soft text-balance">{children}</p>
+      {action}
     </div>
   );
 }
@@ -60,7 +74,7 @@ export function SkillIcon({ skill, done = false }: { skill: Skill; done?: boolea
 export type ChoiceState = "idle" | "selected" | "correct" | "wrong" | "dimmed";
 /** Màu viền/nền loại trừ nhau theo trạng thái: hai lớp cùng thuộc tính sẽ đè nhau theo thứ tự trong CSS chứ không theo thứ tự viết. */
 const CHOICE: Record<ChoiceState, string> = {
-  idle: "border-slate-300 bg-surface hover:border-brand-500 dark:border-slate-600",
+  idle: "border-edge bg-surface hover:border-brand-500",
   selected: "border-brand-600 bg-brand-50 ring-2 ring-brand-500 dark:border-brand-500 dark:bg-brand-900/40",
   correct: "border-emerald-600 bg-emerald-50 dark:border-emerald-500 dark:bg-emerald-950",
   wrong: "border-red-600 bg-red-50 dark:border-red-500 dark:bg-red-950",

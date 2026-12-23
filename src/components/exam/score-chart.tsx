@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCursor, useWidth } from "../chart";
 
 export interface ScorePoint {
   at: number;
@@ -8,82 +8,68 @@ export interface ScorePoint {
   reading: number;
 }
 
-const W = 320;
-const H = 180;
-const PAD = { l: 34, r: 44, t: 12, b: 24 };
+const H = 210;
+const PAD = { l: 34, t: 12, b: 26 };
 const SERIES = [
-  { key: "listening", name: "Nghe", stroke: "stroke-[#257de0] dark:stroke-[#338ced]", fill: "fill-[#257de0] dark:fill-[#338ced]" },
-  { key: "reading", name: "Đọc", stroke: "stroke-[#f47230] dark:stroke-[#e76624]", fill: "fill-[#f47230] dark:fill-[#e76624]" },
+  { key: "listening", name: "Nghe", color: "var(--series-1)" },
+  { key: "reading", name: "Đọc", color: "var(--series-2)" },
 ] as const;
 
-/** Biểu đồ đường điểm Nghe và Đọc qua các lượt thi (thang 5-495). Rê hoặc chạm vào lượt để xem số. */
+/** Biểu đồ đường điểm Nghe và Đọc qua các lượt thi (thang 5-495). Rê, chạm hoặc dùng mũi tên để xem số từng lượt. */
 export function ScoreChart({ points }: { points: ScorePoint[] }) {
-  const [hover, setHover] = useState<number | null>(null);
+  const { ref, width: W } = useWidth(320);
   const n = points.length;
-  const x = (i: number) => PAD.l + (n === 1 ? (W - PAD.l - PAD.r) / 2 : (i * (W - PAD.l - PAD.r)) / (n - 1));
-  const y = (v: number) => PAD.t + (1 - v / 495) * (H - PAD.t - PAD.b);
-  const h = hover ?? n - 1;
-  const p = points[h];
+  const describe = (i: number) => {
+    const p = points[i];
+    return `Lượt ${i + 1} · ${new Date(p.at).toLocaleDateString("vi-VN")} · Nghe ~${p.listening} · Đọc ~${p.reading} · Tổng ~${p.listening + p.reading}`;
+  };
+  const { at, active, pick, svgProps } = useCursor(n, `Điểm ước lượng qua ${n} lượt thi`, describe);
   const last = points[n - 1];
+  const y = (v: number) => PAD.t + (1 - v / 495) * (H - PAD.t - PAD.b);
   // Nhãn ở cuối đường chỉ hiện khi hai điểm cuối cách nhau đủ xa (không thì đã có chú thích phía trên).
-  const endLabels = Math.abs(y(last.listening) - y(last.reading)) >= 12;
+  const endLabels = Math.abs(y(last.listening) - y(last.reading)) >= 15;
+  const right = W - (endLabels ? 46 : 12);
+  const span = right - PAD.l;
+  const x = (i: number) => PAD.l + (n === 1 ? span / 2 : (i * span) / (n - 1));
+  // Nhiều lượt thì bớt số dưới trục cho khỏi chồng chữ.
+  const every = Math.ceil(n / Math.max(1, Math.floor(span / 24)));
+  const slot = n === 1 ? span : span / (n - 1);
 
   return (
-    <figure className="space-y-2">
-      <div className="flex flex-wrap items-center gap-4 text-sm">
+    <figure className="viz-root space-y-2">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
         {SERIES.map((s) => (
           <span key={s.key} className="flex items-center gap-1.5">
-            <svg width="16" height="8" aria-hidden>
-              <line x1="0" y1="4" x2="16" y2="4" className={s.stroke} strokeWidth="2" />
-            </svg>
+            <span aria-hidden className="h-0.5 w-4 rounded" style={{ background: s.color }} />
             {s.name}
           </span>
         ))}
-        <span className="ml-auto tabular-nums text-soft" aria-live="polite">
-          Lượt {h + 1} · {new Date(p.at).toLocaleDateString("vi-VN")} · Nghe ~{p.listening} · Đọc ~{p.reading} · Tổng ~{p.listening + p.reading}
-        </span>
+        <span className="tabular-nums text-soft sm:ml-auto">{describe(at)}</span>
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="max-h-72 w-full" role="img" aria-label={`Điểm ước lượng qua ${n} lượt thi`} onMouseLeave={() => setHover(null)}>
-        {[0, 100, 200, 300, 400, 495].map((v) => (
-          <g key={v}>
-            <line x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)} className="stroke-line" strokeWidth="1" />
-            <text x={PAD.l - 6} y={y(v) + 3} textAnchor="end" className="fill-muted text-[9px]">
-              {v}
-            </text>
-          </g>
-        ))}
-        {points.map((pt, i) => (
-          <text key={pt.at} x={x(i)} y={H - 8} textAnchor="middle" className="fill-muted text-[9px]">
-            {i + 1}
-          </text>
-        ))}
-        {hover !== null && <line x1={x(h)} x2={x(h)} y1={PAD.t} y2={H - PAD.b} className="stroke-slate-400" strokeWidth="1" strokeDasharray="2 2" />}
-        {SERIES.map((s) => (
-          <g key={s.key}>
-            {n > 1 && <polyline points={points.map((pt, i) => `${x(i)},${y(pt[s.key])}`).join(" ")} className={s.stroke} fill="none" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />}
-            {points.map((pt, i) => (
-              <circle key={pt.at} cx={x(i)} cy={y(pt[s.key])} r={i === h ? 4.5 : 3.5} className={`${s.fill} stroke-surface`} strokeWidth="2" />
-            ))}
-            {endLabels && <text x={x(n - 1) + 8} y={y(points[n - 1][s.key]) + 3} className="fill-ink text-[10px] font-semibold">
-              {s.name}
-            </text>}
-          </g>
-        ))}
-        {points.map((pt, i) => (
-          <rect
-            key={pt.at}
-            x={x(i) - (W - PAD.l - PAD.r) / Math.max(1, n - 1) / 2}
-            width={(W - PAD.l - PAD.r) / Math.max(1, n - 1)}
-            y={0}
-            height={H}
-            fill="transparent"
-            onMouseEnter={() => setHover(i)}
-            onClick={() => setHover(i)}
-          >
-            <title>{`Lượt ${i + 1}: Nghe ~${pt.listening}, Đọc ~${pt.reading}`}</title>
-          </rect>
-        ))}
-      </svg>
+      <div ref={ref}>
+        <svg width={W} height={H} className="block max-w-full touch-pan-y rounded-lg" {...svgProps}>
+          {[0, 100, 200, 300, 400, 495].map((v) => (
+            <g key={v}>
+              <line x1={PAD.l} x2={right} y1={y(v)} y2={y(v)} className="stroke-line" />
+              <text x={PAD.l - 7} y={y(v) + 4} textAnchor="end" className="fill-muted text-xs tabular-nums">{v}</text>
+            </g>
+          ))}
+          {points.map((pt, i) => ((n - 1 - i) % every === 0 ? <text key={pt.at} x={x(i)} y={H - 7} textAnchor="middle" className="fill-muted text-xs tabular-nums">{i + 1}</text> : null))}
+          {active && <line x1={x(at)} x2={x(at)} y1={PAD.t} y2={H - PAD.b} className="stroke-edge" strokeDasharray="3 3" />}
+          {SERIES.map((s) => (
+            <g key={s.key}>
+              {n > 1 && <polyline points={points.map((pt, i) => `${x(i)},${y(pt[s.key])}`).join(" ")} stroke={s.color} fill="none" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />}
+              {points.map((pt, i) => (
+                <circle key={pt.at} cx={x(i)} cy={y(pt[s.key])} r={i === at ? 6 : 4.5} fill={s.color} className="stroke-surface" strokeWidth="2" />
+              ))}
+              {endLabels && <text x={x(n - 1) + 11} y={y(last[s.key]) + 4} className="fill-ink text-xs font-semibold">{s.name}</text>}
+            </g>
+          ))}
+          {points.map((pt, i) => (
+            <rect key={pt.at} x={x(i) - slot / 2} width={slot} y={0} height={H} fill="transparent" onPointerEnter={() => pick(i)} onPointerDown={() => pick(i)} />
+          ))}
+        </svg>
+      </div>
     </figure>
   );
 }

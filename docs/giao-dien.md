@@ -53,3 +53,15 @@ Các đường dẫn trong `FOCUS_PATHS` (`src/lib/nav.ts`) là màn học: `App
 - `FocusLoading`: khung chờ vẫn có nút thoát.
 
 Trả lời xong thì lời giải tự cuộn vào tầm nhìn và chữ "Đúng" hoặc "Sai" hiện cạnh nút Tiếp. Thẻ từ trong phiên học dùng `brief`: họ từ, đồng nghĩa và cụm đi kèm thu gọn.
+
+## Biểu đồ và trang Tiến độ
+
+- Biểu đồ dùng `useWidth` và `useCursor` (`src/components/chart.tsx`): vẽ theo pixel thật nên chữ luôn 12px, không co giãn bằng `viewBox`. Con trỏ nhận rê, chạm và mũi tên trái phải; cả biểu đồ là một điểm dừng Tab, trình đọc màn hình nghe số liệu của mốc đang chọn. Màu chuỗi lấy từ `.viz-root`.
+- Lộ trình là đường dọc bốn nút; chỉ chặng đang học mở mục tiêu. Lịch học, huy hiệu và mục tiêu còn xa nhất tính bằng hàm thuần (`studyCalendar`, `splitBadges`, `weakestGoal` trong `lib/plan/progress.ts`).
+- Chỗ chưa có dữ liệu dùng `EmptyState` (`ui.tsx`): nói khi nào sẽ có gì, kèm nút nếu có việc nên làm.
+
+## Trợ năng
+
+- Chữ đạt 4,5:1, viền ô nhập và phương án (`edge`) đạt 3:1, ở cả hai nền (`theme.test.ts`). Đừng làm mờ chữ bằng `opacity`.
+- Sang câu mới thì tiêu điểm vào câu hỏi; `scroll-padding` giữ mục đang có tiêu điểm khỏi bị thanh trên và thanh nút dưới che.
+- Liên kết đứng riêng cao ít nhất 36px, nút 44px. Tiêu đề không nhảy cấp (`WordCard` có `heading`).

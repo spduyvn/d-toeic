@@ -13,6 +13,7 @@ import { ChoiceView } from "../choice-view";
 import { Clock, useRemaining } from "../reading/countdown";
 import { Passage } from "./passage";
 import { FocusHeader, FocusLoading, SessionSummary } from "../focus";
+import { EmptyState } from "../ui";
 
 export type PracticeMode = "bai-tap" | "part5" | "part6" | "yeu";
 
@@ -95,9 +96,10 @@ export function PracticeRunner({ mode, topic, timed = false }: { mode: PracticeM
     return (
       <section>
         {header}
-        <div className="card space-y-3">
-          <p>{mode === "yeu" ? "Chưa có chủ điểm yếu nào. Làm thêm Part 5 để app biết bạn hay sai ở đâu." : "Không có câu nào cho lựa chọn này."}</p>
-          <Link href="/ngu-phap/" className="btn-primary">Về trang Ngữ pháp</Link>
+        <div className="card">
+          <EmptyState icon="grammar" action={<Link href="/ngu-phap/luyen/?che-do=part5" className="btn-primary">Luyện 10 câu Part 5</Link>}>
+            {mode === "yeu" ? "Chưa có chủ điểm yếu nào. Làm thêm Part 5 để app biết bạn hay sai ở đâu." : "Không có câu nào cho lựa chọn này."}
+          </EmptyState>
         </div>
       </section>
     );
