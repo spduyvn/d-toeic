@@ -35,7 +35,7 @@ Ván ngắn 1-3 phút ở `/tu-vung/tro-choi/`, màn chơi `/tu-vung/tro-choi/ch
 
 Plan ba bước: 1 phần dùng chung và đường đua Đúng hay sai ✅; 2 Sinh tồn (chạy trốn) và Chữ rơi (kho hàng); 3 Ghép cặp (kéo co, hành lý sân bay) và Xếp chữ (toa tàu).
 
-- Bốn nhân vật và ba map vẽ bằng SVG trong code (`racer-art.tsx`, `map-art.tsx`), dữ liệu và câu thoại ở `lib/games/racers.ts`. Nhân vật hư cấu: chỉ mượn trang phục, không vẽ giống mặt hay ghi tên, biển số của người thật.
+- Bốn nhân vật và ba map vẽ bằng SVG trong code (`racer-art.tsx`, `map-art.tsx`), dữ liệu và câu thoại ở `lib/games/racers.ts`. Nhân vật hư cấu: mã `ti` là Mini School, `thay` là Rose Teacher (mã đã lưu trong cài đặt, không đổi). Chỉ mượn trang phục, không vẽ giống mặt hay ghi tên, biển số của người thật.
 - Mỗi lớp nền là ô 400×130 lặp lại; vật không được tràn mép phải. Vị trí xe do `racePositions` tính từ chênh lệch điểm, luật chơi không đổi.
 - Chuyển động dùng các lớp `race-*` trong `globals.css`, tự tắt khi giảm chuyển động; hiệu ứng bằng JS phải hỏi `calmMotion()`.
 - Âm thanh tạo bằng Web Audio (`lib/games/game-sound.ts`), tắt bằng cài đặt `gameSound`. Đếm ngược 3 giây chạy trước khi tính giờ, cho cả hai game đấu.

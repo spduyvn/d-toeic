@@ -66,25 +66,31 @@ const ART: Record<RacerId, ReactNode> = {
   ),
   thay: (
     <>
-      <path d="M40 58q0-16 14-17t15 17z" fill="#f97316" stroke={INK} strokeWidth="2" />
-      <g fill="#fef08a"><circle cx="47" cy="50" r="2.5" /><circle cx="56" cy="46" r="2.5" /><circle cx="62" cy="54" r="2.5" /></g>
-      <path d="M64 50l14 2" stroke="#f97316" strokeWidth="7" strokeLinecap="round" />
-      <path d="M78 58l5-13" stroke={INK} strokeWidth="3.5" strokeLinecap="round" />
-      <circle cx="80" cy="51" r="4" fill={SKIN} stroke={INK} strokeWidth="1.5" />
-      <path d="M84 57l9-17 5 1-6 17z" fill="#bae6fd" stroke={INK} strokeWidth="2" strokeLinejoin="round" opacity=".9" />
-      <path d="M4 60q1-6 8-6h18l6 4h50l22 4q9 2 9 11v7q0 3-4 3H8q-4 0-4-4z" fill="#0d9488" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
-      <path d="M6 69h110" stroke="#ccfbf1" strokeWidth="3" />
-      <path d="M44 62v18M76 62v18" stroke={INK} strokeWidth="1.5" opacity=".5" />
-      <circle cx="111" cy="67" r="4" fill="#fef9c3" stroke={INK} strokeWidth="1.5" />
-      <path d="M14 76l8-3-1 7zM88 76l7 2-6 4z" fill="#a16207" opacity=".7" />
-      <Wheel x={27} y={84} r={11} />
-      <Wheel x={94} y={84} r={11} />
-      <Face x={56} y={27}>
-        <path d="M-12-5q2-10 14-9 9 1 11 8-12-4-25 1z" fill="#e5e7eb" stroke={INK} strokeWidth="1.8" />
-        <circle cx="-2" cy="-17" r="5" fill="#e5e7eb" stroke={INK} strokeWidth="1.8" />
-        <path d="M-6 6q8-3 18 0-1 13-7 17-8-4-11-17z" fill="#f3f4f6" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
-        <path d="M1-5h5M8-5h5" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />
-        <path d="M3 9q3 2 6 0" stroke={INK} strokeWidth="1.5" fill="none" />
+      <path d="M30 40q8-4 11 3l3 17H28z" fill="#f5efe2" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <path d="M40 60q-1-18 14-19 15 1 16 19z" fill="#fff" stroke={INK} strokeWidth="2" />
+      <path d="M60 48l10 5" stroke={INK} strokeWidth="10" strokeLinecap="round" />
+      <path d="M60 48l10 5" stroke="#fff" strokeWidth="6.5" strokeLinecap="round" />
+      <path d="M71 53l9-2" stroke={INK} strokeWidth="7.5" strokeLinecap="round" />
+      <path d="M71 53l9-2" stroke={SKIN} strokeWidth="4.5" strokeLinecap="round" />
+      <path d="M75 49l1 6" stroke="#eab308" strokeWidth="3" />
+      <path d="M78 59l5-14" stroke={INK} strokeWidth="3.5" strokeLinecap="round" />
+      <circle cx="81" cy="51" r="4" fill={SKIN} stroke={INK} strokeWidth="1.5" />
+      <path d="M84 57l10-19 5 1-6 18z" fill="#bae6fd" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" opacity=".9" />
+      <path d="M4 61q1-7 8-7h20l6 4h50l22 3q9 2 9 11v8q0 3-4 3H8q-4 0-4-4z" fill="#f8fafc" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M6 70h112v10q0 2-3 2H8q-3 0-3-3z" fill="#1e2a4a" />
+      <path d="M5 69h113" stroke="#eab308" strokeWidth="2" />
+      <path d="M44 60v21M78 60v21" stroke={INK} strokeWidth="1.5" opacity=".5" />
+      <path d="M68 64h6" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
+      <g stroke="#7f1d1d" strokeWidth="1"><path d="M60 77l-7 3 2-5zM62 77l7 3-2-5z" fill="#16a34a" /><circle cx="61" cy="73" r="6" fill="#e11d48" /><path d="M58 73q3-5 6 0-3 4-5 1 1-3 3-1" fill="none" strokeWidth="1.3" /></g>
+      <circle cx="112" cy="66" r="4" fill="#fef9c3" stroke={INK} strokeWidth="1.5" />
+      <Wheel x={26} y={84} r={11} />
+      <Wheel x={96} y={84} r={11} />
+      <Face x={56} y={25}>
+        <path d="M-13 1l-1-8q1-10 10-12 11-4 18 3l-1 6q-10-3-20 2l-3 9z" fill="#111827" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+        <path d="M-6-13q8-5 17-2" fill="none" stroke="#4b5563" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M-12-2h12" stroke="#eab308" strokeWidth="1.8" />
+        <path d="M-2-5h16v5q-1 3-4 3-2 0-3-3-2 3-5 3-4-1-4-4z" fill="#1c1917" stroke="#eab308" strokeWidth="1.6" strokeLinejoin="round" />
+        <path d="M1 6h9q-1 5-5 5-3 0-4-5z" fill="#fff" stroke={INK} strokeWidth="1.5" strokeLinejoin="round" />
       </Face>
     </>
   ),

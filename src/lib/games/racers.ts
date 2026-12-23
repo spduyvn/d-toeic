@@ -13,13 +13,13 @@ export interface Racer {
 
 export const RACERS: Record<RacerId, Racer> = {
   ti: {
-    name: "Tí Tốc Độ",
+    name: "Mini School",
     blurb: "Mũ trắng áo bò, xe xanh",
-    lines: { lead: ["Hít khói nha!", "Xe độ mà lị!"], behind: ["Nhường tí thôi!", "Chờ sang số đã!"], win: ["Về nhất, mũ vẫn trắng tinh!"], lose: ["Hết xăng chứ không hết tài."] },
+    lines: { lead: ["Hít khói nha!", "Xe độ mà lị!"], behind: ["Nhường chút thôi!", "Chờ sang số đã!"], win: ["Về nhất, mũ vẫn trắng tinh!"], lose: ["Hết xăng chứ không hết tài."] },
   },
   thay: {
-    name: "Thầy Đạo Lý",
-    blurb: "Mui trần cũ, tâm rất tĩnh",
+    name: "Rose Teacher",
+    blurb: "Kính vàng, mui trần trắng",
     lines: { lead: ["Đời là đường đua.", "Chậm do tâm chưa tĩnh."], behind: ["Đi sau để ngắm cảnh.", "Nhanh chưa chắc tới."], win: ["Có học, có đến đích."], lose: ["Thua một ván, ngộ một từ."] },
   },
   coba: {
