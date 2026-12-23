@@ -9,15 +9,15 @@ import { ScoreChips } from "../fx/score-chips";
 import { Banner, CountdownOverlay, useStage } from "../fx/use-stage";
 import { INK } from "../race/racer-art";
 import type { RaceEnd, RaceEvent } from "../race/race-scene";
-import { RunnerArt } from "./runner-art";
+import { Fan, Hero } from "./hero";
 
 const rnd = Math.random;
-/** Mép ngoài của hai người (% chiều ngang) khi hòa; người rộng 80px, tay nắm dây cách mép 50px. */
-const EDGE = 14;
-const HAND = 50;
+/** Mép ngoài của hai người (% chiều ngang) khi hòa; khung người rộng 96px, tay nắm dây cách mép 57px. */
+const EDGE = 11;
+const HAND = 57;
 
 const CROWD = ["#f43f5e", "#0ea5e9", "#facc15", "#a855f7", "#22c55e", "#fb923c", "#ec4899", "#14b8a6"];
-/** Sân đình ngày hội: lũy tre, mái đình, cờ và hàng người cổ vũ. */
+/** Sân đình ngày hội: lũy tre, mái đình, cờ. */
 const Village = () => (
   <svg viewBox="0 0 360 130" preserveAspectRatio="xMidYMax slice" className="absolute inset-x-0 bottom-14 h-[130px] w-full" aria-hidden>
     <path d="M0 90q60-40 130-14t120-10 110 6v58H0z" fill="#86efac" />
@@ -27,13 +27,6 @@ const Village = () => (
     <path d="M168 86h24v30h-24z" fill="#7f1d1d" /><path d="M140 84v32M220 84v32" stroke="#b45309" strokeWidth="5" />
     <path d="M56 58q124 26 248 0" fill="none" stroke="#1f2937" strokeWidth="1.5" />
     {[70, 98, 126, 154, 182, 210, 238, 266].map((x, i) => <path key={x} d={`M${x} ${61 + 8 * Math.sin(((x - 56) / 248) * Math.PI)}h16l-8 14z`} fill={CROWD[i]} />)}
-    {Array.from({ length: 16 }, (_, i) => (
-      <g key={i} className="tug-crowd" style={{ animationDelay: `${-(i * 0.17) % 0.5}s` }}>
-        <path d={`M${3 + i * 23} 132q0-20 9-20t9 20z`} fill={CROWD[(i * 3) % 8]} stroke={INK} strokeWidth="1.2" />
-        <circle cx={12 + i * 23} cy="107" r="6" fill="#f6c39c" stroke={INK} strokeWidth="1.2" />
-        <path d={`M${6 + i * 23} 106q0-7 6-7t6 7q-6-3-12 0z`} fill={i % 4 ? "#1f2937" : "#fde68a"} />
-      </g>
-    ))}
   </svg>
 );
 
@@ -54,6 +47,13 @@ interface Props {
   end: RaceEnd | null;
   count: number;
 }
+
+/** Người kéo dây: ngả ra sau, ngã thì nằm soài. */
+const Puller = ({ id, down }: { id: RacerId; down: boolean }) => (
+  <div className={down ? "" : "origin-bottom -rotate-14"}>
+    <div className={down ? "" : "tug-strain"}><Hero id={id} pose={down ? "down" : "pull"} className="race-outline w-full" /></div>
+  </div>
+);
 
 /** Kéo co qua vũng bùn: hơn điểm thì dây về phía mình, hết giờ ai thua điểm thì ngã xuống bùn. */
 export function TugScene({ me, rival, left, running, event, end, count }: Props) {
@@ -91,7 +91,7 @@ export function TugScene({ me, rival, left, running, event, end, count }: Props)
 
   useEffect(() => {
     if (!end) return;
-    shout(end === "me" ? "THẮNG RỒI!" : end === "draw" ? "BẤT PHÂN THẮNG BẠI!" : "NGÃ XUỐNG BÙN!", end === "rival" ? "red" : "gold");
+    shout(end === "me" ? "THẮNG RỒI!" : end === "draw" ? "BẤT PHÂN THẮNG BẠI!" : "NGÃ BÙN RỒI!", end === "rival" ? "red" : "gold");
     // Bùn bắn lên đúng lúc người thua vừa trượt tới vũng
     const splash = end === "draw" ? undefined : setTimeout(() => fx.current?.emit((w, h) => mud(w / 2, h - 26, rnd)), 420);
     const pop = () => fx.current?.emit((w, h) => [...firework(w * (0.15 + 0.7 * rnd()), h * (0.12 + 0.3 * rnd()), rnd), ...confetti(w, rnd)]);
@@ -104,26 +104,31 @@ export function TugScene({ me, rival, left, running, event, end, count }: Props)
 
   const meDown = end === "rival";
   const rivalDown = end === "me";
-  const person = "absolute bottom-3 w-20 transition-all duration-500 ease-out";
-  // Ngã thì trượt vào giữa vũng và nằm ngửa ra
-  const fallen = { left: "calc(50% - 40px)", transform: "translateY(26px) rotate(-70deg)" };
+  const person = "absolute bottom-3 w-24 transition-all duration-500 ease-out";
+  // Ngã thì trượt vào giữa vũng
+  const fallen = { left: "calc(50% - 48px)", transform: "translateY(6px)" };
   return (
     <div className={`relative h-48 overflow-hidden rounded-2xl border border-line bg-[linear-gradient(#38bdf8,#e0f2fe)] select-none ${running || end ? "" : "race-paused"}`}>
       <div ref={stage} aria-hidden className="absolute inset-0">
         <Village />
+        {Array.from({ length: 9 }, (_, i) => (
+          <div key={i} className="tug-crowd absolute bottom-12 w-11 sm:w-13" style={{ left: `${i * 11.6 - 3}%`, animationDelay: `${-(i * 0.17) % 0.5}s` }}>
+            <Fan n={i} cheer={!!end || i % 3 === 1} className="w-full" />
+          </div>
+        ))}
         <div className="absolute inset-x-0 bottom-0 h-14 border-t-4 border-[#a16207] bg-[#d6a35c]" />
         <svg viewBox="0 0 100 40" preserveAspectRatio="none" className="absolute bottom-1 left-[34%] h-10 w-[32%]">
           <path d="M4 20Q8 4 34 6t38-1 24 14-20 17-44 0T4 20z" fill="#5b3413" stroke="#3f230c" strokeWidth="2" /><path d="M22 16q14-6 28-2M52 26q12 4 24-3" fill="none" stroke="#a87445" strokeWidth="2" />
         </svg>
         <div ref={team} className="absolute inset-0">
-          <div className={`absolute bottom-[4.4rem] h-1.5 rounded-full border border-[#451a03] bg-[#fcd34d] transition-all duration-500 ease-out ${end && end !== "draw" ? "opacity-0" : ""}`} style={{ left: `calc(${EDGE - shift}% + ${HAND}px)`, right: `calc(${EDGE + shift}% + ${rival ? HAND : 66}px)` }} />
-          <div className="absolute bottom-[3.5rem] h-7 w-2 rounded-b-full border border-black bg-red-600 transition-all duration-500 ease-out" style={{ left: `calc(${50 - shift}% - 4px)`, opacity: end && end !== "draw" ? 0 : 1 }} />
-          <div className={`${person} ${rival?.ghost ? "opacity-55 grayscale" : ""}`} style={rivalDown ? { ...fallen, transform: "translateY(26px) rotate(70deg)" } : { left: `calc(${100 - EDGE - shift}% - 80px)` }}>
-            {rival ? <div className="-scale-x-100"><div className="tug-strain"><RunnerArt id={rival.racer} pose="pull" className="race-outline w-full" /></div></div> : <Crate />}
+          <div className={`${person} ${rival?.ghost ? "opacity-55 grayscale" : ""}`} style={rivalDown ? fallen : { left: `calc(${100 - EDGE - shift}% - 96px)` }}>
+            {rival ? <div className="-scale-x-100"><Puller id={rival.racer} down={rivalDown} /></div> : <div className="ml-6 w-20"><Crate /></div>}
           </div>
           <div className={person} style={meDown ? fallen : { left: `${EDGE - shift}%` }}>
-            <div className="tug-strain"><RunnerArt id={me.racer} pose="pull" className="race-outline w-full" /></div>
+            <Puller id={me.racer} down={meDown} />
           </div>
+          <div className={`absolute bottom-[3.65rem] h-1.5 rounded-full border border-[#451a03] bg-[#fcd34d] transition-all duration-500 ease-out ${end && end !== "draw" ? "opacity-0" : ""}`} style={{ left: `calc(${EDGE - shift}% + ${HAND}px)`, right: `calc(${EDGE + shift}% + ${rival ? HAND : 76}px)` }} />
+          <div className="absolute bottom-[2.6rem] h-7 w-2 rounded-b-full border border-black bg-red-600 transition-all duration-500 ease-out" style={{ left: `calc(${50 - shift}% - 4px)`, opacity: end && end !== "draw" ? 0 : 1 }} />
         </div>
         {event && event.delta !== 0 && (
           <span key={event.n} className={`fx-float absolute top-10 left-[24%] text-2xl font-black ${event.ok ? "fx-gold" : "fx-red"}`}>{event.delta > 0 ? `+${event.delta}` : `−${-event.delta}`}</span>

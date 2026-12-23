@@ -47,8 +47,9 @@ Tên hiển thị (`title` trong `GAMES`, `DUEL_TITLES`) đặt theo chủ đề
 | Ghép cặp | `ghep-cap` | Vali lên máy bay |
 | Nghe rồi ghép | `ghep-nghe` | Vali bí ẩn |
 
-- Bốn nhân vật và ba map vẽ bằng SVG trong code (`racer-art.tsx`, `map-art.tsx`), dữ liệu và câu thoại ở `lib/games/racers.ts`. Nhân vật hư cấu: mã `ti` là Mini School, `thay` là Rose Teacher (mã đã lưu trong cài đặt, không đổi). Chỉ mượn trang phục, không vẽ giống mặt hay ghi tên, biển số của người thật.
-- Sinh tồn và Chữ rơi vẽ ở `components/games/arcade/`, nhân vật chạy bộ dùng lại `HEADS` của tay đua và theo tay đua đã chọn. `fx/use-stage.tsx` giữ phần chung của mọi cảnh: chữ lớn, rung, tốc độ trôi, đếm ngược, âm thanh.
+- Nhân vật dựng từ bộ **Toon Characters** của Kenney (kenney.nl, giấy phép CC0). Tệp gốc và giấy phép ở `tools/characters/kenney/`; `node tools/characters/build.mjs` đổi màu, thêm phụ kiện (mũ, áo bò, kính vàng, hoa hồng, nón lá...), thu đầu, kéo dài thân chân (`SHAPE`) rồi ghi `public/game/*.webp` (bốn nhân vật 6×2 dáng và `crowd.webp`). Ảnh được precache nên chơi offline được. Hiển thị bằng `<Hero id pose>` trong `arcade/hero.tsx`; thứ tự ô phải khớp `POSES` trong script.
+- Xe (`racer-art.tsx`), chó (`dog-art.tsx`) và ba map (`map-art.tsx`) vẫn vẽ bằng SVG trong code, kiểu phẳng hai sắc độ, không viền đen, dữ liệu và câu thoại ở `lib/games/racers.ts`. Nhân vật hư cấu: mã `ti` là Mini School, `thay` là Rose Teacher (mã đã lưu trong cài đặt, không đổi). Chỉ mượn trang phục, không vẽ giống mặt hay ghi tên, biển số của người thật.
+- Sinh tồn và Chữ rơi vẽ ở `components/games/arcade/`, nhân vật theo tay đua đã chọn. `fx/use-stage.tsx` giữ phần chung của mọi cảnh: chữ lớn, rung, tốc độ trôi, đếm ngược, âm thanh.
 - Kéo co (`tug-scene.tsx`): dây dịch theo `tugShift` từ chênh lệch điểm. Toa tàu (`train-scene.tsx`): mỗi toa là một ô chữ bấm được. Hành lý (`airport-scene.tsx`): chỉ để trang trí nên ẩn với trình đọc màn hình. `ArcadeFinish` là cảnh cuối của mọi game một người.
 - Mỗi lớp nền là ô 400×130 lặp lại; vật không được tràn mép phải. Vị trí xe do `racePositions` tính từ chênh lệch điểm, luật chơi không đổi.
 - Chuyển động dùng các lớp `race-*` trong `globals.css`, tự tắt khi giảm chuyển động; hiệu ứng bằng JS phải hỏi `calmMotion()`.

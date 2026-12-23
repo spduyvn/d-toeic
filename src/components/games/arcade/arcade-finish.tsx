@@ -7,7 +7,8 @@ import { FxCanvas, type Fx } from "../fx/fx-canvas";
 import type { GameId } from "@/lib/games/games";
 import { Bag } from "./airport-scene";
 import { ALLEY_SKIES } from "./alley-art";
-import { DogArt, RunnerArt } from "./runner-art";
+import { DogArt } from "./dog-art";
+import { Hero } from "./hero";
 
 /** Cảnh cuối ván: `party` (kỷ lục hoặc không sai từ nào) thì pháo hoa, `happy` thì nói câu mừng, không thì gỡ gạc một câu. */
 export function ArcadeFinish({ game, racer, happy, party }: { game: GameId; racer: RacerId; happy: boolean; party: boolean }) {
@@ -30,7 +31,7 @@ export function ArcadeFinish({ game, racer, happy, party }: { game: GameId; race
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-11 bg-[#57534e]" />
       {party && <div aria-hidden className="fx-rays absolute bottom-0 left-1/2 -ml-28 size-56 rounded-full" />}
       <p className="fx-bubble absolute inset-x-0 top-2 mx-auto w-max max-w-[90%] rounded-xl border-2 border-black bg-white px-2 py-0.5 text-sm font-bold text-black">{RACERS[racer].lines[happy ? "win" : "lose"][0]}</p>
-      <div className="race-paused absolute bottom-2 left-1/2 -ml-12 w-24"><RunnerArt id={racer} pose="catch" className={`race-outline w-full ${happy ? "race-cheer" : ""}`} /></div>
+      <Hero id={racer} pose={happy ? "cheer" : "crouch"} className="race-outline absolute bottom-2 left-1/2 -ml-12 w-24" />
       {game === "sinh-ton" ? (
         <div className="race-paused absolute bottom-1 left-[4%] w-28"><DogArt className="race-outline w-full" /></div>
       ) : game === "xep-chu" ? (

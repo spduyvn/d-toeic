@@ -204,17 +204,16 @@ body {
 .fx-rain { animation: fx-rain 0.6s linear infinite; }
 .fx-rays { animation: race-spin 9s linear infinite; background: repeating-conic-gradient(#fde04799 0 15deg, transparent 15deg 30deg); mask-image: radial-gradient(#000 20%, transparent 70%); }
 /* Nhân vật chạy bộ, chó, vật cản và dù của Sinh tồn và Chữ rơi. */
-.run-a, .run-b { animation: run-leg 0.26s ease-in-out infinite alternate; transform-origin: 35px 66px; }
-.run-b { animation-direction: alternate-reverse; }
-.run-arm-a, .run-arm-b { animation: run-arm 0.26s ease-in-out infinite alternate-reverse; transform-origin: 37px 43px; }
-.run-arm-b { animation-direction: alternate; }
-.catch-arm { animation: race-bounce 0.3s ease-in-out infinite alternate; }
+.hero-run { animation: hero-run 0.4s step-end infinite; }
+.hero-cheer { animation: hero-cheer 0.5s step-end infinite; }
+@keyframes hero-run { 0% { background-position: 20% 0; } 25% { background-position: 40% 0; } 50% { background-position: 60% 0; } 75% { background-position: 40% 0; } }
+@keyframes hero-cheer { 0% { background-position: 0 100%; } 50% { background-position: 20% 100%; } }
 .dog-leg-a, .dog-leg-b { animation: run-leg 0.18s ease-in-out infinite alternate; }
 .dog-leg-b { animation-direction: alternate-reverse; }
 .dog-tail { animation: dog-tail 0.16s ease-in-out infinite alternate; transform-origin: 16px 28px; }
 .run-hurdle { animation: run-hurdle 0.75s linear forwards; }
 .fall-sway { animation: fall-sway 1.4s ease-in-out infinite alternate; transform-origin: 50% -60%; }
-.race-paused :is(.run-a, .run-b, .run-arm-a, .run-arm-b, .dog-leg-a, .dog-leg-b) { animation-play-state: paused; }
+.race-paused :is(.hero-run, .dog-leg-a, .dog-leg-b) { animation-play-state: paused; }
 /* Kéo co, toa tàu và hành lý. */
 .tug-strain { animation: tug-strain 0.35s ease-in-out infinite alternate; transform-origin: 40% 100%; }
 .tug-crowd { animation: race-bounce 0.28s ease-in-out infinite alternate; }
@@ -227,7 +226,7 @@ body {
 .bag-ride { animation: bag-ride 2.6s linear forwards; }
 .bag-tag { animation: bag-tag 0.9s ease-out forwards; }
 .bag-plane { animation: bag-plane 2.4s ease-in forwards; }
-.race-paused :is(.tug-strain, .tug-crowd, .catch-arm) { animation-play-state: paused; }
+.race-paused :is(.tug-strain, .tug-crowd) { animation-play-state: paused; }
 @keyframes tug-strain { from { transform: rotate(-2deg); } to { transform: rotate(3deg); } }
 @keyframes train-in { from { transform: translateX(110%); } }
 @keyframes train-go { to { transform: translateX(-115%); } }
@@ -239,7 +238,6 @@ body {
 @keyframes bag-tag { 0% { transform: scale(0.5); opacity: 1; } 100% { transform: translate(50px, -60px) rotate(220deg); opacity: 0; } }
 @keyframes bag-plane { from { transform: translate(-150px, 14px); } to { transform: translate(900px, -190px) rotate(-14deg); } }
 @keyframes run-leg { from { transform: rotate(48deg); } to { transform: rotate(-52deg); } }
-@keyframes run-arm { from { transform: rotate(40deg); } to { transform: rotate(-45deg); } }
 @keyframes dog-tail { to { transform: rotate(34deg); } }
 @keyframes run-hurdle { from { left: 110%; } to { left: -25%; } }
 @keyframes fall-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }

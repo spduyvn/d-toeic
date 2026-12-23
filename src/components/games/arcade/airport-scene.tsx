@@ -8,7 +8,7 @@ import { FxCanvas } from "../fx/fx-canvas";
 import { Banner, useGameSound, useStage } from "../fx/use-stage";
 import { INK } from "../race/racer-art";
 import { PlaneArt } from "../race/race-scene";
-import { RunnerArt } from "./runner-art";
+import { Hero } from "./hero";
 
 const rnd = Math.random;
 const BAGS = ["#ef4444", "#2563eb", "#16a34a", "#a855f7", "#ea580c", "#0d9488"];
@@ -67,7 +67,7 @@ export function AirportScene({ racer, sent, total, bag, misses, complete, last }
         <div className="absolute inset-x-0 bottom-0 h-9 border-t-4 border-[#1f2433] bg-[#475569]">
           <div className="race-road absolute top-1.5 left-0 h-2 w-[200%]" style={{ backgroundImage: "repeating-linear-gradient(90deg, #1f2937 0 60px, #94a3b8 60px 64px, #1f2937 64px 80px)", animationDirection: "reverse" }} />
         </div>
-        <div className="absolute bottom-2 left-[4%] w-16"><RunnerArt id={racer} pose="catch" className={`race-outline w-full ${complete ? "race-cheer" : ""}`} /></div>
+        <Hero id={racer} pose={complete ? "cheer" : "idle"} className="race-outline absolute bottom-2 left-1 w-19" />
         {bag && <div key={`b${sent}`} className="bag-ride absolute bottom-7 left-[26%]" lang="en"><Bag text={bag.word} color={BAGS[sent % BAGS.length]} /></div>}
         {misses > 0 && (
           <svg key={`m${misses}`} viewBox="0 0 60 30" className="bag-tag absolute bottom-10 left-[36%] w-16">

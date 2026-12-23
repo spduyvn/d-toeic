@@ -9,7 +9,7 @@ import { FxCanvas } from "../fx/fx-canvas";
 import { Banner, CountdownOverlay, useGameSound, useStage } from "../fx/use-stage";
 import { Lives } from "../lives";
 import { INK } from "../race/racer-art";
-import { RunnerArt } from "./runner-art";
+import { Hero } from "./hero";
 
 const rnd = Math.random;
 /** Chiều cao thùng hàng và phần sàn (px), khớp với các lớp Tailwind bên dưới. */
@@ -109,8 +109,8 @@ export function DropScene({ s, racer, calm, count, onChoose }: { s: FallState; r
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-16 border-t-4 border-black/40 bg-[#57534e]">
           <div className="h-2.5" style={{ background: "repeating-linear-gradient(-45deg, #facc15 0 12px, #1c1917 12px 24px)" }} />
         </div>
-        <div aria-hidden className="absolute bottom-1 w-[17%] max-w-20 -translate-x-1/2 transition-[left] duration-300 ease-out" style={{ left: `${25 + 50 * lane}%` }}>
-          <div ref={hero}><RunnerArt id={racer} pose="catch" className="race-outline w-full" /></div>
+        <div aria-hidden className="absolute bottom-1 w-[22%] max-w-24 -translate-x-1/2 transition-[left] duration-300 ease-out" style={{ left: `${25 + 50 * lane}%` }}>
+          <div ref={hero}><Hero id={racer} pose={s.lives > 0 ? "catch" : "crouch"} className="race-outline w-full" /></div>
         </div>
         <div className="absolute inset-x-0 top-0 bottom-16" role="group" aria-label="Các từ đang rơi">
           {s.drops.map((d) => {

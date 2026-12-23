@@ -5,7 +5,7 @@ import { confetti, exhaust, firework, ring, smoke } from "@/lib/games/particles"
 import { racePositions, RACERS, type MapId, type Mood, type RacerId } from "@/lib/games/racers";
 import { pickOne } from "@/lib/random";
 import { calmMotion } from "../calm-motion";
-import { RunnerArt } from "../arcade/runner-art";
+import { Hero } from "../arcade/hero";
 import { FxCanvas, type Fx } from "../fx/fx-canvas";
 import { ScoreChips } from "../fx/score-chips";
 import { Banner, CountdownOverlay, useStage } from "../fx/use-stage";
@@ -37,16 +37,16 @@ interface Props {
 }
 
 const rnd = Math.random;
-/** Tâm xe tính từ mép trái xe (xe rộng 26% khung, tối đa 128px). */
-const carWidth = (w: number) => Math.min(128, w * 0.26);
+/** Tâm xe tính từ mép trái xe (xe rộng 33% khung, tối đa 160px). */
+const carWidth = (w: number) => Math.min(160, w * 0.33);
 
 /** Đường đua: màn hình đi theo hai xe, khoảng cách giữa hai xe là chênh lệch điểm. */
 export function RaceScene({ map, me, rival, running, left, event, end, count }: Props) {
   const scene = SCENES[map];
   const pos = racePositions(me.score, rival?.score ?? null);
   const at = {
-    me: end === "me" ? 70 : end === "rival" ? 26 : end === "draw" ? 66 : pos.me,
-    rival: end === "rival" ? 70 : end === "me" ? 26 : end === "draw" ? 66 : pos.rival,
+    me: end === "me" ? 65 : end === "rival" ? 26 : end === "draw" ? 62 : pos.me,
+    rival: end === "rival" ? 65 : end === "me" ? 26 : end === "draw" ? 62 : pos.rival,
   };
   const leader = !rival || me.score === rival.score ? 0 : me.score > rival.score ? 1 : -1;
   const rush = running && left <= 10;
@@ -124,24 +124,24 @@ export function RaceScene({ map, me, rival, running, left, event, end, count }: 
     return () => clearInterval(t);
   }, [end, fx, shout]);
 
-  const finish = end ? 62 : left <= 10 ? 90 + left : null;
+  const finish = end ? 58 : left <= 10 ? 90 + left : null;
   return (
-    <div className={`relative h-56 overflow-hidden rounded-2xl border border-line select-none sm:h-60 ${running ? "" : "race-paused"}`} style={{ background: scene.sky }}>
+    <div className={`relative h-60 overflow-hidden rounded-2xl border border-line select-none sm:h-68 ${running ? "" : "race-paused"}`} style={{ background: scene.sky }}>
       <div ref={stage} aria-hidden className="absolute inset-0">
         <svg viewBox="0 0 400 130" className="absolute top-0 left-0 h-[130px] w-[400px]">{scene.back}</svg>
-        <ScrollLayer seconds={40} className="bottom-[6.75rem]">{scene.far}</ScrollLayer>
+        <ScrollLayer seconds={40} className="bottom-[7.5rem]">{scene.far}</ScrollLayer>
         <Flyer map={map} />
-        <ScrollLayer seconds={9} className="bottom-[6.5rem]">{scene.near}</ScrollLayer>
-        <div className="absolute inset-x-0 bottom-0 h-[6.5rem] border-t-4 border-black/30" style={{ background: scene.road }}>
-          <div className="race-road absolute top-12 left-0 h-1 w-[200%]" style={{ backgroundImage: `repeating-linear-gradient(90deg, ${scene.line} 0 36px, transparent 36px 80px)` }} />
+        <ScrollLayer seconds={9} className="bottom-[7.25rem]">{scene.near}</ScrollLayer>
+        <div className="absolute inset-x-0 bottom-0 h-[7.25rem] border-t-4 border-black/30" style={{ background: scene.road }}>
+          <div className="race-road absolute top-14 left-0 h-1 w-[200%]" style={{ backgroundImage: `repeating-linear-gradient(90deg, ${scene.line} 0 36px, transparent 36px 80px)` }} />
         </div>
         {finish !== null && (
-          <div className="absolute bottom-0 h-[6.5rem] w-5 transition-[left] duration-300" style={{ left: `${finish}%`, background: "repeating-conic-gradient(#fff 0 25%, #111 0 50%) 0 0 / 10px 10px" }}>
+          <div className="absolute bottom-0 h-[7.25rem] w-5 transition-[left] duration-300" style={{ left: `${finish}%`, background: "repeating-conic-gradient(#fff 0 25%, #111 0 50%) 0 0 / 10px 10px" }}>
             <span className="absolute bottom-full left-1/2 -translate-x-1/2 rounded bg-black px-1.5 text-[10px] font-bold text-white">ĐÍCH</span>
           </div>
         )}
         {rival && (
-          <Car x={at.rival} racer={rival.racer} night={map === "saigon"} className={`bottom-[3.1rem] ${rival.ghost ? "opacity-55 grayscale" : ""}`} bubble={say?.who === "rival" ? say.text : null} />
+          <Car x={at.rival} racer={rival.racer} night={map === "saigon"} className={`bottom-[4rem] ${rival.ghost ? "opacity-55 grayscale" : ""}`} bubble={say?.who === "rival" ? say.text : null} />
         )}
         <Car x={at.me} racer={me.racer} night={map === "saigon"} className="bottom-0" event={event} bubble={say?.who === "me" ? say.text : null} />
         {event?.nitro && <SpeedLines key={event.n} />}
@@ -171,7 +171,7 @@ export function PlaneArt({ className }: { className: string }) {
 function Flyer({ map }: { map: MapId }) {
   if (map === "saigon") {
     return (
-      <svg viewBox="0 0 170 22" className="fx-train absolute bottom-[10.2rem] left-0 h-[22px] w-[170px]">
+      <svg viewBox="0 0 170 22" className="fx-train absolute bottom-[11rem] left-0 h-[22px] w-[170px]">
         <path d="M2 4h150q14 2 16 14H2z" fill="#0f172a" />
         {Array.from({ length: 12 }, (_, i) => <rect key={i} x={8 + i * 12} y="7" width="8" height="6" rx="1" fill="#fde68a" />)}
         <circle cx="163" cy="14" r="2.5" fill="#fff" />
@@ -213,7 +213,7 @@ function Car({ x, racer, className, night, event, bubble }: { x: number; racer: 
     body.current?.animate(move.map((transform) => ({ transform })), { duration: event.nitro ? 620 : event.ok ? 320 : 480, easing: "ease-out" });
   }, [event]);
   return (
-    <div className={`absolute w-[26%] max-w-32 transition-[left] duration-500 ease-out ${className}`} style={{ left: `${x}%` }}>
+    <div className={`absolute w-[33%] max-w-40 transition-[left] duration-500 ease-out ${className}`} style={{ left: `${x}%` }}>
       {bubble && <p className={`fx-bubble absolute bottom-full z-10 mb-0.5 w-max max-w-40 rounded-xl border-2 border-black bg-white px-2 py-0.5 text-xs font-bold text-black ${x > 40 ? "right-0 origin-bottom-right" : "left-0 origin-bottom-left"}`}>{bubble}</p>}
       {event && event.delta !== 0 && (
         <span key={event.n} className={`fx-float absolute -top-2 left-1/2 z-10 text-2xl font-black ${event.ok ? "fx-gold" : "fx-red"}`}>{event.delta > 0 ? `+${event.delta}` : `−${-event.delta}`}</span>
@@ -266,7 +266,7 @@ export function RaceFinish({ map, mine, rival, rivalName, end, onFoot = false }:
             <path className="fx-rain" d="M18 25v5M30 25v5M42 25v5" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" />
           </svg>
         )}
-        {onFoot ? <div className="race-paused relative"><RunnerArt id={who} pose={won ? "catch" : "pull"} className={`race-outline ${won ? "race-cheer w-20" : "w-16"}`} /></div> : <RacerArt id={who} className={`race-outline relative ${won ? "race-cheer w-32" : "w-20"}`} />}
+        {onFoot ? <Hero id={who} pose={won ? "cheer" : "crouch"} className={`race-outline relative ${won ? "w-26" : "w-22"}`} /> : <RacerArt id={who} className={`race-outline relative ${won ? "race-cheer w-32" : "w-20"}`} />}
       </div>
       <p className="relative rounded-full bg-black/65 px-2 text-xs font-bold text-white">{label}</p>
     </div>

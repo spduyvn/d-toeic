@@ -2,7 +2,7 @@
 
 import { MAP_IDS, MAPS, RACER_IDS, RACERS } from "@/lib/games/racers";
 import { useSettings } from "../../settings-provider";
-import { RunnerArt } from "../arcade/runner-art";
+import { Hero } from "../arcade/hero";
 import { SCENES } from "./map-art";
 import { RacerArt } from "./racer-art";
 
@@ -20,7 +20,7 @@ export function RaceSetup({ onFoot = false }: { onFoot?: boolean }) {
             <label key={id} className="relative">
               <input type="radio" name="racer" className="peer sr-only" checked={settings.racer === id} onChange={() => void update({ racer: id })} />
               <span className={`${PICK} p-2`}>
-                {onFoot ? <span className="race-paused"><RunnerArt id={id} pose="pull" className="mx-auto h-20" /></span> : <RacerArt id={id} className="mx-auto h-20" />}
+                {onFoot ? <span className="mx-auto block w-24 rounded-xl bg-sky-200 dark:bg-sky-900"><Hero id={id} pose="idle" className="mx-auto h-24" /></span> : <RacerArt id={id} className="mx-auto h-20" />}
                 <span className="block text-sm font-semibold">{RACERS[id].name}</span>
                 {!onFoot && <span className="block text-xs text-muted">{RACERS[id].blurb}</span>}
               </span>

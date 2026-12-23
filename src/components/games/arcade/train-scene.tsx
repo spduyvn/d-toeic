@@ -8,7 +8,7 @@ import { calmMotion } from "../calm-motion";
 import { FxCanvas } from "../fx/fx-canvas";
 import { Banner, useGameSound, useStage } from "../fx/use-stage";
 import { INK } from "../race/racer-art";
-import { RunnerArt } from "./runner-art";
+import { Hero } from "./hero";
 
 const rnd = Math.random;
 const PRAISE = ["TÀU CHẠY!", "ĐÚNG GIỜ!", "LÊN ĐƯỜNG!"];
@@ -72,7 +72,7 @@ export function TrainScene({ s, bad, marks, racer, round, onRemove }: { s: Spell
     <div className="relative h-44 overflow-hidden rounded-2xl border border-line bg-[linear-gradient(#bae6fd,#fef9c3)] select-none">
       <div ref={stage} className="absolute inset-0">
         <Station go={right} />
-        <div aria-hidden className="absolute bottom-10 left-[6%] w-14"><RunnerArt id={racer} pose="catch" className={`race-outline w-full ${right ? "race-cheer" : "race-paused"}`} /></div>
+        <Hero id={racer} pose={right ? "cheer" : bad || over ? "shock" : "idle"} className="race-outline absolute bottom-12 left-[9%] w-19" />
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-9 bg-[#a8a29e]">
           <div className="absolute inset-x-0 top-1 h-3" style={{ backgroundImage: "repeating-linear-gradient(90deg, #78350f 0 8px, transparent 8px 20px)" }} />
           <div className="absolute inset-x-0 top-1 h-1 bg-[#475569]" />
