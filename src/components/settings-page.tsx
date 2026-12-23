@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState, type ReactNode } from "react";
 import { BackupError, clearAll, importBackup, parseBackupJson } from "@/db/backup";
 import { getDb } from "@/db/schema";
@@ -194,11 +195,12 @@ export function SettingsPage() {
         <AudioPackPanel compact />
       </div>
 
-      <div className="card space-y-3">
+      <div id="du-lieu" className="card scroll-mt-20 space-y-3">
         <h2 className="font-semibold">Dữ liệu học</h2>
         <p className="text-sm text-soft">
           Dữ liệu chỉ nằm trên máy này. Tệp sao lưu dùng để chuyển sang máy khác hoặc phòng khi xóa dữ liệu trình duyệt.
         </p>
+        <Link href="/cai-dat/du-lieu/" className="inline-flex min-h-11 items-center text-sm underline">Hướng dẫn: dữ liệu của từng người được lưu thế nào</Link>
         <DataSafetyPanel onMessage={setMsg} />
         <div className="flex flex-wrap gap-2">
           <button type="button" className="btn-ghost" onClick={() => fileRef.current?.click()}>Nhập bản sao lưu</button>

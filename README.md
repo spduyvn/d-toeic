@@ -22,6 +22,10 @@ Thử bản build giống trên Pages (đường dẫn /d-toeic), trong PowerShe
 $env:NEXT_PUBLIC_BASE_PATH="/d-toeic"; npm run build; $env:BASE="/d-toeic"; npm run serve
 ```
 
+## Dữ liệu người học
+
+Không có tài khoản và máy chủ: mỗi trình duyệt trên mỗi máy giữ một bộ tiến độ riêng trong IndexedDB (`d-toeic`), lưu ngay sau mỗi câu trả lời. Địa chỉ khác nhau cũng tách nhau, nên bản chạy thử ở `localhost` và trang web không chung tiến độ. Chuyển máy bằng tệp sao lưu JSON (nhập là thay thế, không gộp). Hướng dẫn cho người học ở trang `/cai-dat/du-lieu/`; sửa cách lưu thì sửa cả trang đó (`src/components/data-guide-page.tsx`).
+
 ## Triển khai
 
 Push lên `main` thì GitHub Actions chạy kiểm tra, build và triển khai lên GitHub Pages (Settings → Pages → Source: GitHub Actions).
@@ -43,7 +47,7 @@ Push lên `main` thì GitHub Actions chạy kiểm tra, build và triển khai l
 8. Tối ưu việc học, chia 5 bước:
    - Bước 1: Sổ lỗi sai, hỏi lại câu sai sau 1, 3, 7, 21 ngày. ✅ (xem docs/so-loi.md)
    - Bước 2: nhớ chủ động (gõ từ, nhắc ôn chủ điểm lâu không luyện).
-   - Bước 3: kế hoạch ngày một nút, ngày thi.
+   - Bước 3: kế hoạch ngày một nút, ngày thi. ✅ (xem docs/lo-trinh.md)
    - Bước 4: tra và lưu từ ngay trong bài nghe, bài đọc.
    - Bước 5: tốc độ làm bài, đề rút gọn, báo cáo tuần.
 9. Trò chơi từ vựng, làm theo bước (xem docs/tro-choi.md): bước 1 khung chung, Ghép cặp, Xếp chữ ✅; bước 2 đấu 60 giây với máy và với bóng của mình ✅; bước 3 Sinh tồn và Chữ rơi ✅.
