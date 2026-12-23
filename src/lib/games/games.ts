@@ -5,7 +5,7 @@ import { isDue, State, type StoredCard } from "@/lib/srs/card";
 import { hardWords } from "@/lib/srs/plan";
 import { canSpell } from "./spell";
 
-export type GameId = "ghep-cap" | "ghep-nghe" | "xep-chu";
+export type GameId = "ghep-cap" | "ghep-nghe" | "xep-chu" | "sinh-ton" | "chu-roi";
 
 export interface GameInfo {
   title: string;
@@ -13,6 +13,8 @@ export interface GameInfo {
   size: number;
   /** Ít từ hơn mức này thì không chơi được. */
   min: number;
+  /** Chơi đến khi hết mạng: `size` là số từ bốc ra để xoay vòng, kỷ lục là số từ vượt qua. */
+  endless?: boolean;
   /** Từ nào chơi được. */
   fits: (w: Word) => boolean;
 }
@@ -21,8 +23,10 @@ export const GAMES: Record<GameId, GameInfo> = {
   "ghep-cap": { title: "Ghép cặp", size: 12, min: 4, fits: () => true },
   "ghep-nghe": { title: "Nghe rồi ghép", size: 12, min: 4, fits: () => true },
   "xep-chu": { title: "Xếp chữ", size: 8, min: 1, fits: canSpell },
+  "sinh-ton": { title: "Sinh tồn", size: 40, min: 8, endless: true, fits: () => true },
+  "chu-roi": { title: "Chữ rơi", size: 40, min: 8, endless: true, fits: canSpell },
 };
-export const isGame = (id: string | null | undefined): id is GameId => !!id && id in GAMES;
+export const isGame = (id: string | null | undefined): id is GameId => !!id && Object.hasOwn(GAMES, id);
 
 const RECENT_MS = 14 * 86_400_000;
 

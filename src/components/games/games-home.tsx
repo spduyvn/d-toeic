@@ -17,6 +17,8 @@ import { useWordPool } from "../vocab/use-word-pool";
 const CARDS: Record<GameId, { icon: IconName; blurb: string }> = {
   "xep-chu": { icon: "letters", blurb: "Xem nghĩa, xếp các chữ cái thành từ. Từ đến hạn được tính vào lịch ôn." },
   "ghep-cap": { icon: "repeat", blurb: "Nối 12 từ với nghĩa của chúng, hai bảng mỗi ván." },
+  "sinh-ton": { icon: "heart", blurb: "Chọn nghĩa đúng với 3 mạng, thời gian mỗi câu ngắn dần." },
+  "chu-roi": { icon: "letters", blurb: "Nghĩa rơi xuống, gõ đúng từ tiếng Anh trước khi chạm đáy." },
   "ghep-nghe": { icon: "volume", blurb: "Như Ghép cặp nhưng chỉ nghe, không thấy chữ." },
 };
 const DUELS: Record<DuelGame, { icon: IconName; blurb: string }> = {
@@ -43,8 +45,19 @@ export function GamesHome() {
 
   const meta = (g: GameId) => {
     const r = data.records[g];
+    if (r && GAMES[g].endless) return `Kỷ lục: ${r.right} từ`;
     return r ? `Kỷ lục: ${r.right}/${r.total} từ${r.ms === undefined ? "" : ` trong ${formatClock(r.ms)}`}` : ready(g) ? "Chưa có kỷ lục" : `Cần học ít nhất ${GAMES[g].min} từ`;
   };
+
+  const list = (ids: readonly GameId[]) => (
+    <ul className="grid gap-3 sm:grid-cols-2">
+      {ids.map((g) => (
+        <li key={g}>
+          <LinkCard href={link(g)} icon={CARDS[g].icon} skill={g === "ghep-nghe" ? "listening" : "vocab"} title={GAMES[g].title} meta={meta(g)}>{CARDS[g].blurb}</LinkCard>
+        </li>
+      ))}
+    </ul>
+  );
 
   return (
     <PageLayout title="Trò chơi từ vựng" intro={intro}>
@@ -76,14 +89,13 @@ export function GamesHome() {
       )}
 
       <div>
+        <SectionTitle>Thử thách 3 mạng</SectionTitle>
+        {list(["sinh-ton", "chu-roi"])}
+      </div>
+
+      <div>
         <SectionTitle>Chơi thong thả</SectionTitle>
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {games.map((g) => (
-            <li key={g}>
-              <LinkCard href={link(g)} icon={CARDS[g].icon} skill={g === "ghep-nghe" ? "listening" : "vocab"} title={GAMES[g].title} meta={meta(g)}>{CARDS[g].blurb}</LinkCard>
-            </li>
-          ))}
-        </ul>
+        {list(games)}
       </div>
 
       <label className="card flex cursor-pointer items-center gap-3">

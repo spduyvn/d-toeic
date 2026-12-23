@@ -21,3 +21,15 @@ export function useStopwatch(running: boolean, tick = 500) {
   }, [running, read, tick]);
   return { shown, read };
 }
+
+/** Trang có đang hiện không; chuyển ứng dụng thì game dừng đồng hồ. */
+export function useVisible(): boolean {
+  const [on, setOn] = useState(true);
+  useEffect(() => {
+    const f = () => setOn(document.visibilityState === "visible");
+    f();
+    document.addEventListener("visibilitychange", f);
+    return () => document.removeEventListener("visibilitychange", f);
+  }, []);
+  return on;
+}

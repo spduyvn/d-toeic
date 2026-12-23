@@ -21,7 +21,7 @@ import { useWordPool } from "../vocab/use-word-pool";
 import { MatchPlay, TrueFalsePlay } from "./duel-play";
 import { Round } from "./game-page";
 import { MissedWords } from "./missed-words";
-import { useStopwatch } from "./use-stopwatch";
+import { useStopwatch, useVisible } from "./use-stopwatch";
 
 const EXIT = "/tu-vung/tro-choi/";
 const RIVAL_NAME: Record<Versus, string> = { may: "Máy", bong: "Bóng của bạn" };
@@ -179,17 +179,6 @@ function Lobby({ title, game, state, onStart }: { title: string; game: DuelGame;
       </div>
     </section>
   );
-}
-
-function useVisible(): boolean {
-  const [on, setOn] = useState(true);
-  useEffect(() => {
-    const f = () => setOn(document.visibilityState === "visible");
-    f();
-    document.addEventListener("visibilitychange", f);
-    return () => document.removeEventListener("visibilitychange", f);
-  }, []);
-  return on;
 }
 
 function Fight({ title, game, match, onEnd }: { title: string; game: DuelGame; match: Match; onEnd: (e: End) => void }) {

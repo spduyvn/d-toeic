@@ -14,9 +14,11 @@ import { Icon } from "../icon";
 import { useSettings } from "../settings-provider";
 import { EmptyState } from "../ui";
 import { useWordPool } from "../vocab/use-word-pool";
+import { FallingGame } from "./falling-game";
 import { MatchGame } from "./match-game";
 import { MissedWords } from "./missed-words";
 import { SpellGame } from "./spell-game";
+import { SurvivalGame } from "./survival-game";
 import { useStopwatch } from "./use-stopwatch";
 
 const EXIT = "/tu-vung/tro-choi/";
@@ -47,6 +49,8 @@ function GameRunner({ game }: { game: GameId }) {
   const { loaded } = useSettings();
   const [round, setRound] = useState(0);
   const [words, setWords] = useState<Word[] | null>(null);
+  // Luyện lại từ sai của game nhiều mạng thì chuyển sang Ghép cặp: vài từ không đủ để chơi tiếp game cũ
+  const [retrying, setRetrying] = useState(false);
 
   useEffect(() => {
     if (!loaded || !pool.ready || words) return;
@@ -57,7 +61,7 @@ function GameRunner({ game }: { game: GameId }) {
   }, [loaded, pool.ready, pool.words, words, game]);
 
   if (!words) return <FocusLoading title={info.title} exit={EXIT} />;
-  if (words.length < info.min) {
+  if (!retrying && words.length < info.min) {
     return (
       <section>
         <FocusHeader title={info.title} exit={EXIT} />
@@ -71,9 +75,10 @@ function GameRunner({ game }: { game: GameId }) {
   }
   const start = (next: Word[] | null) => {
     setWords(next);
+    setRetrying(next !== null);
     setRound((n) => n + 1);
   };
-  return <Round key={round} game={game} words={words} onAgain={() => start(null)} onRetry={start} />;
+  return <Round key={round} game={retrying && info.endless ? "ghep-cap" : game} words={words} onAgain={() => start(null)} onRetry={start} />;
 }
 
 /** Một ván từ đầu đến tổng kết. */
@@ -84,7 +89,7 @@ export function Round({ game, words, onAgain, onRetry }: { game: GameId; words: 
   const [running, setRunning] = useState(false);
   const [end, setEnd] = useState<(GameResult & { ms?: number; record: boolean }) | null>(null);
   const clock = useStopwatch(running && !end);
-  const timed = settings.gameTimer;
+  const timed = settings.gameTimer && !info.endless;
 
   const onProgress = useCallback((value: number, max: number) => setProgress((p) => (p.value === value && p.max === max ? p : { value, max })), []);
 
@@ -93,17 +98,18 @@ export function Round({ game, words, onAgain, onRetry }: { game: GameId; words: 
     const db = getDb();
     await logActivity(db, "game", r.total);
     // Ván thiếu từ hoặc luyện lại từ sai thì ngắn hơn, không so với kỷ lục
-    const record = words.length === info.size && (await saveRecord(db, game, { right: r.right, total: r.total, ms, at: Date.now() }));
+    const record = (info.endless || words.length === info.size) && (await saveRecord(db, game, { right: r.right, total: r.total, ms, at: Date.now() }));
     setEnd({ ...r, ms, record });
   };
 
   if (end) {
     // Ghép cặp cần ít nhất 4 từ mới có cái để chọn: thiếu thì thêm từ đã đúng trong ván
-    const extra = words.filter((w) => !end.missed.includes(w)).slice(0, Math.max(0, info.min - end.missed.length));
+    const extra = words.filter((w) => !end.missed.includes(w)).slice(0, Math.max(0, (info.endless ? GAMES["ghep-cap"].min : info.min) - end.missed.length));
     return (
       <section>
-        <FocusHeader title={info.title} exit={EXIT} value={progress.max} max={progress.max} progressLabel="Tiến độ ván" />
+        <FocusHeader title={info.title} exit={EXIT} value={info.endless ? undefined : progress.max} max={progress.max} progressLabel="Tiến độ ván" />
         <SessionSummary
+          title={info.endless ? `Bạn vượt qua ${end.right} từ` : undefined}
           right={end.right}
           total={end.total}
           unit="từ"
@@ -118,7 +124,7 @@ export function Round({ game, words, onAgain, onRetry }: { game: GameId; words: 
           {end.record && (
             <p className="flex items-center gap-2 font-semibold"><Icon name="trophy" className="size-5 shrink-0 text-amber-600 dark:text-amber-400" /> Kỷ lục mới của bạn!</p>
           )}
-          <MissedWords words={end.missed} onRetry={() => onRetry([...end.missed, ...extra])} />
+          <MissedWords words={end.missed} onRetry={() => onRetry([...end.missed, ...extra].slice(0, GAMES["ghep-cap"].size))} />
         </SessionSummary>
       </section>
     );
@@ -130,12 +136,13 @@ export function Round({ game, words, onAgain, onRetry }: { game: GameId; words: 
       <FocusHeader
         title={info.title}
         exit={EXIT}
-        value={progress.value}
+        confirm={info.endless ? "Thoát bây giờ thì ván này không được tính." : undefined}
+        value={info.endless ? undefined : progress.value}
         max={progress.max}
         progressLabel="Tiến độ ván"
         right={timed ? <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold tabular-nums" role="timer" aria-label={`Đã chơi ${formatClock(clock.shown)}`}><Icon name="timer" className="size-4" /> {formatClock(clock.shown)}</span> : undefined}
       />
-      {game === "xep-chu" ? <SpellGame {...props} /> : <MatchGame {...props} listen={game === "ghep-nghe"} />}
+      {game === "xep-chu" ? <SpellGame {...props} /> : game === "sinh-ton" ? <SurvivalGame {...props} /> : game === "chu-roi" ? <FallingGame {...props} /> : <MatchGame {...props} listen={game === "ghep-nghe"} />}
     </section>
   );
 }
