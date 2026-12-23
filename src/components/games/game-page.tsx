@@ -13,9 +13,9 @@ import { FocusHeader, FocusLoading, SessionSummary } from "../focus";
 import { Icon } from "../icon";
 import { useSettings } from "../settings-provider";
 import { EmptyState } from "../ui";
-import { SpeakButton } from "../vocab/speak-button";
 import { useWordPool } from "../vocab/use-word-pool";
 import { MatchGame } from "./match-game";
+import { MissedWords } from "./missed-words";
 import { SpellGame } from "./spell-game";
 import { useStopwatch } from "./use-stopwatch";
 
@@ -76,7 +76,8 @@ function GameRunner({ game }: { game: GameId }) {
   return <Round key={round} game={game} words={words} onAgain={() => start(null)} onRetry={start} />;
 }
 
-function Round({ game, words, onAgain, onRetry }: { game: GameId; words: Word[]; onAgain: () => void; onRetry: (words: Word[]) => void }) {
+/** Một ván từ đầu đến tổng kết. */
+export function Round({ game, words, onAgain, onRetry }: { game: GameId; words: Word[]; onAgain: () => void; onRetry: (words: Word[]) => void }) {
   const info = GAMES[game];
   const { settings } = useSettings();
   const [progress, setProgress] = useState({ value: 0, max: words.length });
@@ -117,22 +118,7 @@ function Round({ game, words, onAgain, onRetry }: { game: GameId; words: Word[];
           {end.record && (
             <p className="flex items-center gap-2 font-semibold"><Icon name="trophy" className="size-5 shrink-0 text-amber-600 dark:text-amber-400" /> Kỷ lục mới của bạn!</p>
           )}
-          {end.missed.length > 0 && (
-            <div>
-              <h3 className="font-semibold">Từ cần để ý</h3>
-              <ul className="mt-2 divide-y divide-line">
-                {end.missed.map((w) => (
-                  <li key={w.id} className="flex items-center gap-3 py-2">
-                    <span className="min-w-0 flex-1"><span className="font-semibold" lang="en">{w.word}</span> <span className="text-soft">{w.vi}</span></span>
-                    <SpeakButton text={w.word} />
-                  </li>
-                ))}
-              </ul>
-              <button type="button" className="btn-ghost mt-3 w-full" onClick={() => onRetry([...end.missed, ...extra])}>
-                <Icon name="repeat" /> Luyện lại từ sai
-              </button>
-            </div>
-          )}
+          <MissedWords words={end.missed} onRetry={() => onRetry([...end.missed, ...extra])} />
         </SessionSummary>
       </section>
     );

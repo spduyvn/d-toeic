@@ -1,10 +1,11 @@
 "use client";
 
-import { loadRecords } from "@/db/game-repo";
+import { loadDuel, loadRecords } from "@/db/game-repo";
 import { getDb } from "@/db/schema";
 import { useLive } from "@/hooks/use-live";
 import { useSpeech } from "@/hooks/use-speech";
 import { GAMES, type GameId } from "@/lib/games/games";
+import { DUEL_MIN_WORDS, DUEL_TITLES, ghostScore, RANKS, STARS, type DuelGame } from "@/lib/games/duel";
 import type { IconName } from "@/lib/icons";
 import { formatClock } from "@/lib/reading/timing";
 import { isDue, State } from "@/lib/srs/card";
@@ -18,6 +19,10 @@ const CARDS: Record<GameId, { icon: IconName; blurb: string }> = {
   "ghep-cap": { icon: "repeat", blurb: "Nối 12 từ với nghĩa của chúng, hai bảng mỗi ván." },
   "ghep-nghe": { icon: "volume", blurb: "Như Ghép cặp nhưng chỉ nghe, không thấy chữ." },
 };
+const DUELS: Record<DuelGame, { icon: IconName; blurb: string }> = {
+  "dung-sai": { icon: "check", blurb: "Hiện một từ và một nghĩa, bạn trả lời khớp hay không." },
+  "ghep-cap": { icon: "repeat", blurb: "Ghép càng nhiều cặp càng tốt, hết bảng này sang bảng khác." },
+};
 const link = (g: GameId) => `/tu-vung/tro-choi/choi/?game=${g}`;
 
 /** /tu-vung/tro-choi/ : chọn game, kỷ lục, bật tắt đồng hồ. */
@@ -25,7 +30,7 @@ export function GamesHome() {
   const { settings, update } = useSettings();
   const { available } = useSpeech();
   const pool = useWordPool();
-  const data = useLive(async () => ({ records: await loadRecords(getDb()), cards: await getDb().cards.toArray() }));
+  const data = useLive(async () => ({ records: await loadRecords(getDb()), duel: await loadDuel(getDb()), cards: await getDb().cards.toArray() }));
   const intro = "Ván ngắn 1-3 phút với những từ bạn đã học. Từ đến hạn ôn và từ hay sai được chọn trước.";
   if (!data || !pool.ready) return <PageLayout title="Trò chơi từ vựng" intro={intro}><Loading /></PageLayout>;
 
@@ -54,8 +59,24 @@ export function GamesHome() {
         <HeroCard eyebrow="Chưa đủ từ" title="Học vài từ trước đã" text={`Trò chơi chỉ dùng từ bạn đã học. Bạn có ${learned.length} từ, cần ít nhất ${GAMES["ghep-cap"].min}.`} action={{ href: "/tu-vung/hoc/?che-do=moi", label: "Học từ mới" }} />
       )}
 
+      {learned.length >= DUEL_MIN_WORDS && (
+        <div>
+          <SectionTitle>Đấu 60 giây</SectionTitle>
+          <p className="-mt-1 mb-3 text-sm text-soft">
+            Đấu với máy để lên hạng, hoặc đua với ván tốt nhất của chính bạn. Hạng hiện tại: <strong className="text-ink">{RANKS[data.duel.rank].name}</strong>, thắng {data.duel.stars}/{STARS} trận.
+          </p>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {(["dung-sai", "ghep-cap"] as const).map((g) => (
+              <li key={g}>
+                <LinkCard href={`/tu-vung/tro-choi/dau/?game=${g}`} icon={DUELS[g].icon} skill="vocab" title={DUEL_TITLES[g]} meta={data.duel.ghosts[g] ? `Ván tốt nhất: ${ghostScore(data.duel.ghosts[g])} điểm` : "Chưa đấu ván nào"}>{DUELS[g].blurb}</LinkCard>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       <div>
-        <SectionTitle>Chọn trò chơi</SectionTitle>
+        <SectionTitle>Chơi thong thả</SectionTitle>
         <ul className="grid gap-3 sm:grid-cols-2">
           {games.map((g) => (
             <li key={g}>
@@ -69,7 +90,7 @@ export function GamesHome() {
         <input type="checkbox" className="size-5 shrink-0 accent-brand-600" checked={settings.gameTimer} onChange={(e) => void update({ gameTimer: e.target.checked })} />
         <span>
           <span className="font-semibold">Bấm giờ</span>
-          <span className="block text-sm text-muted">Tắt nếu muốn chơi thong thả. Kỷ lục khi đó chỉ tính số từ đúng.</span>
+          <span className="block text-sm text-muted">Tắt nếu muốn chơi thong thả. Kỷ lục khi đó chỉ tính số từ đúng. Chế độ đấu luôn có đồng hồ.</span>
         </span>
       </label>
     </PageLayout>

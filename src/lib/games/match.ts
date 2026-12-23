@@ -6,10 +6,12 @@ export const BOARD = 6;
 export type Side = "word" | "meaning";
 
 const low = (s: string) => s.toLowerCase().trim();
-/** Hai từ không được cùng bảng: trùng chữ, trùng nghĩa (từ riêng có thể trùng), hoặc đồng nghĩa với nhau. */
+/** Các nghĩa rời của một từ: "xếp ưu tiên, làm trước" có hai. */
+const senses = (s: string) => low(s).split(/[,;/()]/).map((x) => x.trim()).filter(Boolean);
+/** Hai từ dễ lẫn nên không được cùng bảng: trùng chữ, chung một nghĩa, hoặc đồng nghĩa với nhau. */
 export function conflicts(a: Word, b: Word): boolean {
   const syn = (x: Word, y: Word) => (x.syn ?? []).some((s) => low(s) === low(y.word));
-  return low(a.word) === low(b.word) || low(a.vi) === low(b.vi) || syn(a, b) || syn(b, a);
+  return low(a.word) === low(b.word) || senses(a.vi).some((x) => senses(b.vi).includes(x)) || syn(a, b) || syn(b, a);
 }
 
 /**

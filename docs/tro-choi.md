@@ -5,8 +5,9 @@ Ván ngắn 1-3 phút ở `/tu-vung/tro-choi/`, màn chơi `/tu-vung/tro-choi/ch
 ## Các bước
 
 1. Khung chung, Ghép cặp (và bản nghe), Xếp chữ. ✅
-2. Nối cụm và Xếp câu.
-3. Đúng hay sai 60 giây, gợi ý một ván ở trang Hôm nay khi xong việc chính.
+2. Đấu 60 giây: Đúng hay sai và Ghép cặp, đấu với máy theo hạng hoặc đua với bóng của mình. ✅
+3. Thêm game có luật cạnh tranh khác nhau, trận trùm từ khó (chưa chốt).
+4. Nối cụm và Xếp câu.
 
 ## Luật chung (`src/lib/games/games.ts`)
 
@@ -19,6 +20,15 @@ Ván ngắn 1-3 phút ở `/tu-vung/tro-choi/`, màn chơi `/tu-vung/tro-choi/ch
 
 - **Xếp chữ**: từ đã đến hạn thì ghi qua `recordVocabAnswer` với kiểu `spell` (`recordSpelling` trong `src/db/game-repo.ts`). Đúng ngay = Good, phải gợi ý hoặc sửa = Hard, sai hoặc bỏ qua = Again. Từ chưa đến hạn thì không ghi. `spell` thuộc `CardKind`, không thuộc `QUESTION_KINDS`, nên phiên học không tự bốc kiểu này.
 - **Ghép cặp**: không ghi, vì đoán mò và loại trừ được.
+
+## Đấu 60 giây (`duel.ts`, `true-false.ts`, trang `/tu-vung/tro-choi/dau/?game=`)
+
+- Cần ít nhất 8 từ đã học. Đúng +10, từ câu đúng thứ ba liên tiếp thêm 5; sai −15, không xuống dưới 0.
+- **Máy**: nhắm tới điểm trung bình năm ván gần nhất nhân `strength` của hạng, xê dịch 12%. Test mô phỏng giữ tỉ lệ thắng ở ba hạng đầu trong khoảng 55-85%; đổi `RANKS` thì chạy lại test. Diễn biến của máy dựng sẵn trước trận.
+- **Hạng**: Đồng, Bạc, Vàng, Bạch kim, Kim cương; chung cho mọi game đấu. Thắng 3 trận lên hạng, thua 3 trận liền xuống hạng.
+- **Bóng**: diễn biến ván nhiều điểm nhất của từng game, không tính hạng. Chưa có bóng thì chơi một mình.
+- Lưu ở bảng `kv`, khóa `duel`. Thoát giữa ván thì không tính. Rời app thì đồng hồ hai bên cùng dừng.
+- Không ghi vào lịch ôn: bấm vội vì đua giờ không phản ánh trí nhớ.
 
 ## Ghép cặp (`match.ts`)
 

@@ -46,4 +46,4 @@ Push lên `main` thì GitHub Actions chạy kiểm tra, build và triển khai l
    - Bước 3: kế hoạch ngày một nút, ngày thi.
    - Bước 4: tra và lưu từ ngay trong bài nghe, bài đọc.
    - Bước 5: tốc độ làm bài, đề rút gọn, báo cáo tuần.
-9. Trò chơi từ vựng, chia 3 bước (xem docs/tro-choi.md): bước 1 khung chung, Ghép cặp, Xếp chữ ✅; bước 2 Nối cụm, Xếp câu; bước 3 Đúng hay sai 60 giây.
+9. Trò chơi từ vựng, làm theo bước (xem docs/tro-choi.md): bước 1 khung chung, Ghép cặp, Xếp chữ ✅; bước 2 đấu 60 giây với máy và với bóng của mình ✅; bước 3 thêm game cạnh tranh.

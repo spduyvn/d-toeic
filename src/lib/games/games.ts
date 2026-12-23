@@ -30,8 +30,9 @@ const RECENT_MS = 14 * 86_400_000;
  * Từ cho một ván: chỉ lấy từ đã học. Ưu tiên từ đến hạn ôn, rồi từ khó, rồi từ mới học trong hai tuần,
  * rồi các từ còn lại; cùng mức thì ngẫu nhiên để ván sau không lặp lại ván trước.
  */
-export function pickGameWords(o: { cards: readonly StoredCard[]; words: readonly Word[]; game: GameId; now: number; rng: () => number }): Word[] {
-  const { size, fits } = GAMES[o.game];
+export function pickGameWords(o: { cards: readonly StoredCard[]; words: readonly Word[]; game: GameId; now: number; rng: () => number; size?: number }): Word[] {
+  const { fits } = GAMES[o.game];
+  const size = o.size ?? GAMES[o.game].size;
   const byId = new Map(o.words.map((w) => [w.id, w]));
   const hard = new Set(hardWords([...o.cards]).map((c) => c.wordId));
   const tier = (c: StoredCard) => (isDue(c, o.now) ? 0 : hard.has(c.wordId) ? 1 : o.now - c.addedAt < RECENT_MS ? 2 : 3);

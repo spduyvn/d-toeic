@@ -31,7 +31,7 @@ Chi tiết ở `docs/tu-vung.md`. Mã từ (`id` = slug) là khóa lưu tiến �
 
 ## Trò chơi từ vựng
 
-Chi tiết ở `docs/tro-choi.md`. Luật ở `src/lib/games/` (hàm thuần), giao diện ở `src/components/games/`. Chỉ game Xếp chữ ghi vào lịch FSRS, và chỉ với từ đã đến hạn; kỷ lục ở bảng `kv` khóa `games`.
+Chi tiết ở `docs/tro-choi.md`. Luật ở `src/lib/games/` (hàm thuần), giao diện ở `src/components/games/`. Chỉ game Xếp chữ ghi vào lịch FSRS, và chỉ với từ đã đến hạn; kỷ lục ở bảng `kv` khóa `games`, hạng và bóng của chế độ đấu ở khóa `duel`.
 
 ## Ngữ pháp và Part 5/6
 

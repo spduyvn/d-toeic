@@ -95,7 +95,7 @@ function Ring({ pct }: { pct: number }) {
 }
 
 /** Màn cuối lượt: vòng tỉ lệ đúng, lời nhận xét, phần chi tiết riêng của từng màn (`children`) và nút đi tiếp. */
-export function SessionSummary({ right, total, unit = "câu", extra, actions, children }: { right: number; total: number; unit?: string; extra?: ReactNode; actions: ReactNode; children?: ReactNode }) {
+export function SessionSummary({ title, right, total, unit = "câu", extra, actions, children }: { title?: string; right: number; total: number; unit?: string; extra?: ReactNode; actions: ReactNode; children?: ReactNode }) {
   const pct = total ? Math.round((right / total) * 100) : 0;
   const ref = useRef<HTMLHeadingElement>(null);
   // Đưa tiêu điểm về tiêu đề, không phải nút: người đang bấm Enter liên tục sẽ không lỡ tay sang lượt mới.
@@ -109,7 +109,7 @@ export function SessionSummary({ right, total, unit = "câu", extra, actions, ch
         <div className="flex items-center gap-5" role="status">
           <Ring pct={pct} />
           <div className="min-w-0">
-            <h2 ref={ref} tabIndex={-1} className="text-xl font-bold outline-none!">{pct === 100 ? "Không sai câu nào!" : pct >= 80 ? "Làm tốt lắm!" : pct >= 50 ? "Khá ổn, ôn thêm chút nữa" : "Phần này cần ôn thêm"}</h2>
+            <h2 ref={ref} tabIndex={-1} className="text-xl font-bold outline-none!">{title ?? (pct === 100 ? "Không sai câu nào!" : pct >= 80 ? "Làm tốt lắm!" : pct >= 50 ? "Khá ổn, ôn thêm chút nữa" : "Phần này cần ôn thêm")}</h2>
             <p className="mt-1 text-soft">Đúng {right}/{total} {unit}</p>
             {extra && <p className="mt-0.5 text-sm text-muted">{extra}</p>}
           </div>
