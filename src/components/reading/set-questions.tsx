@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { choiceClass, gradedState } from "../ui";
 import { Icon } from "../icon";
 
@@ -17,7 +17,7 @@ export interface SetQuestion {
  * Nhóm câu hỏi của một bài đọc. Chế độ luyện (`reveal`): bấm chọn là chốt và hiện lời giải.
  * Chế độ thi: đổi đáp án thoải mái, không hiện đúng sai. Phím 1-4 không dùng ở đây vì có nhiều câu một lúc.
  */
-export function SetQuestions({ questions, picked, onPick, reveal, numberFrom = 1 }: { questions: SetQuestion[]; picked: (number | undefined)[]; onPick: (qi: number, oi: number) => void; reveal: boolean; numberFrom?: number }) {
+export function SetQuestions({ questions, picked, onPick, reveal, numberFrom = 1, after }: { questions: SetQuestion[]; picked: (number | undefined)[]; onPick: (qi: number, oi: number) => void; reveal: boolean; numberFrom?: number; /** Hiện dưới lời giải khi luyện. */ after?: (qi: number, correct: boolean) => ReactNode }) {
   return (
     <ol className="space-y-4">
       {questions.map((s, qi) => {
@@ -55,6 +55,7 @@ export function SetQuestions({ questions, picked, onPick, reveal, numberFrom = 1
                 {s.why}
               </p>
             )}
+            {locked && after?.(qi, a === s.correctIndex)}
           </li>
         );
       })}

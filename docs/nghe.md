@@ -34,7 +34,7 @@ Câu chép chính tả không soạn riêng: lấy từ câu đúng của Part 1
 
 ## Luật học (`src/lib/listening/`)
 
-- `practice.ts`: chọn câu Part 1/2 và chép chính tả (sai lần gần nhất +3, chưa làm +2, thuộc chặng hiện tại +1); Part 3/4 chọn bài nghe ít nhất.
+- `practice.ts`: chọn câu Part 1/2 và chép chính tả (chưa làm +2, thuộc chặng hiện tại +1; chép chính tả sai lần gần nhất +3; câu Part 1/2 đang ở sổ lỗi -4, xem docs/so-loi.md); Part 3/4 chọn bài nghe ít nhất.
 - `dictation.ts`: chuẩn hóa (hoa thường, dấu câu, dấu tiếng Pháp, viết tắt, số 0-999 thành chữ, gạch nối), gióng hàng theo dãy con chung dài nhất; từ từ 5 chữ cái lệch một chữ tính là gõ nhầm (vẫn đúng). Câu đúng khi không thiếu, không thừa từ.
 - `stats.ts`: số bài đã làm và tỉ lệ đúng 20 câu gần nhất theo part, tỉ lệ đúng theo dạng câu hỏi, gợi ý bài nghe cho trang Hôm nay (part đúng dưới 60% trước, chặng 1 chỉ gợi ý Part 1-2).
 

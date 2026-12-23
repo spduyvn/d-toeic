@@ -8,6 +8,8 @@ export interface History {
   seen: Map<string, number>;
   /** Mã mục làm sai ở lần gần nhất. */
   missed: Set<string>;
+  /** Mã câu Part 1/2 đang ở sổ lỗi: để dành cho sổ lỗi hỏi lại đúng ngày. */
+  waiting?: Set<string>;
 }
 
 /** Lịch sử theo mã mục của một nguồn (part1, part2, dictation...). Câu Part 3/4 tính theo bài. */
@@ -30,13 +32,13 @@ interface Pickable {
 }
 
 /**
- * Chọn `count` mục: ưu tiên câu làm sai lần gần nhất (+3), câu chưa làm (+2), câu thuộc chặng hiện tại
- * trở xuống (+1); cùng điểm thì ngẫu nhiên.
+ * Chọn `count` mục: câu đang ở sổ lỗi xếp cuối (-4); ưu tiên câu làm sai lần gần nhất mà không có trong sổ
+ * (+3, chỉ còn chép chính tả), câu chưa làm (+2), câu thuộc chặng hiện tại trở xuống (+1); cùng điểm thì ngẫu nhiên.
  */
 export function pickItems<T extends Pickable>(items: readonly T[], h: History, o: { count: number; stage: number; rng: () => number }): T[] {
   const scored = shuffle(items, o.rng).map((it) => ({
     it,
-    score: (h.missed.has(it.id) ? 3 : 0) + (h.seen.has(it.id) ? 0 : 2) + (it.stage <= o.stage ? 1 : 0),
+    score: (h.waiting?.has(it.id) ? -4 : h.missed.has(it.id) ? 3 : 0) + (h.seen.has(it.id) ? 0 : 2) + (it.stage <= o.stage ? 1 : 0),
   }));
   scored.sort((a, b) => b.score - a.score);
   return scored.slice(0, o.count).map((x) => x.it);

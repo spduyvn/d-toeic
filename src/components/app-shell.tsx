@@ -77,7 +77,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="flex items-center">
             <OfflineBadge compact />
             {/* Trang phụ trên màn hình hẹp */}
-            {MORE.map((n) => (
+            {MORE.filter((n) => n.header !== false).map((n) => (
               <Link
                 key={n.href}
                 href={n.href}

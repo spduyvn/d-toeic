@@ -115,6 +115,11 @@ describe("chọn bài nghe", () => {
     expect(picked.slice(1).every((p) => !h.seen.has(p.id))).toBe(true);
   });
 
+  it("câu đang ở sổ lỗi để dành cho lần ôn đúng hạn", () => {
+    const h = { ...historyOf([row("part2", "p2-02", false, 2)], "part2"), waiting: new Set(["p2-02"]) };
+    expect(pickItems(PART2, h, { count: PART2.length - 1, stage: 4, rng: seeded(1) }).map((p) => p.id)).not.toContain("p2-02");
+  });
+
   it("Part 3/4 chọn bài nghe ít nhất, đếm lịch sử theo bài", () => {
     const first = TALKS.filter((t) => t.part === 3)[0];
     const answers = [1, 2, 3].map((n) => row("part3", talkQuestionId(first.id, n), true, n));

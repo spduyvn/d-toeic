@@ -12,6 +12,7 @@ import { scoreExam } from "@/lib/exam/score";
 import { allTests, lastPlacement, saveTest } from "./test-repo";
 import { addCustomWords, deleteCustomWords, listCustomWords } from "./custom-words-repo";
 import { parseWordCsv } from "@/lib/vocab/import";
+import { allMistakes, openMistakeIds, setMistakeReason } from "./mistake-repo";
 import { partStats } from "@/lib/listening/stats";
 import { topicStats } from "@/lib/grammar/stats";
 
@@ -203,7 +204,7 @@ describe("phiên bản 3 (thi thử)", () => {
   it("CSDL v2 có dữ liệu mở bằng v3 vẫn giữ dữ liệu và có bảng exams", async () => {
     const name = `v2to3-${++n}`;
     const v2 = freshDb(DB_VERSIONS.slice(0, 2), name);
-    await recordPracticeAnswer(v2, { source: "part5", itemId: "p5-office-05", correct: true, now: new Date(2026, 11, 21, 9).getTime() });
+    await v2.answers.add({ at: new Date(2026, 11, 21, 9).getTime(), day: "2026-12-21", source: "part5", itemId: "p5-office-05", kind: "part5", correct: true });
     v2.close();
     const v3 = freshDb(DB_VERSIONS.slice(0, 3), name);
     expect(v3.verno).toBe(3);
@@ -297,9 +298,9 @@ describe("phiên bản 5 (từ riêng)", () => {
   it("CSDL v4 có bài xếp lớp mở bằng v5 vẫn giữ dữ liệu và có bảng customWords", async () => {
     const name = `v4to5-${++n}`;
     const v4 = freshDb(DB_VERSIONS.slice(0, 4), name);
-    await saveTest(v4, { kind: "placement", stage: 2, at: 1, items: ["w:x"], correct: [true], result: {} });
+    await v4.tests.add({ kind: "placement", stage: 2, at: 1, items: ["w:x"], correct: [true], result: {} });
     v4.close();
-    const v5 = freshDb(DB_VERSIONS, name);
+    const v5 = freshDb(DB_VERSIONS.slice(0, 5), name);
     expect(v5.verno).toBe(5);
     expect(await v5.tests.count()).toBe(1);
     expect(await v5.customWords.count()).toBe(0);
@@ -308,7 +309,7 @@ describe("phiên bản 5 (từ riêng)", () => {
   it("bản sao lưu v4 nhập vào app v5", () => {
     const v4Backup = { app: "d-toeic", schemaVersion: 4, exportedAt: "2026-12-01T00:00:00Z", tables: { kv: [], activity: [], cards: [], answers: [], snapshots: [], exams: [], tests: [] } };
     const b = migrateBackup(v4Backup);
-    expect(b.schemaVersion).toBe(5);
+    expect(b.schemaVersion).toBe(DB_SCHEMA_VERSION);
     expect(b.tables.customWords).toEqual([]);
   });
 
@@ -335,5 +336,58 @@ describe("phiên bản 5 (từ riêng)", () => {
     await deleteCustomWords(db, ["u-gizmo"]);
     expect(await db.cards.get("u-gizmo")).toBeUndefined();
     expect((await listCustomWords(db)).map((w) => w.id)).toEqual(["u-lanyard"]);
+  });
+});
+
+describe("phiên bản 6 (sổ lỗi sai)", () => {
+  const t = (day: number, hour = 9) => new Date(2026, 11, day, hour).getTime();
+  const row = (day: number, source: string, itemId: string, correct: boolean) => ({ at: t(day), day: `2026-12-${day}`, source, itemId, kind: source, correct });
+
+  it("CSDL v5 mở bằng v6: giữ dữ liệu cũ và dựng sổ lỗi từ nhật ký", async () => {
+    const name = `v5to6-${++n}`;
+    const v5 = freshDb(DB_VERSIONS.slice(0, 5), name);
+    await v5.answers.bulkAdd([row(20, "part5", "p5-office-05", false), row(20, "vocab", "contract", false), row(20, "part2", "p2-01", true), row(21, "exam", "p1-01", false), row(21, "exam", "p1-02", false)]);
+    await v5.exams.add({ startedAt: t(21, 8), deadline: t(21, 10), finishedAt: t(21), status: "done", seed: 1, units: [], answers: { 2: 1 }, played: [] });
+    v5.close();
+    const v6 = freshDb(DB_VERSIONS, name);
+    expect(v6.verno).toBe(6);
+    expect(await v6.answers.count()).toBe(5);
+    expect((await allMistakes(v6)).map((m) => m.itemId).sort()).toEqual(["p1-02", "p5-office-05"]);
+  });
+
+  it("bản sao lưu v5 nhập vào app v6 cũng dựng được sổ lỗi; bản v6 giữ nguyên sổ", async () => {
+    const v5Backup = { app: "d-toeic", schemaVersion: 5, exportedAt: "2026-12-01T00:00:00Z", tables: { kv: [], activity: [], cards: [], answers: [row(20, "grammar", "bi-dong-01", false)], snapshots: [], exams: [], tests: [], customWords: [] } };
+    const db = freshDb();
+    await importBackup(db, migrateBackup(v5Backup));
+    expect((await allMistakes(db)).map((m) => m.itemId)).toEqual(["bi-dong-01"]);
+    await setMistakeReason(db, "bi-dong-01", "au");
+    const other = freshDb();
+    await importBackup(other, await exportBackup(db));
+    expect((await other.mistakes.get("bi-dong-01"))?.reason).toBe("au");
+    await clearAll(other);
+    expect(await other.mistakes.count()).toBe(0);
+  });
+
+  it("câu sai khi luyện, khi thi và khi kiểm tra đều vào sổ; câu bỏ trống và từ vựng thì không", async () => {
+    const db = freshDb();
+    await recordPracticeAnswer(db, { source: "part5", itemId: "p5-office-05", correct: false, now: t(20), reason: "ngu-phap" });
+    await recordPracticeAnswer(db, { source: "dictation", itemId: "p2-01:q", correct: false, now: t(20) });
+    await saveTest(db, { kind: "stage", stage: 1, at: t(20), items: ["w:contract", "p2:p2-01"], correct: [false, false], result: {} });
+    expect(await openMistakeIds(db)).toEqual(new Set(["p5-office-05", "p2-01"]));
+    expect((await db.mistakes.get("p5-office-05"))?.reason).toBe("ngu-phap");
+
+    const units = buildExamUnits(7);
+    const paper = paperFromUnits(units, 7);
+    const id = await startExam(db, { seed: 7, units, now: t(21) });
+    const [a, b] = paper.questions;
+    await saveExamAnswer(db, id, 1, (a.correctIndex + 1) % 4);
+    await saveExamAnswer(db, id, 2, b.correctIndex);
+    await finishExam(db, id, paper, scoreExam(paper, {}), t(21));
+    expect((await db.mistakes.get(a.qid))?.kind).toBe("part1");
+    expect(await db.mistakes.count()).toBe(3);
+
+    // Ôn đúng hạn thì sang mốc sau
+    await recordPracticeAnswer(db, { source: "part5", itemId: "p5-office-05", correct: true, now: t(21) });
+    expect(await db.mistakes.get("p5-office-05")).toMatchObject({ step: 1, due: t(24, 0) });
   });
 });

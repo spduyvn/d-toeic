@@ -46,19 +46,19 @@ export interface Part5Options {
   stats?: Map<string, TopicStat>;
   /** Số lần đã trả lời từng câu (mã → số lần): ưu tiên câu chưa làm. */
   seen?: Map<string, number>;
-  /** Mã các câu từng trả lời sai lần gần nhất: ưu tiên làm lại. */
-  missed?: Set<string>;
+  /** Mã các câu đang ở sổ lỗi: để dành, vì sổ lỗi sẽ hỏi lại đúng ngày. */
+  waiting?: Set<string>;
 }
 
 /**
- * Chọn câu Part 5. Điểm ưu tiên: câu sai lần gần nhất, câu thuộc chủ điểm yếu, câu chưa làm;
- * cùng điểm thì ngẫu nhiên. Nhờ vậy câu sai được gặp lại và câu mới vẫn xen vào.
+ * Chọn câu Part 5. Điểm ưu tiên: câu thuộc chủ điểm yếu, câu chưa làm; cùng điểm thì ngẫu nhiên.
+ * Câu đang ở sổ lỗi xếp cuối (chỉ dùng khi thiếu câu): gặp lại quá sớm thì nhớ đáp án chứ không nhớ bài.
  */
 export function pickPart5(rng: () => number, o: Part5Options): PracticeQuestion[] {
   const pool = o.topic ? PART5.filter((p) => p.topics.includes(o.topic!)) : PART5;
   const score = (id: string, topics: string[]) => {
     let s = 0;
-    if (o.missed?.has(id)) s += 3;
+    if (o.waiting?.has(id)) s -= 4;
     if (o.stats && topics.some((t) => isWeak(o.stats!.get(t)))) s += 2;
     if (!o.seen?.get(id)) s += 1;
     return s;
@@ -113,7 +113,7 @@ export function reviewSuggestions(results: { topics: string[]; correct: boolean 
 
 /**
  * Lượt ôn chủ điểm yếu: với tối đa 3 chủ điểm yếu nhất, lấy 2 bài tập và 3 câu Part 5 mỗi chủ điểm
- * (ưu tiên câu từng sai), bỏ câu trùng, xáo thứ tự.
+ * (tránh câu đang ở sổ lỗi), bỏ câu trùng, xáo thứ tự.
  */
 export function weakReview(weak: readonly string[], rng: () => number, o: Omit<Part5Options, "count" | "topic"> = {}): PracticeQuestion[] {
   const out = new Map<string, PracticeQuestion>();

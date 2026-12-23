@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Part1Item, Part2Item, TalkQuestion } from "@/lib/content/schema";
 import { shuffleOptions } from "@/lib/grammar/practice";
 import { clip } from "@/lib/listening/clip";
@@ -40,11 +40,13 @@ interface QuestionProps<T> {
   label: string;
   rng: () => number;
   player: Player;
+  /** Nội dung hiện sau lời giải. */
+  after?: (correct: boolean) => ReactNode;
   onDone: (correct: boolean, ms: number) => void | Promise<void>;
 }
 
 /** Part 1: xem ảnh, nghe bốn câu (A)-(D), chọn câu mô tả đúng. Chữ của các câu chỉ hiện sau khi trả lời. */
-export function Part1Question({ item, label, rng, player, onDone }: QuestionProps<Part1Item>) {
+export function Part1Question({ item, label, rng, player, after, onDone }: QuestionProps<Part1Item>) {
   const [order] = useState(() => shuffleOptions(item.statements, item.answer, rng));
   const clips = useMemo(() => order.options.map((s) => clip(item.voice, s)), [order, item.voice]);
   const playAll = useMemo(() => () => void player.play(clips, { gapBefore: (i) => (i ? 900 : 200) }), [player, clips]);
@@ -70,6 +72,7 @@ export function Part1Question({ item, label, rng, player, onDone }: QuestionProp
           <p className="text-xs opacity-80">Ảnh: {SCENES[item.scene]}</p>
         </div>
       }
+      after={after}
       onDone={onDone}
     >
       <Scene id={item.scene} label="Ảnh của câu Part 1. Nghe bốn câu mô tả rồi chọn câu đúng." />
@@ -82,7 +85,7 @@ export function Part1Question({ item, label, rng, player, onDone }: QuestionProp
 }
 
 /** Part 2: nghe một câu hỏi và ba lời đáp, chọn lời đáp phù hợp. */
-export function Part2Question({ item, label, rng, player, onDone }: QuestionProps<Part2Item>) {
+export function Part2Question({ item, label, rng, player, after, onDone }: QuestionProps<Part2Item>) {
   const [order] = useState(() => shuffleOptions(item.responses, item.answer, rng));
   const q = useMemo(() => clip(item.voiceQ, item.question), [item]);
   const rs = useMemo(() => order.options.map((s) => clip(item.voiceA, s)), [order, item.voiceA]);
@@ -111,6 +114,7 @@ export function Part2Question({ item, label, rng, player, onDone }: QuestionProp
           <p>{item.why}</p>
         </div>
       }
+      after={after}
       onDone={onDone}
     >
       <PlayerBar player={player} onPlay={playAll} />
@@ -130,7 +134,7 @@ interface TalkAnswer {
  * Part 3/4: đọc trước ba câu hỏi, nghe hội thoại hoặc bài nói rồi trả lời (bấm chọn là chốt).
  * Trả lời đủ ba câu thì hiện lời thoại, câu nào cũng nghe lại được.
  */
-export function TalkView({ talk, rng, player, onAnswer }: { talk: Talk; rng: () => number; player: Player; onAnswer: (n: number, q: TalkQuestion, correct: boolean, ms: number) => void }) {
+export function TalkView({ talk, rng, player, after, onAnswer }: { talk: Talk; rng: () => number; player: Player; /** Hiện dưới lời giải của câu thứ n. */ after?: (n: number, correct: boolean) => ReactNode; onAnswer: (n: number, q: TalkQuestion, correct: boolean, ms: number) => void }) {
   const [shuffled] = useState(() => talk.questions.map((q) => ({ q, ...shuffleOptions(q.options, q.answer, rng) })));
   const [answers, setAnswers] = useState<(TalkAnswer | null)[]>(() => talk.questions.map(() => null));
   const started = useRef(Date.now());
@@ -190,6 +194,7 @@ export function TalkView({ talk, rng, player, onAnswer }: { talk: Talk; rng: () 
                   {s.q.why}
                 </p>
               )}
+              {a && after?.(qi + 1, a.correct)}
             </li>
           );
         })}

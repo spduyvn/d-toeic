@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { listeningAnswers, recordPracticeAnswer } from "@/db/practice-repo";
+import { openMistakeIds } from "@/db/mistake-repo";
 import { getDb } from "@/db/schema";
 import { useLive } from "@/hooks/use-live";
 import type { AnswerRow } from "@/db/schema";
@@ -11,6 +12,8 @@ import { PART1, PART2, SKILL_LABELS, talkQuestionId, type DictationItem, type Li
 import { historyOf, pickDictation, pickItems, pickTalk, skillSummary } from "@/lib/listening/practice";
 import { PART_LABELS } from "@/lib/listening/stats";
 import type { Part1Item, Part2Item } from "@/lib/content/schema";
+import type { Reason } from "@/lib/mistakes/schedule";
+import { PendingReason, SavedReason } from "../mistakes/reason-picker";
 import { useSettings } from "../settings-provider";
 import { DictationView } from "./dictation-view";
 import { Part1Question, Part2Question, TalkView } from "./questions";
@@ -25,20 +28,21 @@ export function ListeningPage() {
   const raw = params?.get("che-do") ?? "part1";
   const source = MODES[raw] ?? "part1";
   const answers = useLive(() => listeningAnswers(getDb()));
+  const waiting = useLive(() => openMistakeIds(getDb()));
   const [round, setRound] = useState(0);
-  if (!answers) return <FocusLoading title={PART_LABELS[source]} exit="/nghe/" />;
-  return <Round key={`${source}:${round}`} source={source} answers={answers} onAgain={() => setRound((n) => n + 1)} />;
+  if (!answers || !waiting) return <FocusLoading title={PART_LABELS[source]} exit="/nghe/" />;
+  return <Round key={`${source}:${round}`} source={source} answers={answers} waiting={waiting} onAgain={() => setRound((n) => n + 1)} />;
 }
 
 type Result = { skill?: string; correct: boolean; text?: string; score?: number };
 
 /** Một lượt luyện; hàng đợi chốt lúc bắt đầu lượt để câu trả lời mới không làm đổi câu đang làm. */
-function Round({ source, answers, onAgain }: { source: ListeningSource; answers: AnswerRow[]; onAgain: () => void }) {
+function Round({ source, answers, waiting, onAgain }: { source: ListeningSource; answers: AnswerRow[]; waiting: Set<string>; onAgain: () => void }) {
   const { settings } = useSettings();
   const player = usePlayer();
   const [rng] = useState(() => Math.random);
   const [queue] = useState(() => {
-    const h = historyOf(answers, source);
+    const h = { ...historyOf(answers, source), waiting };
     const o = { count: COUNT[source] ?? 1, stage: settings.stage, rng };
     if (source === "part1") return pickItems(PART1, h, o);
     if (source === "part2") return pickItems(PART2, h, o);
@@ -60,7 +64,8 @@ function Round({ source, answers, onAgain }: { source: ListeningSource; answers:
     </>
   );
 
-  const save = (itemId: string, correct: boolean, ms: number) => void recordPracticeAnswer(getDb(), { source, itemId, correct, ms });
+  const reason = useRef<Reason | undefined>(undefined);
+  const save = (itemId: string, correct: boolean, ms: number) => void recordPracticeAnswer(getDb(), { source, itemId, correct, ms, reason: correct ? undefined : reason.current });
 
   if (isTalk) {
     const talk = queue[0] as Talk;
@@ -74,6 +79,7 @@ function Round({ source, answers, onAgain }: { source: ListeningSource; answers:
           talk={talk}
           rng={rng}
           player={player}
+          after={(n, ok) => !ok && <SavedReason kind={talk.part === 3 ? "part3" : "part4"} itemId={talkQuestionId(talk.id, n)} />}
           onAnswer={(n, _q, correct, ms) => {
             save(talkQuestionId(talk.id, n), correct, ms);
             setTalkDone((d) => d + 1);
@@ -111,15 +117,17 @@ function Round({ source, answers, onAgain }: { source: ListeningSource; answers:
   const done = (correct: boolean, ms: number) => {
     player.stop();
     save(item.id, correct, ms);
+    reason.current = undefined;
     setResults((prev) => [...prev, { correct, skill: item.skill }]);
   };
+  const after = (ok: boolean) => !ok && <PendingReason kind={source === "part1" ? "part1" : "part2"} onPick={(r) => (reason.current = r)} />;
   return (
     <section className="space-y-4">
       {header}
       {source === "part1" ? (
-        <Part1Question key={item.id} item={item as Part1Item} label={`Part 1 · ${label}`} rng={rng} player={player} onDone={done} />
+        <Part1Question key={item.id} item={item as Part1Item} label={`Part 1 · ${label}`} rng={rng} player={player} after={after} onDone={done} />
       ) : (
-        <Part2Question key={item.id} item={item as Part2Item} label={`Part 2 · ${label}`} rng={rng} player={player} onDone={done} />
+        <Part2Question key={item.id} item={item as Part2Item} label={`Part 2 · ${label}`} rng={rng} player={player} after={after} onDone={done} />
       )}
     </section>
   );

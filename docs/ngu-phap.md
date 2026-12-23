@@ -26,5 +26,5 @@ Mỗi câu đúng một chỗ trống `_____`, viết hoa, có dấu kết câu;
 
 - Câu trả lời lưu vào bảng `answers` đã có (nguồn `grammar`, `part5`, `part6`, mã mục = mã bài tập, mã câu, hoặc `<mã đoạn>-<số chỗ trống>`). **Không đổi phiên bản IndexedDB**: chủ điểm được tra theo mã mục lúc tính (`topicsOfItem`), nên sửa nhãn trong nội dung áp dụng cả cho câu đã làm. Các câu này tính vào chuỗi ngày và mục tiêu câu mỗi ngày.
 - Trạng thái chủ điểm theo 10 câu gần nhất: Chưa học, Cần ôn (≥3 câu và đúng <60%), Vững (≥8 câu và đúng ≥85%), còn lại Đang luyện.
-- Part 5 (10 câu): ưu tiên câu sai lần gần nhất, rồi câu thuộc chủ điểm yếu, rồi câu chưa làm. Part 6: đoạn ít làm nhất. Ôn chủ điểm yếu: tối đa 3 chủ điểm, mỗi chủ điểm 2 bài tập + 3 câu Part 5.
+- Part 5 (10 câu): ưu tiên câu thuộc chủ điểm yếu, rồi câu chưa làm; câu đang ở sổ lỗi để dành (docs/so-loi.md). Part 6: đoạn ít làm nhất. Ôn chủ điểm yếu: tối đa 3 chủ điểm, mỗi chủ điểm 2 bài tập + 3 câu Part 5.
 - Bài nên học tiếp (trang Ngữ pháp và trang Hôm nay): chủ điểm yếu nhất; nếu không có, chủ điểm chưa học đầu tiên của chặng hiện tại; nếu đã học hết, chủ điểm lâu chưa luyện.

@@ -8,8 +8,10 @@ import { nextListening, PART_LABELS, partStats } from "@/lib/listening/stats";
 import { SKILL_NAMES, type Skill } from "@/lib/skills";
 import { dailyTasks, DONE_ANSWERS, SKILL_OF_SOURCE, todayFocus } from "@/lib/plan/progress";
 import { stageInfo } from "@/lib/plan/stages";
+import { mistakePlan, reviewMinutes } from "@/lib/mistakes/schedule";
 import { hardWords, planDay } from "@/lib/srs/plan";
 import { MODE_OF } from "./listening/listening-home";
+import { useMistakes } from "./mistakes/use-mistakes";
 import { ScoreCard } from "./plan/score-card";
 import { useProgress } from "./plan/use-progress";
 import { useSettings } from "./settings-provider";
@@ -27,11 +29,17 @@ export function TodayPage() {
   const p = useProgress();
   const pool = useWordPool();
   const daily = useDaily();
+  const mistakes = useMistakes();
 
   const view = useMemo(() => {
-    if (!p) return null;
+    if (!p || !mistakes) return null;
+    // Câu sai đến hạn lấy trước một phần giờ, còn lại mới chia cho bốn kỹ năng
+    const fix = mistakePlan(mistakes, p.now);
+    const fixMinutes = reviewMinutes(fix.today);
+    // Trừ cả phần đã ôn, để ôn xong sổ lỗi thì danh sách việc không dài thêm
+    const budget = Math.max(5, settings.dailyMinutes - reviewMinutes([...fix.today, ...fix.reviewed]));
     const plan = planDay({ cards: p.cards, words: pool.words, now: p.now, newPerDay: settings.newPerDay, stage: settings.stage });
-    const tasks = dailyTasks({ minutes: settings.dailyMinutes, vocabReview: plan.review.length, vocabNew: plan.fresh.length, answers: p.answers, now: p.now });
+    const tasks = dailyTasks({ minutes: budget, vocabReview: plan.review.length, vocabNew: plan.fresh.length, answers: p.answers, now: p.now });
     const lesson = nextTopic(TOPICS, topicStats(p.answers), settings.stage);
     const listen = nextListening(partStats(p.answers.filter((a) => a.source in MODE_OF)), settings.stage);
     const todayCount = (s: Skill) => p.answers.filter((a) => a.day === p.today && SKILL_OF_SOURCE[a.source] === s).length;
@@ -43,16 +51,20 @@ export function TodayPage() {
       listening: { text: `Một bài ${PART_LABELS[listen]}`, href: `/nghe/luyen/?che-do=${MODE_OF[listen]}` },
       reading: { text: "Một bài đọc Part 7", href: "/doc/luyen/?loai=don" },
     };
-    return { plan, tasks, detail, todayCount };
-  }, [p, pool.words, settings.dailyMinutes, settings.newPerDay, settings.stage]);
+    return { plan, tasks, detail, todayCount, fix, fixMinutes };
+  }, [p, mistakes, pool.words, settings.dailyMinutes, settings.newPerDay, settings.stage]);
 
   const stage = stageInfo(settings.stage);
   const intro = `${stage?.name} · mục tiêu ${settings.targetScore} điểm · ${settings.dailyMinutes} phút mỗi ngày`;
   if (!p || !view) return <PageLayout title="Hôm nay" intro={intro} aside={<Loading rows={2} />}><Loading /></PageLayout>;
 
-  const focus = todayFocus({ placed: !!p.placement, hasAnswers: p.answers.length > 0, tasks: view.tasks, ready: p.ready });
-  const total = view.tasks.reduce((s, t) => s + (t.done ? 0 : t.minutes), 0);
-  const finished = view.tasks.filter((t) => t.done).length;
+  const focus = todayFocus({ placed: !!p.placement, hasAnswers: p.answers.length > 0, tasks: view.tasks, ready: p.ready, mistakes: view.fix.today.length });
+  // Dòng sổ lỗi chỉ hiện khi hôm nay có câu phải ôn hoặc vừa ôn xong
+  const fixDone = view.fix.today.length === 0;
+  const showFix = !fixDone || view.fix.reviewed.length > 0;
+  const total = view.tasks.reduce((s, t) => s + (t.done ? 0 : t.minutes), view.fixMinutes);
+  const finished = view.tasks.filter((t) => t.done).length + Number(showFix && fixDone);
+  const count = view.tasks.length + Number(showFix);
   const hard = hardWords(p.cards, 5);
 
   const aside = (
@@ -88,6 +100,9 @@ export function TodayPage() {
       {focus.kind === "placement" && (
         <HeroCard eyebrow="Bắt đầu" title="Làm bài xếp lớp" text="24 câu, khoảng 15 phút. App sẽ chọn chặng học phù hợp với trình độ của bạn." action={{ href: "/tien-do/xep-lop/", label: "Làm bài xếp lớp" }} />
       )}
+      {focus.kind === "mistakes" && (
+        <HeroCard eyebrow={`Ôn trước khi học mới · khoảng ${view.fixMinutes} phút`} title={`Làm lại ${view.fix.today.length} câu từng sai`} action={{ href: "/so-loi/on/", label: "Ôn ngay" }} secondary={{ href: "/so-loi/", label: "Xem sổ lỗi" }} />
+      )}
       {focus.kind === "task" && (
         <HeroCard
           eyebrow={`${finished ? "Học tiếp" : "Bắt đầu học"} · ${SKILL_NAMES[focus.task.skill]} · khoảng ${focus.task.minutes} phút`}
@@ -104,8 +119,26 @@ export function TodayPage() {
       )}
 
       <div>
-        <SectionTitle right={total ? `${finished}/${view.tasks.length} xong · còn ${total} phút` : "xong hết"}>Việc hôm nay</SectionTitle>
+        <SectionTitle right={total ? `${finished}/${count} xong · còn ${total} phút` : "xong hết"}>Việc hôm nay</SectionTitle>
         <ul className="overflow-hidden rounded-2xl border border-line bg-surface">
+          {showFix && (
+            <li className="border-b border-line last:border-b-0">
+              <Link href={fixDone ? "/so-loi/" : "/so-loi/on/"} className="flex min-h-16 items-center gap-3 px-4 py-3 transition-colors hover:bg-track/50 focus-visible:-outline-offset-2">
+                <span className={`grid size-11 shrink-0 place-items-center rounded-xl ${fixDone ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300" : "bg-track text-soft"}`}>
+                  <Icon name={fixDone ? "check" : "mistakes"} className="size-6" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold">
+                    Sổ lỗi sai
+                    {fixDone && <span className="sr-only"> (đã xong)</span>}
+                  </span>
+                  <span className="block text-sm text-soft">{fixDone ? `Đã ôn ${view.fix.reviewed.length} câu` : `${view.fix.today.length} câu đến hạn`}</span>
+                </span>
+                <span className="shrink-0 text-sm text-muted">{fixDone ? "Xong" : `${view.fixMinutes} phút`}</span>
+                <Icon name="chevronRight" className="size-4 text-muted" />
+              </Link>
+            </li>
+          )}
           {view.tasks.map((t) => {
             const d = view.detail[t.skill];
             const count = view.todayCount(t.skill);
@@ -144,6 +177,9 @@ export function TodayPage() {
         </div>
       )}
 
+      {!showFix && (
+        <LinkCard href="/so-loi/" icon="mistakes" skill="grammar" title="Sổ lỗi sai">Câu làm sai ở mọi phần, được hỏi lại đúng lúc sắp quên.</LinkCard>
+      )}
       <LinkCard href="/thi-thu/" icon="timer" skill="reading" title="Thi thử 200 câu">Đề đủ 7 part trong 2 tiếng, ước lượng điểm Nghe và Đọc.</LinkCard>
     </PageLayout>
   );

@@ -76,12 +76,12 @@ describe("sinh câu luyện", () => {
     }
   });
 
-  it("Part 5 ưu tiên câu sai lần trước, rồi câu thuộc chủ điểm yếu, rồi câu chưa làm", () => {
-    const missed = PART5.find((p) => p.topics.includes("gioi-tu"))!;
+  it("Part 5 ưu tiên câu thuộc chủ điểm yếu và câu chưa làm, để dành câu đang ở sổ lỗi", () => {
+    const waiting = PART5.find((p) => p.topics.includes("quan-he"))!;
     const weakAnswers: AnswerLike[] = PART5.filter((p) => p.topics.includes("quan-he")).map((p, i) => ({ itemId: p.id, correct: false, at: i }));
     const stats = topicStats(weakAnswers);
-    const qs = pickPart5(seeded(5), { count: 8, stats, missed: new Set([missed.id]), seen: new Map(weakAnswers.map((a) => [a.itemId, 1])) });
-    expect(qs.map((q) => q.id)).toContain(missed.id);
+    const qs = pickPart5(seeded(5), { count: 8, stats, waiting: new Set([waiting.id]), seen: new Map(weakAnswers.map((a) => [a.itemId, 1])) });
+    expect(qs.map((q) => q.id)).not.toContain(waiting.id);
     expect(qs.filter((q) => q.topics.includes("quan-he")).length).toBeGreaterThanOrEqual(4);
   });
 

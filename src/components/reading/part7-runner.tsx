@@ -9,6 +9,7 @@ import type { Part7Item } from "@/lib/content/schema";
 import { isMulti, p7QuestionId, P7_SKILL_LABELS, pickPart7, readingOptions } from "@/lib/reading/data";
 import { formatClock, timeLimitMs } from "@/lib/reading/timing";
 import { ActionBar, FocusHeader, FocusLoading } from "../focus";
+import { SavedReason } from "../mistakes/reason-picker";
 import { useSettings } from "../settings-provider";
 import { Clock, useRemaining } from "./countdown";
 import { Passages } from "./passages";
@@ -84,7 +85,7 @@ function SetRun({ item, title, timed, onNext }: { item: Part7Item; title: string
           <Passages item={item} />
         </div>
         <div className="space-y-4">
-          <SetQuestions questions={qs} picked={picked} onPick={pick} reveal />
+          <SetQuestions questions={qs} picked={picked} onPick={pick} reveal after={(qi, ok) => !ok && <SavedReason kind="part7" itemId={p7QuestionId(item.id, qi + 1)} />} />
           {done && (
             <div className="card space-y-2" role="status">
               <h2 className="text-lg font-semibold">

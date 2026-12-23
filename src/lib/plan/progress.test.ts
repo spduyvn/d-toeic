@@ -104,6 +104,10 @@ describe("việc nổi bật hôm nay", () => {
     expect(todayFocus({ placed: false, hasAnswers: false, tasks: [open], ready: false })).toEqual({ kind: "placement" });
     expect(todayFocus({ placed: false, hasAnswers: true, tasks: [done, open], ready: true })).toEqual({ kind: "task", task: open });
   });
+  it("câu sai đến hạn được ôn trước việc khác", () => {
+    expect(todayFocus({ placed: true, hasAnswers: true, tasks: [open], ready: true, mistakes: 3 })).toEqual({ kind: "mistakes" });
+    expect(todayFocus({ placed: true, hasAnswers: true, tasks: [open], ready: true, mistakes: 0 })).toEqual({ kind: "task", task: open });
+  });
   it("xong hết việc: kiểm tra cuối chặng khi đủ mục tiêu", () => {
     expect(todayFocus({ placed: true, hasAnswers: true, tasks: [done], ready: true })).toEqual({ kind: "stage-test" });
     expect(todayFocus({ placed: true, hasAnswers: true, tasks: [done], ready: false })).toEqual({ kind: "done" });

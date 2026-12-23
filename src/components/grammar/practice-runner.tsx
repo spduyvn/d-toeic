@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { openMistakeIds } from "@/db/mistake-repo";
 import { practiceAnswers, recordPracticeAnswer } from "@/db/practice-repo";
 import { getDb } from "@/db/schema";
 import type { Part6Item } from "@/lib/content/schema";
@@ -9,6 +10,8 @@ import { getTopic } from "@/lib/grammar/data";
 import { passageQuestions, pickPart5, pickPassage, reviewSuggestions, topicDrill, weakReview, type PracticeQuestion } from "@/lib/grammar/practice";
 import { itemHistory, topicStats, weakTopics } from "@/lib/grammar/stats";
 import { formatClock, timeLimitMs } from "@/lib/reading/timing";
+import type { Reason } from "@/lib/mistakes/schedule";
+import { PendingReason } from "../mistakes/reason-picker";
 import { ChoiceView } from "../choice-view";
 import { Clock, useRemaining } from "../reading/countdown";
 import { Passage } from "./passage";
@@ -54,18 +57,18 @@ export function PracticeRunner({ mode, topic, timed = false }: { mode: PracticeM
 
   useEffect(() => {
     void (async () => {
-      const answers = await practiceAnswers(getDb());
-      const { seen, missed } = itemHistory(answers);
+      const [answers, waiting] = await Promise.all([practiceAnswers(getDb()), openMistakeIds(getDb())]);
+      const { seen } = itemHistory(answers);
       const stats = topicStats(answers);
       const rng = Math.random;
       let qs: PracticeQuestion[] = [];
       let p: Part6Item | null = null;
       if (mode === "bai-tap" && topic) qs = topicDrill(topic, rng);
-      else if (mode === "part5") qs = pickPart5(rng, { count: PART5_COUNT, topic, stats, seen, missed });
+      else if (mode === "part5") qs = pickPart5(rng, { count: PART5_COUNT, topic, stats, seen, waiting });
       else if (mode === "part6") {
         p = pickPassage(rng, { topic, seen });
         qs = passageQuestions(p, rng);
-      } else if (mode === "yeu") qs = weakReview(weakTopics(stats), rng, { stats, seen, missed });
+      } else if (mode === "yeu") qs = weakReview(weakTopics(stats), rng, { stats, seen, waiting });
       setPassage(p);
       setResults([]);
       setQueue(qs);
@@ -73,13 +76,15 @@ export function PracticeRunner({ mode, topic, timed = false }: { mode: PracticeM
     })();
   }, [mode, topic, round, timed]);
 
+  const reason = useRef<Reason | undefined>(undefined);
   const step = results.length;
   const q = queue?.[step];
   const filled = useMemo(() => new Map(results.filter((r) => r.q.blank).map((r) => [r.q.blank!, r.correct])), [results]);
 
   async function done(correct: boolean, ms: number) {
     if (!q) return;
-    await recordPracticeAnswer(getDb(), { source: q.source, itemId: q.id, correct, ms });
+    await recordPracticeAnswer(getDb(), { source: q.source, itemId: q.id, correct, ms, reason: correct ? undefined : reason.current });
+    reason.current = undefined;
     setResults((r) => [...r, { q, correct }]);
     if (clock && step + 1 === queue?.length) setClock({ ...clock, end: Date.now() });
   }
@@ -162,7 +167,12 @@ export function PracticeRunner({ mode, topic, timed = false }: { mode: PracticeM
         options={q.options}
         correctIndex={q.correctIndex}
         explanation={q.why}
-        after={(correct) => <TopicLinks topics={q.topics} strong={!correct} />}
+        after={(correct) => (
+          <>
+            <TopicLinks topics={q.topics} strong={!correct} />
+            {!correct && <PendingReason kind={q.source} onPick={(r) => (reason.current = r)} />}
+          </>
+        )}
         onDone={done}
       />
     </section>

@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { BACKUP_TABLES, DB_SCHEMA_VERSION, type ToeicDB } from "./schema";
+import { rebuildMistakes } from "@/lib/mistakes/schedule";
+import { BACKUP_TABLES, DB_SCHEMA_VERSION, type AnswerRow, type ExamRow, type ToeicDB } from "./schema";
 
 export const BACKUP_APP = "d-toeic";
 
@@ -25,6 +26,11 @@ export const BACKUP_MIGRATIONS: Record<number, (b: Backup) => Backup> = {
   3: (b) => ({ ...b, tables: { tests: [], ...b.tables } }),
   // v4 → v5: thêm bảng từ riêng (rỗng)
   4: (b) => ({ ...b, tables: { customWords: [], ...b.tables } }),
+  // v5 → v6: thêm sổ lỗi sai, dựng từ nhật ký câu trả lời như khi nâng cấp CSDL
+  5: (b) => {
+    const mistakes = rebuildMistakes((b.tables.answers ?? []) as unknown as AnswerRow[], (b.tables.exams ?? []) as unknown as ExamRow[]);
+    return { ...b, tables: { mistakes: mistakes as unknown as Record<string, unknown>[], ...b.tables } };
+  },
 };
 
 export class BackupError extends Error {}

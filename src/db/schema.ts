@@ -1,5 +1,6 @@
 import Dexie, { type Table, type Transaction } from "dexie";
 import type { Word } from "@/lib/content/schema";
+import { rebuildMistakes, type MistakeRow } from "@/lib/mistakes/schedule";
 import type { StoredCard } from "@/lib/srs/card";
 
 /** Một dòng cài đặt hoặc giá trị lẻ (khóa → giá trị JSON). */
@@ -128,12 +129,23 @@ export const DB_VERSIONS: DbVersion[] = [
       customWords: "id, addedAt",
     },
   },
+  {
+    // Sổ lỗi sai: dựng từ các câu đã sai trước đây
+    version: 6,
+    stores: {
+      mistakes: "itemId, due, status",
+    },
+    upgrade: async (tx) => {
+      const [answers, exams] = await Promise.all([tx.table<AnswerRow>("answers").toArray(), tx.table<ExamRow>("exams").toArray()]);
+      await tx.table("mistakes").bulkAdd(rebuildMistakes(answers, exams));
+    },
+  },
 ];
 
 export const DB_SCHEMA_VERSION = DB_VERSIONS[DB_VERSIONS.length - 1].version;
 
 /** Các bảng được sao lưu. Thêm bảng mới thì thêm vào đây. */
-export const BACKUP_TABLES = ["kv", "activity", "cards", "answers", "snapshots", "exams", "tests", "customWords"] as const;
+export const BACKUP_TABLES = ["kv", "activity", "cards", "answers", "snapshots", "exams", "tests", "customWords", "mistakes"] as const;
 export type BackupTable = (typeof BACKUP_TABLES)[number];
 
 export class ToeicDB extends Dexie {
@@ -145,6 +157,7 @@ export class ToeicDB extends Dexie {
   exams!: Table<ExamRow, number>;
   tests!: Table<TestRow, number>;
   customWords!: Table<CustomWordRow, string>;
+  mistakes!: Table<MistakeRow, string>;
 
   constructor(name = "d-toeic", versions: DbVersion[] = DB_VERSIONS) {
     super(name);

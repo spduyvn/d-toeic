@@ -155,6 +155,7 @@ export function ExamResultPage() {
       {paper && (
         <div className="space-y-3">
           <h2 className="text-lg font-semibold">Xem lại</h2>
+          <p className="text-sm text-soft">Các câu chọn sai đã vào <Link href="/so-loi/" className="underline">Sổ lỗi sai</Link> để hỏi lại từ ngày mai.</p>
           <div className="flex flex-wrap gap-2">
             {([1, 2, 3, 4, 5, 6, 7] as ExamPart[]).map((p) => (
               <button key={p} type="button" aria-pressed={part === p} onClick={() => setPart(p)} className={part === p ? "btn-primary" : "btn-ghost"}>

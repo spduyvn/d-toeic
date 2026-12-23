@@ -2,6 +2,7 @@
 import { dayKey } from "@/lib/date";
 import { EXAM_MINUTES, type ExamPaper } from "@/lib/exam/paper";
 import type { ExamResult } from "@/lib/exam/score";
+import { trackMistakes } from "./mistake-repo";
 import type { ExamRow, ToeicDB } from "./schema";
 
 export async function startExam(db: ToeicDB, o: { seed: number; units: string[]; now?: number }): Promise<number> {
@@ -33,18 +34,18 @@ export async function markPlayed(db: ToeicDB, id: number, unitId: string): Promi
 
 /**
  * Nộp bài: lưu kết quả và ghi từng câu vào nhật ký câu trả lời (nguồn "exam", kiểu part1..part7)
- * để tính vào mục tiêu ngày và chuỗi ngày. Nộp hai lần không ghi trùng.
+ * để tính vào mục tiêu ngày và chuỗi ngày. Câu chọn sai vào sổ lỗi, câu bỏ trống thì không. Nộp hai lần không ghi trùng.
  */
 export async function finishExam(db: ToeicDB, id: number, paper: ExamPaper, result: ExamResult, now = Date.now()): Promise<void> {
-  await db.transaction("rw", db.exams, db.answers, async () => {
+  await db.transaction("rw", db.exams, db.answers, db.mistakes, async () => {
     const row = await db.exams.get(id);
     if (!row || row.status === "done") return;
     const finishedAt = Math.min(now, row.deadline);
     await db.exams.update(id, { status: "done", finishedAt, result });
     const day = dayKey(new Date(now));
-    await db.answers.bulkAdd(
-      paper.questions.map((q) => ({ at: now, day, source: "exam", itemId: q.qid, kind: `part${q.part}`, correct: row.answers[q.n] === q.correctIndex })),
-    );
+    const log = paper.questions.map((q) => ({ at: now, day, source: "exam", itemId: q.qid, kind: `part${q.part}`, correct: row.answers[q.n] === q.correctIndex }));
+    await db.answers.bulkAdd(log);
+    await trackMistakes(db, log.filter((_, i) => row.answers[paper.questions[i].n] !== undefined));
   });
 }
 

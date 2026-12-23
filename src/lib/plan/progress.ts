@@ -309,14 +309,16 @@ export function studyCalendar(o: { answers: readonly { day: string }[]; activeDa
 
 // ===== Việc nổi bật của trang Hôm nay =====
 
-export type Focus = { kind: "placement" } | { kind: "task"; task: Task } | { kind: "stage-test" } | { kind: "done" };
+export type Focus = { kind: "placement" } | { kind: "mistakes" } | { kind: "task"; task: Task } | { kind: "stage-test" } | { kind: "done" };
 
 /**
- * Một việc duy nhất nên bấm trước: người mới toanh thì xếp lớp; còn lại là việc đầu tiên chưa xong trong ngày;
+ * Một việc duy nhất nên bấm trước: người mới toanh thì xếp lớp; có câu sai đến hạn trong phần hôm nay thì ôn
+ * trước khi học mới; còn lại là việc đầu tiên chưa xong trong ngày;
  * xong hết thì kiểm tra cuối chặng nếu đã đủ mục tiêu.
  */
-export function todayFocus(i: { placed: boolean; hasAnswers: boolean; tasks: readonly Task[]; ready: boolean }): Focus {
+export function todayFocus(i: { placed: boolean; hasAnswers: boolean; tasks: readonly Task[]; ready: boolean; mistakes?: number }): Focus {
   if (!i.placed && !i.hasAnswers) return { kind: "placement" };
+  if (i.mistakes) return { kind: "mistakes" };
   const task = i.tasks.find((t) => !t.done);
   if (task) return { kind: "task", task };
   return i.ready ? { kind: "stage-test" } : { kind: "done" };

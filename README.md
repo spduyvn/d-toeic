@@ -40,3 +40,9 @@ Push lên `main` thì GitHub Actions chạy kiểm tra, build và triển khai l
    - 7c: mở rộng ngữ pháp lên 43 chủ điểm (433 bài tập), Part 5 lên 286 câu, Part 6 lên 40 đoạn. ✅ (xem docs/ngu-phap.md)
    - Giao diện (4 bước, xem docs/giao-dien.md): bước 1 nền tảng ✅, bước 2 các trang chính ✅, bước 3 màn học và làm bài ✅, bước 4 tiến độ và trợ năng ✅.
    - 7d: thêm bài nghe và đọc (18 ảnh Part 1, 50 câu Part 2, 26 hội thoại, 20 bài nói, 51 bộ Part 7: đủ hai đề thi thử không trùng bài), viết lại lời giải Part 3/4/7, giảm phần tải thừa của từng trang. ✅ (xem docs/nghe.md, docs/doc-thi-thu.md)
+8. Tối ưu việc học, chia 5 bước:
+   - Bước 1: Sổ lỗi sai, hỏi lại câu sai sau 1, 3, 7, 21 ngày. ✅ (xem docs/so-loi.md)
+   - Bước 2: nhớ chủ động (gõ từ, nhắc ôn chủ điểm lâu không luyện).
+   - Bước 3: kế hoạch ngày một nút, ngày thi.
+   - Bước 4: tra và lưu từ ngay trong bài nghe, bài đọc.
+   - Bước 5: tốc độ làm bài, đề rút gọn, báo cáo tuần.

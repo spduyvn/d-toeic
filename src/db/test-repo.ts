@@ -1,14 +1,17 @@
 /** Lưu bài xếp lớp và bài kiểm tra cuối chặng. Luật chấm ở lib/placement; ở đây chỉ ghi/đọc. */
 import { dayKey } from "@/lib/date";
 import { answerItemId } from "@/lib/placement/bank";
+import { trackMistakes } from "./mistake-repo";
 import type { TestRow, ToeicDB } from "./schema";
 
-/** Lưu một lần làm bài và ghi từng câu vào nhật ký (nguồn "test", tính vào mục tiêu ngày). */
+/** Lưu một lần làm bài và ghi từng câu vào nhật ký (nguồn "test", tính vào mục tiêu ngày) và sổ lỗi. */
 export async function saveTest(db: ToeicDB, row: Omit<TestRow, "id">): Promise<number> {
-  return db.transaction("rw", db.tests, db.answers, async () => {
+  return db.transaction("rw", db.tests, db.answers, db.mistakes, async () => {
     const id = await db.tests.add(row);
     const day = dayKey(new Date(row.at));
-    await db.answers.bulkAdd(row.items.map((it, i) => ({ at: row.at, day, source: "test", itemId: answerItemId(it), kind: row.kind, correct: row.correct[i] })));
+    const log = row.items.map((it, i) => ({ at: row.at, day, source: "test", itemId: answerItemId(it), kind: row.kind, correct: row.correct[i] }));
+    await db.answers.bulkAdd(log);
+    await trackMistakes(db, log);
     return id;
   });
 }

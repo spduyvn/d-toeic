@@ -45,6 +45,10 @@ Chi tiết ở `docs/doc-thi-thu.md`. Mã bộ Part 7 (`p7-<chủ đề>-<n>`) v
 
 Chi tiết ở `docs/lo-trinh.md`. Xếp lớp và kiểm tra cuối chặng dùng ngân hàng `src/lib/placement/bank.ts` (mã `w:`, `p5:`, `p1:`, `p2:`, `t:<bài>:<n>`, `p7:<bộ>:<n>`), lưu ở bảng `tests` (DB v4). Mục tiêu chặng, điểm dự đoán, kế hoạch ngày, cảnh báo bỏ bê và huy hiệu là hàm thuần trong `src/lib/plan/progress.ts`; trang Hôm nay và Tiến độ lấy dữ liệu qua `components/plan/use-progress.ts`.
 
+## Sổ lỗi sai
+
+Chi tiết ở `docs/so-loi.md`. Bảng `mistakes` (DB v6) giữ câu sai của ngữ pháp và Part 1-7; luật ở `src/lib/mistakes/schedule.ts` (không nhập ngân hàng câu vì lớp dữ liệu dùng nó), nội dung câu tra ở `src/lib/mistakes/items.ts`. Nơi nào ghi câu trả lời vào `answers` thì gọi `trackMistakes` trong cùng giao dịch.
+
 ## Phát âm và từ riêng
 
 Chi tiết ở `docs/phat-am-tu-rieng.md`. Cặp âm ở `content/pronunciation/pairs.json`, âm thanh nằm trong gói chung (`npm run audio` khi sửa). Câu trả lời phát âm ghi nguồn `pronunciation`. Từ riêng lưu ở bảng `customWords` (DB v5), mã `u-<slug>`; màn ôn từ lấy kho qua `useWordPool()` chứ không dùng thẳng `WORDS`. Bước "Chất lượng" trong `validate-content` chặn CI khi lời giải thiếu tiếng Việt hoặc đáp án đúng hay là câu dài nhất (trên 35%).
